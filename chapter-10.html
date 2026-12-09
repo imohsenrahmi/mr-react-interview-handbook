@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#faf8f3" name="theme-color"/>
+<meta content="جزوه فارسی آمادگی مصاحبه React در قالب کتاب‌خوان دیجیتال." name="description"/>
+<title>مفاهیم جدید و پیشرفته React</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="preload"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.tailwindcss.com"></script>
+<script defer="True" src="assets/js/search-index.js"></script><script defer="" src="assets/js/main.js"></script>
+<script defer="" src="assets/js/reader-enhancements.js"></script><script defer="True" src="assets/js/search.js"></script>
+</head>
+<body data-chapter-id="10" data-page="chapter">
+<a class="skip-link" href="#mainContent">رفتن به محتوای اصلی</a>
+<div aria-label="پیشرفت مطالعه" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="reading-progress fixed top-0 inset-x-0 h-[3px]" id="readingProgressBar" role="progressbar"><span id="progressFill"></span></div>
+<header class="reader-topbar" role="banner">
+  <div class="topbar-brand-group">
+    <button aria-controls="readerSidebar" aria-expanded="true" aria-label="باز کردن فهرست فصل‌ها" class="tool-btn topbar-menu-toggle" id="menuToggle" type="button">
+      <span aria-hidden="true" class="tool-icon">☰</span><span class="tool-label">فهرست</span>
+    </button>
+    <a aria-label="MR — صفحه اصلی کتاب‌خوان React" class="topbar-brand" href="index.html">
+      <span aria-hidden="true" class="brand-mark">MR</span>
+      <span class="brand-name"><strong>MR</strong><small>React E-Reader</small></span>
+    </a>
+  </div>
+  <div class="topbar-context">
+    <span class="topbar-eyebrow">MR · READING SPACE</span>
+    <span class="topbar-title" id="currentChapterTitle">کتابخانه مطالعه</span>
+  </div>
+  <nav aria-label="ابزارهای مطالعه" class="topbar-tools">
+    <button aria-controls="globalSearchDialog" aria-haspopup="dialog" aria-label="جست‌وجوی سراسری فصل‌ها و سرفصل‌ها" class="tool-btn search-trigger" id="globalSearchToggle" type="button"><span aria-hidden="true" class="tool-icon">⌕</span><span class="tool-label">جست‌وجو</span></button>
+    <a aria-label="بانک مستقل سؤالات مصاحبه" class="tool-btn questions-nav-link" href="questions.html"><span aria-hidden="true" class="tool-icon">؟</span><span class="tool-label">بانک سؤال</span></a>
+    <div aria-label="تنظیم اندازه متن" class="toolbar-group font-tools">
+      <button aria-label="کوچک‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontDecrease" title="کوچک‌تر کردن قلم" type="button">A−</button>
+      <button aria-label="بزرگ‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontIncrease" title="بزرگ‌تر کردن قلم" type="button">A+</button>
+    </div>
+    <button aria-label="فعال‌کردن پوسته تاریک" aria-pressed="false" class="tool-btn theme-toggle" id="themeToggle" title="تغییر پوسته" type="button"><span aria-hidden="true" class="tool-icon" data-theme-icon="">☾</span></button>
+    <a aria-label="بازگشت به صفحه اصلی" class="tool-btn topbar-home-link" href="index.html"><span aria-hidden="true" class="tool-icon">⌂</span><span class="tool-label">خانه</span></a>
+    <div aria-label="جابجایی میان فصل‌ها" class="chapter-top-nav">
+      <a aria-label="فصل قبلی" class="tool-btn" href="index.html#toc" id="prevChapterTop"><span aria-hidden="true">→</span></a>
+      <a aria-label="فصل بعدی" class="tool-btn" href="index.html#toc" id="nextChapterTop"><span aria-hidden="true">←</span></a>
+    </div>
+  </nav>
+</header>
+<button aria-label="بستن فهرست فصل‌ها" class="drawer-backdrop" id="drawerBackdrop" type="button"></button>
+<aside aria-hidden="false" aria-label="فهرست فصل‌ها" class="reader-sidebar fixed right-0 z-50" id="readerSidebar">
+<div class="sidebar-heading">
+<div><h2>فهرست فصل‌ها</h2><div class="sidebar-subtitle" id="progressLabel">۲۰ فصل</div></div>
+<button aria-label="بستن فهرست" class="tool-btn sidebar-close" id="sidebarClose" type="button">✕</button>
+</div>
+<nav aria-label="ناوبری فصل‌ها"><ol class="toc-list" id="sidebarToc"></ol></nav>
+</aside>
+<main class="reader-main min-h-screen" id="mainContent" role="main">
+<div class="reader-shell mx-auto w-full">
+<div class="reader-layout grid items-start">
+<article aria-labelledby="chapterHeading" class="reader-article w-full" id="chapterArticle"><h1 class="chapter-title" id="chapterHeading">فصل ۱۰: مفاهیم جدید و پیشرفته React</h1>
+<p>در این فصل وارد بخش‌هایی از React می‌شویم که درک آن‌ها نشان‌دهنده شناخت عمیق‌تر از معماری و مدل اجرایی React است. موضوعاتی مثل Concurrent Rendering، Suspense، Server Components و React Actions فقط چند API جدید نیستند؛ بلکه به تغییر شیوه ساخت، بارگذاری، نمایش و تعامل با رابط کاربری مربوط می‌شوند.</p>
+<p>برای مطالعه این فصل باید یک تفاوت مهم را از ابتدا در نظر بگیریم:</p>
+<ul class="source-list" role="list">
+<li>- بعضی قابلیت‌ها بخشی از هسته React هستند؛ مانند Suspense، Transitions و هوک‌های جدید.</li>
+<li>- بعضی قابلیت‌ها به محیط اجرا، Bundler یا Framework نیاز دارند؛ مانند پشتیبانی عملیاتی از Server Components و Server Functions.</li>
+<li>- بعضی موارد مثل Code Splitting به امکانات ابزار Build و Bundler وابسته‌اند، هرچند React APIهایی برای استفاده از آن‌ها دارد.</li>
+</ul>
+<p>نکته نسخه: بر اساس مستندات رسمی فعلی، آخرین نسخه منتشرشده React، نسخه 19.3 است که در ۹ سپتامبر ۲۰۲۶ منتشر شده است. در این جزوه رفتار APIها را بر اساس مستندات همین نسخه توضیح می‌دهیم. React+1</p>
+<h2 id="نقشه-مفهومی-فصل-1">نقشه مفهومی فصل</h2>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">بخش</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>موضوعات</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مسئله‌ای که حل می‌کنند</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">مدل رندر پیشرفته</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Concurrent Rendering و Concurrent Features</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پاسخ‌گویی بهتر رابط کاربری</td>
+</tr>
+<tr>
+<th scope="row">بارگذاری و نمایش</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Suspense، Lazy Loading، Code Splitting</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش مرحله‌ای محتوا و کاهش بار اولیه</td>
+</tr>
+<tr>
+<th scope="row">مدیریت خطا</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Error Boundaries</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>جلوگیری از خرابی کل رابط کاربری</td>
+</tr>
+<tr>
+<th scope="row">اولویت‌بندی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>React Transitions</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تفکیک به‌روزرسانی فوری و غیرفوری</td>
+</tr>
+<tr>
+<th scope="row">عملیات ناهمگام</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>React Actions، useActionState، useOptimistic</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت Mutation، Pending و Optimistic UI</td>
+</tr>
+<tr>
+<th scope="row">خواندن منابع</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>use</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خواندن Promise و Context در مدل جدید React</td>
+</tr>
+<tr>
+<th scope="row">معماری سرور</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>React Server Components، Server Functions</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>جداسازی پردازش سرور از تعامل مرورگر</td>
+</tr>
+<tr>
+<th scope="row">بهینه‌سازی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>React Compiler</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بهینه‌سازی خودکار رندر و Memoization</td>
+</tr>
+</tbody></table>
+<h2 id="۱-react-concurrent-rendering-2">۱. React Concurrent Rendering</h2>
+<p>Concurrent Rendering یکی از مهم‌ترین تغییرات معماری React است که زمینه بسیاری از قابلیت‌های جدید را فراهم کرده است.</p>
+<p>برای درک آن ابتدا باید بدانیم React در گذشته و حال چگونه رندر را مدیریت می‌کند.</p>
+<h3 id="۱-۱-رندر-هم-زمان-در-مدل-قدیمی-تر-3">۱.۱. رندر هم‌زمان در مدل قدیمی‌تر</h3>
+<p>در مدل رندر سنتی، وقتی React اجرای یک رندر را آغاز می‌کرد، آن فرآیند به‌صورت یک کار پیوسته انجام می‌شد.</p>
+<p>در نتیجه اگر یک Component بسیار سنگین بود، پردازش آن می‌توانست برای مدتی پاسخ‌گویی رابط کاربری را تحت تأثیر قرار دهد.</p>
+<p>برای مثال، فرض کن در یک پنل مدیریتی، کاربر یک فیلتر را انتخاب می‌کند و نمایش مجدد یک جدول با هزاران ردیف شروع می‌شود.</p>
+<p>اگر محاسبه و رندر جدول زمان‌بر باشد، ممکن است تعامل‌های بعدی کاربر با تأخیر پاسخ داده شوند.</p>
+<h3 id="۱-۲-مفهوم-concurrent-rendering-4">۱.۲. مفهوم Concurrent Rendering</h3>
+<p>Concurrent Rendering به React اجازه می‌دهد فرآیند رندر را با انعطاف بیشتری مدیریت کند.</p>
+<p>React می‌تواند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- رندر را آغاز کند.</li>
+<li>- در صورت نیاز آن را متوقف کند.</li>
+<li>- کارهای فوری‌تر را در اولویت قرار دهد.</li>
+<li>- رندر را بعداً ادامه دهد.</li>
+<li>- در صورت منسوخ شدن نتیجه، رندر قبلی را کنار بگذارد.</li>
+<li>- نسخه جدید رابط کاربری را در پس‌زمینه آماده کند.</li>
+</ul>
+<p>مهم‌ترین ویژگی این مدل، Interruptible Rendering یا قابلیت وقفه‌پذیر بودن رندر است.</p>
+<p>این یعنی React مجبور نیست هر رندر آغازشده‌ای را تا انتها ادامه دهد؛ می‌تواند هنگام نیاز اولویت‌ها را تغییر دهد.</p>
+<h3 id="۱-۳-آیا-concurrent-به-معنی-اجرای-موازی-است-5">۱.۳. آیا Concurrent به معنی اجرای موازی است؟</h3>
+<p>خیر. این اشتباه یکی از نکات مهم مصاحبه است.</p>
+<p>Concurrent به این معنی نیست که React تمام Componentها را روی چند CPU Core و به‌صورت موازی اجرا می‌کند.</p>
+<p>مفهوم اصلی، مدیریت هوشمندانه زمان‌بندی و اولویت کارهاست.</p>
+<p>در مرورگر، اجرای JavaScript معمولاً روی Main Thread انجام می‌شود. Concurrent Rendering به React امکان می‌دهد کار رندر را در زمان‌های مناسب مدیریت کند تا تعامل‌های مهم کاربر بی‌دلیل منتظر محاسبات غیرفوری نمانند.</p>
+<p>بنابراین:</p>
+<p>Concurrent به معنی Parallel نیست؛ بلکه به معنی امکان مدیریت و زمان‌بندی انعطاف‌پذیر کارهاست.</p>
+<h3 id="۱-۴-react-چگونه-از-نمایش-ui-ناقص-جلوگیری-می-ک-6">۱.۴. React چگونه از نمایش UI ناقص جلوگیری می‌کند؟</h3>
+<p>فرض کن React در حال آماده‌سازی نسخه جدید یک صفحه است.</p>
+<p>اگر رندر در میانه راه متوقف شود، نباید بخشی از DOM با اطلاعات جدید و بخش دیگری با اطلاعات قدیمی به‌شکل ناسازگار نمایش داده شود.</p>
+<p>React تغییرات DOM را تا زمانی که نسخه جدید آماده Commit شود، اعمال نمی‌کند.</p>
+<p>بنابراین کاربر یا نسخه قبلی رابط کاربری را می‌بیند یا نسخه جدیدی که آماده نمایش شده است.</p>
+<p>این جداسازی، یکی از ویژگی‌های مهم معماری Concurrent است. React</p>
+<h3 id="۱-۵-render-قابل-توقف-است-اما-commit-متفاوت-اس-7">۱.۵. Render قابل توقف است، اما Commit متفاوت است</h3>
+<p>در React دو مرحله مهم داریم:</p>
+<p>Render Phase: React مشخص می‌کند رابط کاربری جدید باید چه شکلی باشد. این مرحله می‌تواند قابل توقف یا تکرار باشد.</p>
+<p>Commit Phase: تغییرات لازم روی DOM و سایر ساختارهای مرتبط اعمال می‌شوند. این مرحله مانند Render به شکل دلخواه قابل وقفه نیست.</p>
+<p>این تفاوت توضیح می‌دهد چرا باید عملیات Render تا حد امکان Pure باشد.</p>
+<p>اگر در بدنه Component مستقیماً اطلاعات خارجی را تغییر دهیم، ممکن است React یک رندر را کنار بگذارد اما اثر جانبی آن قبلاً اتفاق افتاده باشد.</p>
+<p>به همین دلیل Side Effectها نباید در Render انجام شوند.</p>
+<h3 id="۱-۶-آیا-همه-رندرهای-react-به-صورت-concurrent--8">۱.۶. آیا همه رندرهای React به‌صورت Concurrent هستند؟</h3>
+<p>خیر. Concurrent یک قابلیت زیرساختی است و React از طریق APIها و قابلیت‌های خاص از آن استفاده می‌کند.</p>
+<p>برای مثال، به‌روزرسانی‌هایی که به‌عنوان Transition علامت‌گذاری می‌شوند، رفتار اولویت‌بندی متفاوتی دارند.</p>
+<p>اما صرف استفاده از React به این معنا نیست که تمام Updateها خودکار به یک Transition تبدیل می‌شوند.</p>
+<h3 id="۱-۷-مزایای-concurrent-rendering-9">۱.۷. مزایای Concurrent Rendering</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- پاسخ‌گویی بهتر در تعامل‌های سنگین</li>
+<li>- جلوگیری از مسدود شدن غیرضروری UI</li>
+<li>- امکان آماده‌سازی رابط کاربری در پس‌زمینه</li>
+<li>- مدیریت بهتر به‌روزرسانی‌های فوری و غیرفوری</li>
+<li>- پشتیبانی از Suspense و Transitions</li>
+<li>- پایه‌گذاری قابلیت‌هایی مانند Streaming و Selective Hydration</li>
+</ul>
+<p>سؤال‌های مصاحبه‌ای</p>
+<h3 id="سؤال-concurrent-rendering-چیست-10">سؤال: Concurrent Rendering چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>مدلی در معماری React است که به React اجازه می‌دهد رندر را متوقف، ادامه یا کنار بگذارد و بر اساس اولویت کارها را زمان‌بندی کند. هدف اصلی آن حفظ پاسخ‌گویی رابط کاربری هنگام انجام رندرهای سنگین است.</p>
+<p>سؤال: آیا Concurrent Rendering به معنی اجرای موازی Componentها است؟</p>
+<p>خیر. منظور اصلی مدیریت زمان‌بندی و وقفه‌پذیر بودن رندر است، نه الزاماً اجرای موازی روی چند هسته پردازنده.</p>
+<p>سؤال: چرا Render باید Pure باشد؟</p>
+<p>چون React ممکن است یک رندر را چندبار اجرا کند، متوقف کند یا کنار بگذارد. اگر در Render عملیات جانبی انجام دهیم، ممکن است اثرات عملیاتی باقی بمانند، حتی اگر آن رندر هرگز Commit نشود.</p>
+<h2 id="۲-concurrent-features-11">۲. Concurrent Features</h2>
+<p>Concurrent Rendering زیرساختی است که قابلیت‌های مختلف React از آن استفاده می‌کنند.</p>
+<p>این قابلیت‌ها در کنار هم امکان طراحی تجربه کاربری روان‌تر را فراهم می‌کنند.</p>
+<h3 id="۲-۱-مهم-ترین-concurrent-features-12">۲.۱. مهم‌ترین Concurrent Features</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">قابلیت</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>کاربرد</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Automatic Batching</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>گروه‌بندی چند به‌روزرسانی State</td>
+</tr>
+<tr>
+<th scope="row">Transitions</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مشخص کردن به‌روزرسانی‌های غیرفوری</td>
+</tr>
+<tr>
+<th scope="row">Suspense</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت انتظار برای آماده‌شدن محتوا</td>
+</tr>
+<tr>
+<th scope="row">Streaming SSR</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ارسال تدریجی محتوای آماده‌شده از سرور</td>
+</tr>
+<tr>
+<th scope="row">Selective Hydration</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>فعال‌سازی تدریجی بخش‌های مختلف رابط کاربری</td>
+</tr>
+<tr>
+<th scope="row">useDeferredValue</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>به‌روزرسانی با اولویت پایین‌تر</td>
+</tr>
+<tr>
+<th scope="row">useTransition</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت Transition و وضعیت Pending</td>
+</tr>
+</tbody></table>
+<p>React 18 زیرساخت Concurrent را به‌صورت رسمی معرفی کرد و قابلیت‌هایی مانند Automatic Batching، Transition و Streaming Server Rendering را در اختیار توسعه‌دهندگان قرار داد. React</p>
+<h3 id="۲-۲-automatic-batching-13">۲.۲. Automatic Batching</h3>
+<p>فرض کن در یک Event Handler چند State تغییر می‌کنند:</p>
+<ul class="source-list" role="list">
+<li>- اطلاعات کاربر</li>
+<li>- تعداد محصولات سبد خرید</li>
+<li>- وضعیت نمایش Modal</li>
+</ul>
+<p>React می‌تواند این به‌روزرسانی‌ها را در یک گروه مدیریت کند تا تعداد رندرهای غیرضروری کاهش پیدا کند.</p>
+<p>در React 18 به بعد، Automatic Batching در شرایط گسترده‌تری نسبت به قبل اعمال می‌شود.</p>
+<p>هدف آن جلوگیری از رندرهای متعدد برای تغییراتی است که می‌توانند با هم پردازش شوند.</p>
+<h3 id="۲-۳-streaming-server-rendering-14">۲.۳. Streaming Server Rendering</h3>
+<p>در مدل سنتی SSR ممکن است لازم باشد بخش‌های زیادی از صفحه آماده شوند تا HTML نهایی برای ارسال آماده باشد.</p>
+<p>Streaming SSR اجازه می‌دهد HTML به‌صورت تدریجی ارسال شود.</p>
+<p>برای مثال، صفحه محصول ممکن است شامل این بخش‌ها باشد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- عنوان و مشخصات اصلی</li>
+<li>- تصویر محصول</li>
+<li>- نظرات کاربران</li>
+<li>- محصولات پیشنهادی</li>
+</ul>
+<p>اطلاعات اصلی ممکن است سریع آماده شوند، اما نظرات و پیشنهادها به زمان بیشتری نیاز داشته باشند.</p>
+<p>با Streaming می‌توان بخش‌های آماده را زودتر ارسال کرد و بخش‌های دیگر را بعداً تکمیل کرد.</p>
+<h3 id="۲-۴-selective-hydration-15">۲.۴. Selective Hydration</h3>
+<p>در SSR، مرورگر ابتدا HTML دریافت‌شده از سرور را نمایش می‌دهد.</p>
+<p>اما برای اینکه Componentها تعاملی شوند، React باید آن‌ها را در مرورگر Hydrate کند.</p>
+<p>Selective Hydration به React اجازه می‌دهد بخش‌های مختلف صفحه را با توجه به نیاز و اولویت مدیریت کند.</p>
+<p>برای مثال، در یک صفحه طولانی فروشگاهی:</p>
+<ul class="source-list" role="list">
+<li>- دکمه خرید ممکن است اهمیت زیادی داشته باشد.</li>
+<li>- فهرست نظرات در قسمت پایین صفحه قرار دارد.</li>
+<li>- پنل پیشنهادها ممکن است در اولویت پایین‌تری باشد.</li>
+</ul>
+<p>React می‌تواند فرآیند فعال‌سازی بخش‌ها را طوری مدیریت کند که کل صفحه منتظر آماده‌شدن تمام بخش‌ها نماند.</p>
+<p>نکته مهم: این‌ها قابلیت‌های زیرساختی React هستند؛ توسعه‌دهنده معمولاً از طریق Router، Suspense و ابزارهای SSR با آن‌ها کار می‌کند، نه از طریق کنترل مستقیم الگوریتم داخلی آن‌ها.</p>
+<h2 id="۳-suspense-16">۳. Suspense</h2>
+<p>Suspense یکی از مهم‌ترین قابلیت‌های React برای مدیریت وضعیت انتظار در رابط کاربری است.</p>
+<p>این Component به ما اجازه می‌دهد مشخص کنیم تا زمانی که یک بخش از رابط کاربری آماده نشده است، چه محتوای جایگزینی نمایش داده شود.</p>
+<h3 id="۳-۱-مسئله-ای-که-suspense-حل-می-کند-17">۳.۱. مسئله‌ای که Suspense حل می‌کند</h3>
+<p>فرض کن یک صفحه جزئیات محصول داریم که شامل این قسمت‌هاست:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- اطلاعات اصلی محصول</li>
+<li>- تصاویر</li>
+<li>- مشخصات فنی</li>
+<li>- نظرات کاربران</li>
+<li>- محصولات مشابه</li>
+</ul>
+<p>ممکن است اطلاعات بخش‌های مختلف با سرعت یکسان آماده نشوند.</p>
+<p>بدون یک ساختار مناسب، ممکن است کل صفحه را تا آماده‌شدن تمام اطلاعات در حالت Loading نگه داریم.</p>
+<p>این تجربه کاربری مطلوبی نیست.</p>
+<p>با Suspense می‌توانیم بخش‌هایی از صفحه را مستقل از یکدیگر مدیریت کنیم.</p>
+<p>مثلاً:</p>
+<ul class="source-list" role="list">
+<li>- اطلاعات اصلی محصول زودتر نمایش داده شوند.</li>
+<li>- بخش نظرات تا زمان آماده‌شدن اطلاعات، Skeleton نشان دهد.</li>
+<li>- محصولات مشابه نیز وضعیت انتظار مخصوص خودشان را داشته باشند.</li>
+</ul>
+<h3 id="۳-۲-مفهوم-suspense-boundary-18">۳.۲. مفهوم Suspense Boundary</h3>
+<p>Suspense Boundary مرزی است که تعیین می‌کند اگر بخشی از رابط کاربری آماده نمایش نبود، کدام قسمت از UI جایگزین شود.</p>
+<p>هر Boundary دو مفهوم اصلی دارد:</p>
+<p>Children: محتوای واقعی که باید نمایش داده شود.</p>
+<p>Fallback: محتوای جایگزین در مدت انتظار.</p>
+<p>Fallback معمولاً یکی از موارد زیر است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Loading Spinner</li>
+<li>- Skeleton</li>
+<li>- Placeholder</li>
+<li>- پیام در حال دریافت اطلاعات</li>
+<li>- ساختار موقت صفحه</li>
+</ul>
+<p>وقتی React تشخیص دهد محتوای داخل Boundary معلق شده است، Fallback مربوط به نزدیک‌ترین Suspense Boundary بالاتر در درخت React نمایش داده می‌شود.</p>
+<h3 id="۳-۳-چه-چیزهایی-باعث-فعال-شدن-suspense-می-شوند-19">۳.۳. چه چیزهایی باعث فعال‌شدن Suspense می‌شوند؟</h3>
+<p>در React، هر درخواست Async به‌صورت خودکار Suspense را فعال نمی‌کند.</p>
+<p>از موارد مهمی که می‌توانند یک Boundary را فعال کنند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- بارگذاری Component با lazy</li>
+<li>- خواندن Promise با هوک use</li>
+<li>- منابع داده‌ای که با Suspense سازگار هستند</li>
+<li>- قابلیت‌های Data Fetching فریم‌ورک‌های سازگار</li>
+<li>- بارگذاری بعضی منابع مانند Stylesheetهای مدیریت‌شده توسط React</li>
+<li>- انتظار برای دریافت بخشی از HTML در Streaming SSR</li>
+</ul>
+<p>نکته بسیار مهم مصاحبه:</p>
+<p>درخواست API که داخل useEffect انجام می‌شود، به‌تنهایی Suspense را فعال نمی‌کند.</p>
+<p>یعنی صرفاً قرار دادن یک Component دارای Effect داخل Suspense، باعث نمی‌شود React درخواست API آن را دنبال کند و Fallback نشان دهد. React+1</p>
+<h3 id="۳-۴-nested-suspense-20">۳.۴. Nested Suspense</h3>
+<p>می‌توان چند Suspense Boundary تو در تو داشته باشیم.</p>
+<p>فرض کن در صفحه محصول:</p>
+<ul class="source-list" role="list">
+<li>- بخش اطلاعات اصلی</li>
+<li>- بخش بررسی‌ها</li>
+<li>- بخش محصولات پیشنهادی</li>
+</ul>
+<p>هرکدام زمان آماده‌شدن متفاوتی دارند.</p>
+<p>می‌توانیم برای بخش اصلی یک Boundary و برای بخش‌های فرعی Boundaryهای مستقل داشته باشیم.</p>
+<p>به این ترتیب، آماده‌بودن یک بخش به آماده‌شدن سایر بخش‌ها وابسته نمی‌شود.</p>
+<h3 id="تفاوت-boundary-بزرگ-و-کوچک-21">تفاوت Boundary بزرگ و کوچک</h3>
+<p>اگر یک Suspense Boundary بزرگ دور کل صفحه قرار دهیم، ممکن است با معلق شدن یک بخش کوچک، کل محتوای داخل آن مخفی شود.</p>
+<p>اما اگر Boundaryها بیش‌ازحد کوچک باشند، صفحه ممکن است پر از Loadingهای پراکنده شود.</p>
+<p>بنابراین مرزبندی باید بر اساس تجربه کاربری و بخش‌هایی باشد که منطقی است با هم ظاهر شوند.</p>
+<p>React نیز توصیه می‌کند Boundaryها را بر اساس واحدهای تجربه بارگذاری طراحی کنیم، نه لزوماً برای تک‌تک Componentها. React</p>
+<h3 id="۳-۵-رفتار-suspense-هنگام-تغییر-محتوای-آماده-ش-22">۳.۵. رفتار Suspense هنگام تغییر محتوای آماده‌شده</h3>
+<p>فرض کن کاربر صفحه پروفایل یک شخص را مشاهده می‌کند و سپس به پروفایل شخص دیگری می‌رود.</p>
+<p>محتوای جدید هنوز آماده نیست.</p>
+<p>اگر تغییر صفحه یک Transition باشد، React می‌تواند محتوای قبلی را موقتاً نگه دارد تا محتوای جدید آماده شود؛ به‌جای اینکه فوراً کل بخش را با Loading جایگزین کند.</p>
+<p>این رفتار باعث می‌شود تجربه جابه‌جایی بین صفحات طبیعی‌تر باشد.</p>
+<h3 id="۳-۶-رابطه-suspense-و-error-boundary-23">۳.۶. رابطه Suspense و Error Boundary</h3>
+<p>این دو مفهوم بسیار نزدیک هستند، اما وظیفه متفاوتی دارند.</p>
+<ul class="source-list" role="list">
+<li>- Suspense برای انتظار و آماده‌نبودن محتوا است.</li>
+<li>- Error Boundary برای مدیریت خطاهای زمان Render است.</li>
+</ul>
+<p>برای مثال:</p>
+<ul class="source-list" role="list">
+<li>- اگر Component منتظر بارگذاری کد باشد، Suspense می‌تواند Loading نمایش دهد.</li>
+<li>- اگر بارگذاری آن Component با خطا شکست بخورد، Error Boundary می‌تواند پیام خطا نمایش دهد.</li>
+</ul>
+<p>پس برای یک بخش بارگذاری‌شونده حرفه‌ای، ممکن است هر دو لازم باشند.</p>
+<h3 id="۳-۷-suspense-و-cleanup-مربوط-به-layout-effect-24">۳.۷. Suspense و Cleanup مربوط به Layout Effect</h3>
+<p>اگر محتوایی که قبلاً نمایش داده شده دوباره Suspend شود و React مجبور شود آن را مخفی کند، ممکن است Layout Effectهای آن بخش Cleanup شوند.</p>
+<p>وقتی محتوا دوباره نمایش داده شود، Layout Effectها مجدداً راه‌اندازی می‌شوند.</p>
+<p>این رفتار به این دلیل است که اندازه‌گیری‌ها و اطلاعات وابسته به Layout نباید در زمانی که محتوا مخفی شده، نامعتبر باقی بمانند. React</p>
+<p>سؤال‌های مصاحبه‌ای Suspense</p>
+<h3 id="سؤال-suspense-چیست-25">سؤال: Suspense چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Suspense یک قابلیت React برای نمایش Fallback در زمان آماده نبودن محتوای فرزند است. این قابلیت با منابعی مانند Lazy Components و Promiseهای سازگار با Suspense کار می‌کند و امکان طراحی بارگذاری تدریجی بخش‌های صفحه را فراهم می‌کند.</p>
+<p>سؤال: آیا Suspense به‌صورت خودکار هر درخواست API را مدیریت می‌کند؟</p>
+<p>خیر. درخواست‌هایی که داخل Effect یا Event Handler اجرا می‌شوند، به‌تنهایی Suspense را فعال نمی‌کنند. منبع داده باید با مدل Suspense سازگار باشد یا از APIها و ابزارهای پشتیبانی‌شده استفاده کند.</p>
+<h3 id="سؤال-تفاوت-suspense-و-loading-state-چیست-26">سؤال: تفاوت Suspense و Loading State چیست؟</h3>
+<p>Loading State معمولاً با Stateهای معمولی برنامه مدیریت می‌شود؛ اما Suspense یک Boundary در درخت React ایجاد می‌کند که می‌تواند بخش معلق‌شده را با Fallback جایگزین کند. هر دو مفید هستند، اما سازوکار و کاربرد یکسانی ندارند.</p>
+<h2 id="۴-lazy-loading-27">۴. Lazy Loading</h2>
+<p>Lazy Loading به معنی بارگذاری تنبل یا تأخیری است.</p>
+<p>یعنی یک منبع را فقط زمانی بارگذاری کنیم که واقعاً به آن نیاز پیدا شده است.</p>
+<p>در React، یکی از کاربردهای شناخته‌شده Lazy Loading، بارگذاری تأخیری کد Componentهاست.</p>
+<h3 id="۴-۱-مشکل-بارگذاری-همه-componentها-از-ابتدا-28">۴.۱. مشکل بارگذاری همه Componentها از ابتدا</h3>
+<p>فرض کن یک پنل مدیریت فروشگاهی داریم که شامل بخش‌های زیر است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- داشبورد</li>
+<li>- مدیریت محصولات</li>
+<li>- مدیریت سفارش‌ها</li>
+<li>- گزارش‌های مالی</li>
+<li>- مدیریت کاربران</li>
+<li>- تنظیمات</li>
+<li>- گزارش‌های نموداری</li>
+</ul>
+<p>ممکن است کاربر در یک نشست فقط از داشبورد و مدیریت سفارش‌ها استفاده کند.</p>
+<p>اگر تمام کد این بخش‌ها از ابتدا در Bundle اولیه قرار گرفته باشد، کاربر مجبور است کد بخش‌هایی را هم دانلود کند که شاید هرگز استفاده نکند.</p>
+<p>این کار می‌تواند اندازه Bundle اولیه و زمان آماده‌شدن برنامه را افزایش دهد.</p>
+<h3 id="۴-۲-مفهوم-lazy-loading-در-react-29">۴.۲. مفهوم Lazy Loading در React</h3>
+<p>React با API مربوط به lazy اجازه می‌دهد کد یک Component تا زمانی که برای اولین بار به آن نیاز شود، بارگذاری نشود.</p>
+<p>زمانی که Component موردنظر برای اولین بار Render می‌شود:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. درخواست بارگذاری ماژول آغاز می‌شود.</li>
+<li>2. React منتظر Promise مربوط به بارگذاری می‌ماند.</li>
+<li>3. پس از آماده‌شدن ماژول، Component نمایش داده می‌شود.</li>
+<li>4. نتیجه بارگذاری برای استفاده‌های بعدی Cache می‌شود.</li>
+</ol>
+<h3 id="۴-۳-lazy-loading-چه-مزایایی-دارد-30">۴.۳. Lazy Loading چه مزایایی دارد؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- کاهش کد موردنیاز در بارگذاری اولیه</li>
+<li>- بارگذاری فقط بخش‌های موردنیاز</li>
+<li>- مناسب برای صفحات کم‌استفاده</li>
+<li>- کاهش هزینه دانلود اولیه</li>
+<li>- تقسیم بهتر مسئولیت Bundleها</li>
+<li>- بهبود تجربه کاربر در اپلیکیشن‌های بزرگ</li>
+</ul>
+<h3 id="۴-۴-آیا-lazy-loading-همیشه-بهتر-است-31">۴.۴. آیا Lazy Loading همیشه بهتر است؟</h3>
+<p>خیر.</p>
+<p>اگر Component بسیار کوچک باشد یا تقریباً تمام کاربران بلافاصله به آن نیاز داشته باشند، Lazy Loading ممکن است سود زیادی نداشته باشد.</p>
+<p>همچنین ممکن است باعث شود هنگام دسترسی به بخش موردنظر، کاربر مدتی منتظر دریافت کد بماند.</p>
+<p>در نتیجه باید بین این موارد تعادل برقرار کنیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- حجم Bundle اولیه</li>
+<li>- تعداد درخواست‌های لازم</li>
+<li>- زمان نمایش بخش موردنظر</li>
+<li>- تجربه کاربری هنگام Navigation</li>
+</ul>
+<h3 id="۴-۵-lazy-loading-و-suspense-32">۴.۵. Lazy Loading و Suspense</h3>
+<p>وقتی یک Component با lazy تعریف شده باشد، بارگذاری کد آن می‌تواند باعث Suspend شدن Render شود.</p>
+<p>به همین دلیل معمولاً آن Component را درون یک Suspense Boundary قرار می‌دهیم تا هنگام بارگذاری کد، Fallback نمایش داده شود.</p>
+<p>اگر بارگذاری ماژول با خطا مواجه شود، Promise مربوط به Lazy رد می‌شود و خطا به نزدیک‌ترین Error Boundary منتقل می‌شود. React</p>
+<h3 id="۴-۶-lazy-loading-در-چه-قسمت-هایی-کاربرد-دارد-33">۴.۶. Lazy Loading در چه قسمت‌هایی کاربرد دارد؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- صفحه گزارش‌های مالی</li>
+<li>- ویرایشگر متن پیشرفته</li>
+<li>- ویرایشگر تصویر</li>
+<li>- نقشه</li>
+<li>- نمودارهای سنگین</li>
+<li>- صفحات مدیریتی کم‌استفاده</li>
+<li>- Modalهای پیچیده که فقط در شرایط خاص باز می‌شوند</li>
+</ul>
+<h3 id="سؤال-مصاحبه-ای-34">سؤال مصاحبه‌ای</h3>
+<h3 id="تفاوت-lazy-loading-و-suspense-چیست-35">تفاوت Lazy Loading و Suspense چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Lazy Loading روش به‌تعویق‌انداختن بارگذاری یک منبع، مانند کد Component، است. Suspense مکانیزمی برای نمایش Fallback در زمان آماده‌نبودن محتواست. Lazy Loading می‌تواند باعث Suspend شدن Component شود و Suspense وضعیت انتظار آن را نمایش دهد.</p>
+<h2 id="۵-code-splitting-36">۵. Code Splitting</h2>
+<p>Code Splitting یا تقسیم کد، یکی از تکنیک‌های مهم بهینه‌سازی برنامه‌های Frontend است.</p>
+<p>در این روش، به‌جای ساخت یک فایل JavaScript بزرگ، کد برنامه به چند بخش مستقل تقسیم می‌شود.</p>
+<h3 id="۵-۱-چرا-به-code-splitting-نیاز-داریم-37">۵.۱. چرا به Code Splitting نیاز داریم؟</h3>
+<p>فرض کن یک اپلیکیشن فروشگاهی بزرگ داریم.</p>
+<p>بخش‌های برنامه شامل موارد زیر هستند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- صفحه اصلی</li>
+<li>- فروشگاه</li>
+<li>- سبد خرید</li>
+<li>- پرداخت</li>
+<li>- پنل کاربری</li>
+<li>- پنل مدیریت</li>
+<li>- گزارش‌ها</li>
+<li>- ابزارهای ویرایش محتوا</li>
+</ul>
+<p>اگر همه کدها در یک Bundle قرار بگیرند، حجم فایل JavaScript اولیه زیاد می‌شود.</p>
+<p>در نتیجه کاربر برای مشاهده صفحه اصلی باید بخشی از کد بخش‌های دیگر را هم دریافت کند.</p>
+<p>Code Splitting به ما اجازه می‌دهد کد را به بخش‌های مستقل تقسیم کنیم.</p>
+<h3 id="۵-۲-روش-های-رایج-تقسیم-کد-38">۵.۲. روش‌های رایج تقسیم کد</h3>
+<p>روش اول: Route-Based Splitting
+در این روش، کد هر مسیر یا صفحه جداگانه بارگذاری می‌شود.</p>
+<p>مثلاً:</p>
+<ul class="source-list" role="list">
+<li>- ورود به فروشگاه، کد صفحه فروشگاه را بارگذاری می‌کند.</li>
+<li>- ورود به پنل مدیریت، کد پنل مدیریت را بارگذاری می‌کند.</li>
+<li>- ورود به گزارش‌ها، کد گزارش‌های سنگین را بارگذاری می‌کند.</li>
+</ul>
+<p>این روش یکی از رایج‌ترین روش‌های Code Splitting در پروژه‌های بزرگ است.
+روش دوم: Component-Based Splitting
+در این روش، یک Component خاص به‌صورت مستقل بارگذاری می‌شود.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ویرایشگر پیشرفته</li>
+<li>- نمودار آماری</li>
+<li>- نقشه</li>
+<li>- Modal پیچیده</li>
+<li>- پنل تنظیمات تخصصی</li>
+</ul>
+<p>روش سوم: Library-Based Splitting
+گاهی یک کتابخانه بزرگ فقط در بخش خاصی از برنامه موردنیاز است.</p>
+<p>می‌توانیم آن را از Bundle اولیه خارج کنیم و در زمان نیاز بارگذاری کنیم.</p>
+<h3 id="۵-۳-رابطه-code-splitting-و-bundler-39">۵.۳. رابطه Code Splitting و Bundler</h3>
+<p>Code Splitting فقط به React وابسته نیست.</p>
+<p>ابزارهایی مانند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Vite</li>
+<li>- Webpack</li>
+<li>- Rollup</li>
+<li>- esbuild</li>
+<li>- ابزارهای Build فریم‌ورک‌ها</li>
+</ul>
+<p>در فرآیند تبدیل کد برنامه به Bundleهای قابل‌استفاده نقش دارند.</p>
+<p>React امکاناتی مانند lazy ارائه می‌کند، اما تقسیم فایل‌ها و نحوه خروجی گرفتن به سیستم Build نیز وابسته است.</p>
+<h3 id="۵-۴-تفاوت-code-splitting-و-lazy-loading-40">۵.۴. تفاوت Code Splitting و Lazy Loading</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Code Splitting</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Lazy Loading</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">مفهوم</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تقسیم کد به بخش‌های مستقل</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بارگذاری منبع در زمان نیاز</td>
+</tr>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت اندازه Bundleها</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>به‌تعویق‌انداختن بارگذاری</td>
+</tr>
+<tr>
+<th scope="row">وابستگی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بیشتر به ابزار Build</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>به نحوه مصرف منبع</td>
+</tr>
+<tr>
+<th scope="row">ارتباط</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>می‌تواند Lazy Loading را ممکن کند</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>می‌تواند از Code Splitting استفاده کند</td>
+</tr>
+</tbody></table>
+<p>این دو مفهوم مکمل هم هستند، اما یکسان نیستند.</p>
+<h3 id="۵-۵-چه-مشکلاتی-ممکن-است-در-code-splitting-ایج-41">۵.۵. چه مشکلاتی ممکن است در Code Splitting ایجاد شود؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- تعداد زیاد Chunkها</li>
+<li>- درخواست‌های شبکه بیشتر</li>
+<li>- تأخیر هنگام ورود به مسیرهای تقسیم‌شده</li>
+<li>- وابستگی‌های مشترک بین Chunkها</li>
+<li>- خطا در بارگذاری Chunkهای قدیمی پس از Deploy جدید</li>
+<li>- شکست بارگذاری به علت شبکه یا Cache</li>
+</ul>
+<p>بنابراین هدف فقط تقسیم بیشتر کد نیست؛ بلکه باید اندازه و تعداد Chunkها را با الگوی استفاده کاربران هماهنگ کنیم.</p>
+<h3 id="سؤال-مصاحبه-ای-42">سؤال مصاحبه‌ای</h3>
+<p>آیا Code Splitting همیشه باعث سریع‌تر شدن برنامه می‌شود؟</p>
+<p>خیر. Code Splitting می‌تواند حجم Bundle اولیه را کاهش دهد، اما ممکن است تعداد درخواست‌ها و زمان انتظار هنگام دسترسی به بخش‌های تقسیم‌شده را افزایش دهد. باید با تحلیل Bundle و عملکرد واقعی برنامه تصمیم گرفت.</p>
+<h2 id="۶-error-boundaries-43">۶. Error Boundaries</h2>
+<p>Error Boundary مکانیزمی برای مدیریت خطاهای مربوط به Render در درخت Componentهاست.</p>
+<p>فرض کن در صفحه داشبورد، یک نمودار به‌دلیل خطای داخلی از کار بیفتد.</p>
+<p>بدون Error Boundary مناسب، ممکن است خطا باعث حذف بخش بزرگی از رابط کاربری یا حتی کل UI شود.</p>
+<p>با Error Boundary می‌توانیم محدوده مشخصی را در برابر خطا محافظت کنیم.</p>
+<h3 id="۶-۱-error-boundary-چیست-44">۶.۱. Error Boundary چیست؟</h3>
+<p>Error Boundary یک Component ویژه است که خطاهای مشخصی را در زمان Render فرزندان خود دریافت می‌کند و به‌جای محتوای خراب‌شده، یک رابط جایگزین نمایش می‌دهد.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نمایش پیام خطا</li>
+<li>- نمایش دکمه تلاش مجدد</li>
+<li>- نمایش بخش جایگزین</li>
+<li>- ارسال گزارش خطا به سرویس مانیتورینگ</li>
+</ul>
+<h3 id="۶-۲-error-boundary-چگونه-کار-می-کند-45">۶.۲. Error Boundary چگونه کار می‌کند؟</h3>
+<p>Error Boundary در صورت بروز خطای واجد شرایط در درخت فرزندان:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. خطا را دریافت می‌کند.</li>
+<li>2. وضعیت داخلی خود را برای نمایش حالت خطا تغییر می‌دهد.</li>
+<li>3. رابط کاربری Fallback را نمایش می‌دهد.</li>
+<li>4. در صورت نیاز، اطلاعات خطا را ثبت یا گزارش می‌کند.</li>
+</ol>
+<p>در API کلاسیک React، پیاده‌سازی Error Boundary با دو Lifecycle مرتبط است:</p>
+<ul class="source-list" role="list">
+<li>- getDerivedStateFromError</li>
+<li>- componentDidCatch</li>
+</ul>
+<p>اولی برای تغییر State و نمایش رابط جایگزین استفاده می‌شود.</p>
+<p>دومی برای ثبت اطلاعات و انجام کارهای جانبی مانند Logging مناسب است.</p>
+<h3 id="۶-۳-آیا-error-boundary-را-می-توان-با-function-46">۶.۳. آیا Error Boundary را می‌توان با Functional Component ساخت؟</h3>
+<p>در API اصلی React، پیاده‌سازی کلاسیک Error Boundary همچنان مبتنی بر Class Component است.</p>
+<p>هوک مستقیمی در هسته React که دقیقاً جایگزین کامل Error Boundary کلاسیک باشد ارائه نشده است.</p>
+<p>در پروژه‌های Functional می‌توان از کتابخانه‌هایی مانند react-error-boundary استفاده کرد.</p>
+<h3 id="۶-۴-چه-خطاهایی-را-error-boundary-دریافت-نمی-ک-47">۶.۴. چه خطاهایی را Error Boundary دریافت نمی‌کند؟</h3>
+<p>این نکته در مصاحبه بسیار مهم است.</p>
+<p>Error Boundary به‌طور معمول خطاهای زیر را دریافت نمی‌کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- خطاهای داخل Event Handlerها</li>
+<li>- خطاهای Callbackهای Timer مانند Timeout</li>
+<li>- خطاهای ناهمگام عمومی که خارج از جریان مدیریت‌شده React رخ می‌دهند</li>
+<li>- خطاهای Server-Side Rendering</li>
+<li>- خطاهای خود Error Boundary</li>
+<li>- خطاهای داخل کدهای خارج از محدوده فرزندان آن</li>
+</ul>
+<p>یک استثنای مهم در مستندات جدید React وجود دارد: خطاهای Throw شده در Transitionهایی که از تابع startTransition حاصل از useTransition استفاده می‌کنند، می‌توانند توسط Error Boundary دریافت شوند. React+1</p>
+<h3 id="۶-۵-تفاوت-error-boundary-و-try-catch-48">۶.۵. تفاوت Error Boundary و Try/Catch</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Try/Catch</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Error Boundary</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">سطح مدیریت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محدوده اجرای یک کد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>محدوده درخت Component</td>
+</tr>
+<tr>
+<th scope="row">دریافت خطای Render</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>به‌تنهایی خیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+</tr>
+<tr>
+<th scope="row">جایگزین کردن UI خراب‌شده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+</tr>
+<tr>
+<th scope="row">مدیریت Event Handler</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+</tr>
+<tr>
+<th scope="row">مناسب برای</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خطای عملیات مشخص</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خطای Render و Lifecycle فرزندان</td>
+</tr>
+</tbody></table>
+<h3 id="۶-۶-طراحی-حرفه-ای-error-boundary-49">۶.۶. طراحی حرفه‌ای Error Boundary</h3>
+<p>در پروژه‌های بزرگ بهتر است Error Boundary در نقاط منطقی برنامه قرار بگیرد.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- محدوده داشبورد</li>
+<li>- فهرست محصولات</li>
+<li>- پنل پرداخت</li>
+<li>- نمودارهای گزارش</li>
+<li>- بخش نظرات</li>
+<li>- صفحات مستقل</li>
+</ul>
+<p>اما لازم نیست هر Component کوچک یک Error Boundary مستقل داشته باشد.</p>
+<p>مرزبندی باید بر اساس اهمیت بخش و تجربه کاربری در زمان خطا طراحی شود.</p>
+<h3 id="۶-۷-error-boundary-و-retry-50">۶.۷. Error Boundary و Retry</h3>
+<p>نمایش پیام خطا به‌تنهایی کافی نیست.</p>
+<p>در بعضی شرایط می‌توان امکان Retry فراهم کرد.</p>
+<p>برای مثال، اگر بارگذاری یک ماژول به‌دلیل مشکل موقت شبکه شکست خورده باشد، کاربر می‌تواند دوباره تلاش کند.</p>
+<p>البته Retry باید با توجه به علت خطا طراحی شود. خطای منطقی یا مجوز دسترسی با Retry حل نمی‌شود.
+سؤال‌های مصاحبه‌ای</p>
+<h3 id="سؤال-error-boundary-چیست-51">سؤال: Error Boundary چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Component ویژه‌ای است که خطاهای زمان Render در فرزندان خود را دریافت می‌کند و به‌جای UI خراب‌شده، رابط جایگزین نمایش می‌دهد.</p>
+<p>سؤال: آیا Error Boundary خطای کلیک روی دکمه را می‌گیرد؟</p>
+<p>خیر. خطاهای Event Handler معمولاً باید در خود Event Handler مدیریت شوند. Error Boundary برای خطاهای Render و بخش‌های مشخصی از چرخه Component است.</p>
+<h3 id="سؤال-تفاوت-suspense-و-error-boundary-چیست-52">سؤال: تفاوت Suspense و Error Boundary چیست؟</h3>
+<p>Suspense وضعیت انتظار برای آماده‌شدن محتوا را مدیریت می‌کند، در حالی که Error Boundary خطاهای زمان Render را مدیریت می‌کند. در یک برنامه حرفه‌ای ممکن است هر دو کنار هم استفاده شوند.</p>
+<h2 id="۷-react-transitions-53">۷. React Transitions</h2>
+<p>React Transitions قابلیتی برای مشخص کردن اولویت به‌روزرسانی‌های رابط کاربری است.</p>
+<p>این مفهوم با Concurrent Rendering ارتباط مستقیم دارد.</p>
+<h3 id="۷-۱-چرا-به-transition-نیاز-داریم-54">۷.۱. چرا به Transition نیاز داریم؟</h3>
+<p>فرض کن در یک فروشگاه اینترنتی، کاربر یک فیلتر را انتخاب می‌کند و با انتخاب آن باید ۵۰۰۰ محصول فیلتر و نمایش داده شوند.</p>
+<p>دو اتفاق رخ می‌دهد:</p>
+<ol class="source-list" role="list">
+<li>1. وضعیت انتخاب فیلتر باید فوراً به کاربر نمایش داده شود.</li>
+<li>2. نتایج فیلترشده باید محاسبه و Render شوند.</li>
+</ol>
+<p>تغییر وضعیت انتخاب فیلتر اهمیت فوری دارد؛ اما پردازش فهرست بزرگ می‌تواند در اولویت پایین‌تری قرار بگیرد.</p>
+<p>Transition این امکان را فراهم می‌کند که به‌روزرسانی سنگین را غیرفوری علامت‌گذاری کنیم.</p>
+<h3 id="۷-۲-urgent-و-non-urgent-updates-55">۷.۲. Urgent و Non-Urgent Updates</h3>
+<p>به‌روزرسانی‌ها را از نظر تجربه کاربری می‌توان به دو دسته تقسیم کرد:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">نوع</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مثال</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>اولویت</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Urgent</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تایپ در Input</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>فوری</td>
+</tr>
+<tr>
+<th scope="row">Urgent</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کلیک و بازخورد مستقیم دکمه</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>فوری</td>
+</tr>
+<tr>
+<th scope="row">Non-Urgent</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش فهرست سنگین</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>غیرفوری</td>
+</tr>
+<tr>
+<th scope="row">Non-Urgent</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تغییر محتوای یک تب سنگین</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>غیرفوری</td>
+</tr>
+<tr>
+<th scope="row">Non-Urgent</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش نمودار پیچیده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>غیرفوری</td>
+</tr>
+</tbody></table>
+<p>نکته مهم این است که Transition به معنای حذف یا نادیده گرفتن یک Update نیست؛ بلکه اولویت آن را در فرآیند Rendering تغییر می‌دهد.</p>
+<h3 id="۷-۳-transition-چگونه-عمل-می-کند-56">۷.۳. Transition چگونه عمل می‌کند؟</h3>
+<p>وقتی یک به‌روزرسانی به‌عنوان Transition مشخص می‌شود، React می‌تواند آن را به‌شکل Non-blocking پردازش کند.</p>
+<p>اگر وسط رندر سنگین، یک Update فوری اتفاق بیفتد، React می‌تواند کار غیرفوری را متوقف یا کنار بگذارد و ابتدا Update فوری را پردازش کند.</p>
+<p>برای مثال، اگر کاربر هنگام نمایش جدول سنگین شروع به تایپ در یک Input کند، React می‌تواند ابتدا پاسخ‌گویی Input را مدیریت کند.</p>
+<h3 id="۷-۴-تفاوت-starttransition-و-usetransition-57">۷.۴. تفاوت startTransition و useTransition</h3>
+<p>دو API اصلی در این زمینه وجود دارند:</p>
+<p>startTransition</p>
+<p>برای مشخص کردن یک Update به‌عنوان Transition استفاده می‌شود، اما خودش وضعیت Pending را به Component نمی‌دهد.</p>
+<p>useTransition</p>
+<p>علاوه بر تابع شروع Transition، یک مقدار وضعیت به نام isPending در اختیار Component قرار می‌دهد.</p>
+<p>در نتیجه می‌توانیم هنگام اجرای یک Transition، وضعیت آن را در UI نشان دهیم.</p>
+<h3 id="۷-۵-محدودیت-های-transition-58">۷.۵. محدودیت‌های Transition</h3>
+<p>چند نکته مهم وجود دارد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- به‌روزرسانی کنترل‌شده متن Input نباید Transition باشد.</li>
+<li>- Transition سرعت خود الگوریتم را افزایش نمی‌دهد.</li>
+<li>- هر عملیات Async به‌صورت خودکار Transition نمی‌شود.</li>
+<li>- اگر عملیات ناهمگام باشد، باید الگوی Action و مدیریت Updateهای بعد از Await را بشناسیم.</li>
+<li>- Transition جایگزین بهینه‌سازی الگوریتم یا Data Fetching نیست.</li>
+</ul>
+<p>این محدودیت‌ها در مستندات رسمی startTransition و useTransition توضیح داده شده‌اند. React+1</p>
+<h3 id="سؤال-مصاحبه-ای-59">سؤال مصاحبه‌ای</h3>
+<p>چرا نباید مقدار یک Input را با Transition به‌روزرسانی کنیم؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>مقدار Input باید فوراً به تعامل کاربر پاسخ دهد. اگر این Update غیرفوری شود، ممکن است تایپ کاربر با تأخیر نمایش داده شود. بهتر است Input را فوری به‌روزرسانی کنیم و بخش سنگین وابسته به آن را با Transition مدیریت کنیم.</p>
+<h2 id="۸-react-actions-60">۸. React Actions</h2>
+<p>React Actions رویکردی برای مدیریت عملیات ناهمگام و تغییر داده‌ها در برنامه React است.</p>
+<p>این قابلیت در React 19 به شکل جدی توسعه پیدا کرد.</p>
+<p>قبل از Actions، توسعه‌دهنده معمولاً برای یک عملیات مثل ثبت سفارش باید چند وضعیت مستقل مدیریت می‌کرد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- وضعیت در حال ارسال</li>
+<li>- نتیجه موفق</li>
+<li>- خطا</li>
+<li>- به‌روزرسانی State</li>
+<li>- جلوگیری از تعامل تکراری</li>
+<li>- به‌روزرسانی خوش‌بینانه رابط کاربری</li>
+</ul>
+<p>Actions بخشی از این الگوهای تکراری را استانداردتر می‌کنند.</p>
+<h3 id="۸-۱-action-چیست-61">۸.۱. Action چیست؟</h3>
+<p>Action به تابعی گفته می‌شود که برای انجام یک عملیات تغییر داده یا Mutation استفاده می‌شود و در چارچوب Transition اجرا می‌شود.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ثبت سفارش</li>
+<li>- تغییر اطلاعات کاربر</li>
+<li>- افزودن محصول به سبد خرید</li>
+<li>- ارسال نظر</li>
+<li>- تغییر وضعیت سفارش</li>
+<li>- ثبت فرم</li>
+<li>- حذف یک آیتم</li>
+</ul>
+<p>Action می‌تواند ناهمگام باشد و نتیجه عملیات را برگرداند.</p>
+<h3 id="۸-۲-actions-چه-مشکلاتی-را-ساده-می-کنند-62">۸.۲. Actions چه مشکلاتی را ساده می‌کنند؟</h3>
+<p>React Actions امکاناتی برای مدیریت این موارد فراهم می‌کنند:</p>
+<p>Pending State</p>
+<p>React می‌تواند وضعیت در حال انجام بودن عملیات را مدیریت کند.</p>
+<p>Error Handling</p>
+<p>امکان مدیریت خطاها و استفاده از Error Boundary فراهم می‌شود.</p>
+<p>Optimistic Updates</p>
+<p>می‌توان پیش از دریافت پاسخ نهایی، نتیجه احتمالی عملیات را در UI نمایش داد.</p>
+<p>Form Integration</p>
+<p>فرم‌ها می‌توانند مستقیماً تابع Action دریافت کنند و React بخشی از فرآیند Submit را مدیریت کند.</p>
+<p>Concurrency</p>
+<p>React می‌تواند عملیات و به‌روزرسانی‌های مرتبط را در چارچوب Transition مدیریت کند.</p>
+<p>این قابلیت‌ها در معرفی رسمی React 19 به‌عنوان بخش مهمی از مدل Actions معرفی شده‌اند. React+1</p>
+<h3 id="۸-۳-actions-و-form-63">۸.۳. Actions و Form</h3>
+<p>یکی از کاربردهای مهم Actions در فرم‌های HTML است.</p>
+<p>در مدل جدید React، ویژگی Action فرم می‌تواند یک تابع دریافت کند.</p>
+<p>هنگام Submit:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. React تابع Action را اجرا می‌کند.</li>
+<li>2. اطلاعات فرم در قالب FormData در دسترس قرار می‌گیرند.</li>
+<li>3. عملیات در قالب Transition اجرا می‌شود.</li>
+<li>4. وضعیت Pending قابل مدیریت می‌شود.</li>
+<li>5. نتیجه عملیات می‌تواند State را به‌روزرسانی کند.</li>
+<li>6. در صورت موفقیت، رفتارهای مرتبط با فرم مانند Reset شدن آن نیز می‌توانند به‌صورت خودکار مدیریت شوند.</li>
+</ol>
+<p>در این مدل، همیشه لازم نیست فرم را با الگوی کاملاً Controlled پیاده‌سازی کنیم.</p>
+<p>بسته به نیاز، ورودی‌ها می‌توانند Uncontrolled باشند و داده‌ها هنگام Submit دریافت شوند.</p>
+<h3 id="۸-۴-تفاوت-action-و-event-handler-64">۸.۴. تفاوت Action و Event Handler</h3>
+<p>Event Handler به رویداد کاربر واکنش نشان می‌دهد؛ مثلاً کلیک یا تایپ.</p>
+<p>Action بیشتر برای انجام یک عملیات ناهمگام و تغییر داده طراحی شده است.</p>
+<p>البته این دو می‌توانند با یکدیگر ارتباط داشته باشند. مثلاً یک Event Handler می‌تواند یک Action را شروع کند.</p>
+<h3 id="۸-۵-آیا-تمام-actionها-server-action-هستند-65">۸.۵. آیا تمام Actionها Server Action هستند؟</h3>
+<p>خیر.</p>
+<p>این نکته بسیار مهم است:</p>
+<p>Action و Server Function مفاهیم یکسانی نیستند.</p>
+<p>Action ممکن است یک تابع Async معمولی باشد که در محیط Client اجرا می‌شود.</p>
+<p>Server Function تابعی است که اجرای آن در سرور انجام می‌شود.</p>
+<p>اگر Server Function در قالب Action استفاده شود، می‌توان آن را Server Action نامید؛ اما تمام Server Functionها الزاماً Action نیستند. React</p>
+<p>سناریوی فروشگاه
+فرض کن کاربر روی ثبت سفارش کلیک می‌کند.</p>
+<p>Action می‌تواند عملیات زیر را مدیریت کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- دریافت اطلاعات فرم</li>
+<li>- ارسال درخواست ثبت سفارش</li>
+<li>- نمایش وضعیت Pending</li>
+<li>- دریافت نتیجه</li>
+<li>- نمایش خطای اعتبارسنجی</li>
+<li>- به‌روزرسانی وضعیت رابط کاربری</li>
+</ul>
+<p>این ساختار باعث می‌شود منطق عملیات در بخش مشخص‌تری قرار بگیرد و Stateهای جانبی کمتر پراکنده شوند.</p>
+<h3 id="سؤال-مصاحبه-ای-66">سؤال مصاحبه‌ای</h3>
+<p>React Actions چه مشکلی را حل می‌کنند؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>Actions مدیریت عملیات ناهمگام و Mutationها را ساختاریافته‌تر می‌کنند و امکاناتی مانند Pending State، مدیریت خطا، Optimistic Update و ارتباط با فرم‌ها را در یک مدل یکپارچه ارائه می‌دهند.</p>
+<h2 id="۹-useactionstate-67">۹. useActionState</h2>
+<p>useActionState هوکی برای مدیریت وضعیت و نتیجه عملیات Action است.</p>
+<p>این Hook به‌خصوص در فرم‌ها و عملیات ناهمگام کاربرد زیادی دارد.</p>
+<h3 id="۹-۱-مشکل-اصلی-68">۹.۱. مشکل اصلی</h3>
+<p>فرض کن فرم تغییر اطلاعات کاربر را داریم.</p>
+<p>کاربر نام و شماره تماس جدید خود را وارد می‌کند و Submit می‌زند.</p>
+<p>بعد از Submit باید بتوانیم موارد زیر را مدیریت کنیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نتیجه عملیات</li>
+<li>- پیام موفقیت</li>
+<li>- پیام خطا</li>
+<li>- وضعیت Pending</li>
+<li>- اطلاعات بازگشتی از عملیات</li>
+</ul>
+<p>بدون ساختار مناسب، ممکن است چندین State و Event Handler برای این کار لازم باشد.</p>
+<p>useActionState بخشی از این منطق را متمرکز می‌کند.</p>
+<h3 id="۹-۲-اجزای-خروجی-useactionstate-69">۹.۲. اجزای خروجی useActionState</h3>
+<p>این Hook سه خروجی اصلی دارد:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">خروجی</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مفهوم</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">State</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نتیجه فعلی یا آخرین نتیجه Action</td>
+</tr>
+<tr>
+<th scope="row">Dispatch Action</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تابعی برای اجرای Action</td>
+</tr>
+<tr>
+<th scope="row">isPending</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مشخص می‌کند Action در حال اجرا است یا خیر</td>
+</tr>
+</tbody></table>
+<p>تابع Action نیز دو ورودی مهم دریافت می‌کند:</p>
+<ol class="source-list" role="list">
+<li>1. State قبلی</li>
+</ol>
+<h2 id="2-payload-عملیات-70">2. Payload عملیات</h2>
+<p>در فرم‌ها، Payload معمولاً اطلاعات FormData است.</p>
+<h3 id="۹-۳-جریان-اجرای-useactionstate-71">۹.۳. جریان اجرای useActionState</h3>
+<p>فرض کن کاربر فرم تغییر نام را ارسال می‌کند.</p>
+<h3 id="فرآیند-مفهومی-چنین-است-72">فرآیند مفهومی چنین است:</h3>
+<ol class="source-list visual-steps" role="list">
+<li>1. State اولیه آماده است.</li>
+<li>2. کاربر فرم را Submit می‌کند.</li>
+<li>3. تابع Action اجرا می‌شود.</li>
+<li>4. وضعیت Pending فعال می‌شود.</li>
+<li>5. عملیات ناهمگام انجام می‌شود.</li>
+<li>6. Action نتیجه را برمی‌گرداند.</li>
+<li>7. State جدید بر اساس خروجی Action به‌روزرسانی می‌شود.</li>
+<li>8. وضعیت Pending پایان می‌یابد.</li>
+</ol>
+<h3 id="۹-۴-تفاوت-useactionstate-با-usestate-73">۹.۴. تفاوت useActionState با useState</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>useState</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>useActionState</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت State عمومی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت نتیجه Action</td>
+</tr>
+<tr>
+<th scope="row">ورودی به‌روزرسانی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مقدار یا تابع Updater</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Action و Payload</td>
+</tr>
+<tr>
+<th scope="row">State قبلی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>در صورت نیاز در Updater</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ورودی اصلی تابع Action</td>
+</tr>
+<tr>
+<th scope="row">Pending</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>باید جداگانه مدیریت شود</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>به‌صورت خروجی فراهم می‌شود</td>
+</tr>
+<tr>
+<th scope="row">فرم و Mutation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>قابل استفاده با پیاده‌سازی دستی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>یکپارچگی مستقیم‌تر</td>
+</tr>
+</tbody></table>
+<h3 id="۹-۵-ارتباط-useactionstate-و-form-74">۹.۵. ارتباط useActionState و Form</h3>
+<p>یکی از مهم‌ترین کاربردهای آن، اتصال تابع بازگشتی Hook به Action فرم است.</p>
+<p>در این حالت React Submit فرم را مدیریت می‌کند و FormData به تابع Action می‌رسد.</p>
+<p>اگر Action از نوع Server Function باشد، امکانات Progressive Enhancement نیز در دسترس قرار می‌گیرند.</p>
+<p>برای مثال، کاربر می‌تواند فرم را قبل از کامل شدن بارگذاری JavaScript ارسال کند و با سازوکار مناسب به نتیجه برسد.</p>
+<p>این قابلیت برای تجربه کاربری و دسترس‌پذیری اهمیت دارد. React+1</p>
+<h3 id="۹-۶-نکته-مهم-درباره-ترتیب-actionها-75">۹.۶. نکته مهم درباره ترتیب Actionها</h3>
+<p>Actionهای ارسال‌شده از طریق یک useActionState به‌صورت ترتیبی مدیریت می‌شوند.</p>
+<p>بنابراین ترتیب عملیات و وابستگی نتیجه هر عملیات به State قبلی اهمیت دارد.</p>
+<p>همچنین نباید فرض کنیم تمام عملیات سرور صرفاً با لغو درخواست مرورگر قابل بازگردانی هستند؛ ممکن است تغییر داده در سرور قبلاً انجام شده باشد.</p>
+<h3 id="سؤال-مصاحبه-ای-76">سؤال مصاحبه‌ای</h3>
+<h3 id="تفاوت-useactionstate-با-usereducer-چیست-77">تفاوت useActionState با useReducer چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>هر دو می‌توانند State را بر اساس یک تابع و عملیات مشخص به‌روزرسانی کنند؛ اما useReducer برای مدیریت عمومی و همگام State طراحی شده است، در حالی که useActionState برای مدیریت نتیجه Actionها و عملیات‌های ناهمگام، به‌ویژه در فرم‌ها، امکاناتی مانند Pending State را فراهم می‌کند.</p>
+<h2 id="۱۰-useoptimistic-78">۱۰. useOptimistic</h2>
+<p>useOptimistic هوکی برای پیاده‌سازی Optimistic UI است.</p>
+<p>Optimistic UI یعنی قبل از اینکه نتیجه نهایی عملیات از سرور دریافت شود، نتیجه مورد انتظار را به‌صورت موقت در رابط کاربری نمایش دهیم.</p>
+<h3 id="۱۰-۱-optimistic-ui-چیست-79">۱۰.۱. Optimistic UI چیست؟</h3>
+<p>فرض کن در یک شبکه اجتماعی، کاربر روی دکمه Like کلیک می‌کند.</p>
+<p>اگر منتظر بمانیم:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. درخواست به سرور ارسال شود.</li>
+<li>2. سرور آن را پردازش کند.</li>
+<li>3. پاسخ به مرورگر برگردد.</li>
+<li>4. سپس رابط کاربری تغییر کند.</li>
+</ol>
+<p>ممکن است کاربر تأخیر محسوسی احساس کند.</p>
+<p>اما در مدل Optimistic، بلافاصله پس از کلیک، وضعیت Like در UI فعال می‌شود.</p>
+<p>در همین زمان درخواست به سرور ارسال می‌شود.</p>
+<p>اگر عملیات موفق باشد، مقدار واقعی با وضعیت موقت هماهنگ می‌شود.</p>
+<p>اگر عملیات شکست بخورد، UI به مقدار معتبر قبلی بازمی‌گردد.</p>
+<h3 id="۱۰-۲-useoptimistic-چگونه-کار-می-کند-80">۱۰.۲. useOptimistic چگونه کار می‌کند؟</h3>
+<p>این Hook یک مقدار واقعی یا پایه دریافت می‌کند و یک نسخه Optimistic در اختیار Component قرار می‌دهد.</p>
+<p>در زمان اجرای Action می‌توان وضعیت Optimistic را تغییر داد.</p>
+<p>این وضعیت موقت فقط در طول اجرای Action معتبر است.</p>
+<p>پس از پایان Action، مقدار واقعی مبنای نمایش قرار می‌گیرد.</p>
+<p>اگر سرور مقدار جدیدی برگرداند، UI با همان مقدار واقعی هماهنگ می‌شود.</p>
+<h3 id="۱۰-۳-مثال-فروشگاهی-81">۱۰.۳. مثال فروشگاهی</h3>
+<p>فرض کن کاربر محصولی را به سبد خرید اضافه می‌کند.</p>
+<p>در مدل عادی:</p>
+<ul class="source-list" role="list">
+<li>- درخواست ارسال می‌شود.</li>
+<li>- منتظر پاسخ می‌مانیم.</li>
+<li>- پس از موفقیت، تعداد سبد خرید تغییر می‌کند.</li>
+</ul>
+<p>در مدل Optimistic:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تعداد سبد خرید بلافاصله افزایش پیدا می‌کند.</li>
+<li>- درخواست به سرور ارسال می‌شود.</li>
+<li>- در صورت موفقیت، مقدار واقعی جایگزین می‌شود.</li>
+<li>- در صورت شکست، UI به مقدار معتبر قبلی برمی‌گردد و پیام خطا نمایش داده می‌شود.</li>
+</ul>
+<h3 id="۱۰-۴-مزایای-optimistic-ui-82">۱۰.۴. مزایای Optimistic UI</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- احساس سرعت بیشتر</li>
+<li>- بازخورد فوری به کاربر</li>
+<li>- تجربه روان‌تر</li>
+<li>- کاهش احساس انتظار</li>
+<li>- مناسب برای عملیات پرتکرار و کم‌ریسک</li>
+</ul>
+<h3 id="۱۰-۵-چه-زمانی-optimistic-ui-مناسب-نیست-83">۱۰.۵. چه زمانی Optimistic UI مناسب نیست؟</h3>
+<p>اگر احتمال شکست عملیات بالا باشد یا نتیجه آن پیامدهای مهم و غیرقابل‌برگشت داشته باشد، باید با احتیاط بیشتری از Optimistic UI استفاده کنیم.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- انتقال وجه</li>
+<li>- پرداخت مالی</li>
+<li>- حذف غیرقابل‌بازگشت اطلاعات</li>
+<li>- ثبت نهایی سفارش‌های حساس</li>
+</ul>
+<p>در این موارد، نمایش موفقیت پیش از تأیید سرور ممکن است کاربر را گمراه کند.</p>
+<h3 id="۱۰-۶-تفاوت-useoptimistic-و-usestate-84">۱۰.۶. تفاوت useOptimistic و useState</h3>
+<p>useState وضعیت اصلی و پایدار UI را مدیریت می‌کند.</p>
+<p>useOptimistic وضعیت موقتی را برای بازخورد سریع در زمان اجرای Action فراهم می‌کند.</p>
+<h3 id="۱۰-۷-اگر-action-شکست-بخورد-چه-اتفاقی-می-افتد-85">۱۰.۷. اگر Action شکست بخورد چه اتفاقی می‌افتد؟</h3>
+<p>پس از پایان Action، وضعیت Optimistic دیگر مبنای اصلی نمایش نیست.</p>
+<p>React به مقدار واقعی برمی‌گردد.</p>
+<p>اما مدیریت پیام خطا همچنان مسئولیت طراحی برنامه است.</p>
+<p>بنابراین Optimistic UI به معنی تضمین موفقیت عملیات نیست؛ بلکه یک نمایش موقت بر اساس انتظار موفقیت است. React</p>
+<h3 id="سؤال-مصاحبه-ای-86">سؤال مصاحبه‌ای</h3>
+<h3 id="تفاوت-optimistic-ui-با-update-معمولی-چیست-87">تفاوت Optimistic UI با Update معمولی چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>در Update معمولی، رابط کاربری پس از دریافت نتیجه معتبر به‌روزرسانی می‌شود. در Optimistic UI، ابتدا نتیجه مورد انتظار به‌صورت موقت نمایش داده می‌شود و پس از دریافت پاسخ سرور، مقدار نهایی جایگزین یا وضعیت موقت برگشت داده می‌شود.</p>
+<h2 id="۱۱-هوک-use-در-react-88">۱۱. هوک use در React</h2>
+<p>use یکی از APIهای مهم React در نسخه‌های جدید است.</p>
+<p>این API می‌تواند برای خواندن مقدار یک Promise یا Context استفاده شود.</p>
+<h3 id="۱۱-۱-use-برای-خواندن-promise-89">۱۱.۱. use برای خواندن Promise</h3>
+<p>فرض کن Component نیاز به اطلاعات یک کاربر دارد.</p>
+<p>یک Promise در اختیار Component قرار می‌گیرد که پس از مدتی اطلاعات کاربر را برمی‌گرداند.</p>
+<p>با use می‌توان مقدار Promise را در Render خواند.</p>
+<p>سه حالت ممکن است:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">وضعیت Promise</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>رفتار</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Pending</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Component Suspend می‌شود</td>
+</tr>
+<tr>
+<th scope="row">Fulfilled</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مقدار Resolve شده برگردانده می‌شود</td>
+</tr>
+<tr>
+<th scope="row">Rejected</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خطا به سازوکار Error Handling منتقل می‌شود</td>
+</tr>
+</tbody></table>
+<p>در حالت Pending، نزدیک‌ترین Suspense Boundary می‌تواند Fallback را نمایش دهد.</p>
+<p>در حالت Rejected نیز می‌توان از Error Boundary برای نمایش UI خطا استفاده کرد.</p>
+<h3 id="۱۱-۲-use-برای-خواندن-context-90">۱۱.۲. use برای خواندن Context</h3>
+<p>use می‌تواند برای دریافت مقدار Context نیز استفاده شود.</p>
+<p>از این نظر شبیه useContext است؛ اما یک تفاوت مهم وجود دارد:</p>
+<p>useContext باید در سطح بالای Component فراخوانی شود، اما use می‌تواند داخل شرط‌ها و حلقه‌ها نیز فراخوانی شود.</p>
+<p>این یکی از استثناهای مهم نسبت به Rules of Hooks است.</p>
+<h3 id="۱۱-۳-تفاوت-use-و-usecontext-91">۱۱.۳. تفاوت use و useContext</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>use</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>useContext</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">خواندن Context</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+</tr>
+<tr>
+<th scope="row">خواندن Promise</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+</tr>
+<tr>
+<th scope="row">فراخوانی داخل شرط</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مجاز</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>غیرمجاز</td>
+</tr>
+<tr>
+<th scope="row">فراخوانی داخل حلقه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مجاز</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>غیرمجاز</td>
+</tr>
+<tr>
+<th scope="row">فعال‌سازی Suspense برای Promise</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+</tr>
+</tbody></table>
+<p>البته اجازه فراخوانی شرطی برای use به معنی بی‌نیازی آن از قواعد React نیست. این API همچنان باید در بدنه Component یا Custom Hook استفاده شود.</p>
+<h3 id="۱۱-۴-آیا-use-را-می-توان-داخل-try-catch-فراخوا-92">۱۱.۴. آیا use را می‌توان داخل try/catch فراخوانی کرد؟</h3>
+<p>خیر.</p>
+<p>یکی از رفتارهای داخلی use این است که هنگام انتظار برای Promise، سازوکار Suspend شدن React را فعال می‌کند.</p>
+<p>بنابراین نباید آن را در try/catch معمولی قرار دهیم تا انتظار را مانند یک خطای عادی مدیریت کنیم.</p>
+<p>برای مدیریت خطا باید از Error Boundary استفاده کنیم.</p>
+<h3 id="۱۱-۵-چرا-promise-باید-cache-شده-باشد-93">۱۱.۵. چرا Promise باید Cache شده باشد؟</h3>
+<p>فرض کن در هر Render یک Promise جدید ساخته شود.</p>
+<p>React برای مدیریت Suspend شدن به Promise مشخصی نیاز دارد.</p>
+<p>اگر در هر رندر Promise جدیدی ساخته شود، ممکن است Component مرتباً Suspend شود و هیچ‌وقت به نتیجه پایدار نرسد.</p>
+<p>بنابراین در Client Componentها Promise باید از Cache، Data Layer یا منبعی پایدار دریافت شود.</p>
+<p>ساخت Promise جدید در هر Render یکی از اشتباهات مهم استفاده از use است. React+1</p>
+<h3 id="۱۱-۶-کاربردهای-واقعی-use-94">۱۱.۶. کاربردهای واقعی use</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- خواندن داده آماده‌شده در Server Component</li>
+<li>- دریافت Promise از Context</li>
+<li>- انتظار برای داده‌ای که از Server به Client منتقل شده</li>
+<li>- استفاده از منابع Async سازگار با Suspense</li>
+<li>- هماهنگی با مدل Data Fetching فریم‌ورک‌های جدید</li>
+</ul>
+<h3 id="سؤال-مصاحبه-ای-95">سؤال مصاحبه‌ای</h3>
+<h3 id="تفاوت-use-و-usecontext-چیست-96">تفاوت use و useContext چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>هر دو می‌توانند Context را بخوانند، اما use علاوه بر Context می‌تواند Promise را نیز بخواند و در حالت Pending، Component را Suspend کند. همچنین use اجازه فراخوانی شرطی و داخل حلقه را دارد، در حالی که useContext باید در سطح بالای Component استفاده شود.</p>
+<h2 id="۱۲-react-server-components-rsc-97">۱۲. React Server Components (RSC)</h2>
+<p>React Server Components یکی از مهم‌ترین تغییرات معماری React در نسخه‌های جدید است.</p>
+<p>برای درک آن باید بدانیم که در برنامه‌های React سنتی، بخش قابل‌توجهی از منطق Componentها در مرورگر اجرا می‌شود؛ حتی اگر اطلاعات اولیه از طریق SSR در سرور آماده شده باشند.</p>
+<p>Server Components مدل متفاوتی ارائه می‌کنند: بخشی از Componentها در محیط سرور یا هنگام Build اجرا می‌شوند و کد پیاده‌سازی آن‌ها برای اجرا به مرورگر ارسال نمی‌شود.</p>
+<h3 id="۱۲-۱-server-components-چیست-98">۱۲.۱. Server Components چیست؟</h3>
+<p>Server Component نوعی Component است که در محیطی جدا از محیط اجرای Client برنامه، رندر می‌شود.</p>
+<p>این محیط می‌تواند دو حالت داشته باشد:</p>
+<ul class="source-list" role="list">
+<li>- سرور هنگام دریافت درخواست کاربر</li>
+<li>- محیط Build هنگام ساخت خروجی برنامه</li>
+</ul>
+<p>بنابراین Server Component لزوماً به این معنا نیست که حتماً در هر درخواست کاربر اجرا می‌شود؛ بعضی Server Componentها می‌توانند هنگام Build اجرا شوند.</p>
+<p>مهم‌ترین ویژگی این مدل این است که کد Server Component به‌عنوان کد اجرایی Component به مرورگر ارسال نمی‌شود؛ خروجی رندرشده و اطلاعات لازم برای ادامه رندر React به سمت Client منتقل می‌شوند. React+1</p>
+<h3 id="۱۲-۲-چرا-server-components-معرفی-شدند-99">۱۲.۲. چرا Server Components معرفی شدند؟</h3>
+<p>فرض کن یک صفحه جزئیات محصول داریم.</p>
+<p>برای نمایش آن به اطلاعات زیر نیاز داریم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- عنوان محصول</li>
+<li>- قیمت</li>
+<li>- موجودی</li>
+<li>- توضیحات</li>
+<li>- تصاویر</li>
+<li>- مشخصات فنی</li>
+<li>- نظرات کاربران</li>
+</ul>
+<p>در معماری سنتی Client-Side، ممکن است مرورگر مجبور باشد:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. کد صفحه را دانلود کند.</li>
+<li>2. JavaScript را اجرا کند.</li>
+<li>3. درخواست API ارسال کند.</li>
+<li>4. منتظر پاسخ بماند.</li>
+<li>5. اطلاعات را تبدیل کند.</li>
+<li>6. رابط کاربری را نمایش دهد.</li>
+</ol>
+<p>این فرآیند می‌تواند باعث افزایش JavaScript موردنیاز مرورگر و درخواست‌های شبکه شود.</p>
+<p>در مدل Server Components، بخش‌هایی از منطق و دریافت داده می‌توانند در سرور اجرا شوند.</p>
+<p>مزیت‌های مهم این مدل:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- دسترسی مستقیم به دیتابیس و منابع سرور</li>
+<li>- کاهش JavaScript ارسال‌شده به مرورگر</li>
+<li>- عدم نیاز به انتقال بعضی کتابخانه‌های مخصوص سرور به Client</li>
+<li>- دریافت داده نزدیک‌تر به منبع آن</li>
+<li>- امکان ترکیب رندر سرور با تعاملات Client</li>
+</ul>
+<h3 id="۱۲-۳-قابلیت-های-server-components-100">۱۲.۳. قابلیت‌های Server Components</h3>
+<p>Server Components می‌توانند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- از دیتابیس اطلاعات دریافت کنند.</li>
+<li>- به فایل‌سیستم دسترسی داشته باشند.</li>
+<li>- از سرویس‌های داخلی سرور استفاده کنند.</li>
+<li>- Componentهای Async باشند.</li>
+<li>- از Promise و Async/Await در فرآیند رندر بهره ببرند.</li>
+<li>- محتوای آماده‌شده را به Client منتقل کنند.</li>
+<li>- از Suspense و Streaming برای نمایش تدریجی محتوا بهره ببرند.</li>
+</ul>
+<p>برای نمونه، بخش مشخصات محصول می‌تواند اطلاعات را مستقیماً از دیتابیس دریافت و نمایش دهد؛ بدون اینکه منطق اتصال به دیتابیس وارد Bundle مرورگر شود. React+1</p>
+<h3 id="۱۲-۴-محدودیت-های-server-components-101">۱۲.۴. محدودیت‌های Server Components</h3>
+<p>Server Components برای تعامل مستقیم با کاربر طراحی نشده‌اند.</p>
+<p>به‌طور معمول نمی‌توانند از قابلیت‌هایی مثل موارد زیر استفاده کنند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- useState</li>
+<li>- useEffect</li>
+<li>- Event Handlerهایی مانند کلیک</li>
+<li>- Browser APIهایی مانند Window و Document</li>
+<li>- دسترسی مستقیم به DOM</li>
+<li>- نگهداری State تعاملی در طول عمر یک Component در مرورگر</li>
+</ul>
+<p>دلیل این محدودیت آن است که Server Component در مرورگر به‌عنوان یک Component فعال و Stateful باقی نمی‌ماند.</p>
+<p>خروجی آن برای ادامه رندر به Client تحویل داده می‌شود. React+1</p>
+<h3 id="۱۲-۵-آیا-server-component-همان-ssr-است-102">۱۲.۵. آیا Server Component همان SSR است؟</h3>
+<p>خیر. این دو مفهوم بسیار مهم‌اند و نباید با هم اشتباه گرفته شوند.</p>
+<p>SSR یا Server-Side Rendering به روشی برای تولید HTML اولیه در سرور اشاره دارد.</p>
+<p>Server Components به مدلی برای اجرای Componentها در محیط سرور یا Build اشاره می‌کند.</p>
+<p>در SSR سنتی ممکن است Component در سرور برای تولید HTML اجرا شود، اما همچنان کد آن برای Hydration و تعامل در مرورگر لازم باشد.</p>
+<p>اما در Server Components، کد اصلی Server Component به‌عنوان کد اجرایی به مرورگر منتقل نمی‌شود.</p>
+<p>این تفاوت بسیار مهم است.</p>
+<h3 id="۱۲-۶-آیا-server-components-جایگزین-client-com-103">۱۲.۶. آیا Server Components جایگزین Client Components هستند؟</h3>
+<p>خیر.</p>
+<p>معماری جدید React بر ترکیب این دو نوع Component تکیه دارد.</p>
+<p>برای مثال در صفحه محصول:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- دریافت اطلاعات محصول می‌تواند در Server Component انجام شود.</li>
+<li>- نمایش عنوان و مشخصات می‌تواند در Server Component باقی بماند.</li>
+<li>- انتخاب تعداد محصول می‌تواند در Client Component باشد.</li>
+<li>- دکمه افزودن به سبد خرید می‌تواند در Client Component باشد.</li>
+<li>- عملیات ثبت سفارش می‌تواند با Server Function انجام شود.</li>
+</ul>
+<p>در این ساختار هر بخش در محیط مناسب خودش اجرا می‌شود.</p>
+<h3 id="۱۲-۷-آیا-server-components-به-صورت-پیش-فرض-در-104">۱۲.۷. آیا Server Components به‌صورت پیش‌فرض در تمام پروژه‌های React فعال هستند؟</h3>
+<p>خیر.</p>
+<p>این نکته برای مصاحبه و طراحی پروژه اهمیت زیادی دارد.</p>
+<p>برای استفاده عملی از RSC به پشتیبانی مناسب Framework یا Bundler نیاز داریم.</p>
+<p>React APIها و پروتکل‌های لازم را فراهم می‌کند، اما یک پروژه ساده React که صرفاً با Vite و معماری Client-Side ساخته شده، با اضافه کردن یک عبارت خاص خودکار به معماری کامل Server Components تبدیل نمی‌شود.</p>
+<p>مستندات React نیز درباره لزوم پشتیبانی ابزار Build و تفاوت ثبات APIهای عمومی با APIهای داخلی موردنیاز برای پیاده‌سازی Framework توضیح می‌دهند. React+1</p>
+<h2 id="۱۳-تفاوت-client-components-و-server-component-105">۱۳. تفاوت Client Components و Server Components</h2>
+<p>این بخش یکی از مهم‌ترین قسمت‌های فصل است.</p>
+<p>برای تسلط بر آن باید تفاوت این دو نوع Component را از نظر محیط اجرا، State، دسترسی به منابع و حجم JavaScript بدانیم.</p>
+<h3 id="۱۳-۱-client-component-چیست-106">۱۳.۱. Client Component چیست؟</h3>
+<p>Client Component بخشی از برنامه است که کد آن در مرورگر اجرا می‌شود و می‌تواند تعاملات کاربر را مدیریت کند.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- فرم ورود</li>
+<li>- سبد خرید تعاملی</li>
+<li>- منوی کشویی</li>
+<li>- Modal</li>
+<li>- فیلترهای پویا</li>
+<li>- ویرایشگر متن</li>
+<li>- دکمه‌های دارای Event Handler</li>
+</ul>
+<p>Client Component می‌تواند از Hookهای React مانند useState و useEffect استفاده کند.</p>
+<h3 id="۱۳-۲-server-component-چیست-107">۱۳.۲. Server Component چیست؟</h3>
+<p>Server Component در محیط سرور یا Build اجرا می‌شود.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نمایش اطلاعات محصول از دیتابیس</li>
+<li>- نمایش مقاله</li>
+<li>- دریافت اطلاعات دسته‌بندی</li>
+<li>- ساخت لیست محصولات</li>
+<li>- آماده‌سازی محتوای صفحه</li>
+<li>- پردازش اطلاعاتی که نیازی به اجرای آن‌ها در مرورگر نیست</li>
+</ul>
+<h3 id="۱۳-۳-جدول-مقایسه-client-و-server-components-108">۱۳.۳. جدول مقایسه Client و Server Components</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Client Component</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Server Component</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">محیط اجرای کد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مرورگر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>سرور یا محیط Build</td>
+</tr>
+<tr>
+<th scope="row">استفاده از useState</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+</tr>
+<tr>
+<th scope="row">استفاده از useEffect</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+</tr>
+<tr>
+<th scope="row">Event Handler</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+</tr>
+<tr>
+<th scope="row">دسترسی به Window و DOM</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+</tr>
+<tr>
+<th scope="row">دسترسی مستقیم به دیتابیس سرور</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر، از مسیر ارتباطی امن</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+</tr>
+<tr>
+<th scope="row">نیاز به ارسال کد Component به Client</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+</tr>
+<tr>
+<th scope="row">امکان تعامل مستقیم کاربر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+</tr>
+<tr>
+<th scope="row">دریافت داده Async</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بسته به معماری</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله، با Async/Await</td>
+</tr>
+<tr>
+<th scope="row">استفاده از Context</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مصرف Context در Client مجاز است</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ایجاد Context توسط Server Component مجاز نیست</td>
+</tr>
+</tbody></table>
+<p>React+1</p>
+<h3 id="۱۳-۴-مفهوم-use-client-109">۱۳.۴. مفهوم use client</h3>
+<p>برای مشخص کردن مرز Client در معماری RSC از Directive مخصوص use client استفاده می‌شود.</p>
+<p>این Directive در ابتدای فایل قرار می‌گیرد و به Bundler اعلام می‌کند آن ماژول و وابستگی‌های آن در زیر‌درخت Client قرار دارند.</p>
+<p>نکته مهم:</p>
+<p>وقتی یک ماژول به‌عنوان Client علامت‌گذاری شود، ماژول‌هایی که به‌صورت مستقیم یا زنجیره‌ای به آن وابسته‌اند نیز می‌توانند در محدوده Client قرار بگیرند.</p>
+<p>به همین دلیل قراردادن بی‌دلیل use client در فایل‌های بالای درخت برنامه ممکن است حجم JavaScript ارسالی به مرورگر را افزایش دهد. React</p>
+<h3 id="۱۳-۵-آیا-client-component-فقط-در-مرورگر-rende-110">۱۳.۵. آیا Client Component فقط در مرورگر Render می‌شود؟</h3>
+<p>خیر. این یکی از اشتباهات رایج است.</p>
+<p>Client Component به این معنا نیست که در تمام شرایط فقط در مرورگر Render می‌شود.</p>
+<p>در معماری‌هایی که SSR اولیه دارند، خروجی HTML مربوط به Client Component نیز ممکن است در سرور تولید شود؛ اما کد و منطق تعاملی آن در مرورگر بارگذاری و Hydrate می‌شود.</p>
+<p>پس باید میان این دو مفهوم تفاوت بگذاریم:</p>
+<ul class="source-list" role="list">
+<li>- محل تولید HTML اولیه</li>
+<li>- محیط اجرای منطق تعاملی Component</li>
+</ul>
+<p>Client Component می‌تواند HTML اولیه خود را در سرور دریافت کند و پس از آن در مرورگر تعاملی شود.</p>
+<h3 id="۱۳-۶-آیا-server-component-می-تواند-client-com-111">۱۳.۶. آیا Server Component می‌تواند Client Component را در خود قرار دهد؟</h3>
+<p>بله.</p>
+<p>این یکی از الگوهای مهم ترکیب دو نوع Component است.</p>
+<p>مثلاً:</p>
+<p>یک Server Component اطلاعات محصولات را از دیتابیس دریافت می‌کند.</p>
+<p>سپس برای هر محصول یک Client Component نمایش می‌دهد که قابلیت‌های زیر را دارد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- انتخاب تعداد</li>
+<li>- افزودن به سبد خرید</li>
+<li>- نمایش وضعیت موجودی</li>
+<li>- باز کردن Modal</li>
+<li>- تغییر گزینه‌های محصول</li>
+</ul>
+<p>در این معماری، Server Component مسئول آماده‌سازی داده و Client Component مسئول تعامل است.</p>
+<h3 id="۱۳-۷-آیا-server-component-می-تواند-تابع-معمول-112">۱۳.۷. آیا Server Component می‌تواند تابع معمولی را به Client Component ارسال کند؟</h3>
+<p>در مرز Server به Client، مقادیر Prop باید قابل سریال‌سازی باشند.</p>
+<p>توابع JavaScript معمولی را نمی‌توان به‌سادگی از سرور به Client منتقل کرد.</p>
+<p>استثنای مهم، Server Function است که React و ابزارهای سازگار می‌توانند مرجع آن را به Client منتقل کنند.</p>
+<p>همچنین ارسال بعضی مقادیر مانند Objectهای ساده، Array، Date، Map، Set و Promise با رعایت قواعد سریال‌سازی پشتیبانی می‌شود. React</p>
+<h3 id="۱۳-۸-آیا-server-component-می-تواند-محتوای-cli-113">۱۳.۸. آیا Server Component می‌تواند محتوای Client Component را نمایش دهد؟</h3>
+<p>بله، اما باید به مفهوم Composition توجه کنیم.</p>
+<p>برای مثال، Server Component می‌تواند یک Client Component دریافت‌کننده children را رندر کند و محتوای آماده‌شده Server Component را به‌عنوان فرزند آن در اختیارش بگذارد.</p>
+<p>در این مدل Client Component لازم نیست بداند محتوای فرزند چگونه در سرور تولید شده است.</p>
+<p>این الگو برای ساخت Layoutهای ترکیبی بسیار مفید است.</p>
+<h3 id="۱۳-۹-مفهوم-client-boundary-114">۱۳.۹. مفهوم Client Boundary</h3>
+<p>مرز Client تعیین می‌کند کدام بخش از درخت ماژول‌ها برای اجرا در مرورگر آماده شود.</p>
+<p>بهترین معماری معمولاً این است که:</p>
+<ul class="source-list" role="list">
+<li>- بخش‌های غیرتعاملی در سمت Server باقی بمانند.</li>
+<li>- بخش‌های دارای تعامل در محدوده Client قرار بگیرند.</li>
+<li>- Client Boundary تا حد امکان کوچک و هدفمند باشد.</li>
+</ul>
+<p>این کار به کاهش حجم JavaScript و ساده‌تر شدن معماری کمک می‌کند.
+سناریوی فروشگاه اینترنتی</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">بخش صفحه</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>نوع پیشنهادی Component</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>دلیل</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">عنوان محصول</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Server</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>محتوای غیرتعاملی</td>
+</tr>
+<tr>
+<th scope="row">توضیحات محصول</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Server</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>داده آماده‌شده</td>
+</tr>
+<tr>
+<th scope="row">تصاویر محصول</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بسته به قابلیت تعاملی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش ساده می‌تواند Server باشد</td>
+</tr>
+<tr>
+<th scope="row">انتخاب رنگ محصول</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Client</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارای تعامل</td>
+</tr>
+<tr>
+<th scope="row">انتخاب تعداد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Client</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارای State</td>
+</tr>
+<tr>
+<th scope="row">دکمه افزودن به سبد خرید</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Client</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند Event Handler</td>
+</tr>
+<tr>
+<th scope="row">فهرست مشخصات فنی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Server</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>محتوای غیرتعاملی</td>
+</tr>
+<tr>
+<th scope="row">فرم ثبت نظر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Client</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند تعامل</td>
+</tr>
+<tr>
+<th scope="row">نمایش نظرات اولیه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Server</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دریافت داده در سرور</td>
+</tr>
+</tbody></table>
+<p>سؤال‌های مصاحبه‌ای
+سؤال: آیا Server Component جایگزین SSR است؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>خیر. SSR روشی برای تولید HTML اولیه در سرور است، اما Server Components مدلی برای اجرای Componentها در محیط سرور یا Build هستند. این دو می‌توانند در یک معماری کنار هم استفاده شوند.</p>
+<p>سؤال: چرا Server Component نمی‌تواند useState داشته باشد؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>چون Server Component در مرورگر به‌عنوان یک Component فعال و Stateful باقی نمی‌ماند و خروجی آن به Client منتقل می‌شود. برای تعامل و نگهداری State باید از Client Component استفاده کنیم.</p>
+<p>سؤال: آیا Client Component باعث می‌شود تمام صفحه Client-Side شود؟</p>
+<p>خیر. تنها بخش مشخص‌شده و وابستگی‌های ماژولی آن در مرز Client قرار می‌گیرند. سایر بخش‌ها می‌توانند Server Component باقی بمانند.</p>
+<p>سؤال: آیا Server Component حتماً باید با use server مشخص شود؟</p>
+<p>خیر. چنین تصوری اشتباه است. Server Components به‌صورت پیش‌فرض در معماری RSC تعریف می‌شوند. use server برای مشخص کردن Server Function است، نه Server Component. React+1</p>
+<h2 id="۱۴-server-functions-115">۱۴. Server Functions</h2>
+<p>Server Functions توابع Async هستند که اجرای آن‌ها در محیط سرور انجام می‌شود، اما می‌توان آن‌ها را از Client Component فراخوانی کرد.</p>
+<p>این قابلیت در React 19 اهمیت زیادی پیدا کرده است.</p>
+<h3 id="۱۴-۱-server-function-چیست-116">۱۴.۱. Server Function چیست؟</h3>
+<p>فرض کن کاربر در یک فرم، اطلاعات پروفایل خود را تغییر می‌دهد.</p>
+<p>عملیات لازم شامل موارد زیر است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- دریافت اطلاعات جدید</li>
+<li>- بررسی اعتبار داده</li>
+<li>- بررسی مجوز کاربر</li>
+<li>- اتصال به دیتابیس</li>
+<li>- ثبت تغییرات</li>
+<li>- بازگرداندن نتیجه</li>
+</ul>
+<p>این منطق بهتر است در محیط سرور اجرا شود؛ زیرا به دیتابیس، منطق محرمانه و منابع داخلی سرور نیاز دارد.</p>
+<p>Server Function به Client اجازه می‌دهد چنین تابعی را از طریق سازوکار Framework فراخوانی کند.</p>
+<h3 id="۱۴-۲-تفاوت-server-function-و-function-معمولی-117">۱۴.۲. تفاوت Server Function و Function معمولی</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Function معمولی</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Server Function</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">محیط اجرا</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محیطی که در آن فراخوانی می‌شود</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>سرور</td>
+</tr>
+<tr>
+<th scope="row">دسترسی به دیتابیس سرور</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>فقط از طریق Backend</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>امکان دسترسی مستقیم</td>
+</tr>
+<tr>
+<th scope="row">فراخوانی از Client</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اجرای محلی در Client</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>از طریق ارتباط شبکه‌ای</td>
+</tr>
+<tr>
+<th scope="row">هزینه شبکه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>لزوماً ندارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً نیازمند درخواست شبکه</td>
+</tr>
+<tr>
+<th scope="row">امنیت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>وابسته به محل اجرا</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>امکان نگهداری منطق حساس در سرور</td>
+</tr>
+</tbody></table>
+<h3 id="۱۴-۳-مفهوم-use-server-118">۱۴.۳. مفهوم use server</h3>
+<p>در معماری RSC از Directive مخصوص use server برای مشخص کردن Server Function استفاده می‌شود.</p>
+<p>این علامت می‌تواند در سطح تابع یا فایل قرار بگیرد.</p>
+<p>Framework یا Bundler سازگار، مرجعی برای تابع ایجاد می‌کند تا Client بتواند آن را فراخوانی کند.</p>
+<p>در واقع، Client کد داخلی تابع را اجرا نمی‌کند؛ بلکه درخواست اجرای آن را به سرور ارسال می‌کند. React+1</p>
+<h3 id="۱۴-۴-تفاوت-server-function-و-server-action-119">۱۴.۴. تفاوت Server Function و Server Action</h3>
+<p>این دو اصطلاح کاملاً معادل نیستند.</p>
+<p>Server Function اصطلاح کلی‌تری است.</p>
+<p>Server Action به Server Function گفته می‌شود که در زمینه یک Action، مانند Submit فرم یا Mutation، مورد استفاده قرار می‌گیرد.</p>
+<p>پس هر Server Action یک نوع Server Function است؛ اما هر Server Function الزاماً Server Action نیست. React</p>
+<h3 id="۱۴-۵-کاربردهای-server-functions-120">۱۴.۵. کاربردهای Server Functions</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- ثبت سفارش</li>
+<li>- تغییر اطلاعات کاربر</li>
+<li>- حذف محصول</li>
+<li>- مدیریت کاربران</li>
+<li>- ارسال فرم</li>
+<li>- ثبت نظر</li>
+<li>- تغییر وضعیت سفارش</li>
+<li>- انجام عملیات مرتبط با دیتابیس</li>
+<li>- اجرای منطق حساس در سمت سرور</li>
+</ul>
+<h3 id="۱۴-۶-server-functions-و-امنیت-121">۱۴.۶. Server Functions و امنیت</h3>
+<p>این قسمت بسیار مهم است.</p>
+<p>Server Function به این معنی نیست که هر ورودی ارسالی از Client معتبر است.</p>
+<p>اطلاعاتی که از مرورگر دریافت می‌شوند باید غیرقابل‌اعتماد فرض شوند.</p>
+<p>بنابراین در هر Server Function باید موارد زیر بررسی شوند:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. اعتبارسنجی ورودی‌ها</li>
+<li>2. احراز هویت کاربر</li>
+<li>3. بررسی مجوز اجرای عملیات</li>
+<li>4. جلوگیری از دسترسی به اطلاعات کاربران دیگر</li>
+<li>5. جلوگیری از تغییر داده‌های غیرمجاز</li>
+<li>6. مدیریت خطاها</li>
+</ol>
+<h2 id="7-جلوگیری-از-افشای-اطلاعات-محرمانه-122">7. جلوگیری از افشای اطلاعات محرمانه</h2>
+<p>برای مثال، کاربری نباید صرفاً با ارسال شناسه سفارش بتواند سفارش کاربر دیگری را تغییر دهد.</p>
+<p>این محدودیت باید در سرور بررسی شود، نه صرفاً با مخفی کردن دکمه در رابط کاربری.</p>
+<p>مستندات امنیتی فریم‌ورک‌هایی مانند Next.js نیز تأکید می‌کنند که Server Actions باید مانند Endpointهای در معرض درخواست عمومی محافظت شوند و مجوز کاربر در سمت سرور بررسی شود. Next.js+1</p>
+<h3 id="۱۴-۷-نکته-معماری-و-نسخه-بندی-123">۱۴.۷. نکته معماری و نسخه‌بندی</h3>
+<p>در React 19، Server Functions از نظر قابلیت‌های عمومی React معرفی شده‌اند؛ اما APIهای زیرساختی موردنیاز برای پیاده‌سازی آن‌ها در Bundlerها و Frameworkها همچنان ممکن است بین نسخه‌های جزئی React تغییر کنند.</p>
+<p>بنابراین توسعه‌دهندگان Framework و Bundler باید به سازگاری نسخه‌ها توجه کنند. React+1</p>
+<h3 id="سؤال-مصاحبه-ای-124">سؤال مصاحبه‌ای</h3>
+<h3 id="تفاوت-server-function-و-api-endpoint-چیست-125">تفاوت Server Function و API Endpoint چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>API Endpoint یک قرارداد ارتباطی مستقل در Backend است که معمولاً از طریق HTTP در دسترس قرار می‌گیرد. Server Function یک تابع Async با قرارداد React Server Components است که Framework یا Bundler آن را به یک مرجع قابل فراخوانی از Client تبدیل می‌کند. از نظر معماری، هر دو می‌توانند برای Mutation و عملیات سرور استفاده شوند، اما سازوکار اتصال آن‌ها متفاوت است.</p>
+<h2 id="۱۵-react-compiler-126">۱۵. React Compiler</h2>
+<p>React Compiler یکی از مهم‌ترین قابلیت‌های جدید اکوسیستم React برای بهینه‌سازی خودکار برنامه است.</p>
+<p>قبل از معرفی Compiler، توسعه‌دهنده معمولاً برای جلوگیری از محاسبات یا رندرهای غیرضروری به‌صورت دستی از ابزارهایی مانند این موارد استفاده می‌کرد:</p>
+<ul class="source-list" role="list">
+<li>- useMemo</li>
+<li>- useCallback</li>
+<li>- React.memo</li>
+</ul>
+<p>اما استفاده دستی از Memoization همیشه ساده نیست و ممکن است Dependencyها اشتباه تعریف شوند یا بهینه‌سازی‌ها به‌درستی عمل نکنند.</p>
+<p>React Compiler با تحلیل کد در زمان Build می‌تواند بسیاری از این بهینه‌سازی‌ها را به‌صورت خودکار انجام دهد.</p>
+<h3 id="۱۵-۱-react-compiler-چیست-127">۱۵.۱. React Compiler چیست؟</h3>
+<p>React Compiler ابزاری در زمان Build است که کد React را تحلیل می‌کند و بر اساس قواعد React، بهینه‌سازی‌هایی را برای Componentها و Hookها اعمال می‌کند.</p>
+<p>هدف اصلی آن کاهش نیاز به Memoization دستی و بهبود کارایی Render است.</p>
+<p>این ابزار تلاش می‌کند تشخیص دهد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- چه بخش‌هایی از Component واقعاً نیاز به محاسبه مجدد دارند.</li>
+<li>- کدام مقادیر می‌توانند دوباره استفاده شوند.</li>
+<li>- کدام بخش‌های UI به تغییرات خاصی وابسته هستند.</li>
+<li>- کجا می‌توان از بازسازی غیرضروری مقادیر یا Componentها جلوگیری کرد.</li>
+</ul>
+<h3 id="۱۵-۲-react-compiler-چه-مشکلی-را-حل-می-کند-128">۱۵.۲. React Compiler چه مشکلی را حل می‌کند؟</h3>
+<p>فرض کن یک Component والد داریم که چندین Child دارد.</p>
+<p>هر Child اطلاعات متفاوتی نمایش می‌دهد.</p>
+<p>با تغییر یک State در والد، ممکن است تعدادی از فرزندان نیز دوباره Render شوند؛ در حالی که اطلاعات موردنیاز آن‌ها تغییر نکرده است.</p>
+<p>در معماری مبتنی بر Memoization دستی، توسعه‌دهنده باید با بررسی Props، Reference و Dependencyها مشخص کند کدام بخش‌ها ارزش Memoization دارند.</p>
+<p>React Compiler تلاش می‌کند این تحلیل را خودکار انجام دهد.</p>
+<h3 id="۱۵-۳-آیا-react-compiler-جایگزین-usememo-و-use-129">۱۵.۳. آیا React Compiler جایگزین useMemo و useCallback می‌شود؟</h3>
+<p>در بسیاری از موارد، نیاز به استفاده دستی از این دو Hook کاهش پیدا می‌کند.</p>
+<p>اما نباید تصور کنیم که این Hookها کاملاً بی‌استفاده شده‌اند.</p>
+<p>در بعضی شرایط همچنان ممکن است برای کنترل دقیق‌تر رفتار یک مقدار یا Reference به آن‌ها نیاز داشته باشیم.</p>
+<p>مستندات رسمی React توصیه می‌کنند در پروژه‌هایی که Compiler فعال است، ابتدا به بهینه‌سازی خودکار آن تکیه کنیم و Memoization دستی را در مواردی به کار ببریم که واقعاً کنترل دقیق‌تری لازم است. React+1</p>
+<h3 id="۱۵-۴-react-compiler-در-چه-زمانی-اجرا-می-شود-130">۱۵.۴. React Compiler در چه زمانی اجرا می‌شود؟</h3>
+<p>React Compiler در زمان Build اجرا می‌شود، نه در هر رندر برنامه.</p>
+<p>یعنی کد برنامه را پیش از اجرا تحلیل و بهینه می‌کند.</p>
+<p>این تفاوت مهم است:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">React Compiler</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Runtime Rendering</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">در زمان Build اجرا می‌شود</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>هنگام اجرای برنامه اتفاق می‌افتد</td>
+</tr>
+<tr>
+<th scope="row">کد را تحلیل و بهینه می‌کند</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Componentها را Render می‌کند</td>
+</tr>
+<tr>
+<th scope="row">می‌تواند Memoization اعمال کند</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>از نتیجه بهینه‌سازی‌شده استفاده می‌کند</td>
+</tr>
+<tr>
+<th scope="row">به تنظیمات Build نیاز دارد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بخشی از اجرای عادی React است</td>
+</tr>
+</tbody></table>
+<h3 id="۱۵-۵-آیا-react-compiler-برای-تمام-پروژه-ها-فع-131">۱۵.۵. آیا React Compiler برای تمام پروژه‌ها فعال است؟</h3>
+<p>خیر.</p>
+<p>React Compiler یک ابزار اختیاری است و باید در محیط Build پروژه نصب و پیکربندی شود.</p>
+<p>این ابزار با Build Toolهای مختلف از جمله Babel و Vite قابل استفاده است.</p>
+<p>همچنین کیفیت و سازگاری کد با Rules of React در موفقیت فرآیند کامپایل اهمیت دارد.</p>
+<p>React Compiler نسخه 1.0 خود را در ۷ اکتبر ۲۰۲۵ به‌صورت پایدار منتشر کرد و طبق مستندات فعلی، برای استفاده تولیدی آماده است. React+1</p>
+<h3 id="۱۵-۶-آیا-react-compiler-تمام-functionهای-java-132">۱۵.۶. آیا React Compiler تمام Functionهای JavaScript را Memoize می‌کند؟</h3>
+<p>خیر.</p>
+<p>این نکته برای مصاحبه مهم است.</p>
+<p>Compiler روی Componentها و Hookهای React تمرکز می‌کند و بهینه‌سازی آن معادل Cache عمومی تمام Functionهای JavaScript نیست.</p>
+<p>همچنین Memoization آن الزاماً بین چند Component یا چند Hook مشترک نیست.</p>
+<p>برای مثال، اگر یک تابع مستقل و پرهزینه خارج از ساختار Componentها در چند محل مختلف فراخوانی شود، نباید انتظار داشته باشیم React Compiler به‌صورت خودکار نتیجه آن را در تمام برنامه به‌اشتراک بگذارد. React</p>
+<h3 id="۱۵-۷-رابطه-react-compiler-و-rules-of-react-133">۱۵.۷. رابطه React Compiler و Rules of React</h3>
+<p>Compiler برای تحلیل دقیق رفتار برنامه به رعایت قواعد React وابسته است.</p>
+<p>اگر Componentها به‌شکل غیرقابل‌پیش‌بینی State را تغییر دهند یا قوانین Hookها نقض شوند، Compiler نمی‌تواند مانند یک برنامه استاندارد تمام بهینه‌سازی‌ها را با اطمینان انجام دهد.</p>
+<p>به همین دلیل یادگیری Rules of Hooks و Pure Rendering همچنان ضروری است.</p>
+<h3 id="۱۵-۸-آیا-بعد-از-فعال-سازی-compiler-دیگر-نیازی-134">۱۵.۸. آیا بعد از فعال‌سازی Compiler دیگر نیازی به Profiler نداریم؟</h3>
+<p>خیر.</p>
+<p>Compiler ابزار بهینه‌سازی است، نه جایگزین اندازه‌گیری عملکرد.</p>
+<p>هنوز هم باید بتوانیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- زمان Render را تحلیل کنیم.</li>
+<li>- Re-renderهای غیرضروری را شناسایی کنیم.</li>
+<li>- اندازه Bundle را بررسی کنیم.</li>
+<li>- درخواست‌های شبکه را تحلیل کنیم.</li>
+<li>- گلوگاه‌های الگوریتمی را پیدا کنیم.</li>
+<li>- تجربه واقعی کاربر را ارزیابی کنیم.</li>
+</ul>
+<p>سؤال‌های مصاحبه‌ای</p>
+<h3 id="سؤال-react-compiler-چیست-135">سؤال: React Compiler چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>یک ابزار Build-Time است که کد React را تحلیل می‌کند و بهینه‌سازی‌هایی مانند Memoization خودکار Componentها و مقادیر را انجام می‌دهد تا نیاز به استفاده دستی و گسترده از useMemo، useCallback و React.memo کاهش پیدا کند.</p>
+<p>سؤال: آیا با React Compiler دیگر نیازی به useMemo نداریم؟</p>
+<p>خیر. Compiler در بسیاری از شرایط Memoization را خودکار انجام می‌دهد، اما برای کنترل دقیق‌تر بعضی مقدارها همچنان می‌توان از useMemo و useCallback استفاده کرد.</p>
+<h2 id="۱۶-تفاوت-react-transitions-و-view-transitions-136">۱۶. تفاوت React Transitions و View Transitions</h2>
+<p>این بخش یک نکته تکمیلی و به‌روز است؛ چون در Reactهای جدید دو اصطلاح نزدیک به هم وجود دارند که نباید اشتباه گرفته شوند.</p>
+<h3 id="۱۶-۱-react-transition-137">۱۶.۱. React Transition</h3>
+<p>React Transition درباره اولویت‌بندی به‌روزرسانی‌هاست.</p>
+<p>هدف آن این است که React بتواند Updateهای غیرفوری را با اولویت پایین‌تری پردازش کند و رابط کاربری پاسخ‌گو باقی بماند.</p>
+<h3 id="۱۶-۲-view-transition-138">۱۶.۲. View Transition</h3>
+<p>View Transition درباره انیمیشن انتقال بین حالت‌های مختلف رابط کاربری است.</p>
+<p>در React 19.3، Component مخصوص ViewTransition که پیش‌تر در مرحله آزمایشی قرار داشت، پایدار شده است.</p>
+<p>این قابلیت از View Transition API مرورگر برای متحرک‌سازی تغییرات عناصر هنگام ورود، خروج، جابه‌جایی یا تغییر اندازه استفاده می‌کند. React</p>
+<h3 id="۱۶-۳-مقایسه-139">۱۶.۳. مقایسه</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>React Transition</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>View Transition</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اولویت‌بندی Update</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>انیمیشن تغییر UI</td>
+</tr>
+<tr>
+<th scope="row">تمرکز</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>زمان‌بندی رندر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تجربه بصری</td>
+</tr>
+<tr>
+<th scope="row">مثال</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>فیلتر سنگین محصولات</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>متحرک‌سازی جابه‌جایی کارت</td>
+</tr>
+<tr>
+<th scope="row">ارتباط با Concurrent Rendering</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مستقیم</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>می‌تواند با Transitionها همکاری کند</td>
+</tr>
+</tbody></table>
+<p>نکته مصاحبه: React Transition به معنی انیمیشن نیست. این قابلیت برای مدیریت اولویت پردازش Updateها طراحی شده است.</p>
+<h2 id="۱۷-ترکیب-مفاهیم-در-یک-پروژه-واقعی-140">۱۷. ترکیب مفاهیم در یک پروژه واقعی</h2>
+<p>برای درک ارتباط موضوعات فصل، یک فروشگاه اینترنتی بزرگ را در نظر بگیر.</p>
+<p>فرض کن کاربر وارد صفحه جزئیات یک محصول می‌شود.</p>
+<p>معماری می‌تواند چنین طراحی شود:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">بخش</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>قابلیت یا مفهوم React</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مسئولیت</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">دریافت اطلاعات اصلی محصول</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Server Component</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دریافت اطلاعات از دیتابیس</td>
+</tr>
+<tr>
+<th scope="row">نمایش مشخصات محصول</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Server Component</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>رندر محتوای غیرتعاملی</td>
+</tr>
+<tr>
+<th scope="row">انتخاب رنگ محصول</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Client Component</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت انتخاب کاربر</td>
+</tr>
+<tr>
+<th scope="row">انتخاب تعداد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Client Component</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت State</td>
+</tr>
+<tr>
+<th scope="row">دریافت بخش نظرات</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Suspense</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش تدریجی محتوا</td>
+</tr>
+<tr>
+<th scope="row">بارگذاری ویرایشگر نظر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Lazy و Code Splitting</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کاهش Bundle اولیه</td>
+</tr>
+<tr>
+<th scope="row">نمایش خطای بخش نظرات</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Error Boundary</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت خطای Render</td>
+</tr>
+<tr>
+<th scope="row">جابه‌جایی بین تب‌ها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>React Transition</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت اولویت Update</td>
+</tr>
+<tr>
+<th scope="row">نمایش فوری محصول در سبد خرید</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>useOptimistic</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Optimistic UI</td>
+</tr>
+<tr>
+<th scope="row">ارسال فرم ثبت سفارش</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Action و useActionState</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت Mutation و نتیجه</td>
+</tr>
+<tr>
+<th scope="row">ثبت نهایی سفارش در سرور</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Server Function</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ارتباط با Backend و دیتابیس</td>
+</tr>
+<tr>
+<th scope="row">بهینه‌سازی Componentها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>React Compiler</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Memoization خودکار</td>
+</tr>
+</tbody></table>
+<p>این مثال نشان می‌دهد React جدید فقط درباره نوشتن Component نیست؛ بلکه درباره انتخاب محل مناسب اجرا، مدیریت ارتباط Client و Server، کنترل بارگذاری و حفظ پاسخ‌گویی رابط کاربری است.</p>
+<h2 id="۱۸-اشتباهات-رایج-در-مفاهیم-پیشرفته-react-141">۱۸. اشتباهات رایج در مفاهیم پیشرفته React</h2>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">اشتباه</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>برداشت صحیح</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Concurrent یعنی اجرای موازی Componentها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Concurrent درباره زمان‌بندی و وقفه‌پذیری Render است.</td>
+</tr>
+<tr>
+<th scope="row">Suspense تمام درخواست‌های API را مدیریت می‌کند</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>فقط منابع سازگار با Suspense را شناسایی می‌کند.</td>
+</tr>
+<tr>
+<th scope="row">Suspense و Error Boundary یک کار انجام می‌دهند</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اولی انتظار و دومی خطا را مدیریت می‌کند.</td>
+</tr>
+<tr>
+<th scope="row">Lazy Loading و Code Splitting یکی هستند</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Lazy Loading زمان بارگذاری و Code Splitting ساختار تقسیم کد را مشخص می‌کند.</td>
+</tr>
+<tr>
+<th scope="row">Error Boundary همه خطاها را می‌گیرد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محدوده مشخصی از خطاهای Render و Lifecycle فرزندان را مدیریت می‌کند.</td>
+</tr>
+<tr>
+<th scope="row">Transition یعنی انیمیشن</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Transition در React برای اولویت‌بندی Updateهاست.</td>
+</tr>
+<tr>
+<th scope="row">Actions همیشه روی سرور اجرا می‌شوند</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Action می‌تواند محلی یا مبتنی بر Server Function باشد.</td>
+</tr>
+<tr>
+<th scope="row">useActionState جایگزین تمام Stateهاست</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>برای مدیریت State و نتیجه Actionها طراحی شده است.</td>
+</tr>
+<tr>
+<th scope="row">useOptimistic موفقیت عملیات را تضمین می‌کند</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>فقط نتیجه احتمالی را موقتاً نمایش می‌دهد.</td>
+</tr>
+<tr>
+<th scope="row">use جایگزین تمام Hookهاست</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>API خاصی برای خواندن Promise و Context است.</td>
+</tr>
+<tr>
+<th scope="row">Server Component همان SSR است</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>این دو مفهوم متفاوت‌اند و می‌توانند با هم استفاده شوند.</td>
+</tr>
+<tr>
+<th scope="row">use server برای مشخص کردن Server Component است</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>این Directive برای Server Function است.</td>
+</tr>
+<tr>
+<th scope="row">Client Component فقط در مرورگر Render می‌شود</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ممکن است HTML اولیه آن در سرور تولید شود و سپس در مرورگر Hydrate شود.</td>
+</tr>
+<tr>
+<th scope="row">Server Functions خودبه‌خود امن هستند</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ورودی و مجوزها باید در سرور اعتبارسنجی شوند.</td>
+</tr>
+<tr>
+<th scope="row">React Compiler تمام کد JavaScript را Cache می‌کند</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تمرکز آن بر Componentها و Hookهای React است.</td>
+</tr>
+</tbody></table>
+<h2 id="۱۹-سؤالات-مهم-مصاحبه-از-فصل-۱۰-142">۱۹. سؤالات مهم مصاحبه از فصل ۱۰</h2>
+<p>این بخش را به‌عنوان آزمون مفهومی در نظر بگیر. پاسخ‌ها در سطحی نوشته شده‌اند که بتوانی در مصاحبه فنی آن‌ها را با توضیح کافی ارائه کنی.
+سؤال ۱: Concurrent Rendering چیست و چه مشکلی را حل می‌کند؟
+React می‌تواند رندر را متوقف، ادامه یا کنار بگذارد و به‌روزرسانی‌ها را بر اساس اولویت مدیریت کند. هدف این قابلیت جلوگیری از مسدود شدن رابط کاربری توسط Renderهای سنگین و حفظ پاسخ‌گویی به تعامل‌های کاربر است.</p>
+<h3 id="سؤال-۲-تفاوت-concurrent-rendering-و-parallel--143">سؤال ۲: تفاوت Concurrent Rendering و Parallel Rendering چیست؟</h3>
+<p>Concurrent Rendering به مدیریت زمان‌بندی و قابلیت وقفه‌پذیری کارها مربوط است؛ Parallel Rendering به اجرای واقعی کارها به‌صورت هم‌زمان روی چند واحد پردازشی اشاره دارد. این دو مفهوم یکسان نیستند.</p>
+<h3 id="سؤال-۳-تفاوت-suspense-و-error-boundary-چیست-144">سؤال ۳: تفاوت Suspense و Error Boundary چیست؟</h3>
+<p>Suspense برای نمایش Fallback هنگام آماده‌نبودن محتوا استفاده می‌شود. Error Boundary خطاهای واجد شرایط در Render فرزندان را دریافت می‌کند و رابط جایگزین نمایش می‌دهد.
+سؤال ۴: آیا قرار دادن یک درخواست API در useEffect داخل Suspense باعث نمایش Fallback می‌شود؟
+خیر. دریافت داده در Effect به‌صورت خودکار Suspense را فعال نمی‌کند. داده باید از سازوکار سازگار با Suspense استفاده کند.</p>
+<h3 id="سؤال-۵-تفاوت-lazy-loading-و-code-splitting-چی-145">سؤال ۵: تفاوت Lazy Loading و Code Splitting چیست؟</h3>
+<p>Code Splitting کد برنامه را به بخش‌های جداگانه تقسیم می‌کند. Lazy Loading باعث می‌شود یک بخش فقط در زمان نیاز بارگذاری شود. این دو مکمل یکدیگر هستند.
+سؤال ۶: آیا Error Boundary خطاهای Event Handler را مدیریت می‌کند؟
+خیر. خطاهای Event Handler باید در منطق مربوط به رویداد مدیریت شوند. Error Boundary عمدتاً برای خطاهای Render و Lifecycle فرزندان کاربرد دارد.
+سؤال ۷: React Actions چه تفاوتی با Event Handler دارند؟
+Event Handler به رویداد مشخصی مانند کلیک واکنش می‌دهد. Action برای اجرای عملیات و تغییر داده، به‌ویژه عملیات Async، استفاده می‌شود و امکاناتی مانند Pending State، مدیریت خطا و Optimistic Update را در اختیار برنامه قرار می‌دهد.</p>
+<h3 id="سؤال-۸-تفاوت-useactionstate-و-useoptimistic-چ-146">سؤال ۸: تفاوت useActionState و useOptimistic چیست؟</h3>
+<p>useActionState نتیجه و وضعیت یک Action را مدیریت می‌کند و Pending State را ارائه می‌دهد. useOptimistic یک وضعیت موقت برای نمایش نتیجه احتمالی عملیات قبل از دریافت پاسخ نهایی فراهم می‌کند.</p>
+<h3 id="سؤال-۹-تفاوت-server-component-و-server-functi-147">سؤال ۹: تفاوت Server Component و Server Function چیست؟</h3>
+<p>Server Component یک Component است که در محیط سرور یا Build رندر می‌شود. Server Function تابعی است که اجرای آن روی سرور انجام می‌شود و می‌تواند از Client فراخوانی شود.
+سؤال ۱۰: آیا با استفاده از Server Components دیگر به Client Components نیاز نداریم؟
+خیر. برای رفتارهایی مانند کلیک، فرم تعاملی، State، Effect و دسترسی به Browser API همچنان به Client Component نیاز داریم.
+سؤال ۱۱: آیا Server Component می‌تواند به دیتابیس دسترسی داشته باشد؟
+بله. Server Component در محیط سرور اجرا می‌شود و می‌تواند از منابعی مانند دیتابیس یا فایل‌سیستم استفاده کند؛ البته باید اصول امنیتی و معماری Backend رعایت شوند.</p>
+<h3 id="سؤال-۱۲-تفاوت-ssr-و-rsc-چیست-148">سؤال ۱۲: تفاوت SSR و RSC چیست؟</h3>
+<p>SSR روش تولید HTML اولیه در سرور است. RSC مدل اجرای Componentها در سرور یا Build است. در یک برنامه مدرن می‌توان این دو را در کنار هم به کار برد.
+سؤال ۱۳: چرا use client باید با دقت استفاده شود؟
+زیرا این Directive یک مرز در نمودار وابستگی ماژول‌ها ایجاد می‌کند و وابستگی‌های Client آن بخش نیز به کد موردنیاز مرورگر اضافه می‌شوند. استفاده بیش‌ازحد می‌تواند Bundle سمت Client را بزرگ کند.
+سؤال ۱۴: چرا use server به معنای Server Component نیست؟
+چون use server برای مشخص کردن Server Function طراحی شده است. Server Components در معماری RSC به‌صورت پیش‌فرض سمت سرور هستند و Directive جداگانه‌ای برای علامت‌گذاری آن‌ها وجود ندارد.
+سؤال ۱۵: چرا Server Function باید اعتبارسنجی و Authorization داشته باشد؟
+چون اطلاعات دریافتی از مرورگر قابل‌اعتماد نیستند. ممکن است درخواست مستقیماً یا با اطلاعات دست‌کاری‌شده ارسال شود؛ بنابراین سرور باید هویت کاربر، مجوز عملیات و اعتبار داده را بررسی کند.
+سؤال ۱۶: React Compiler چه مزیتی نسبت به Memoization دستی دارد؟
+Compiler با تحلیل کد در زمان Build بسیاری از بهینه‌سازی‌ها را به‌صورت خودکار انجام می‌دهد و نیاز به استفاده گسترده از useMemo، useCallback و React.memo را کاهش می‌دهد.
+سؤال ۱۷: آیا React Compiler نیاز به رعایت Rules of Hooks را از بین می‌برد؟
+خیر. Compiler برای تحلیل درست برنامه به رعایت قواعد React نیاز دارد. این قواعد همچنان بخشی اساسی از توسعه صحیح React هستند.</p>
+<h2 id="۲۰-چک-لیست-تسلط-بر-فصل-۱۰-149">۲۰. چک‌لیست تسلط بر فصل ۱۰</h2>
+<p>برای ارزیابی آمادگی خودت، موارد زیر را بررسی کن. بهتر است هر مورد را زمانی علامت بزنی که بتوانی آن را بدون حفظ کردن متن، با زبان خودت توضیح دهی.
+پیشرفت یادگیری فصل ۱۰
+0٪
+0 از 31 مورد تکمیل شده</p>
+<h2 id="1-concurrent-rendering-و-features-150">1. Concurrent Rendering و Features</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] Concurrent Rendering را توضیح می‌دهم.</li>
+<li>[ ] تفاوت Concurrent و Parallel را می‌دانم.</li>
+<li>[ ] تفاوت Render Phase و Commit Phase را می‌دانم.</li>
+<li>[ ] Automatic Batching و Transition را می‌شناسم.</li>
+<li>[ ] Streaming SSR و Selective Hydration را توضیح می‌دهم.</li>
+</ul>
+<h2 id="2-suspense-و-بارگذاری-151">2. Suspense و بارگذاری</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] مفهوم Suspense Boundary را توضیح می‌دهم.</li>
+<li>[ ] موارد فعال‌کننده Suspense را می‌شناسم.</li>
+<li>[ ] تفاوت Suspense و Error Boundary را می‌دانم.</li>
+<li>[ ] Nested Suspense را درک می‌کنم.</li>
+<li>[ ] تفاوت Lazy Loading و Code Splitting را توضیح می‌دهم.</li>
+<li>[ ] Route-Based و Component-Based Splitting را می‌شناسم.</li>
+</ul>
+<h2 id="3-error-boundaries-و-transitions-152">3. Error Boundaries و Transitions</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] خطاهایی که Error Boundary دریافت نمی‌کند را می‌دانم.</li>
+<li>[ ] تفاوت Try/Catch و Error Boundary را توضیح می‌دهم.</li>
+<li>[ ] تفاوت React Transition و View Transition را می‌دانم.</li>
+<li>[ ] مفهوم Urgent و Non-Urgent Update را می‌شناسم.</li>
+</ul>
+<h2 id="4-react-actions-و-apiهای-جدید-153">4. React Actions و APIهای جدید</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] مفهوم React Actions را توضیح می‌دهم.</li>
+<li>[ ] تفاوت Action و Server Function را می‌دانم.</li>
+<li>[ ] خروجی و کاربرد useActionState را می‌شناسم.</li>
+<li>[ ] مفهوم Optimistic UI را درک می‌کنم.</li>
+<li>[ ] تفاوت useOptimistic و useState را می‌دانم.</li>
+<li>[ ] کاربرد use در خواندن Promise و Context را توضیح می‌دهم.</li>
+</ul>
+<h2 id="5-server-components-و-معماری-154">5. Server Components و معماری</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] تفاوت RSC و SSR را توضیح می‌دهم.</li>
+<li>[ ] تفاوت Client Component و Server Component را می‌دانم.</li>
+<li>[ ] نقش use client را توضیح می‌دهم.</li>
+<li>[ ] می‌دانم چرا use server برای Server Component نیست.</li>
+<li>[ ] قواعد سریال‌سازی Props را می‌شناسم.</li>
+<li>[ ] محدودیت‌ها و ملاحظات امنیتی Server Functions را می‌دانم.</li>
+</ul>
+<h2 id="6-react-compiler-155">6. React Compiler</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] مفهوم React Compiler را توضیح می‌دهم.</li>
+<li>[ ] تفاوت Build-Time و Runtime را می‌دانم.</li>
+<li>[ ] ارتباط Compiler با useMemo و useCallback را توضیح می‌دهم.</li>
+<li>[ ] می‌دانم Compiler جایگزین Profiling نیست.</li>
+</ul>
+<p>پاک کردن تیک‌ها</p>
+<h2 id="۲۱-اولویت-مطالعه-برای-مصاحبه-mid-level-156">۲۱. اولویت مطالعه برای مصاحبه Mid-Level</h2>
+<p>با توجه به گستردگی فصل، این ترتیب برای مطالعه و مرور مناسب است:</p><p>اولویت بسیار بالا</p><p>ضروری</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Concurrent Rendering و مفهوم Interruptible Rendering</li>
+<li>- Suspense و مرزبندی Loading</li>
+<li>- Lazy Loading و Code Splitting</li>
+<li>- Error Boundaries</li>
+<li>- React Transitions</li>
+<li>- React Server Components</li>
+<li>- تفاوت Client و Server Components</li>
+</ul>
+<p>اولویت بالا</p><p>مهم</p>
+<ul class="source-list topic-grid" role="list">
+<li>- React Actions</li>
+<li>- useActionState</li>
+<li>- useOptimistic</li>
+<li>- use</li>
+<li>- Server Functions و ملاحظات امنیتی</li>
+</ul>
+<p>اولویت تکمیلی</p><p>تخصصی</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Selective Hydration</li>
+<li>- Streaming SSR</li>
+<li>- React Compiler</li>
+<li>- جزئیات پیاده‌سازی Frameworkهای سازگار با RSC</li>
+<li>- View Transitions</li>
+</ul>
+<h2 id="۲۲-منابع-رسمی-برای-مطالعه-بیشتر-157">۲۲. منابع رسمی برای مطالعه بیشتر</h2>
+<p>برای تسلط بر این فصل، منابع رسمی React را در اولویت قرار بده:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. React 18 — Concurrent Rendering — مبانی معماری Concurrent.</li>
+<li>2. Suspense — مدیریت انتظار و Fallback.</li>
+<li>3. lazy — بارگذاری تنبل Componentها.</li>
+<li>4. Component و Error Boundaries — مدیریت خطا.</li>
+<li>5. startTransition — مفهوم Transition.</li>
+<li>6. React 19 — Actions — معرفی Actions و قابلیت‌های مرتبط.</li>
+<li>7. useActionState — مدیریت نتیجه Action.</li>
+<li>8. useOptimistic — Optimistic UI.</li>
+<li>9. use — خواندن Promise و Context.</li>
+<li>10. React Server Components — معماری RSC.</li>
+<li>11. Server Functions — توابع سمت سرور.</li>
+<li>12. use client — مرز Client.</li>
+<li>13. React Compiler — بهینه‌سازی خودکار.</li>
+<li>14. React 19.3 — تغییرات نسخه جدید.</li>
+</ol>
+<h2 id="جمع-بندی-نهایی-فصل-۱۰-158">جمع‌بندی نهایی فصل ۱۰</h2>
+<p>مهم‌ترین مفاهیم این فصل را در چند جمله مرور کنیم:</p>
+<ul class="source-list" role="list">
+<li>- Concurrent Rendering به React اجازه می‌دهد رندر را بر اساس اولویت مدیریت کند و در صورت نیاز آن را متوقف یا کنار بگذارد.</li>
+<li>- Concurrent Features مجموعه قابلیت‌هایی هستند که از این معماری استفاده می‌کنند.</li>
+<li>- Suspense وضعیت انتظار برای آماده‌شدن محتوا را مدیریت می‌کند.</li>
+<li>- Lazy Loading بارگذاری منابع را تا زمان نیاز به تعویق می‌اندازد.</li>
+<li>- Code Splitting کد برنامه را به بخش‌های مستقل تقسیم می‌کند.</li>
+<li>- Error Boundaries از گسترش خطاهای مشخص در درخت Component جلوگیری می‌کنند.</li>
+<li>- React Transitions به‌روزرسانی‌های فوری و غیرفوری را از یکدیگر تفکیک می‌کنند.</li>
+<li>- React Actions مدیریت عملیات Async و Mutation را ساختاریافته‌تر می‌کنند.</li>
+<li>- useActionState نتیجه و وضعیت Pending یک Action را مدیریت می‌کند.</li>
+<li>- useOptimistic نتیجه احتمالی یک عملیات را پیش از دریافت پاسخ نهایی نمایش می‌دهد.</li>
+<li>- use امکان خواندن Promise و Context را در مدل جدید React فراهم می‌کند.</li>
+<li>- Server Components اجازه می‌دهند بخشی از Componentها در محیط سرور یا Build اجرا شوند.</li>
+<li>- Server Functions امکان فراخوانی توابع اجرایی سرور از Client را فراهم می‌کنند.</li>
+<li>- React Compiler بسیاری از بهینه‌سازی‌های Memoization را در زمان Build انجام می‌دهد.</li>
+<li>- Client Components و Server Components دو بخش مکمل معماری جدید React هستند، نه دو جایگزین یکدیگر.</li>
+</ul>
+<p>مهم‌ترین نکته این فصل برای مصاحبه: بتوانی توضیح دهی هر قابلیت چه بخشی از معماری React را تغییر می‌دهد، چه مسئله‌ای را حل می‌کند و چه زمانی استفاده از آن منطقی است. درک تفاوت SSR و RSC، تفاوت Action و Server Function و تفاوت Concurrent و Parallel Rendering از مهم‌ترین نقاط تسلط در این فصل هستند.</p></article>
+<details class="page-outline sticky rounded-2xl border" id="pageOutline" open="">
+<summary>در این صفحه</summary>
+<nav aria-label="پرش به سرفصل‌های این فصل"><ol class="heading-list" id="headingToc"></ol></nav>
+</details>
+</div>
+<section class="chapter-test-cta" aria-labelledby="chapterTestTitle">
+  <div class="chapter-test-copy">
+    <span class="chapter-test-kicker">MR · KNOWLEDGE CHECK</span>
+    <h2 id="chapterTestTitle">آمادگی خودت را در این فصل بسنج</h2>
+    <p>به پرسش‌های مرتبط با همین فصل پاسخ بده و بعد از فکر کردن، پاسخ تشریحی هر سؤال را بررسی کن.</p>
+  </div>
+  <a class="chapter-test-button" href="questions.html?chapter=10" aria-label="شروع آزمون فصل 10: مفاهیم جدید و پیشرفته React">
+    <span class="chapter-test-button-icon" aria-hidden="true">✓</span>
+    <span><strong>آزمون و تست این فصل</strong><small>مشاهده سؤال‌های مرتبط با فصل ۱۰</small></span>
+    <span class="chapter-test-arrow" aria-hidden="true">←</span>
+  </a>
+</section>
+
+<nav aria-label="ناوبری فصل‌ها" class="reader-footer-nav">
+<a aria-label="فصل قبلی" class="footer-card next flex items-center" href="index.html#toc" id="prevChapterFooter">
+<span aria-hidden="true" class="footer-arrow">→</span>
+<span class="footer-meta"><span class="footer-kicker">فصل قبلی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+</a>
+<a class="footer-card home-card flex items-center" href="index.html#toc" id="homeChapterFooter"><span aria-hidden="true">⌂</span><span class="footer-name">فهرست</span></a>
+<a aria-label="فصل بعدی" class="footer-card prev flex items-center" href="index.html#toc" id="nextChapterFooter">
+<span class="footer-meta"><span class="footer-kicker">فصل بعدی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+<span aria-hidden="true" class="footer-arrow">←</span>
+</a>
+</nav>
+</div>
+</main>
+<dialog aria-labelledby="globalSearchTitle" class="global-search-dialog" id="globalSearchDialog">
+<div class="global-search-panel" dir="rtl">
+<div class="global-search-heading">
+<div><span class="search-eyebrow">MR · جست‌وجوی هوشمند جزوه</span><h2 id="globalSearchTitle">دنبال چه موضوعی می‌گردی؟</h2></div>
+<button aria-label="بستن جست‌وجو" class="tool-btn search-close" data-search-close="" type="button">✕</button>
+</div>
+<label class="global-search-field">
+<span class="sr-only">عبارت جست‌وجو</span>
+<span aria-hidden="true">⌕</span>
+<input autocomplete="off" id="globalSearchInput" placeholder="نام فصل، سرفصل، مفهوم یا سؤال را بنویس…" type="search"/>
+<kbd>ESC</kbd>
+</label>
+<div class="global-search-meta"><span aria-live="polite" id="globalSearchCount">جست‌وجو در فصل‌ها، سرفصل‌ها و بانک سؤال</span><span class="search-shortcut-hint">Ctrl / ⌘ + K</span></div>
+<div aria-label="نتایج جست‌وجو" class="global-search-results" id="globalSearchResults" role="listbox"></div>
+<div class="global-search-empty" id="globalSearchEmpty">برای شروع، نام یک مفهوم یا بخشی از عنوان را وارد کن.</div>
+</div>
+</dialog></body>
+</html>

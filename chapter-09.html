@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#faf8f3" name="theme-color"/>
+<meta content="جزوه فارسی آمادگی مصاحبه React در قالب کتاب‌خوان دیجیتال." name="description"/>
+<title>هوک‌های پیشرفته</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="preload"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.tailwindcss.com"></script>
+<script defer="True" src="assets/js/search-index.js"></script><script defer="" src="assets/js/main.js"></script>
+<script defer="" src="assets/js/reader-enhancements.js"></script><script defer="True" src="assets/js/search.js"></script>
+</head>
+<body data-chapter-id="9" data-page="chapter">
+<a class="skip-link" href="#mainContent">رفتن به محتوای اصلی</a>
+<div aria-label="پیشرفت مطالعه" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="reading-progress fixed top-0 inset-x-0 h-[3px]" id="readingProgressBar" role="progressbar"><span id="progressFill"></span></div>
+<header class="reader-topbar" role="banner">
+  <div class="topbar-brand-group">
+    <button aria-controls="readerSidebar" aria-expanded="true" aria-label="باز کردن فهرست فصل‌ها" class="tool-btn topbar-menu-toggle" id="menuToggle" type="button">
+      <span aria-hidden="true" class="tool-icon">☰</span><span class="tool-label">فهرست</span>
+    </button>
+    <a aria-label="MR — صفحه اصلی کتاب‌خوان React" class="topbar-brand" href="index.html">
+      <span aria-hidden="true" class="brand-mark">MR</span>
+      <span class="brand-name"><strong>MR</strong><small>React E-Reader</small></span>
+    </a>
+  </div>
+  <div class="topbar-context">
+    <span class="topbar-eyebrow">MR · READING SPACE</span>
+    <span class="topbar-title" id="currentChapterTitle">کتابخانه مطالعه</span>
+  </div>
+  <nav aria-label="ابزارهای مطالعه" class="topbar-tools">
+    <button aria-controls="globalSearchDialog" aria-haspopup="dialog" aria-label="جست‌وجوی سراسری فصل‌ها و سرفصل‌ها" class="tool-btn search-trigger" id="globalSearchToggle" type="button"><span aria-hidden="true" class="tool-icon">⌕</span><span class="tool-label">جست‌وجو</span></button>
+    <a aria-label="بانک مستقل سؤالات مصاحبه" class="tool-btn questions-nav-link" href="questions.html"><span aria-hidden="true" class="tool-icon">؟</span><span class="tool-label">بانک سؤال</span></a>
+    <div aria-label="تنظیم اندازه متن" class="toolbar-group font-tools">
+      <button aria-label="کوچک‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontDecrease" title="کوچک‌تر کردن قلم" type="button">A−</button>
+      <button aria-label="بزرگ‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontIncrease" title="بزرگ‌تر کردن قلم" type="button">A+</button>
+    </div>
+    <button aria-label="فعال‌کردن پوسته تاریک" aria-pressed="false" class="tool-btn theme-toggle" id="themeToggle" title="تغییر پوسته" type="button"><span aria-hidden="true" class="tool-icon" data-theme-icon="">☾</span></button>
+    <a aria-label="بازگشت به صفحه اصلی" class="tool-btn topbar-home-link" href="index.html"><span aria-hidden="true" class="tool-icon">⌂</span><span class="tool-label">خانه</span></a>
+    <div aria-label="جابجایی میان فصل‌ها" class="chapter-top-nav">
+      <a aria-label="فصل قبلی" class="tool-btn" href="index.html#toc" id="prevChapterTop"><span aria-hidden="true">→</span></a>
+      <a aria-label="فصل بعدی" class="tool-btn" href="index.html#toc" id="nextChapterTop"><span aria-hidden="true">←</span></a>
+    </div>
+  </nav>
+</header>
+<button aria-label="بستن فهرست فصل‌ها" class="drawer-backdrop" id="drawerBackdrop" type="button"></button>
+<aside aria-hidden="false" aria-label="فهرست فصل‌ها" class="reader-sidebar fixed right-0 z-50" id="readerSidebar">
+<div class="sidebar-heading">
+<div><h2>فهرست فصل‌ها</h2><div class="sidebar-subtitle" id="progressLabel">۲۰ فصل</div></div>
+<button aria-label="بستن فهرست" class="tool-btn sidebar-close" id="sidebarClose" type="button">✕</button>
+</div>
+<nav aria-label="ناوبری فصل‌ها"><ol class="toc-list" id="sidebarToc"></ol></nav>
+</aside>
+<main class="reader-main min-h-screen" id="mainContent" role="main">
+<div class="reader-shell mx-auto w-full">
+<div class="reader-layout grid items-start">
+<article aria-labelledby="chapterHeading" class="reader-article w-full" id="chapterArticle"><h1 class="chapter-title" id="chapterHeading">فصل ۹: هوک‌های پیشرفته React (Advanced Hooks)</h1>
+<p>در فصل قبل با هوک‌های اصلی React آشنا شدیم؛ هوک‌هایی که برای مدیریت State، ارتباط با Context، اجرای Effect و نگهداری Reference استفاده می‌شوند.</p>
+<p>در این فصل وارد سطح پیشرفته‌تری می‌شویم. هوک‌های پیشرفته به ما کمک می‌کنند عملکرد برنامه را بهینه کنیم، زمان‌بندی رندرها را مدیریت کنیم، با DOM و کتابخانه‌های خارجی ارتباط دقیق‌تری داشته باشیم و رفتارهای پیچیده React را کنترل کنیم.</p>
+<p>برای یک توسعه‌دهنده Mid-Level، دانستن نام و کاربرد این هوک‌ها کافی نیست. باید بتواند تشخیص دهد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- چه زمانی واقعاً به Memoization نیاز داریم؟</li>
+<li>- تفاوت useMemo و useCallback چیست؟</li>
+<li>- چرا استفاده بی‌دلیل از این دو هوک می‌تواند کد را پیچیده‌تر کند؟</li>
+<li>- تفاوت useEffect و useLayoutEffect چیست؟</li>
+<li>- useTransition و useDeferredValue چگونه به روان‌تر شدن رابط کاربری کمک می‌کنند؟</li>
+<li>- مفهوم Dependency Array و Stale Closure چه تأثیری بر رفتار Effectها دارد؟</li>
+<li>- چه زمانی باید از useSyncExternalStore استفاده کنیم؟</li>
+<li>- چرا بعضی هوک‌ها مانند useInsertionEffect کاربرد عمومی ندارند؟</li>
+<li>- چگونه Side Effectها را به‌شکل صحیح مدیریت کنیم؟</li>
+</ul>
+<p>نکته مهم: بعضی از هوک‌های این فصل ابزارهای بهینه‌سازی هستند، نه ابزارهایی برای درست‌کردن منطق برنامه. ابتدا باید رفتار صحیح برنامه را طراحی کنیم و سپس در صورت نیاز سراغ بهینه‌سازی برویم.</p>
+<h2 id="۱-دسته-بندی-هوک-های-پیشرفته-1">۱. دسته‌بندی هوک‌های پیشرفته</h2>
+<p>برای یادگیری بهتر، هوک‌های این فصل را در پنج گروه قرار می‌دهیم:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">دسته</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>هوک‌ها</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>هدف</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">بهینه‌سازی محاسبات و توابع</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>useMemo، useCallback</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کاهش محاسبات یا رندرهای غیرضروری</td>
+</tr>
+<tr>
+<th scope="row">مدیریت DOM و Effect</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>useLayoutEffect، useImperativeHandle، useInsertionEffect</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کنترل دقیق‌تر تعامل با DOM</td>
+</tr>
+<tr>
+<th scope="row">ابزارهای توسعه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>useDebugValue</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش اطلاعات تشخیصی Custom Hook</td>
+</tr>
+<tr>
+<th scope="row">شناسه‌سازی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>useId</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تولید شناسه پایدار و سازگار با SSR</td>
+</tr>
+<tr>
+<th scope="row">مدیریت زمان‌بندی و رندر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>useTransition، useDeferredValue</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>حفظ پاسخ‌گویی رابط کاربری</td>
+</tr>
+<tr>
+<th scope="row">اتصال به منابع خارجی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>useSyncExternalStore</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>هماهنگی با External Store</td>
+</tr>
+</tbody></table>
+<p>در ادامه هرکدام را به‌صورت مستقل و با سناریوهای واقعی بررسی می‌کنیم.</p>
+<h2 id="۲-usememo-2">۲. useMemo</h2>
+<p>useMemo یکی از هوک‌های مهم برای بهینه‌سازی عملکرد React است.</p>
+<p>از آن برای ذخیره موقت نتیجه یک محاسبه استفاده می‌کنیم تا در رندرهای بعدی، تا زمانی که ورودی‌های مؤثر تغییر نکرده‌اند، محاسبه دوباره انجام نشود.</p>
+<p>به این تکنیک Memoization گفته می‌شود.</p>
+<h3 id="۲-۱-مفهوم-memoization-3">۲.۱. مفهوم Memoization</h3>
+<p>فرض کن یک فروشگاه اینترنتی داریم که ۱۰ هزار محصول در آن ثبت شده است.</p>
+<p>کاربر می‌تواند محصولات را بر اساس معیارهای مختلف فیلتر کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- دسته‌بندی</li>
+<li>- قیمت</li>
+<li>- برند</li>
+<li>- موجودی</li>
+<li>- امتیاز کاربران</li>
+</ul>
+<p>فیلتر کردن این تعداد محصول ممکن است محاسبه نسبتاً سنگینی باشد.</p>
+<p>حالا فرض کن کاربر فقط رنگ قالب صفحه را تغییر دهد. اطلاعات محصولات و فیلترها تغییری نکرده‌اند؛ بنابراین اجرای دوباره محاسبه فیلترها ضرورتی ندارد.</p>
+<p>در چنین شرایطی Memoization می‌تواند نتیجه محاسبه قبلی را حفظ کند.</p>
+<p>به زبان ساده:</p>
+<p>اگر ورودی‌های محاسبه تغییر نکرده باشند، به‌جای محاسبه مجدد می‌توانیم از نتیجه قبلی استفاده کنیم.</p>
+<h3 id="۲-۲-usememo-چگونه-کار-می-کند-4">۲.۲. useMemo چگونه کار می‌کند؟</h3>
+<p>useMemo دو ورودی مفهومی دارد:</p>
+<ol class="source-list" role="list">
+<li>1. تابعی که محاسبه را انجام می‌دهد.</li>
+<li>2. Dependency Array که مقادیر مؤثر بر محاسبه را مشخص می‌کند.</li>
+</ol>
+<p>در اولین رندر، تابع محاسبه اجرا می‌شود و نتیجه آن ذخیره می‌شود.</p>
+<p>در رندرهای بعدی، React مقدار Dependencyهای قبلی و جدید را با هم مقایسه می‌کند.</p>
+<p>اگر هیچ‌کدام تغییر نکرده باشند، نتیجه ذخیره‌شده قبلی برگردانده می‌شود.</p>
+<p>اگر حداقل یکی از Dependencyها تغییر کرده باشد، محاسبه دوباره انجام می‌شود.</p>
+<p>مقایسه Dependencyها با Object.is انجام می‌شود. React</p>
+<h3 id="۲-۳-کاربردهای-اصلی-usememo-5">۲.۳. کاربردهای اصلی useMemo</h3>
+<p>کاربرد اول: جلوگیری از محاسبات سنگین تکراری</p><p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- فیلتر کردن هزاران محصول</li>
+<li>- مرتب‌سازی داده‌های حجیم</li>
+<li>- محاسبه گزارش‌های آماری</li>
+<li>- پردازش داده‌های نمودار</li>
+<li>- تبدیل داده‌های پیچیده API به ساختار موردنیاز UI</li>
+</ul>
+<p>البته هر محاسبه‌ای نیاز به Memoization ندارد. اگر محاسبه بسیار سبک باشد، استفاده از useMemo ممکن است فقط پیچیدگی کد را افزایش دهد.
+کاربرد دوم: حفظ Reference یک Object یا Array
+در JavaScript، Objectها و Arrayها بر اساس Reference مقایسه می‌شوند.</p>
+<p>فرض کن در یک Component یک Array جدید تولید می‌کنیم و آن را به یک Child Component می‌فرستیم.</p>
+<p>حتی اگر محتوای Array تغییر نکرده باشد، Reference آن در هر رندر جدید متفاوت خواهد بود.</p>
+<p>اگر Child Component با React.memo بهینه شده باشد، تغییر Reference می‌تواند باعث شود بهینه‌سازی آن مؤثر نباشد.</p>
+<p>در این شرایط useMemo می‌تواند Reference نتیجه را تا زمانی که Dependencyها تغییر نکرده‌اند، حفظ کند.
+کاربرد سوم: استفاده در Dependency هوک‌های دیگر
+گاهی یک مقدار محاسبه‌شده به‌عنوان Dependency برای Effect یا Memoization دیگری استفاده می‌شود.</p>
+<p>اگر آن مقدار در هر رندر Reference جدیدی داشته باشد، ممکن است Effect یا محاسبه وابسته بی‌دلیل دوباره اجرا شود.</p>
+<p>useMemo می‌تواند در چنین شرایطی مفید باشد.</p>
+<p>با این حال، بهتر است ابتدا بررسی کنیم آیا می‌توانیم Object یا Function موردنیاز را مستقیماً داخل Effect تعریف کنیم یا محاسبه را ساده‌تر کنیم.</p>
+<h3 id="۲-۴-چه-زمانی-نباید-از-usememo-استفاده-کنیم-6">۲.۴. چه زمانی نباید از useMemo استفاده کنیم؟</h3>
+<p>این بخش برای مصاحبه بسیار مهم است.</p>
+<p>استفاده از useMemo برای تمام محاسبات، یک اشتباه رایج است.</p>
+<p>دلایل:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تمام محاسبات هزینه قابل‌توجهی ندارند.</li>
+<li>- خود Memoization نیز هزینه و پیچیدگی دارد.</li>
+<li>- Dependencyهای اشتباه می‌توانند نتیجه را بی‌اعتبار کنند.</li>
+<li>- خوانایی برنامه ممکن است کاهش یابد.</li>
+<li>- Memoization تضمین نمی‌کند که مقدار ذخیره‌شده برای همیشه حفظ شود.</li>
+</ul>
+<p>مستندات React تأکید می‌کنند که useMemo یک بهینه‌سازی عملکردی است، نه ابزاری برای تضمین صحت رفتار برنامه. React</p>
+<h3 id="۲-۵-نکته-مهم-درباره-react-compiler-7">۲.۵. نکته مهم درباره React Compiler</h3>
+<p>در نسخه‌های جدید React، React Compiler می‌تواند بسیاری از Memoizationها را به‌صورت خودکار انجام دهد.</p>
+<p>یعنی در پروژه‌ای که Compiler به‌درستی پیکربندی و فعال شده باشد، ممکن است نیاز به استفاده دستی از useMemo و useCallback کمتر شود.</p>
+<p>با این حال، در مصاحبه باید همچنان مفهوم Memoization، Reference و Dependencyها را به‌خوبی بلد باشی؛ چون این مفاهیم مستقل از استفاده دستی از Hookها اهمیت دارند. React+1</p>
+<h3 id="سؤال-مصاحبه-ای-8">سؤال مصاحبه‌ای</h3>
+<p>آیا useMemo باعث می‌شود Component دوباره Render نشود؟</p>
+<p>خیر. useMemo به‌تنهایی جلوی رندر شدن Component را نمی‌گیرد؛ بلکه نتیجه یک محاسبه را Cache می‌کند. برای جلوگیری از رندر غیرضروری یک Child Component می‌توان از React.memo استفاده کرد و در صورت نیاز Reference ورودی‌های آن را با useMemo یا useCallback پایدار نگه داشت.</p>
+<h2 id="۳-usecallback-9">۳. useCallback</h2>
+<p>useCallback از نظر هدف به useMemo نزدیک است، اما چیزی که ذخیره می‌کند متفاوت است.</p>
+<ul class="source-list" role="list">
+<li>- useMemo نتیجه یک محاسبه را ذخیره می‌کند.</li>
+<li>- useCallback تعریف یک Function را بین رندرها حفظ می‌کند.</li>
+</ul>
+<h3 id="۳-۱-چرا-به-usecallback-نیاز-داریم-10">۳.۱. چرا به useCallback نیاز داریم؟</h3>
+<p>فرض کن یک صفحه مدیریت محصولات داریم.</p>
+<p>در این صفحه یک Component والد وجود دارد و چند Component فرزند وظایف زیر را انجام می‌دهند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نمایش اطلاعات محصول</li>
+<li>- حذف محصول</li>
+<li>- ویرایش محصول</li>
+<li>- تغییر وضعیت موجودی</li>
+</ul>
+<p>والد، تابع حذف محصول را به فرزند منتقل می‌کند.</p>
+<p>هر بار که والد Render شود، اگر تابع حذف محصول دوباره تعریف شود، Reference جدیدی خواهد داشت.</p>
+<p>اگر فرزند با React.memo بهینه شده باشد، تغییر Reference تابع ممکن است باعث شود React آن را Prop متفاوتی تشخیص دهد و فرزند دوباره Render شود.</p>
+<p>useCallback برای حفظ Reference تابع در چنین شرایطی کاربرد دارد.</p>
+<h3 id="۳-۲-usecallback-چه-چیزی-را-حفظ-می-کند-11">۳.۲. useCallback چه چیزی را حفظ می‌کند؟</h3>
+<p>این هوک یک Function را همراه با Dependencyهای آن نگهداری می‌کند.</p>
+<p>اگر Dependencyها تغییر نکنند، در رندر بعدی همان Function قبلی برگردانده می‌شود.</p>
+<p>اگر یکی از Dependencyها تغییر کند، Function جدیدی که در رندر فعلی تعریف شده است، به‌عنوان Function ذخیره‌شده جدید استفاده می‌شود.</p>
+<h3 id="۳-۳-کاربردهای-اصلی-usecallback-12">۳.۳. کاربردهای اصلی useCallback</h3>
+<h2 id="۱-ارسال-function-به-child-component-بهینه-شده-13">۱. ارسال Function به Child Component بهینه‌شده</h2>
+<p>وقتی Child با React.memo بهینه شده و Reference تابع یکی از Propsهای آن است.</p>
+<h2 id="۲-استفاده-از-function-به-عنوان-dependency-14">۲. استفاده از Function به‌عنوان Dependency</h2>
+<p>گاهی Function در Dependency Array یک Effect استفاده می‌شود. اگر در هر رندر Reference جدیدی داشته باشد، Effect ممکن است بیش از حد اجرا شود.</p>
+<p>در این شرایط می‌توان ساختار تابع را اصلاح کرد یا در صورت نیاز از useCallback استفاده کرد.</p>
+<h2 id="۳-ساخت-custom-hook-15">۳. ساخت Custom Hook</h2>
+<p>گاهی Custom Hook توابعی را به Component مصرف‌کننده ارائه می‌دهد. پایدار نگه داشتن Reference این توابع می‌تواند در معماری و بهینه‌سازی مفید باشد.</p>
+<h3 id="۳-۴-اشتباه-رایج-استفاده-از-usecallback-برای-ت-16">۳.۴. اشتباه رایج: استفاده از useCallback برای تمام توابع</h3>
+<p>تعریف یک Function در JavaScript معمولاً هزینه زیادی ندارد.</p>
+<p>بنابراین لازم نیست هر Event Handler را با useCallback احاطه کنیم.</p>
+<p>اگر تابع فقط داخل همان Component استفاده شود و هیچ مسئله‌ای در عملکرد برنامه ایجاد نکند، معمولاً نیازی به Memoization ندارد.</p>
+<h3 id="۳-۵-وابستگی-های-usecallback-17">۳.۵. وابستگی‌های useCallback</h3>
+<p>Dependencyهای Function باید تمام مقادیر Reactive موردنیاز آن را پوشش دهند.</p>
+<p>برای مثال، فرض کن تابعی برای ثبت سفارش داریم که به این اطلاعات نیاز دارد:</p>
+<ul class="source-list" role="list">
+<li>- شناسه محصول</li>
+<li>- اطلاعات کاربر</li>
+<li>- روش ارسال</li>
+</ul>
+<p>اگر هرکدام از این مقادیر تغییر کنند، تابع باید رفتار متناسب با مقدار جدید را داشته باشد.</p>
+<p>حذف Dependency ضروری می‌تواند باعث Stale Closure شود.</p>
+<h3 id="۳-۶-آیا-usecallback-جلوی-اجرای-function-را-می-18">۳.۶. آیا useCallback جلوی اجرای Function را می‌گیرد؟</h3>
+<p>خیر.</p>
+<p>useCallback اجرای تابع را Cache نمی‌کند؛ بلکه Reference خود Function را حفظ می‌کند.</p>
+<p>این تفاوت بسیار مهم است.</p>
+<p>مثلاً اگر تابعی محاسبه سنگینی انجام دهد، استفاده از useCallback باعث Cache شدن نتیجه آن محاسبه نمی‌شود.</p>
+<p>برای Cache کردن نتیجه محاسبه باید مفهوم useMemo را در نظر بگیریم.</p>
+<h3 id="سؤال-مصاحبه-ای-19">سؤال مصاحبه‌ای</h3>
+<h3 id="تفاوت-usememo-و-usecallback-چیست-20">تفاوت useMemo و useCallback چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>هر دو برای Memoization استفاده می‌شوند. useMemo نتیجه یک محاسبه را نگه می‌دارد، اما useCallback Reference یک Function را حفظ می‌کند. بنابراین اولی برای مقادیر محاسبه‌شده و دومی برای پایدار نگه داشتن تابع مناسب است.</p>
+<p>منبع رسمی: React useCallback.</p>
+<h2 id="۴-مقایسه-عمیق-usememo-usecallback-و-react-mem-21">۴. مقایسه عمیق useMemo، useCallback و React.memo</h2>
+<p>این سه مفهوم را نباید با یکدیگر اشتباه گرفت.</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">ویژگی</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>useMemo</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>useCallback</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>React.memo</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">نوع</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Hook</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Hook</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Higher-Order Component</td>
+</tr>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Cache کردن نتیجه محاسبه</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>حفظ Reference تابع</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>جلوگیری از رندر غیرضروری Component</td>
+</tr>
+<tr>
+<th scope="row">ورودی اصلی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تابع محاسبه و Dependencyها</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تابع و Dependencyها</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Component</td>
+</tr>
+<tr>
+<th scope="row">خروجی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مقدار محاسبه‌شده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Function</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Component بهینه‌شده</td>
+</tr>
+<tr>
+<th scope="row">کاربرد اصلی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محاسبات سنگین و مقادیر پایدار</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Callbackهای پایدار</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کنترل رندر بر اساس Props</td>
+</tr>
+</tbody></table>
+<p>یک سناریوی فروشگاهی:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- والد فهرست محصولات را دریافت می‌کند.</li>
+<li>- با useMemo فهرست فیلترشده را محاسبه می‌کند.</li>
+<li>- با useCallback تابع حذف محصول را پایدار نگه می‌دارد.</li>
+<li>- Child Component کارت محصول با React.memo بهینه شده است.</li>
+</ul>
+<p>در این معماری، اگر ورودی‌های کارت محصول تغییر نکرده باشند، React می‌تواند از Render غیرضروری آن جلوگیری کند.</p>
+<p>اما نکته مهم: اگر خود Component به‌دلیل تغییر State یا Context داخلی خود نیاز به رندر داشته باشد، React.memo مانع آن نمی‌شود.</p>
+<h2 id="۵-uselayouteffect-22">۵. useLayoutEffect</h2>
+<p>useLayoutEffect نسخه‌ای از Effect است که زمان اجرای متفاوتی نسبت به useEffect دارد.</p>
+<p>مهم‌ترین ویژگی آن:</p>
+<p>Effect در مرحله‌ای اجرا می‌شود که پیش از Paint مرورگر است و به ما امکان می‌دهد Layout را اندازه‌گیری یا اصلاح کنیم، پیش از آنکه کاربر نتیجه نهایی را ببیند.
+React+1</p>
+<h3 id="۵-۱-تفاوت-useeffect-و-uselayouteffect-23">۵.۱. تفاوت useEffect و useLayoutEffect</h3>
+<p>برای فهم این تفاوت باید چرخه نمایش صفحه را تصور کنیم.</p>
+<p>مرورگر پس از دریافت تغییرات DOM، برای نمایش صفحه آماده می‌شود. در این مسیر محاسبات Layout و Paint انجام می‌شوند.</p>
+<p>گاهی لازم است قبل از نمایش نهایی صفحه، اطلاعاتی از ابعاد عناصر DOM به دست آوریم.</p>
+<p>مثلاً یک Tooltip باید دقیقاً بالای یک دکمه قرار بگیرد.</p>
+<p>برای این کار:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. عنصر Tooltip ایجاد می‌شود.</li>
+<li>2. اندازه و موقعیت عنصر اندازه‌گیری می‌شود.</li>
+<li>3. موقعیت نهایی Tooltip محاسبه می‌شود.</li>
+<li>4. قبل از Paint، موقعیت آن اصلاح می‌شود.</li>
+</ol>
+<p>اگر این عملیات با useEffect انجام شود، ممکن است کاربر ابتدا Tooltip را در موقعیت اشتباه ببیند و سپس آن را در موقعیت درست مشاهده کند.</p>
+<p>این اتفاق به شکل Flicker یا پرش بصری ظاهر می‌شود.</p>
+<p>useLayoutEffect برای جلوگیری از چنین مشکلی مناسب است.</p>
+<h3 id="۵-۲-کاربردهای-uselayouteffect-24">۵.۲. کاربردهای useLayoutEffect</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- اندازه‌گیری ابعاد DOM</li>
+<li>- اندازه‌گیری موقعیت عناصر</li>
+<li>- محاسبه موقعیت Tooltip</li>
+<li>- هماهنگ‌کردن عناصر با Layout</li>
+<li>- اصلاح فوری چیدمان پیش از Paint</li>
+<li>- مدیریت بعضی کتابخانه‌های مبتنی بر DOM که به اندازه‌گیری هم‌زمان نیاز دارند</li>
+</ul>
+<h3 id="۵-۳-چرا-نباید-از-uselayouteffect-بیش-ازحد-است-25">۵.۳. چرا نباید از useLayoutEffect بیش‌ازحد استفاده کنیم؟</h3>
+<p>چون اجرای آن می‌تواند Paint مرورگر را به تأخیر بیندازد.</p>
+<p>در نتیجه:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- صفحه ممکن است دیرتر نمایش داده شود.</li>
+<li>- انیمیشن‌ها ممکن است روانی خود را از دست بدهند.</li>
+<li>- عملیات سنگین می‌توانند تجربه کاربری را خراب کنند.</li>
+<li>- زمان پاسخ‌گویی رابط کاربری کاهش می‌یابد.</li>
+</ul>
+<p>قاعده مناسب:</p>
+<p>اگر Effect به اندازه‌گیری یا تغییر فوری Layout پیش از نمایش نیاز ندارد، معمولاً useEffect انتخاب بهتری است.</p>
+<h3 id="۵-۴-تفاوت-در-ssr-26">۵.۴. تفاوت در SSR</h3>
+<p>useLayoutEffect به DOM و چرخه نمایش مرورگر وابسته است.</p>
+<p>بنابراین در Server Rendering اجرا نمی‌شود.</p>
+<p>اگر Component در سرور Render شود، نمی‌توان انتظار داشت که اندازه‌گیری Layout در آن مرحله انجام شود.</p>
+<p>در چنین شرایطی باید طراحی را طوری انجام دهیم که عملیات وابسته به DOM پس از ورود به محیط مرورگر انجام شود.</p>
+<h3 id="سؤال-مصاحبه-ای-27">سؤال مصاحبه‌ای</h3>
+<p>چرا useLayoutEffect می‌تواند باعث کند شدن برنامه شود؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>چون اجرای آن پیش از Paint انجام می‌شود و می‌تواند نمایش صفحه را تا پایان اجرای Effect و به‌روزرسانی‌های مرتبط به تأخیر بیندازد. به همین دلیل باید فقط برای کارهای واقعاً وابسته به Layout و پیش از Paint استفاده شود.</p>
+<h2 id="۶-useimperativehandle-28">۶. useImperativeHandle</h2>
+<p>useImperativeHandle هوکی تخصصی برای کنترل APIای است که یک Component از طریق Ref در اختیار Component والد قرار می‌دهد.</p>
+<p>در حالت معمول، Ref می‌تواند مرجع مستقیم یک DOM Element باشد.</p>
+<p>اما گاهی نمی‌خواهیم والد به تمام امکانات داخلی Component فرزند دسترسی داشته باشد.</p>
+<p>می‌خواهیم فقط چند عملیات مشخص را در اختیارش قرار دهیم.</p>
+<p>برای این کار از useImperativeHandle استفاده می‌کنیم.</p>
+<h3 id="۶-۱-مفهوم-اصلی-29">۶.۱. مفهوم اصلی</h3>
+<p>فرض کن یک Component فرم ورودی ساخته‌ایم.</p>
+<p>این Component شامل موارد زیر است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Input</li>
+<li>- اعتبارسنجی داخلی</li>
+<li>- مدیریت خطا</li>
+<li>- وضعیت Focus</li>
+<li>- منطق پاک کردن فرم</li>
+</ul>
+<p>والد ممکن است فقط به سه عملیات نیاز داشته باشد:</p>
+<ul class="source-list" role="list">
+<li>- Focus کردن Input</li>
+<li>- پاک کردن فرم</li>
+<li>- اجرای اعتبارسنجی</li>
+</ul>
+<p>در این شرایط لازم نیست تمام ساختار داخلی فرزند را در اختیار والد قرار دهیم.</p>
+<p>می‌توانیم یک API محدود و مشخص برای Ref ارائه کنیم.</p>
+<h3 id="۶-۲-چرا-این-هوک-مفید-است-30">۶.۲. چرا این هوک مفید است؟</h3>
+<p>این Hook باعث می‌شود:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- جزئیات داخلی Component مخفی بمانند.</li>
+<li>- API عمومی Component کنترل شود.</li>
+<li>- والد فقط عملیات مجاز را اجرا کند.</li>
+<li>- وابستگی به ساختار داخلی DOM کاهش یابد.</li>
+<li>- Encapsulation بهتری ایجاد شود.</li>
+</ul>
+<h3 id="۶-۳-کاربردهای-واقعی-31">۶.۳. کاربردهای واقعی</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- Componentهای فرم</li>
+<li>- Inputهای سفارشی</li>
+<li>- Video Player</li>
+<li>- Rich Text Editor</li>
+<li>- Canvas Component</li>
+<li>- کتابخانه‌های UI</li>
+<li>- Componentهایی که عملیات Imperative محدودی ارائه می‌دهند</li>
+</ul>
+<h3 id="۶-۴-نکته-نسخه-react-32">۶.۴. نکته نسخه React</h3>
+<p>در React 18 و نسخه‌های قبل‌تر معمولاً برای عبور Ref به Functional Component از forwardRef استفاده می‌شد.</p>
+<p>از React 19، Ref می‌تواند به‌عنوان Prop دریافت شود و برای سناریوهای جدید، الزام استفاده از forwardRef برداشته شده است.</p>
+<p>این نکته در مصاحبه‌های مرتبط با نسخه‌های جدید React اهمیت دارد. React</p>
+<h3 id="۶-۵-آیا-استفاده-از-useimperativehandle-همیشه--33">۶.۵. آیا استفاده از useImperativeHandle همیشه خوب است؟</h3>
+<p>خیر.</p>
+<p>React عمدتاً بر معماری Declarative تأکید دارد.</p>
+<p>یعنی بهتر است والد از طریق Props و State مشخص کند فرزند چه وضعیتی داشته باشد.</p>
+<p>اما گاهی نیاز به عملیات Imperative وجود دارد؛ مثلاً Focus کردن یک Input یا کنترل یک Video Player.</p>
+<p>در چنین شرایطی useImperativeHandle ابزار مناسبی است.</p>
+<h3 id="سؤال-مصاحبه-ای-34">سؤال مصاحبه‌ای</h3>
+<p>چه زمانی از useImperativeHandle استفاده می‌کنیم؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>زمانی که یک Component باید از طریق Ref یک API محدود و کنترل‌شده به والد ارائه کند؛ مثلاً فقط امکان Focus، Reset یا Scroll را فراهم کند، بدون اینکه تمام جزئیات داخلی خود را در اختیار والد قرار دهد.</p>
+<h2 id="۷-usedebugvalue-35">۷. useDebugValue</h2>
+<p>useDebugValue یک هوک تشخیصی است که برای نمایش اطلاعات خواناتر درباره Custom Hookها در React DevTools استفاده می‌شود.</p>
+<p>این هوک معمولاً در توسعه کتابخانه‌ها و Custom Hookهای پیچیده کاربرد دارد.</p>
+<h3 id="۷-۱-چرا-به-usedebugvalue-نیاز-داریم-36">۷.۱. چرا به useDebugValue نیاز داریم؟</h3>
+<p>فرض کن یک Custom Hook برای مدیریت وضعیت اتصال اینترنت ساخته‌ایم.</p>
+<p>این Hook ممکن است وضعیت‌های مختلفی داشته باشد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Online</li>
+<li>- Offline</li>
+<li>- Connecting</li>
+<li>- Reconnecting</li>
+</ul>
+<p>وقتی Component را در React DevTools بررسی می‌کنیم، ممکن است فقط مقادیر داخلی Hook را ببینیم.</p>
+<p>اما اگر از useDebugValue استفاده کنیم، می‌توانیم یک برچسب قابل‌فهم برای وضعیت آن ارائه دهیم.</p>
+<p>برای مثال، به‌جای مشاهده یک مقدار Boolean خام، وضعیت قابل‌فهم‌تری مانند Online یا Offline نمایش داده می‌شود.</p>
+<h3 id="۷-۲-کاربردهای-اصلی-37">۷.۲. کاربردهای اصلی</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- نمایش وضعیت داخلی Custom Hook</li>
+<li>- ساده‌تر کردن Debug</li>
+<li>- خواناتر کردن ساختار Hookهای یک کتابخانه</li>
+<li>- نمایش اطلاعات تشخیصی برای Hookهای پیچیده</li>
+</ul>
+<h3 id="۷-۳-آیا-باید-در-تمام-custom-hookها-استفاده-شو-38">۷.۳. آیا باید در تمام Custom Hookها استفاده شود؟</h3>
+<p>خیر.</p>
+<p>اگر Custom Hook ساده است و اطلاعات آن به‌راحتی در DevTools قابل مشاهده است، معمولاً نیازی به useDebugValue نداریم.</p>
+<p>این هوک بیشتر برای Custom Hookهایی ارزشمند است که در کتابخانه‌های مشترک استفاده می‌شوند یا ساختار داخلی پیچیده‌ای دارند.</p>
+<p>نکته دیگر اینکه می‌توان قالب‌بندی مقدار Debug را به تابعی سپرد تا عملیات قالب‌بندی فقط هنگام بررسی Hook در DevTools انجام شود. React</p>
+<h3 id="سؤال-مصاحبه-ای-39">سؤال مصاحبه‌ای</h3>
+<p>آیا useDebugValue روی رابط کاربری تأثیر می‌گذارد؟</p>
+<p>خیر. هدف آن نمایش اطلاعات تشخیصی در React DevTools است و برای مدیریت State یا تغییر UI استفاده نمی‌شود.</p>
+<h2 id="۸-useid-40">۸. useId</h2>
+<p>useId هوکی برای تولید شناسه‌های یکتا و پایدار در ارتباط با Component است.</p>
+<p>کاربرد اصلی آن اتصال صحیح عناصر HTML و رعایت Accessibility است.</p>
+<h3 id="۸-۱-مشکل-شناسه-های-تکراری-41">۸.۱. مشکل شناسه‌های تکراری</h3>
+<p>فرض کن یک فرم ثبت‌نام داریم که شامل موارد زیر است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- فیلد نام</li>
+<li>- فیلد ایمیل</li>
+<li>- فیلد رمز عبور</li>
+<li>- توضیحات خطای هر فیلد</li>
+<li>- راهنمای هر فیلد</li>
+</ul>
+<p>برای ارتباط صحیح Label با Input و همچنین ارتباط پیام راهنما با فیلد ورودی، به شناسه‌های HTML نیاز داریم.</p>
+<p>اگر چند نمونه از یک Component فرم در صفحه نمایش داده شوند، استفاده از شناسه ثابت می‌تواند باعث تکراری شدن IDها شود.</p>
+<p>این موضوع می‌تواند برای Accessibility و ارتباط عناصر مشکل ایجاد کند.</p>
+<h3 id="۸-۲-useid-چگونه-کمک-می-کند-42">۸.۲. useId چگونه کمک می‌کند؟</h3>
+<p>useId برای هر فراخوانی در یک Component شناسه‌ای تولید می‌کند که React آن را با ساختار Component مرتبط می‌کند.</p>
+<p>به این ترتیب می‌توان شناسه تولیدشده را برای ارتباط عناصر مرتبط استفاده کرد.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- اتصال Label به Input</li>
+<li>- اتصال Input به پیام راهنما</li>
+<li>- اتصال فیلد به پیام خطا</li>
+<li>- ارتباط عناصر مختلف یک فرم</li>
+</ul>
+<h3 id="۸-۳-ارتباط-useid-با-ssr-و-hydration-43">۸.۳. ارتباط useId با SSR و Hydration</h3>
+<p>یکی از مزایای مهم useId سازگاری آن با Server-Side Rendering است.</p>
+<p>در SSR، ابتدا HTML در سرور تولید می‌شود و سپس React در مرورگر فرآیند Hydration را انجام می‌دهد.</p>
+<p>شناسه‌هایی که در سرور و کلاینت تولید می‌شوند باید با هم سازگار باشند.</p>
+<p>اگر برای تولید ID از یک شمارنده سراسری استفاده کنیم، ممکن است ترتیب Render شدن یا Hydration شدن Componentها متفاوت باشد و شناسه‌ها هماهنگ نباشند.</p>
+<p>useId با استفاده از ساختار درخت Componentها این مسئله را مدیریت می‌کند؛ البته ساختار درخت Render شده در سرور و کلاینت باید با هم مطابقت داشته باشد. React</p>
+<h3 id="۸-۴-اشتباه-مهم-استفاده-از-useid-برای-key-44">۸.۴. اشتباه مهم: استفاده از useId برای Key</h3>
+<p>این نکته را حتماً به خاطر بسپار:</p>
+<p>useId برای تولید Key عناصر لیست طراحی نشده است.</p>
+<p>Key باید از هویت واقعی داده دریافت شود.</p>
+<p>برای مثال، در فهرست محصولات بهتر است از شناسه واقعی محصول استفاده کنیم، نه شناسه تولیدشده با useId.</p>
+<p>چرا؟</p>
+<p>چون Key باید هویت هر داده را در مجموعه مشخص کند و در رندرهای مختلف پایدار بماند.</p>
+<p>useId برای ارتباط عناصر DOM و Accessibility است، نه هویت داده‌ها. React</p>
+<h3 id="سؤال-مصاحبه-ای-45">سؤال مصاحبه‌ای</h3>
+<h3 id="تفاوت-useid-با-key-چیست-46">تفاوت useId با Key چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>useId برای تولید شناسه عناصر DOM و ارتباط‌های Accessibility استفاده می‌شود، اما Key برای شناسایی پایدار عناصر یک لیست در فرآیند Reconciliation است. Key باید از هویت داده دریافت شود و نباید با useId جایگزین شود.</p>
+<h2 id="۹-usetransition-47">۹. useTransition</h2>
+<p>useTransition یکی از هوک‌های مهم React برای مدیریت اولویت به‌روزرسانی‌ها است.</p>
+<p>این هوک به ما اجازه می‌دهد بعضی به‌روزرسانی‌های State را به‌عنوان Transition مشخص کنیم تا React آن‌ها را به‌صورت Non-blocking پردازش کند.</p>
+<h3 id="۹-۱-مشکل-به-روزرسانی-های-سنگین-48">۹.۱. مشکل به‌روزرسانی‌های سنگین</h3>
+<p>فرض کن در یک پنل مدیریتی، کاربر روی یک تب کلیک می‌کند و با انتخاب آن تب، یک جدول بزرگ با هزاران ردیف نمایش داده می‌شود.</p>
+<p>تغییر تب باید سریع باشد؛ اما آماده‌سازی و نمایش جدول ممکن است محاسبات سنگینی داشته باشد.</p>
+<p>اگر این دو عملیات از نظر اولویت یکسان باشند، ممکن است رابط کاربری هنگام پردازش جدول سنگین پاسخ‌گویی مناسبی نداشته باشد.</p>
+<p>در چنین شرایطی می‌توانیم تغییرات مهم و فوری را از تغییرات سنگین و قابل‌تعویق جدا کنیم.</p>
+<h3 id="۹-۲-مفهوم-urgent-و-non-urgent-updates-49">۹.۲. مفهوم Urgent و Non-Urgent Updates</h3>
+<p>به‌روزرسانی‌ها را می‌توان از نظر اهمیت تجربه کاربری به دو دسته تقسیم کرد:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">نوع</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مثال</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>اهمیت</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Urgent</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تایپ کاربر در Input</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>فوری</td>
+</tr>
+<tr>
+<th scope="row">Urgent</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بازخورد مستقیم یک کلیک</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>فوری</td>
+</tr>
+<tr>
+<th scope="row">Non-Urgent</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش جدول بزرگ</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>قابل‌تعویق</td>
+</tr>
+<tr>
+<th scope="row">Non-Urgent</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تغییر محتوای سنگین یک تب</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>قابل‌تعویق</td>
+</tr>
+<tr>
+<th scope="row">Non-Urgent</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>به‌روزرسانی نمودار پیچیده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>قابل‌تعویق</td>
+</tr>
+</tbody></table>
+<p>هدف Transition این است که React بتواند به‌روزرسانی‌های فوری را در اولویت قرار دهد.</p>
+<h3 id="۹-۳-usetransition-چگونه-کار-می-کند-50">۹.۳. useTransition چگونه کار می‌کند؟</h3>
+<p>این هوک دو مفهوم اصلی در اختیار Component قرار می‌دهد:</p>
+<h2 id="۱-ispending-51">۱. isPending</h2>
+<p>مشخص می‌کند Transition هنوز در حال پردازش است یا خیر.</p>
+<p>می‌توان از این مقدار برای نمایش وضعیت Loading یا Pending استفاده کرد.</p>
+<h2 id="۲-starttransition-52">۲. startTransition</h2>
+<p>تابعی است که به‌روزرسانی‌های داخل آن را به‌عنوان Transition علامت‌گذاری می‌کند.</p>
+<p>React می‌تواند این رندرها را در صورت نیاز متوقف کند، کنار بگذارد یا با اولویت پایین‌تری نسبت به به‌روزرسانی‌های فوری ادامه دهد.</p>
+<p>نکته مهم: Transition باعث نمی‌شود محاسبه سنگین ذاتاً سریع‌تر شود؛ بلکه اولویت‌بندی اجرای کار را تغییر می‌دهد.</p>
+<h3 id="۹-۴-کاربردهای-واقعی-53">۹.۴. کاربردهای واقعی</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- جابه‌جایی بین تب‌های سنگین</li>
+<li>- فیلتر کردن فهرست‌های بزرگ</li>
+<li>- نمایش نمودارهای پیچیده</li>
+<li>- تغییر صفحه در رابط‌های سنگین</li>
+<li>- به‌روزرسانی محتوای غیرضروری فوری</li>
+<li>- حفظ پاسخ‌گویی Input هنگام انجام Renderهای سنگین</li>
+</ul>
+<h3 id="۹-۵-آیا-می-توان-به-روزرسانی-input-را-transiti-54">۹.۵. آیا می‌توان به‌روزرسانی Input را Transition کرد؟</h3>
+<p>معمولاً خیر.</p>
+<p>برای مثال، مقدار تایپ‌شده در یک Input کنترل‌شده باید فوراً به‌روزرسانی شود تا تجربه تایپ طبیعی باقی بماند.</p>
+<p>اما می‌توان به‌روزرسانی نتایج سنگین وابسته به آن Input را با Transition یا useDeferredValue مدیریت کرد.</p>
+<h3 id="۹-۶-تفاوت-usetransition-با-loading-معمولی-55">۹.۶. تفاوت useTransition با Loading معمولی</h3>
+<p>Loading معمولی اغلب نشان‌دهنده در حال انجام بودن یک عملیات است.</p>
+<p>اما isPending در useTransition وضعیت پردازش یک Transition را نشان می‌دهد.</p>
+<p>این دو مفهوم همیشه معادل نیستند.</p>
+<p>همچنین Transition الزاماً به معنی ارسال درخواست API نیست؛ ممکن است فقط یک به‌روزرسانی محاسباتی و رندر سنگین باشد.</p>
+<h3 id="۹-۷-تفاوت-usetransition-و-starttransition-56">۹.۷. تفاوت useTransition و startTransition</h3>
+<p>این دو مفهوم نزدیک‌اند:</p>
+<ul class="source-list" role="list">
+<li>- startTransition یک API است که به‌روزرسانی‌ها را به‌عنوان Transition علامت‌گذاری می‌کند.</li>
+<li>- useTransition علاوه بر شروع Transition، وضعیت Pending را نیز در اختیار Component قرار می‌دهد.</li>
+</ul>
+<p>بنابراین اگر به نمایش وضعیت در حال پردازش نیاز داشته باشیم، useTransition انتخاب مناسبی است.</p>
+<p>در عملیات Async نیز باید توجه کرد که به‌روزرسانی‌های State بعد از بخش‌های Await ممکن است برای حفظ رفتار Transition نیاز به علامت‌گذاری مجدد داشته باشند. React+1</p>
+<h3 id="سؤال-مصاحبه-ای-57">سؤال مصاحبه‌ای</h3>
+<p>آیا useTransition باعث سریع‌تر شدن محاسبات سنگین می‌شود؟</p>
+<p>خیر. این هوک سرعت خود محاسبه را افزایش نمی‌دهد؛ بلکه اولویت رندر را مدیریت می‌کند تا عملیات فوری مانند تایپ کاربر بتوانند در اولویت قرار بگیرند و رابط کاربری پاسخ‌گو باقی بماند.</p>
+<h2 id="۱۰-usedeferredvalue-58">۱۰. useDeferredValue</h2>
+<p>useDeferredValue از نظر هدف به useTransition نزدیک است، اما رویکرد متفاوتی دارد.</p>
+<p>این هوک به ما اجازه می‌دهد یک مقدار را با تأخیر تطبیقی در بخش غیرضروری رابط کاربری استفاده کنیم.</p>
+<h3 id="۱۰-۱-مفهوم-deferred-value-59">۱۰.۱. مفهوم Deferred Value</h3>
+<p>فرض کن در یک صفحه جست‌وجو، کاربر در Input تایپ می‌کند.</p>
+<p>در همان لحظه باید دو اتفاق رخ دهد:</p>
+<ol class="source-list" role="list">
+<li>1. متن Input فوراً تغییر کند.</li>
+<li>2. نتایج جست‌وجو بر اساس متن جدید به‌روزرسانی شوند.</li>
+</ol>
+<p>اگر نمایش نتایج سنگین باشد، ممکن است تایپ کردن کاربر کند شود.</p>
+<p>با useDeferredValue می‌توانیم مقدار ورودی را فوراً به‌روزرسانی کنیم، اما نسخه‌ای از آن را برای نمایش نتایج با اولویت پایین‌تر در نظر بگیریم.</p>
+<p>به این ترتیب، Input سریع باقی می‌ماند و نتایج ممکن است کمی از مقدار جدید عقب بمانند.</p>
+<h3 id="۱۰-۲-usedeferredvalue-چگونه-کار-می-کند-60">۱۰.۲. useDeferredValue چگونه کار می‌کند؟</h3>
+<p>این Hook یک مقدار را دریافت می‌کند و نسخه Deferred آن را برمی‌گرداند.</p>
+<p>در زمان تغییر مقدار:</p>
+<ul class="source-list" role="list">
+<li>- ابتدا رابط کاربری می‌تواند با مقدار قبلی Deferred رندر شود.</li>
+<li>- سپس React تلاش می‌کند در پس‌زمینه با مقدار جدید رندر انجام دهد.</li>
+<li>- اگر کاربر دوباره تعامل کند، React می‌تواند کار پس‌زمینه را متوقف و با آخرین مقدار ادامه دهد.</li>
+</ul>
+<p>این فرآیند بر اساس زمان‌بندی React انجام می‌شود، نه یک تأخیر زمانی ثابت. React</p>
+<h3 id="۱۰-۳-کاربردهای-واقعی-61">۱۰.۳. کاربردهای واقعی</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- جست‌وجوی محصولات</li>
+<li>- نمایش نتایج فیلتر</li>
+<li>- نمودارهای سنگین</li>
+<li>- پیش‌نمایش‌های پیچیده</li>
+<li>- نمایش لیست‌های بزرگ</li>
+<li>- رابط‌هایی که یک بخش فوری و یک بخش سنگین دارند</li>
+</ul>
+<h3 id="۱۰-۴-تفاوت-usedeferredvalue-با-debounce-62">۱۰.۴. تفاوت useDeferredValue با Debounce</h3>
+<p>این دو مفهوم بسیار مهم‌اند و نباید با هم اشتباه گرفته شوند.</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>useDeferredValue</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Debounce</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اولویت‌بندی Render</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>محدود کردن تعداد اجرای عملیات</td>
+</tr>
+<tr>
+<th scope="row">زمان انتظار ثابت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ندارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً دارد</td>
+</tr>
+<tr>
+<th scope="row">مدیریت توسط</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>React Scheduler</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>منطق زمان‌بندی برنامه</td>
+</tr>
+<tr>
+<th scope="row">کاربرد اصلی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>به‌روزرسانی UI سنگین</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کاهش دفعات اجرای عملیات</td>
+</tr>
+<tr>
+<th scope="row">جلوگیری از درخواست‌های شبکه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>به‌تنهایی خیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>می‌تواند کمک کند</td>
+</tr>
+</tbody></table>
+<p>مثال:</p>
+<p>اگر کاربر ۱۰ حرف در Input تایپ کند:</p>
+<ul class="source-list" role="list">
+<li>- useDeferredValue ممکن است Render نتایج را تا زمانی که React فرصت پردازش پیدا کند به تعویق بیندازد.</li>
+<li>- Debounce می‌تواند ارسال درخواست جست‌وجو را تا زمانی که کاربر برای مدت مشخصی تایپ را متوقف کند، عقب بیندازد.</li>
+</ul>
+<p>پس useDeferredValue به‌تنهایی تعداد درخواست‌های API را کاهش نمی‌دهد.</p>
+<h3 id="۱۰-۵-تفاوت-usedeferredvalue-و-usetransition-63">۱۰.۵. تفاوت useDeferredValue و useTransition</h3>
+<p>این دو هوک هر دو برای مدیریت اولویت رندر استفاده می‌شوند، اما تفاوت اصلی آن‌ها در نقطه کنترل است.</p>
+<ul class="source-list" role="list">
+<li>- useTransition: خود توسعه‌دهنده مشخص می‌کند کدام به‌روزرسانی State یک Transition باشد.</li>
+<li>- useDeferredValue: توسعه‌دهنده یک مقدار را مشخص می‌کند که نسخه جدید آن می‌تواند با اولویت پایین‌تر به رابط کاربری برسد.</li>
+</ul>
+<p>یک مثال:</p>
+<p>در صفحه جست‌وجو:</p>
+<ul class="source-list" role="list">
+<li>- اگر به Setter مربوط به State دسترسی داشته باشیم و بخواهیم تغییر نتایج را Transition کنیم، useTransition مناسب است.</li>
+<li>- اگر مقدار جست‌وجو از یک Prop یا Custom Hook دریافت شده و بخواهیم بخش سنگین UI با نسخه Deferred آن به‌روزرسانی شود، useDeferredValue مناسب است.</li>
+</ul>
+<p>نکته مهم: برای اینکه Component سنگین بتواند در زمان تغییر مقدار اصلی، با مقدار Deferred قبلی از رندر غیرضروری عبور کند، معمولاً باید بهینه‌سازی مناسبی مانند React.memo نیز داشته باشد. React</p>
+<h3 id="سؤال-مصاحبه-ای-64">سؤال مصاحبه‌ای</h3>
+<p>آیا useDeferredValue جایگزین Debounce است؟</p>
+<p>خیر. useDeferredValue اولویت رندر را مدیریت می‌کند و تأخیر ثابتی ندارد، اما Debounce اجرای یک عملیات را تا پایان یک بازه زمانی یا توقف تعامل کاربر به تعویق می‌اندازد. برای کاهش درخواست‌های API، Debounce می‌تواند مناسب‌تر باشد.</p>
+<h2 id="۱۱-usesyncexternalstore-65">۱۱. useSyncExternalStore</h2>
+<p>useSyncExternalStore هوکی تخصصی برای اتصال Componentهای React به یک External Store است.</p>
+<p>External Store یعنی منبعی از داده که خارج از State داخلی React مدیریت می‌شود.</p>
+<h3 id="۱۱-۱-external-store-چیست-66">۱۱.۱. External Store چیست؟</h3>
+<p>در برنامه‌های React معمولاً State در خود React نگهداری می‌شود.</p>
+<p>اما گاهی اطلاعات در سیستم دیگری قرار دارند.</p>
+<p>مثال‌ها:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Redux Store</li>
+<li>- یک Store سفارشی JavaScript</li>
+<li>- کتابخانه‌های مدیریت State</li>
+<li>- Browser APIهایی که با Event تغییر می‌کنند</li>
+<li>- سیستم‌های Subscription خارجی</li>
+<li>- بعضی منابع داده مشترک در سطح برنامه</li>
+</ul>
+<p>در چنین شرایطی React باید بتواند از تغییرات منبع خارجی مطلع شود.</p>
+<h3 id="۱۱-۲-چرا-به-این-hook-نیاز-داریم-67">۱۱.۲. چرا به این Hook نیاز داریم؟</h3>
+<p>فرض کن یک Store مستقل از React داریم که اطلاعات موجودی محصولات را نگهداری می‌کند.</p>
+<p>چندین Component به این اطلاعات وابسته‌اند.</p>
+<p>وقتی موجودی تغییر می‌کند، Componentها باید از تغییر مطلع شوند و Snapshot جدید را دریافت کنند.</p>
+<p>اگر این اتصال به‌درستی مدیریت نشود، ممکن است:</p>
+<ul class="source-list" role="list">
+<li>- Componentها اطلاعات قدیمی نشان دهند.</li>
+<li>- Subscriptionها درست پاک‌سازی نشوند.</li>
+<li>- در شرایط Concurrent Rendering ناسازگاری در داده‌های نمایش‌داده‌شده به وجود بیاید.</li>
+</ul>
+<p>useSyncExternalStore برای ایجاد یک قرارداد استاندارد بین React و Store خارجی طراحی شده است.</p>
+<h3 id="۱۱-۳-اجزای-اصلی-usesyncexternalstore-68">۱۱.۳. اجزای اصلی useSyncExternalStore</h3>
+<p>این هوک سه ورودی مفهومی دارد:</p>
+<h2 id="۱-subscribe-function-69">۱. Subscribe Function</h2>
+<p>تابعی که Component را به تغییرات Store متصل می‌کند.</p>
+<p>این تابع باید امکان لغو اشتراک را برگرداند.</p>
+<h2 id="۲-getsnapshot-function-70">۲. GetSnapshot Function</h2>
+<p>تابعی که وضعیت فعلی Store را می‌خواند.</p>
+<p>React با استفاده از آن متوجه می‌شود آیا Snapshot تغییر کرده است یا خیر.</p>
+<h2 id="۳-getserversnapshot-71">۳. GetServerSnapshot</h2>
+<p>یک ورودی اختیاری برای تعیین Snapshot مورد استفاده در Server Rendering و Hydration.</p>
+<p>در صورت استفاده از SSR، باید Snapshot سرور و کلاینت با هم سازگار باشند. React</p>
+<h3 id="۱۱-۴-کاربردهای-واقعی-72">۱۱.۴. کاربردهای واقعی</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- اتصال Redux به React در سطح پیاده‌سازی</li>
+<li>- اتصال به Storeهای خارجی سفارشی</li>
+<li>- مدیریت وضعیت Online و Offline مرورگر</li>
+<li>- اتصال به منابع داده دارای Subscription</li>
+<li>- توسعه کتابخانه‌های State Management</li>
+<li>- هماهنگ‌سازی داده‌های خارج از React با رندر React</li>
+</ul>
+<h3 id="۱۱-۵-چرا-snapshot-باید-immutable-باشد-73">۱۱.۵. چرا Snapshot باید Immutable باشد؟</h3>
+<p>React باید بتواند تشخیص دهد داده خارجی تغییر کرده است یا خیر.</p>
+<p>اگر Snapshot همیشه همان Object قبلی باشد، حتی در شرایطی که اطلاعات داخلی آن مستقیماً تغییر کرده‌اند، ممکن است React تغییر را به‌درستی تشخیص ندهد.</p>
+<p>بنابراین Snapshot باید به‌شکل قابل‌اعتماد و Immutable ارائه شود.</p>
+<p>اگر داده تغییر نکرده باشد، باید همان Snapshot قبلی برگردانده شود.</p>
+<p>اگر داده تغییر کرده باشد، Snapshot جدید باید هویت متفاوتی داشته باشد.</p>
+<h3 id="۱۱-۶-آیا-توسعه-دهنده-معمولی-همیشه-باید-از-use-74">۱۱.۶. آیا توسعه‌دهنده معمولی همیشه باید از useSyncExternalStore استفاده کند؟</h3>
+<p>خیر.</p>
+<p>در بسیاری از پروژه‌ها از کتابخانه‌های مدیریت State استفاده می‌کنیم که اتصال به React را خودشان مدیریت می‌کنند.</p>
+<p>این Hook بیشتر برای توسعه‌دهندگان کتابخانه‌ها، ساخت Storeهای سفارشی یا اتصال مستقیم به منابع خارجی اهمیت دارد.</p>
+<h3 id="سؤال-مصاحبه-ای-75">سؤال مصاحبه‌ای</h3>
+<h3 id="تفاوت-usesyncexternalstore-با-usecontext-چیست-76">تفاوت useSyncExternalStore با useContext چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Context برای انتقال و دریافت مقدار در درخت React استفاده می‌شود، اما useSyncExternalStore برای اشتراک‌گذاری و دریافت Snapshot از منبعی خارج از React طراحی شده است. این Hook امکان هماهنگی با تغییرات Store خارجی و Subscription را فراهم می‌کند.</p>
+<h2 id="۱۲-useinsertioneffect-77">۱۲. useInsertionEffect</h2>
+<p>useInsertionEffect یکی از تخصصی‌ترین هوک‌های React است و معمولاً توسعه‌دهندگان عادی برنامه‌های React به‌ندرت به آن نیاز پیدا می‌کنند.</p>
+<p>کاربرد اصلی آن برای کتابخانه‌هایی است که در زمان اجرا CSS را به‌صورت پویا وارد DOM می‌کنند.</p>
+<h3 id="۱۲-۱-مشکل-تزریق-css-در-زمان-اجرا-78">۱۲.۱. مشکل تزریق CSS در زمان اجرا</h3>
+<p>فرض کن یک کتابخانه CSS-in-JS داریم.</p>
+<p>این کتابخانه هنگام Render شدن Componentها باید Styleهای موردنیاز را تولید کند و آن‌ها را به صفحه اضافه کند.</p>
+<p>اما زمان تزریق Style اهمیت دارد.</p>
+<p>اگر Styleها دیرتر از زمان موردنیاز وارد شوند، ممکن است محاسبات Layout با Styleهای قدیمی انجام شوند.</p>
+<p>در چنین شرایطی، ترتیب اجرای Effectها اهمیت پیدا می‌کند.</p>
+<p>useInsertionEffect برای این سناریو طراحی شده است تا کتابخانه بتواند Styleها را پیش از اجرای Layout Effectها وارد DOM کند.</p>
+<h3 id="۱۲-۲-کاربرد-اصلی-79">۱۲.۲. کاربرد اصلی</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- کتابخانه‌های CSS-in-JS</li>
+<li>- تزریق Dynamic Style</li>
+<li>- مدیریت Styleهای تولیدشده در زمان اجرا</li>
+<li>- زیرساخت کتابخانه‌های طراحی UI</li>
+</ul>
+<h3 id="۱۲-۳-چرا-نباید-به-جای-useeffect-یا-uselayoute-80">۱۲.۳. چرا نباید به‌جای useEffect یا useLayoutEffect از آن استفاده کنیم؟</h3>
+<p>این Hook محدودیت‌های مهمی دارد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- برای کارهای عمومی Application طراحی نشده است.</li>
+<li>- نباید در آن State را به‌روزرسانی کنیم.</li>
+<li>- Refهای DOM هنوز متصل نشده‌اند.</li>
+<li>- نباید به وضعیت نهایی DOM در زمان اجرای آن وابسته باشیم.</li>
+<li>- در Server Rendering اجرا نمی‌شود.</li>
+</ul>
+<p>مستندات React صریحاً توصیه می‌کنند که اگر توسعه‌دهنده در حال ساخت کتابخانه CSS-in-JS نیست، معمولاً باید از useEffect یا useLayoutEffect استفاده کند. React</p>
+<h3 id="سؤال-مصاحبه-ای-81">سؤال مصاحبه‌ای</h3>
+<h3 id="تفاوت-useinsertioneffect-و-uselayouteffect-چی-82">تفاوت useInsertionEffect و useLayoutEffect چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>useInsertionEffect برای تزریق Style پیش از اجرای Layout Effectها طراحی شده و بیشتر کاربرد کتابخانه‌ای دارد. useLayoutEffect برای اندازه‌گیری یا اصلاح Layout پیش از Paint مرورگر استفاده می‌شود.</p>
+<h2 id="۱۳-مفهوم-dependency-array-83">۱۳. مفهوم Dependency Array</h2>
+<p>Dependency Array یکی از بنیادی‌ترین مفاهیم هوک‌های React است و در چندین Hook کاربرد دارد.</p>
+<p>این مفهوم را در فصل قبل هنگام بررسی useEffect دیدیم؛ اما در سطح پیشرفته باید دقیق‌تر آن را بشناسیم.</p>
+<h3 id="۱۳-۱-dependency-array-چیست-84">۱۳.۱. Dependency Array چیست؟</h3>
+<p>Dependency Array مجموعه‌ای از مقادیر Reactive است که اجرای مجدد یا محاسبه مجدد یک Hook به تغییر آن‌ها وابسته است.</p>
+<p>مقادیر Reactive شامل موارد زیر هستند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Props</li>
+<li>- State</li>
+<li>- متغیرهای تعریف‌شده در بدنه Component</li>
+<li>- توابع تعریف‌شده در بدنه Component</li>
+<li>- مقادیر محاسبه‌شده در همان رندر</li>
+</ul>
+<p>React مقادیر قبلی و جدید Dependencyها را با Object.is مقایسه می‌کند.</p>
+<p>اگر یکی از آن‌ها تغییر کرده باشد، رفتار مربوط به Hook دوباره اجرا یا محاسبه می‌شود.</p>
+<h3 id="۱۳-۲-dependency-array-در-هوک-های-مختلف-85">۱۳.۲. Dependency Array در هوک‌های مختلف</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">Hook</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>نقش Dependency Array</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">useEffect</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعیین زمان Synchronization مجدد</td>
+</tr>
+<tr>
+<th scope="row">useLayoutEffect</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعیین زمان اجرای مجدد Layout Effect</td>
+</tr>
+<tr>
+<th scope="row">useMemo</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعیین زمان محاسبه مجدد مقدار</td>
+</tr>
+<tr>
+<th scope="row">useCallback</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعیین زمان ایجاد Function جدید</td>
+</tr>
+<tr>
+<th scope="row">useImperativeHandle</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعیین زمان ایجاد مجدد Handle</td>
+</tr>
+<tr>
+<th scope="row">useInsertionEffect</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعیین زمان اجرای مجدد Effect تزریق Style</td>
+</tr>
+</tbody></table>
+<h3 id="۱۳-۳-تفاوت-مقدار-primitive-و-reference-type-86">۱۳.۳. تفاوت مقدار Primitive و Reference Type</h3>
+<p>این موضوع از نکات مهم JavaScript و React است.</p>
+<p>مقادیر Primitive مانند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Number</li>
+<li>- String</li>
+<li>- Boolean</li>
+<li>- Null</li>
+<li>- Undefined</li>
+<li>- BigInt</li>
+<li>- Symbol</li>
+</ul>
+<p>عموماً بر اساس مقدارشان مقایسه می‌شوند.</p>
+<p>اما Objectها، Arrayها و Functionها بر اساس Reference مقایسه می‌شوند.</p>
+<p>مثلاً فرض کن در دو رندر، دو Object با محتوای کاملاً یکسان ساخته شده باشند.</p>
+<p>از نظر محتوا برابر هستند، اما چون دو Object مستقل هستند، Reference آن‌ها متفاوت است.</p>
+<p>بنابراین React آن‌ها را متفاوت تشخیص می‌دهد.</p>
+<h3 id="۱۳-۴-مشکل-object-و-function-در-dependency-87">۱۳.۴. مشکل Object و Function در Dependency</h3>
+<p>فرض کن یک Effect برای اتصال به سرور به یک Object تنظیمات نیاز دارد.</p>
+<p>اگر این Object در هر رندر دوباره ساخته شود، Reference جدیدی خواهد داشت.</p>
+<p>در نتیجه React ممکن است تصور کند Dependency تغییر کرده و Effect را دوباره اجرا کند.</p>
+<p>راهکارهای مناسب:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. اگر Object فقط داخل Effect لازم است، آن را داخل خود Effect ایجاد کنیم.</li>
+<li>2. اگر Function یا Object واقعاً باید پایدار باشد، در صورت نیاز از Memoization استفاده کنیم.</li>
+<li>3. از ایجاد وابستگی‌های غیرضروری جلوگیری کنیم.</li>
+<li>4. ساختار Effect را طوری اصلاح کنیم که فقط به داده‌های واقعی موردنیاز وابسته باشد.</li>
+</ol>
+<h3 id="۱۳-۵-آیا-می-توان-dependency-array-را-عمدا-ناق-88">۱۳.۵. آیا می‌توان Dependency Array را عمداً ناقص کرد؟</h3>
+<p>خیر، نباید صرفاً برای جلوگیری از اجرای مجدد Hook، Dependency ضروری را حذف کنیم.</p>
+<p>این کار ممکن است باعث شود Hook به اطلاعات قدیمی دسترسی داشته باشد.</p>
+<p>برای بررسی این موضوع از قانون exhaustive-deps در ESLint استفاده می‌شود.</p>
+<p>این قانون به شناسایی Dependencyهای ناقص کمک می‌کند.</p>
+<h3 id="۱۳-۶-چرا-dependency-array-باید-اندازه-ثابتی-د-89">۱۳.۶. چرا Dependency Array باید اندازه ثابتی داشته باشد؟</h3>
+<p>React برای مقایسه Dependencyها در رندرهای متوالی به ساختار مشخصی نیاز دارد.</p>
+<p>بنابراین تعداد و ترتیب Dependencyها باید ثابت باشد و نباید به‌شکل شرطی تغییر کنند.</p>
+<p>این موضوع با Rules of Hooks و قابلیت پیش‌بینی رفتار React ارتباط دارد.</p>
+<h2 id="۱۴-stale-closure-90">۱۴. Stale Closure</h2>
+<p>Stale Closure یکی از مفاهیم مهم و نسبتاً دشوار React است.</p>
+<p>برای درک آن ابتدا باید Closure در JavaScript را بشناسیم.</p>
+<h3 id="۱۴-۱-closure-چیست-91">۱۴.۱. Closure چیست؟</h3>
+<p>Closure زمانی شکل می‌گیرد که یک تابع به متغیرهای محیطی دسترسی داشته باشد که هنگام تعریف آن در دسترس بوده‌اند.</p>
+<p>برای مثال، یک تابع داخلی می‌تواند به متغیری از تابع بیرونی دسترسی داشته باشد؛ حتی اگر اجرای تابع بیرونی تمام شده باشد.</p>
+<p>این رفتار بخشی از زبان JavaScript است.</p>
+<h3 id="۱۴-۲-stale-closure-در-react-چگونه-ایجاد-می-شو-92">۱۴.۲. Stale Closure در React چگونه ایجاد می‌شود؟</h3>
+<p>در React، هر رندر یک Snapshot جدید از State و Props ایجاد می‌کند.</p>
+<p>توابعی که در آن رندر ساخته می‌شوند، به مقادیر همان رندر دسترسی دارند.</p>
+<p>اگر تابعی در یک Effect، Timer یا Callback باقی بماند و بعداً اجرا شود، ممکن است همچنان مقادیر مربوط به رندر قدیمی را بخواند.</p>
+<p>به این وضعیت Stale Closure می‌گوییم.</p>
+<h3 id="۱۴-۳-مثال-ذهنی-timer-93">۱۴.۳. مثال ذهنی: Timer</h3>
+<p>فرض کن در یک داشبورد یک شمارنده داریم.</p>
+<p>کاربر مقدار شمارنده را تغییر می‌دهد و یک Timer نیز در پس‌زمینه فعال است.</p>
+<p>اگر تابع Timer به مقدار قدیمی State وابسته باشد، ممکن است در زمان اجرای بعدی همان مقدار قدیمی را بخواند.</p>
+<p>در نتیجه، مقدار نمایش‌داده‌شده یا محاسبه‌شده با وضعیت واقعی برنامه هماهنگ نخواهد بود.</p>
+<h3 id="۱۴-۴-دلایل-رایج-stale-closure-94">۱۴.۴. دلایل رایج Stale Closure</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- Dependency Array ناقص</li>
+<li>- استفاده از State قدیمی در Callback</li>
+<li>- ثبت Event Listener بدون مدیریت صحیح Dependencyها</li>
+<li>- Timerهایی که مقادیر قدیمی را نگهداری می‌کنند</li>
+<li>- استفاده نادرست از useCallback</li>
+<li>- ساخت Effect با وابستگی‌های ناقص</li>
+</ul>
+<h3 id="۱۴-۵-راهکارهای-جلوگیری-از-stale-closure-95">۱۴.۵. راهکارهای جلوگیری از Stale Closure</h3>
+<p>راهکار اول: Dependencyهای صحیح</p>
+<p>اگر Effect به یک State نیاز دارد، باید وابستگی آن به‌درستی تعریف شود.</p>
+<p>راهکار دوم: Functional State Update</p>
+<p>اگر تغییر State بر اساس مقدار قبلی همان State انجام می‌شود، استفاده از الگوی به‌روزرسانی مبتنی بر مقدار قبلی می‌تواند از وابستگی غیرضروری به Snapshot قدیمی جلوگیری کند.</p>
+<p>راهکار سوم: استفاده مناسب از Ref</p>
+<p>اگر لازم است یک مقدار جدید در یک Callback پایدار در دسترس باشد و تغییر آن نباید باعث Re-render شود، Ref ممکن است مناسب باشد.</p>
+<p>البته استفاده از Ref باید با دقت و رعایت زمان دسترسی انجام شود.</p>
+<p>راهکار چهارم: بازطراحی Effect</p>
+<p>گاهی بهترین راهکار این است که منطق Effect را ساده‌تر کنیم یا بخش‌هایی از آن را به Event Handler منتقل کنیم.</p>
+<p>راهکار پنجم: useEffectEvent در Reactهای جدید</p>
+<p>در نسخه‌های جدید React، useEffectEvent برای جدا کردن منطق غیرواکنشی از Effect معرفی شده است.</p>
+<p>این API می‌تواند به Effect اجازه دهد آخرین مقادیر Props و State را هنگام اجرای یک Event مرتبط با Effect بخواند، بدون اینکه آن مقادیر لزوماً باعث راه‌اندازی مجدد Effect شوند.</p>
+<p>البته این Hook جایگزین عمومی Dependency Array نیست و قواعد استفاده مخصوص خود را دارد.</p>
+<h3 id="سؤال-مصاحبه-ای-96">سؤال مصاحبه‌ای</h3>
+<h3 id="تفاوت-closure-و-stale-closure-چیست-97">تفاوت Closure و Stale Closure چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Closure یک قابلیت طبیعی JavaScript است که به تابع اجازه می‌دهد به متغیرهای محیط تعریف خود دسترسی داشته باشد. Stale Closure زمانی رخ می‌دهد که این تابع در React به مقادیر مربوط به یک رندر قدیمی دسترسی داشته باشد، در حالی که وضعیت فعلی برنامه تغییر کرده است.</p>
+<h2 id="۱۵-cleanup-function-98">۱۵. Cleanup Function</h2>
+<p>Cleanup Function برای پاک‌سازی منابع یا متوقف کردن عملیاتی استفاده می‌شود که توسط Effect ایجاد شده‌اند.</p>
+<p>این موضوع در فصل قبل معرفی شد، اما در این فصل باید آن را از منظر مدیریت منابع و پایداری برنامه عمیق‌تر بررسی کنیم.</p>
+<h3 id="۱۵-۱-چرا-cleanup-اهمیت-دارد-99">۱۵.۱. چرا Cleanup اهمیت دارد؟</h3>
+<p>فرض کن Componentی داریم که با یک WebSocket ارتباط برقرار می‌کند.</p>
+<p>هنگام ورود به صفحه، اتصال برقرار می‌شود.</p>
+<p>اگر کاربر از صفحه خارج شود اما اتصال همچنان باز بماند، ممکن است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- منابع غیرضروری مصرف شوند.</li>
+<li>- پیام‌ها به Component غیرموجود ارسال شوند.</li>
+<li>- Listenerهای اضافی باقی بمانند.</li>
+<li>- رفتارهای تکراری اتفاق بیفتند.</li>
+<li>- Memory Leak ایجاد شود.</li>
+</ul>
+<p>Cleanup برای جلوگیری از چنین مشکلاتی ضروری است.</p>
+<h3 id="۱۵-۲-انواع-cleanup-100">۱۵.۲. انواع Cleanup</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">عملیات اولیه</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Cleanup مناسب</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">ثبت Event Listener</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>حذف Listener</td>
+</tr>
+<tr>
+<th scope="row">ایجاد setInterval</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پاک کردن Interval</td>
+</tr>
+<tr>
+<th scope="row">ایجاد setTimeout</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پاک کردن Timeout</td>
+</tr>
+<tr>
+<th scope="row">ایجاد WebSocket</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بستن اتصال</td>
+</tr>
+<tr>
+<th scope="row">ایجاد Subscription</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>لغو اشتراک</td>
+</tr>
+<tr>
+<th scope="row">شروع عملیات قابل لغو</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>لغو یا بی‌اثر کردن عملیات</td>
+</tr>
+<tr>
+<th scope="row">اتصال به کتابخانه خارجی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>آزادسازی یا قطع اتصال</td>
+</tr>
+</tbody></table>
+<h3 id="۱۵-۳-cleanup-و-تغییر-dependency-101">۱۵.۳. Cleanup و تغییر Dependency</h3>
+<p>فرض کن Component به یک کانال اطلاع‌رسانی متصل است.</p>
+<p>کاربر کانال را تغییر می‌دهد.</p>
+<p>React ابتدا Cleanup مربوط به اتصال قبلی را اجرا می‌کند و سپس Effect جدید را با مقدار جدید راه‌اندازی می‌کند.</p>
+<p>این رفتار باعث می‌شود منابع قدیمی باقی نمانند.</p>
+<h3 id="۱۵-۴-cleanup-و-strict-mode-102">۱۵.۴. Cleanup و Strict Mode</h3>
+<p>در Strict Mode محیط توسعه، React ممکن است چرخه اضافه‌ای از Setup و Cleanup اجرا کند.</p>
+<p>این رفتار برای بررسی درست بودن Effect است.</p>
+<p>اگر Effect درست طراحی شده باشد، اجرای این چرخه اضافی نباید باعث خرابی برنامه شود.</p>
+<p>به‌جای اینکه با متغیرهای کمکی از اجرای مجدد Effect جلوگیری کنیم، باید مطمئن شویم Cleanup دقیقاً اثرات Setup را خنثی می‌کند.</p>
+<h3 id="۱۵-۵-cleanup-در-درخواست-های-api-103">۱۵.۵. Cleanup در درخواست‌های API</h3>
+<p>گاهی درخواست API در حال اجرا است و کاربر صفحه را ترک می‌کند یا پارامتر جست‌وجو تغییر می‌کند.</p>
+<p>در این شرایط باید از نمایش نتیجه نامعتبر جلوگیری کنیم.</p>
+<p>دو رویکرد رایج وجود دارد:</p>
+<ul class="source-list" role="list">
+<li>- لغو درخواست در صورت پشتیبانی از لغو.</li>
+<li>- نادیده گرفتن نتیجه درخواست قبلی در صورت منسوخ شدن.</li>
+</ul>
+<p>این موضوع به‌خصوص در جست‌وجو، فیلتر محصولات و دریافت اطلاعات کاربر اهمیت دارد.</p>
+<h2 id="۱۶-مدیریت-side-effects-در-react-104">۱۶. مدیریت Side Effects در React</h2>
+<p>Side Effect یا اثر جانبی، عملیاتی است که خارج از محاسبه خالص خروجی Component اتفاق می‌افتد.</p>
+<p>برای فهم دقیق‌تر، باید Render خالص را از عملیات جانبی جدا کنیم.</p>
+<h3 id="۱۶-۱-pure-rendering-105">۱۶.۱. Pure Rendering</h3>
+<p>Render باید تا حد امکان Pure باشد.</p>
+<p>یعنی خروجی Component باید بر اساس Props، State و Context همان رندر محاسبه شود.</p>
+<p>Render نباید باعث تغییر مستقیم منابع خارجی یا اجرای عملیات غیرقابل‌پیش‌بینی شود.</p>
+<p>برای مثال، انجام موارد زیر در بدنه Render مناسب نیست:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ارسال درخواست API</li>
+<li>- ثبت Event Listener</li>
+<li>- تغییر مستقیم DOM</li>
+<li>- ایجاد Timer</li>
+<li>- نوشتن در Local Storage</li>
+<li>- اتصال به WebSocket</li>
+</ul>
+<h3 id="۱۶-۲-انواع-side-effect-106">۱۶.۲. انواع Side Effect</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">نوع Side Effect</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مثال</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>محل مدیریت معمول</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Network</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دریافت اطلاعات API</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>لایه Data و در صورت نیاز Effect</td>
+</tr>
+<tr>
+<th scope="row">Browser Event</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Resize و Scroll</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Effect</td>
+</tr>
+<tr>
+<th scope="row">Timer</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Interval و Timeout</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Effect</td>
+</tr>
+<tr>
+<th scope="row">Subscription</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>WebSocket</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Effect یا ابزار تخصصی</td>
+</tr>
+<tr>
+<th scope="row">DOM Interaction</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اندازه‌گیری و Focus</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Ref و Effect مناسب</td>
+</tr>
+<tr>
+<th scope="row">User Action</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ثبت سفارش پس از کلیک</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Event Handler</td>
+</tr>
+<tr>
+<th scope="row">Storage</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>همگام‌سازی تنظیمات با Storage</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Effect یا لایه مخصوص</td>
+</tr>
+<tr>
+<th scope="row">Third-party Library</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اتصال به Editor خارجی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Effect و Cleanup</td>
+</tr>
+</tbody></table>
+<h3 id="۱۶-۳-تفاوت-side-effect-با-event-handler-107">۱۶.۳. تفاوت Side Effect با Event Handler</h3>
+<p>این دو مفهوم بسیار مهم هستند.</p>
+<p>فرض کن کاربر روی دکمه خرید کلیک می‌کند.</p>
+<p>عملیات ثبت سفارش باید در Event Handler مربوط به کلیک انجام شود.</p>
+<p>اما اگر قرار باشد Component به یک سرویس خارجی متصل بماند تا اطلاعات جدید دریافت کند، Effect مناسب است.</p>
+<p>به بیان دیگر:</p>
+<ul class="source-list" role="list">
+<li>- Event Handler به یک اتفاق مشخص در تعامل کاربر وابسته است.</li>
+<li>- Effect به نیاز Component برای Synchronization با یک سیستم خارجی وابسته است.</li>
+</ul>
+<h3 id="۱۶-۴-چه-زمانی-effect-لازم-نیست-108">۱۶.۴. چه زمانی Effect لازم نیست؟</h3>
+<p>اگر عملیات فقط به داده‌های فعلی React وابسته باشد و نیازی به ارتباط با سیستم خارجی نداشته باشد، معمولاً نیازی به Effect نیست.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- محاسبه قیمت نهایی</li>
+<li>- فیلتر محصولات</li>
+<li>- مرتب‌سازی فهرست</li>
+<li>- محاسبه تعداد آیتم‌ها</li>
+<li>- تعیین وضعیت قابل‌نمایش بر اساس Props</li>
+<li>- پاسخ به کلیک کاربر</li>
+</ul>
+<p>این عملیات را می‌توان با محاسبه مستقیم یا Event Handler مدیریت کرد.</p>
+<p>React مستندات مستقلی با عنوان You Might Not Need an Effect دارد که برای درک این موضوع بسیار ارزشمند است. React+1</p>
+<h3 id="۱۶-۵-مدیریت-حرفه-ای-side-effects-در-پروژه-های-109">۱۶.۵. مدیریت حرفه‌ای Side Effects در پروژه‌های بزرگ</h3>
+<p>در یک پروژه واقعی، بهتر است مسئولیت‌ها را از یکدیگر جدا کنیم.</p>
+<p>برای مثال در یک فروشگاه اینترنتی:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">مسئولیت</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>محل مناسب</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">نمایش محصولات</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Component</td>
+</tr>
+<tr>
+<th scope="row">محاسبه قیمت نهایی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Function یا Selector</td>
+</tr>
+<tr>
+<th scope="row">ثبت کلیک خرید</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Event Handler</td>
+</tr>
+<tr>
+<th scope="row">ارسال درخواست ثبت سفارش</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>لایه API یا Mutation</td>
+</tr>
+<tr>
+<th scope="row">دریافت اطلاعات مشترک سرور</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ابزار Server State</td>
+</tr>
+<tr>
+<th scope="row">اتصال به WebSocket</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Effect یا Custom Hook</td>
+</tr>
+<tr>
+<th scope="row">مدیریت وضعیت اتصال</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>State یا External Store</td>
+</tr>
+<tr>
+<th scope="row">نمایش Loading</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>UI State</td>
+</tr>
+</tbody></table>
+<p>این تفکیک باعث می‌شود Componentها ساده‌تر، قابل تست‌تر و قابل نگهداری‌تر باشند.</p>
+<h2 id="۱۷-اشتباهات-رایج-در-استفاده-از-hooks-110">۱۷. اشتباهات رایج در استفاده از Hooks</h2>
+<p>این قسمت یکی از مهم‌ترین بخش‌های فصل برای آمادگی مصاحبه است.</p>
+<h3 id="۱۷-۱-استفاده-بیش-ازحد-از-usememo-111">۱۷.۱. استفاده بیش‌ازحد از useMemo</h3>
+<p>اشتباه:</p>
+<p>هر محاسبه کوچک را Memoize کنیم.</p>
+<p>مشکل:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- پیچیدگی کد</li>
+<li>- Dependencyهای بیشتر</li>
+<li>- کاهش خوانایی</li>
+<li>- هزینه مدیریت Cache</li>
+</ul>
+<p>راهکار:</p>
+<p>ابتدا عملکرد را اندازه‌گیری کنیم و سپس فقط محاسبات واقعاً پرهزینه یا موارد نیازمند Reference پایدار را Memoize کنیم.</p>
+<h3 id="۱۷-۲-استفاده-بیش-ازحد-از-usecallback-112">۱۷.۲. استفاده بیش‌ازحد از useCallback</h3>
+<p>اشتباه:</p>
+<p>تمام توابع Component را با useCallback تعریف کنیم.</p>
+<p>مشکل:</p>
+<ul class="source-list" role="list">
+<li>- افزایش پیچیدگی</li>
+<li>- مدیریت Dependencyهای بیشتر</li>
+<li>- کاهش خوانایی بدون سود واقعی</li>
+</ul>
+<p>راهکار:</p>
+<p>از آن در جاهایی استفاده کنیم که پایداری Reference واقعاً ارزش دارد.</p>
+<h3 id="۱۷-۳-حذف-dependency-برای-جلوگیری-از-اجرای-eff-113">۱۷.۳. حذف Dependency برای جلوگیری از اجرای Effect</h3>
+<p>اشتباه:</p>
+<p>یک State را از Dependency Array حذف کنیم تا Effect دوباره اجرا نشود.</p>
+<p>مشکل:</p>
+<p>ممکن است Stale Closure ایجاد شود.</p>
+<p>راهکار:</p>
+<p>ساختار Effect را اصلاح کنیم و Dependencyهای واقعی را حفظ کنیم.</p>
+<h3 id="۱۷-۴-استفاده-از-uselayouteffect-به-جای-useeff-114">۱۷.۴. استفاده از useLayoutEffect به‌جای useEffect در همه‌جا</h3>
+<p>اشتباه:</p>
+<p>تمام Effectها را با useLayoutEffect اجرا کنیم.</p>
+<p>مشکل:</p>
+<p>ممکن است Paint مرورگر به تأخیر بیفتد.</p>
+<p>راهکار:</p>
+<p>فقط در مواردی استفاده کنیم که اندازه‌گیری یا اصلاح Layout پیش از Paint ضروری است.</p>
+<h3 id="۱۷-۵-استفاده-از-useid-برای-key-لیست-115">۱۷.۵. استفاده از useId برای Key لیست</h3>
+<p>اشتباه:</p>
+<p>برای هر محصول از useId به‌عنوان Key استفاده کنیم.</p>
+<p>مشکل:</p>
+<p>شناسه تولیدشده، هویت واقعی داده را نشان نمی‌دهد.</p>
+<p>راهکار:</p>
+<p>از شناسه پایدار خود داده استفاده کنیم.</p>
+<h3 id="۱۷-۶-تصور-اینکه-usetransition-محاسبات-را-سریع-116">۱۷.۶. تصور اینکه useTransition محاسبات را سریع می‌کند</h3>
+<p>اشتباه:</p>
+<p>استفاده از Transition با این تصور که الگوریتم سنگین سریع‌تر اجرا می‌شود.</p>
+<p>مشکل:</p>
+<p>Transition سرعت الگوریتم را افزایش نمی‌دهد.</p>
+<p>راهکار:</p>
+<p>از آن برای اولویت‌بندی Render استفاده کنیم و در صورت نیاز خود الگوریتم را نیز بهینه کنیم.</p>
+<h3 id="۱۷-۷-تصور-اینکه-usedeferredvalue-درخواست-api--117">۱۷.۷. تصور اینکه useDeferredValue درخواست API را Debounce می‌کند</h3>
+<p>اشتباه:</p>
+<p>استفاده از Deferred Value برای کاهش تعداد درخواست‌های شبکه.</p>
+<p>مشکل:</p>
+<p>این Hook به‌تنهایی درخواست‌ها را محدود نمی‌کند.</p>
+<p>راهکار:</p>
+<p>برای کاهش تعداد درخواست‌ها از Debounce، Cache و ابزارهای مناسب Data Fetching استفاده کنیم.</p>
+<h3 id="۱۷-۸-استفاده-نامناسب-از-useimperativehandle-118">۱۷.۸. استفاده نامناسب از useImperativeHandle</h3>
+<p>اشتباه:</p>
+<p>تمام رفتار Component را از طریق متدهای Imperative در اختیار والد قرار دهیم.</p>
+<p>مشکل:</p>
+<p>وابستگی شدید و نقض جریان Declarative برنامه.</p>
+<p>راهکار:</p>
+<p>تا جای ممکن از Props و State استفاده کنیم و Ref را فقط برای APIهای Imperative محدود نگه داریم.</p>
+<h3 id="۱۷-۹-استفاده-از-useinsertioneffect-در-compone-119">۱۷.۹. استفاده از useInsertionEffect در Componentهای عادی</h3>
+<p>اشتباه:</p>
+<p>استفاده از آن برای دریافت API یا مدیریت DOM.</p>
+<p>مشکل:</p>
+<p>این Hook برای تزریق Style در زیرساخت CSS-in-JS طراحی شده و محدودیت‌های خاصی دارد.</p>
+<p>راهکار:</p>
+<p>از useEffect یا useLayoutEffect استفاده کنیم.</p>
+<h3 id="۱۷-۱۰-اشتباه-گرفتن-usesyncexternalstore-با-us-120">۱۷.۱۰. اشتباه گرفتن useSyncExternalStore با useState</h3>
+<p>اشتباه:</p>
+<p>تصور کنیم این دو Hook یک وظیفه دارند.</p>
+<p>مشکل:</p>
+<p>useState وضعیت داخلی React را نگهداری می‌کند، اما useSyncExternalStore برای خواندن و Subscribe شدن به یک منبع خارجی طراحی شده است.</p>
+<p>راهکار:</p>
+<p>بر اساس مالکیت داده و محل نگهداری آن، Hook مناسب را انتخاب کنیم.</p>
+<h2 id="۱۸-سناریوهای-پیشرفته-مصاحبه-mid-level-121">۱۸. سناریوهای پیشرفته مصاحبه Mid-Level</h2>
+<p>در این بخش، سؤال‌ها را کمی پیچیده‌تر می‌کنیم؛ چون هدف، سنجش قدرت تحلیل است.
+سناریو اول: چرا useMemo باعث بهبود عملکرد نشده است؟
+سؤال: یک محاسبه را با useMemo بهینه کرده‌ایم، اما هیچ بهبودی در عملکرد مشاهده نمی‌کنیم. چرا؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>ممکن است محاسبه اولیه اصلاً پرهزینه نبوده باشد، یا Dependencyها در هر رندر تغییر کنند و باعث محاسبه مجدد شوند. همچنین ممکن است گلوگاه اصلی برنامه در جای دیگری مانند Render فرزندان، درخواست شبکه یا پردازش DOM باشد. باید با Profiler عملکرد را اندازه‌گیری کنیم.
+سناریو دوم: چرا Child با React.memo دوباره Render می‌شود؟
+سؤال: Child با React.memo بهینه شده، اما با هر رندر والد دوباره اجرا می‌شود. علت چیست؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>احتمالاً یکی از Propsها Reference جدیدی دارد؛ مانند Object، Array یا Function. باید مشخص کنیم آیا پایداری Reference واقعاً لازم است و در صورت نیاز از Memoization مناسب استفاده کنیم.
+سناریو سوم: چه زمانی useLayoutEffect را انتخاب می‌کنیم؟
+سؤال: Tooltip ابتدا در موقعیت اشتباه نمایش داده می‌شود و سپس به محل صحیح منتقل می‌شود. چه راهکاری پیشنهاد می‌دهید؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>اگر Tooltip نیاز به اندازه‌گیری DOM و اصلاح موقعیت پیش از Paint داشته باشد، useLayoutEffect مناسب است؛ زیرا اجازه می‌دهد اندازه‌گیری و اصلاح قبل از نمایش نهایی انجام شوند.
+سناریو چهارم: چرا useCallback تابع را اجرا نمی‌کند؟
+سؤال: یک تابع محاسباتی را با useCallback تعریف کرده‌ایم، اما انتظار داشتیم نتیجه محاسبه قبلی ذخیره شود. چرا این اتفاق نمی‌افتد؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>چون useCallback فقط Reference تابع را حفظ می‌کند، نه نتیجه اجرای آن را. برای Cache کردن نتیجه محاسبه باید از useMemo استفاده کنیم.</p>
+<h3 id="سناریو-پنجم-تفاوت-transition-و-deferred-value-122">سناریو پنجم: تفاوت Transition و Deferred Value چیست؟</h3>
+<p>سؤال: در یک صفحه جست‌وجو کدام را انتخاب می‌کنید؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>اگر به Setter مربوط به State دسترسی داشته باشیم و بخواهیم به‌روزرسانی خاصی را Non-Urgent کنیم، useTransition مناسب است. اگر یک مقدار از جای دیگری دریافت می‌شود و بخواهیم نسخه Deferred آن را به بخش سنگین UI بدهیم، useDeferredValue مناسب است.
+سناریو ششم: چرا useDeferredValue درخواست API را کاهش نداده است؟
+سؤال: برای Input جست‌وجو از useDeferredValue استفاده کرده‌ایم، اما هنوز با هر تایپ درخواست API ارسال می‌شود. چرا؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>چون useDeferredValue زمان‌بندی Render را مدیریت می‌کند، نه تعداد درخواست‌های شبکه را. برای محدود کردن درخواست‌ها باید از Debounce یا راهکار مناسب Data Fetching استفاده کنیم.
+سناریو هفتم: چرا useId نباید برای Key استفاده شود؟
+سؤال: برای لیست محصولات شناسه را با useId تولید کرده‌ایم. آیا این طراحی مناسب است؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>خیر. Key باید از هویت پایدار داده دریافت شود. useId برای ارتباط عناصر HTML و Accessibility طراحی شده است و جایگزین شناسه داده نیست.
+سناریو هشتم: چه زمانی useSyncExternalStore لازم است؟
+سؤال: یک کتابخانه State مستقل از React داریم. چندین Component باید از تغییرات آن مطلع شوند. چه راهکاری مناسب است؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>useSyncExternalStore برای Subscribe شدن به Store خارجی و دریافت Snapshot مناسب است. این Hook ارتباط میان منبع داده خارجی و سیستم Rendering React را مدیریت می‌کند.
+سناریو نهم: چرا useInsertionEffect مناسب دریافت API نیست؟
+سؤال: آیا می‌توانیم درخواست API را در useInsertionEffect اجرا کنیم؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>این Hook برای تزریق Style پیش از Layout Effectها طراحی شده است و برای عملیات عمومی شبکه مناسب نیست. دریافت API باید در Event Handler، لایه Data یا Effect مناسب انجام شود.
+سناریو دهم: چگونه Stale Closure را تشخیص می‌دهیم؟</p>
+<h3 id="سؤال-یک-event-listener-همیشه-مقدار-قبلی-state-123">سؤال: یک Event Listener همیشه مقدار قبلی State را می‌خواند. مشکل چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>احتمال Stale Closure وجود دارد. باید بررسی کنیم تابع Event Listener با چه Snapshotی ساخته شده، Dependencyهای Effect صحیح هستند یا خیر و آیا نیاز به بازطراحی Subscription یا استفاده از Ref وجود دارد.</p>
+<h2 id="۱۹-جدول-نهایی-مقایسه-هوک-های-فصل-۹-124">۱۹. جدول نهایی مقایسه هوک‌های فصل ۹</h2>
+<p>این جدول برای مرور سریع پیش از مصاحبه بسیار کاربردی است.</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">Hook</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>کاربرد اصلی</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>سطح استفاده</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">useMemo</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Cache نتیجه محاسبه</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>رایج</td>
+</tr>
+<tr>
+<th scope="row">useCallback</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>حفظ Reference تابع</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>رایج</td>
+</tr>
+<tr>
+<th scope="row">useLayoutEffect</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اندازه‌گیری و اصلاح Layout پیش از Paint</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تخصصی</td>
+</tr>
+<tr>
+<th scope="row">useImperativeHandle</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ارائه API محدود از طریق Ref</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تخصصی</td>
+</tr>
+<tr>
+<th scope="row">useDebugValue</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش اطلاعات در DevTools</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کتابخانه‌ای</td>
+</tr>
+<tr>
+<th scope="row">useId</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>شناسه‌سازی و Accessibility</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>رایج</td>
+</tr>
+<tr>
+<th scope="row">useTransition</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اولویت‌بندی به‌روزرسانی‌ها</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پیشرفته</td>
+</tr>
+<tr>
+<th scope="row">useDeferredValue</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Deferred کردن مقدار برای بخش غیرضروری UI</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پیشرفته</td>
+</tr>
+<tr>
+<th scope="row">useSyncExternalStore</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اتصال به Store خارجی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تخصصی</td>
+</tr>
+<tr>
+<th scope="row">useInsertionEffect</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تزریق CSS پیش از Layout Effect</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کتابخانه‌ای</td>
+</tr>
+</tbody></table>
+<h2 id="۲۰-چک-لیست-تسلط-بر-فصل-۹-125">۲۰. چک‌لیست تسلط بر فصل ۹</h2>
+<p>این چک‌لیست را می‌توانی برای ارزیابی میزان آمادگی خودت استفاده کنی.
+پیشرفت یادگیری فصل ۹
+0٪
+0 از 25 مورد تکمیل شده</p>
+<h2 id="1-memoization-126">1. Memoization</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] تفاوت useMemo و useCallback را توضیح می‌دهم.</li>
+<li>[ ] تفاوت این دو با React.memo را می‌دانم.</li>
+<li>[ ] تفاوت مقدار Primitive و Reference را در Dependency می‌دانم.</li>
+<li>[ ] می‌دانم چرا نباید تمام محاسبات را Memoize کنم.</li>
+<li>[ ] نقش React Compiler در Memoization خودکار را می‌دانم.</li>
+</ul>
+<h2 id="2-dom-و-effectهای-تخصصی-127">2. DOM و Effectهای تخصصی</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] تفاوت useEffect و useLayoutEffect را توضیح می‌دهم.</li>
+<li>[ ] کاربرد useImperativeHandle را می‌دانم.</li>
+<li>[ ] محدودیت‌های useInsertionEffect را می‌شناسم.</li>
+<li>[ ] کاربرد useDebugValue را می‌دانم.</li>
+<li>[ ] تفاوت Effect معمولی با Layout Effect را درک می‌کنم.</li>
+</ul>
+<h2 id="3-شناسه-و-مدیریت-رندر-128">3. شناسه و مدیریت رندر</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] کاربرد useId در Accessibility را می‌دانم.</li>
+<li>[ ] می‌دانم چرا useId برای Key مناسب نیست.</li>
+<li>[ ] مفهوم Urgent و Non-Urgent Update را توضیح می‌دهم.</li>
+<li>[ ] تفاوت useTransition و useDeferredValue را می‌دانم.</li>
+<li>[ ] تفاوت Deferred Rendering و Debounce را توضیح می‌دهم.</li>
+</ul>
+<h2 id="4-منابع-خارجی-و-مفاهیم-عمیق-129">4. منابع خارجی و مفاهیم عمیق</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] ساختار Subscribe و Snapshot در useSyncExternalStore را می‌دانم.</li>
+<li>[ ] مفهوم Dependency Array را عمیقاً درک می‌کنم.</li>
+<li>[ ] تفاوت Closure و Stale Closure را توضیح می‌دهم.</li>
+<li>[ ] نقش Cleanup Function را می‌دانم.</li>
+<li>[ ] تفاوت Side Effect و Event Handler را توضیح می‌دهم.</li>
+</ul>
+<h2 id="5-تحلیل-و-عیب-یابی-130">5. تحلیل و عیب‌یابی</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] مشکلات Memoization بی‌مورد را تشخیص می‌دهم.</li>
+<li>[ ] علت اجرای مکرر Effect را پیدا می‌کنم.</li>
+<li>[ ] مشکل Race Condition و Stale Closure را تشخیص می‌دهم.</li>
+<li>[ ] می‌دانم چه زمانی به Effect نیاز ندارم.</li>
+<li>[ ] می‌توانم برای یک سناریوی واقعی Hook مناسب انتخاب کنم.</li>
+</ul>
+<p>پاک کردن تیک‌ها</p>
+<h2 id="۲۱-اولویت-مطالعه-برای-مصاحبه-131">۲۱. اولویت مطالعه برای مصاحبه</h2>
+<p>برای مصاحبه‌های React در سطح Mid-Level، پیشنهاد می‌کنم موضوعات را با این اولویت مطالعه کنی:</p><p>اولویت بسیار بالا</p><p>ضروری</p>
+<ul class="source-list topic-grid" role="list">
+<li>- useMemo و useCallback</li>
+<li>- تفاوت Memoization و React.memo</li>
+<li>- Dependency Array</li>
+<li>- Stale Closure</li>
+<li>- useEffect در برابر useLayoutEffect</li>
+<li>- useTransition در برابر useDeferredValue</li>
+</ul>
+<p>اولویت بالا</p><p>مهم</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Cleanup و مدیریت Side Effects</li>
+<li>- useId و Accessibility</li>
+<li>- useImperativeHandle</li>
+<li>- useSyncExternalStore</li>
+</ul>
+<p>اولویت تکمیلی</p><p>تخصصی</p>
+<ul class="source-list topic-grid" role="list">
+<li>- useDebugValue</li>
+<li>- useInsertionEffect</li>
+<li>- جزئیات Concurrent Rendering</li>
+<li>- React Compiler و Memoization خودکار</li>
+</ul>
+<h2 id="۲۲-منابع-رسمی-react-132">۲۲. منابع رسمی React</h2>
+<p>برای مطالعه عمیق‌تر و مشاهده رفتار دقیق هر Hook، مستندات رسمی زیر را پیشنهاد می‌کنم:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. useMemo — Memoization و Cache محاسبات.</li>
+<li>2. useCallback — حفظ Reference توابع.</li>
+<li>3. useEffect — Dependencyها و Cleanup.</li>
+<li>4. useImperativeHandle — مدیریت API مربوط به Ref.</li>
+<li>5. useDebugValue — Debug کردن Custom Hookها.</li>
+<li>6. useId — شناسه‌های پایدار و Accessibility.</li>
+<li>7. useTransition — مدیریت Transitionها.</li>
+<li>8. useDeferredValue — Deferred Rendering.</li>
+<li>9. useSyncExternalStore — اتصال به External Store.</li>
+<li>10. useInsertionEffect — تزریق Dynamic CSS.</li>
+<li>11. فهرست کامل Built-in Hooks — مرجع کلی هوک‌های React.</li>
+</ol>
+<h2 id="جمع-بندی-نهایی-فصل-۹-133">جمع‌بندی نهایی فصل ۹</h2>
+<p>اگر بخواهیم مهم‌ترین نکات این فصل را خلاصه کنیم:</p>
+<ul class="source-list" role="list">
+<li>- useMemo نتیجه محاسبات را Cache می‌کند.</li>
+<li>- useCallback Reference تابع را حفظ می‌کند.</li>
+<li>- useLayoutEffect برای عملیات وابسته به Layout پیش از Paint است.</li>
+<li>- useImperativeHandle API محدودی از طریق Ref در اختیار والد قرار می‌دهد.</li>
+<li>- useDebugValue اطلاعات تشخیصی Custom Hook را در DevTools نمایش می‌دهد.</li>
+<li>- useId شناسه مناسب برای ارتباط عناصر HTML و Accessibility تولید می‌کند.</li>
+<li>- useTransition اولویت به‌روزرسانی‌های React را مدیریت می‌کند.</li>
+<li>- useDeferredValue به‌روزرسانی یک مقدار را برای بخش غیرضروری رابط کاربری به تعویق می‌اندازد.</li>
+<li>- useSyncExternalStore اتصال به منابع داده خارج از React را مدیریت می‌کند.</li>
+<li>- useInsertionEffect عمدتاً برای کتابخانه‌های CSS-in-JS است.</li>
+<li>- Dependency Array تعیین می‌کند Hook به کدام مقادیر Reactive وابسته باشد.</li>
+<li>- Stale Closure زمانی رخ می‌دهد که تابع به Snapshot قدیمی دسترسی داشته باشد.</li>
+<li>- Cleanup منابع ایجادشده توسط Effect را آزاد یا متوقف می‌کند.</li>
+<li>- Side Effect باید در محل مناسب مدیریت شود؛ نه اینکه تمام منطق برنامه به Effect منتقل شود.</li>
+</ul>
+<p>مهم‌ترین اصل این فصل برای مصاحبه: توسعه‌دهنده حرفه‌ای کسی نیست که از تمام Hookها استفاده کند؛ کسی است که می‌داند هر Hook دقیقاً چه مسئله‌ای را حل می‌کند، چه محدودیت‌هایی دارد و چه زمانی استفاده نکردن از آن تصمیم بهتری است.</p>
+<p>در فصل بعد می‌توانیم وارد مبحث مدیریت فرم‌ها و اعتبارسنجی در React شویم؛ موضوعی که در مصاحبه‌های فنی و پروژه‌های واقعی کاربرد زیادی دارد.</p></article>
+<details class="page-outline sticky rounded-2xl border" id="pageOutline" open="">
+<summary>در این صفحه</summary>
+<nav aria-label="پرش به سرفصل‌های این فصل"><ol class="heading-list" id="headingToc"></ol></nav>
+</details>
+</div>
+<section class="chapter-test-cta" aria-labelledby="chapterTestTitle">
+  <div class="chapter-test-copy">
+    <span class="chapter-test-kicker">MR · KNOWLEDGE CHECK</span>
+    <h2 id="chapterTestTitle">آمادگی خودت را در این فصل بسنج</h2>
+    <p>به پرسش‌های مرتبط با همین فصل پاسخ بده و بعد از فکر کردن، پاسخ تشریحی هر سؤال را بررسی کن.</p>
+  </div>
+  <a class="chapter-test-button" href="questions.html?chapter=9" aria-label="شروع آزمون فصل 9: هوک‌های پیشرفته">
+    <span class="chapter-test-button-icon" aria-hidden="true">✓</span>
+    <span><strong>آزمون و تست این فصل</strong><small>مشاهده سؤال‌های مرتبط با فصل ۹</small></span>
+    <span class="chapter-test-arrow" aria-hidden="true">←</span>
+  </a>
+</section>
+
+<nav aria-label="ناوبری فصل‌ها" class="reader-footer-nav">
+<a aria-label="فصل قبلی" class="footer-card next flex items-center" href="index.html#toc" id="prevChapterFooter">
+<span aria-hidden="true" class="footer-arrow">→</span>
+<span class="footer-meta"><span class="footer-kicker">فصل قبلی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+</a>
+<a class="footer-card home-card flex items-center" href="index.html#toc" id="homeChapterFooter"><span aria-hidden="true">⌂</span><span class="footer-name">فهرست</span></a>
+<a aria-label="فصل بعدی" class="footer-card prev flex items-center" href="index.html#toc" id="nextChapterFooter">
+<span class="footer-meta"><span class="footer-kicker">فصل بعدی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+<span aria-hidden="true" class="footer-arrow">←</span>
+</a>
+</nav>
+</div>
+</main>
+<dialog aria-labelledby="globalSearchTitle" class="global-search-dialog" id="globalSearchDialog">
+<div class="global-search-panel" dir="rtl">
+<div class="global-search-heading">
+<div><span class="search-eyebrow">MR · جست‌وجوی هوشمند جزوه</span><h2 id="globalSearchTitle">دنبال چه موضوعی می‌گردی؟</h2></div>
+<button aria-label="بستن جست‌وجو" class="tool-btn search-close" data-search-close="" type="button">✕</button>
+</div>
+<label class="global-search-field">
+<span class="sr-only">عبارت جست‌وجو</span>
+<span aria-hidden="true">⌕</span>
+<input autocomplete="off" id="globalSearchInput" placeholder="نام فصل، سرفصل، مفهوم یا سؤال را بنویس…" type="search"/>
+<kbd>ESC</kbd>
+</label>
+<div class="global-search-meta"><span aria-live="polite" id="globalSearchCount">جست‌وجو در فصل‌ها، سرفصل‌ها و بانک سؤال</span><span class="search-shortcut-hint">Ctrl / ⌘ + K</span></div>
+<div aria-label="نتایج جست‌وجو" class="global-search-results" id="globalSearchResults" role="listbox"></div>
+<div class="global-search-empty" id="globalSearchEmpty">برای شروع، نام یک مفهوم یا بخشی از عنوان را وارد کن.</div>
+</div>
+</dialog></body>
+</html>

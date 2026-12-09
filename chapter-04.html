@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#faf8f3" name="theme-color"/>
+<meta content="جزوه فارسی آمادگی مصاحبه React در قالب کتاب‌خوان دیجیتال." name="description"/>
+<title>JavaScript Advanced</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="preload"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.tailwindcss.com"></script>
+<script defer="True" src="assets/js/search-index.js"></script><script defer="" src="assets/js/main.js"></script>
+<script defer="" src="assets/js/reader-enhancements.js"></script><script defer="True" src="assets/js/search.js"></script>
+</head>
+<body data-chapter-id="4" data-page="chapter">
+<a class="skip-link" href="#mainContent">رفتن به محتوای اصلی</a>
+<div aria-label="پیشرفت مطالعه" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="reading-progress fixed top-0 inset-x-0 h-[3px]" id="readingProgressBar" role="progressbar"><span id="progressFill"></span></div>
+<header class="reader-topbar" role="banner">
+  <div class="topbar-brand-group">
+    <button aria-controls="readerSidebar" aria-expanded="true" aria-label="باز کردن فهرست فصل‌ها" class="tool-btn topbar-menu-toggle" id="menuToggle" type="button">
+      <span aria-hidden="true" class="tool-icon">☰</span><span class="tool-label">فهرست</span>
+    </button>
+    <a aria-label="MR — صفحه اصلی کتاب‌خوان React" class="topbar-brand" href="index.html">
+      <span aria-hidden="true" class="brand-mark">MR</span>
+      <span class="brand-name"><strong>MR</strong><small>React E-Reader</small></span>
+    </a>
+  </div>
+  <div class="topbar-context">
+    <span class="topbar-eyebrow">MR · READING SPACE</span>
+    <span class="topbar-title" id="currentChapterTitle">کتابخانه مطالعه</span>
+  </div>
+  <nav aria-label="ابزارهای مطالعه" class="topbar-tools">
+    <button aria-controls="globalSearchDialog" aria-haspopup="dialog" aria-label="جست‌وجوی سراسری فصل‌ها و سرفصل‌ها" class="tool-btn search-trigger" id="globalSearchToggle" type="button"><span aria-hidden="true" class="tool-icon">⌕</span><span class="tool-label">جست‌وجو</span></button>
+    <a aria-label="بانک مستقل سؤالات مصاحبه" class="tool-btn questions-nav-link" href="questions.html"><span aria-hidden="true" class="tool-icon">؟</span><span class="tool-label">بانک سؤال</span></a>
+    <div aria-label="تنظیم اندازه متن" class="toolbar-group font-tools">
+      <button aria-label="کوچک‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontDecrease" title="کوچک‌تر کردن قلم" type="button">A−</button>
+      <button aria-label="بزرگ‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontIncrease" title="بزرگ‌تر کردن قلم" type="button">A+</button>
+    </div>
+    <button aria-label="فعال‌کردن پوسته تاریک" aria-pressed="false" class="tool-btn theme-toggle" id="themeToggle" title="تغییر پوسته" type="button"><span aria-hidden="true" class="tool-icon" data-theme-icon="">☾</span></button>
+    <a aria-label="بازگشت به صفحه اصلی" class="tool-btn topbar-home-link" href="index.html"><span aria-hidden="true" class="tool-icon">⌂</span><span class="tool-label">خانه</span></a>
+    <div aria-label="جابجایی میان فصل‌ها" class="chapter-top-nav">
+      <a aria-label="فصل قبلی" class="tool-btn" href="index.html#toc" id="prevChapterTop"><span aria-hidden="true">→</span></a>
+      <a aria-label="فصل بعدی" class="tool-btn" href="index.html#toc" id="nextChapterTop"><span aria-hidden="true">←</span></a>
+    </div>
+  </nav>
+</header>
+<button aria-label="بستن فهرست فصل‌ها" class="drawer-backdrop" id="drawerBackdrop" type="button"></button>
+<aside aria-hidden="false" aria-label="فهرست فصل‌ها" class="reader-sidebar fixed right-0 z-50" id="readerSidebar">
+<div class="sidebar-heading">
+<div><h2>فهرست فصل‌ها</h2><div class="sidebar-subtitle" id="progressLabel">۲۰ فصل</div></div>
+<button aria-label="بستن فهرست" class="tool-btn sidebar-close" id="sidebarClose" type="button">✕</button>
+</div>
+<nav aria-label="ناوبری فصل‌ها"><ol class="toc-list" id="sidebarToc"></ol></nav>
+</aside>
+<main class="reader-main min-h-screen" id="mainContent" role="main">
+<div class="reader-shell mx-auto w-full">
+<div class="reader-layout grid items-start">
+<article aria-labelledby="chapterHeading" class="reader-article w-full" id="chapterArticle"><h1 class="chapter-title" id="chapterHeading">فصل چهارم: JavaScript Advanced</h1>
+<p>جزوه تخصصی آمادگی مصاحبه React | سطح Mid-Level تا Advanced | آموزش مفهومی بدون کدنویسی</p>
+<p>این فصل یکی از تعیین‌کننده‌ترین فصل‌های مصاحبه‌های React است.</p>
+<p>دلیل اهمیت آن این است که React بر پایه JavaScript ساخته شده و بسیاری از رفتارهایی که هر روز در پروژه‌های React مشاهده می‌کنی، مستقیماً به مفاهیم این فصل وابسته‌اند.</p>
+<p>برای مثال:</p>
+<p>چرا بعضی عملیات‌ها بلافاصله اجرا نمی‌شوند؟</p>
+<p>چرا گاهی خروجی Promiseها با تصور اولیه ما متفاوت است؟</p>
+<p>چرا یک تابع می‌تواند متغیرهای محیطی را بعد از پایان اجرای تابع والد همچنان نگهداری کند؟</p>
+<p>چرا گاهی اطلاعات یک Component بعد از حذف آن همچنان در حافظه باقی می‌مانند؟</p>
+<p>چرا دو Object با محتوای یکسان، ممکن است برابر محسوب نشوند؟</p>
+<p>چرا بعضی توابع باعث مشکلات Performance و Memory Leak می‌شوند؟</p>
+<p>JavaScript چگونه با وجود اجرای هم‌زمان درخواست‌های متعدد، اجرای کد را مدیریت می‌کند؟</p>
+<p>تمام این سؤالات به مفاهیم Advanced JavaScript مربوط هستند.</p>
+<p>در این فصل ۲۰ مبحث را به‌ترتیب بررسی می‌کنیم. تمرکز بر فهم منطق، نحوه عملکرد، کاربرد در پروژه واقعی و آمادگی برای سؤال‌های مصاحبه است.</p>
+<h2 id="بخش-اول-مدل-اجرای-javascript-1">بخش اول: مدل اجرای JavaScript</h2>
+<h2 id="۱-execution-context-2">۱. Execution Context</h2>
+<h3 id="۱-۱-execution-context-چیست-3">۱.۱. Execution Context چیست؟</h3>
+<p>Execution Context یا محیط اجرا، محیطی است که JavaScript هنگام اجرای کد برای مدیریت اطلاعات موردنیاز آن ایجاد می‌کند.</p>
+<p>به زبان ساده، وقتی JavaScript می‌خواهد کدی را اجرا کند، باید بداند:</p>
+<p>چه متغیرهایی در دسترس هستند؟</p>
+<p>هر متغیر چه مقداری دارد؟</p>
+<p>کد در چه محدوده‌ای اجرا می‌شود؟</p>
+<h3 id="مقدار-this-چیست-4">مقدار this چیست؟</h3>
+<p>اجرای برنامه در کدام نقطه قرار دارد؟</p>
+<p>در صورت فراخوانی تابع دیگر، پس از پایان آن باید از کجا ادامه دهد؟</p>
+<p>Execution Context محیطی است که اطلاعات لازم برای این عملیات را مدیریت می‌کند.</p>
+<p>نکته مهم: Execution Context یک مفهوم در مدل اجرایی زبان JavaScript است و نباید آن را با Scope یا Call Stack یکی دانست.</p>
+<h3 id="۱-۲-انواع-execution-context-5">۱.۲. انواع Execution Context</h3>
+<p>به‌صورت مفهومی سه نوع Execution Context مهم داریم:</p>
+<h2 id="۱-global-execution-context-6">۱. Global Execution Context</h2>
+<p>این محیط برای اجرای کد سطح اصلی برنامه ایجاد می‌شود.</p>
+<p>یعنی کدهایی که خارج از تابع‌ها و در سطح اصلی فایل قرار دارند، در این محیط اجرا می‌شوند.</p>
+<h3 id="ویژگی-های-مهم-7">ویژگی‌های مهم:</h3>
+<p>نقطه شروع اجرای برنامه است.</p>
+<p>اطلاعات محیط عمومی اجرای برنامه را در بر می‌گیرد.</p>
+<p>در محیط مرورگر، معمولاً با Global Object مرتبط است.</p>
+<p>در محیط‌های دیگر مانند Node.js شرایط و جزئیات متفاوتی دارد.</p>
+<p>نکته: در مرورگر، Global Object معمولاً Window است؛ اما در ES Modules، دسترسی به متغیرهای سطح ماژول مانند متغیرهای Global Script نیست.</p>
+<h2 id="۲-function-execution-context-8">۲. Function Execution Context</h2>
+<p>هر بار که یک تابع فراخوانی می‌شود، یک Execution Context جدید برای اجرای آن ایجاد می‌شود.</p>
+<p>این محیط اطلاعاتی مانند موارد زیر را مدیریت می‌کند:</p>
+<p>پارامترهای تابع</p>
+<p>متغیرهای محلی</p>
+<p>توابع محلی</p>
+<p>محدوده متغیرها</p>
+<p>وضعیت اجرای تابع</p>
+<p>مقدار this</p>
+<p>هر تابع می‌تواند Execution Context مخصوص خودش را داشته باشد.</p>
+<h2 id="۳-eval-execution-context-9">۳. Eval Execution Context</h2>
+<p>این نوع محیط به اجرای کد از طریق تابع Eval مربوط است.</p>
+<p>در برنامه‌نویسی روزمره و توسعه React معمولاً نیازی به استفاده از Eval نداریم؛ حتی استفاده غیرضروری از آن می‌تواند مشکلات امنیتی و نگهداری ایجاد کند.</p>
+<h3 id="۱-۳-execution-context-هنگام-ایجاد-چه-اطلاعاتی-10">۱.۳. Execution Context هنگام ایجاد چه اطلاعاتی دارد؟</h3>
+<p>برای درک بهتر، باید با چند مفهوم مرتبط آشنا باشی:</p>
+<p>Lexical Environment</p>
+<p>محیطی است که ارتباط نام متغیرها و محدوده تعریف آن‌ها را مدیریت می‌کند.</p>
+<p>به زبان ساده، JavaScript با استفاده از آن مشخص می‌کند وقتی به یک متغیر دسترسی پیدا می‌کنیم، مقدار آن را از کجا باید پیدا کند.</p>
+<p>Variable Environment</p>
+<p>در مدل مفهومی اجرای JavaScript، بخشی از اطلاعات مربوط به Bindingهای متغیرها را توصیف می‌کند.</p>
+<p>This Binding</p>
+<p>مشخص می‌کند در محیط فعلی مقدار this چه چیزی است.</p>
+<p>مقدار this بسته به نوع تابع، نحوه فراخوانی و قواعد مربوطه مشخص می‌شود.</p>
+<p>Outer Lexical Environment</p>
+<p>ارتباط محیط فعلی با محیط بیرونی را مشخص می‌کند.</p>
+<p>این موضوع پایه اصلی مفهوم Scope Chain و Closure است.</p>
+<h3 id="۱-۴-تفاوت-execution-context-و-scope-11">۱.۴. تفاوت Execution Context و Scope</h3>
+<p>این سؤال ممکن است در مصاحبه مطرح شود.</p>
+<p>Execution Context</p>
+<p>Scope</p>
+<p>محیط اجرای کد</p>
+<p>محدوده دسترسی به متغیرها</p>
+<p>اطلاعات موردنیاز اجرای کد را مدیریت می‌کند</p>
+<p>مشخص می‌کند کدام Bindingها قابل دسترسی هستند</p>
+<p>هنگام اجرای بخش‌های مختلف برنامه شکل می‌گیرد</p>
+<p>بر اساس ساختار و قواعد زبان تعیین می‌شود</p>
+<p>شامل اطلاعاتی مانند this و وضعیت اجراست</p>
+<p>بیشتر مرتبط با محدوده متغیرها و نام‌هاست</p>
+<p>مثلاً یک تابع می‌تواند Scope مشخصی داشته باشد و در زمان فراخوانی، Execution Context مخصوص اجرای خود را دریافت کند.</p>
+<h3 id="۱-۵-lexical-scope-چه-ارتباطی-با-execution-con-12">۱.۵. Lexical Scope چه ارتباطی با Execution Context دارد؟</h3>
+<p>JavaScript از Lexical Scoping استفاده می‌کند.</p>
+<p>یعنی محدوده دسترسی متغیرها براساس محل تعریف آن‌ها در ساختار کد مشخص می‌شود، نه محلی که تابع در آن فراخوانی شده است.</p>
+<p>فرض کن تابعی داخل محیط دیگری تعریف شده باشد.</p>
+<p>حتی اگر آن تابع در جای دیگری فراخوانی شود، همچنان می‌تواند به متغیرهای محیط زمان تعریف خودش دسترسی داشته باشد.</p>
+<p>این ویژگی پایه Closure است.</p>
+<h3 id="۱-۶-چرا-execution-context-در-react-مهم-است-13">۱.۶. چرا Execution Context در React مهم است؟</h3>
+<p>در React دائماً با توابع، Callbackها، Event Handlerها و Hookها کار می‌کنیم.</p>
+<p>هر بار که یک تابع اجرا می‌شود، JavaScript باید Execution Context مربوط به آن را مدیریت کند.</p>
+<p>برای مثال:</p>
+<p>اجرای یک Event Handler</p>
+<p>اجرای یک Custom Hook</p>
+<p>اجرای تابع مربوط به محاسبه یک مقدار</p>
+<p>اجرای Callback یک Promise</p>
+<p>اجرای تابعی که در Effect فراخوانی می‌شود</p>
+<p>تمام این موارد تحت مدل اجرای JavaScript قرار دارند.</p>
+<h3 id="سؤالات-مصاحبه-ای-14">سؤالات مصاحبه‌ای</h3>
+<h3 id="سؤال-۱-execution-context-چیست-15">سؤال ۱: Execution Context چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Execution Context محیطی است که JavaScript هنگام اجرای کد برای مدیریت اطلاعاتی مانند متغیرها، پارامترها، Scope، مقدار this و وضعیت اجرای برنامه استفاده می‌کند. هر بار که تابعی فراخوانی می‌شود، محیط اجرای متناسب با آن ایجاد می‌شود.</p>
+<h3 id="سؤال-۲-تفاوت-scope-و-execution-context-چیست-16">سؤال ۲: تفاوت Scope و Execution Context چیست؟</h3>
+<p>پاسخ:</p>
+<p>Scope مشخص می‌کند چه متغیرهایی در یک محدوده قابل دسترسی هستند؛ اما Execution Context محیطی است که اطلاعات و وضعیت اجرای کد را در زمان اجرا مدیریت می‌کند.</p>
+<h2 id="۲-call-stack-17">۲. Call Stack</h2>
+<h3 id="۲-۱-call-stack-چیست-18">۲.۱. Call Stack چیست؟</h3>
+<p>Call Stack یک ساختار داده از نوع Stack است که JavaScript برای مدیریت فراخوانی توابع و Execution Contextها استفاده می‌کند.</p>
+<p>Stack بر اساس قانون LIFO کار می‌کند:</p>
+<p>Last In, First Out</p>
+<p>یعنی آخرین عنصری که وارد Stack می‌شود، اولین عنصری است که خارج می‌شود.</p>
+<p>برای درک بهتر، یک پشته از بشقاب‌ها را تصور کن:</p>
+<p>وقتی بشقاب جدیدی روی پشته قرار می‌دهی، بالاتر از بقیه قرار می‌گیرد.</p>
+<p>وقتی بشقاب برمی‌داری، ابتدا بالاترین بشقاب برداشته می‌شود.</p>
+<p>Call Stack نیز به همین شکل کار می‌کند.</p>
+<h3 id="۲-۲-call-stack-چگونه-کار-می-کند-19">۲.۲. Call Stack چگونه کار می‌کند؟</h3>
+<p>فرض کن برنامه در حال اجرای یک تابع است و آن تابع، تابع دیگری را فراخوانی می‌کند.</p>
+<h3 id="فرآیند-مفهومی-چنین-است-20">فرآیند مفهومی چنین است:</h3>
+<ol class="source-list visual-steps" role="list">
+<li>1. اجرای برنامه از محیط اصلی شروع می‌شود.</li>
+<li>2. تابع اول فراخوانی می‌شود و Context آن وارد Call Stack می‌شود.</li>
+<li>3. تابع اول تابع دیگری را فراخوانی می‌کند.</li>
+<li>4. Context تابع دوم بالای Context قبلی قرار می‌گیرد.</li>
+<li>5. تابع دوم اجرا می‌شود و پس از پایان، Context آن از Stack خارج می‌شود.</li>
+<li>6. اجرای تابع اول از همان نقطه‌ای که متوقف شده بود ادامه پیدا می‌کند.</li>
+<li>7. پس از پایان تابع اول، Context آن نیز خارج می‌شود.</li>
+</ol>
+<p>نمای مفهومی Call Stack</p>
+<p>Function C</p>
+<p>آخرین تابع فراخوانی‌شده</p>
+<p>Function B</p>
+<p>Function A</p>
+<p>Global Execution Context</p>
+<p>محیط اصلی برنامه</p>
+<p>بالای پشته زودتر از آن خارج می‌شود.</p>
+<h3 id="۲-۳-stack-frame-چیست-21">۲.۳. Stack Frame چیست؟</h3>
+<p>هر بار که یک تابع فراخوانی می‌شود، اطلاعات مربوط به آن فراخوانی در یک واحد اجرایی یا Stack Frame مدیریت می‌شود.</p>
+<p>این Frame اطلاعات لازم برای ادامه اجرای برنامه را نگهداری می‌کند.</p>
+<p>برای مثال:</p>
+<p>پارامترهای تابع</p>
+<p>متغیرهای محلی</p>
+<p>محل بازگشت اجرای برنامه</p>
+<p>اطلاعات مرتبط با Context</p>
+<h3 id="۲-۴-stack-overflow-چیست-22">۲.۴. Stack Overflow چیست؟</h3>
+<p>Stack Overflow زمانی اتفاق می‌افتد که Call Stack از ظرفیت قابل‌استفاده محیط اجرا بیشتر شود.</p>
+<p>یکی از دلایل رایج آن، Recursive Function اشتباه است.</p>
+<p>مثلاً تابعی را در نظر بگیر که بدون شرط توقف، خودش را بارها فراخوانی می‌کند.</p>
+<p>در نتیجه Stack مدام بزرگ‌تر می‌شود و در نهایت محدودیت ظرفیت آن نقض می‌شود.</p>
+<h3 id="۲-۵-تفاوت-call-stack-و-heap-23">۲.۵. تفاوت Call Stack و Heap</h3>
+<p>این دو ساختار را با یکدیگر اشتباه نگیر.</p>
+<p>Call Stack</p>
+<p>Heap</p>
+<p>مدیریت جریان فراخوانی توابع</p>
+<p>نگهداری اشیای تخصیص‌یافته در حافظه</p>
+<h3 id="ساختار-lifo-24">ساختار LIFO</h3>
+<h3 id="ساختار-حافظه-عمومی-25">ساختار حافظه عمومی</h3>
+<p>شامل Stack Frameها</p>
+<p>شامل Objectها و ساختارهای داده</p>
+<p>مدیریت Execution Context</p>
+<p>مدیریت اشیای قابل دسترسی</p>
+<p>این تقسیم‌بندی یک مدل مفهومی است و جزئیات واقعی تخصیص حافظه در موتورهای JavaScript می‌تواند پیچیده‌تر باشد.</p>
+<h3 id="۲-۶-چرا-call-stack-در-react-مهم-است-26">۲.۶. چرا Call Stack در React مهم است؟</h3>
+<p>چون اجرای JavaScript و تعامل آن با مرورگر به Call Stack وابسته است.</p>
+<p>اگر یک عملیات طولانی به‌صورت Synchronous روی Main Thread اجرا شود:</p>
+<p>مرورگر فرصت پردازش بعضی تعاملات کاربر را از دست می‌دهد.</p>
+<p>کلیک‌ها ممکن است با تأخیر پاسخ داده شوند.</p>
+<p>اسکرول می‌تواند ناهماهنگ شود.</p>
+<p>رابط کاربری ممکن است به‌صورت موقت فریز شود.</p>
+<p>به همین دلیل در پروژه React نباید عملیات سنگین و طولانی را بدون توجه به اثرشان روی Main Thread اجرا کرد.</p>
+<h3 id="سؤالات-مصاحبه-ای-27">سؤالات مصاحبه‌ای</h3>
+<p>سؤال: Call Stack با چه الگویی کار می‌کند؟</p>
+<p>پاسخ: با الگوی LIFO؛ آخرین تابعی که فراخوانی می‌شود، زودتر از توابع قبلی از Stack خارج می‌شود.</p>
+<h3 id="سؤال-stack-overflow-چیست-28">سؤال: Stack Overflow چیست؟</h3>
+<p>پاسخ: زمانی رخ می‌دهد که تعداد یا عمق فراخوانی‌ها از ظرفیت قابل‌استفاده Call Stack بیشتر شود. یکی از دلایل رایج آن Recursion بدون شرط پایان مناسب است.</p>
+<p>سؤال: آیا عملیات Async هنگام انتظار در Call Stack باقی می‌ماند؟</p>
+<p>پاسخ: در عملیات‌های غیرهم‌زمان متداول، کد مربوط به آغاز عملیات اجرا می‌شود و پس از واگذاری کار به محیط میزبان، Context مربوط به آن فراخوانی می‌تواند از Call Stack خارج شود. بعد از آماده‌شدن نتیجه، Callback مربوطه برای اجرای بعدی زمان‌بندی می‌شود. البته رفتار دقیق به API و نوع عملیات بستگی دارد.</p>
+<h2 id="۳-event-loop-29">۳. Event Loop</h2>
+<p>این یکی از مهم‌ترین مباحث JavaScript Advanced و از پرتکرارترین موضوعات مصاحبه‌های React است.</p>
+<h3 id="۳-۱-event-loop-چیست-30">۳.۱. Event Loop چیست؟</h3>
+<p>Event Loop سازوکاری در محیط اجرای JavaScript است که اجرای کدهای هم‌زمان و غیرهم‌زمان را هماهنگ می‌کند.</p>
+<p>JavaScript در یک Agent معمولاً کد را روی یک رشته اجرایی به‌صورت ترتیبی اجرا می‌کند.</p>
+<p>اما برنامه وب باید بتواند هم‌زمان با اتفاقات مختلف کار کند:</p>
+<p>پاسخ شبکه</p>
+<p>رویداد کلیک</p>
+<p>اسکرول</p>
+<p>تایمر</p>
+<p>تغییرات DOM</p>
+<p>Promiseها</p>
+<p>دریافت داده از API</p>
+<p>اگر JavaScript مجبور بود برای پایان هر عملیات منتظر بماند، برنامه عملاً غیرقابل استفاده می‌شد.</p>
+<p>Event Loop این امکان را فراهم می‌کند که عملیات‌های غیرهم‌زمان توسط محیط میزبان مدیریت شوند و Callbackهای آماده، در زمان مناسب اجرا شوند.</p>
+<p>JAVASCRIPT EVENT LOOP MANTIĞINI ANLAMAK</p>
+<h3 id="۳-۲-اجزای-اصلی-event-loop-31">۳.۲. اجزای اصلی Event Loop</h3>
+<p>برای درک Event Loop باید پنج بخش را بشناسی:</p>
+<h2 id="۱-call-stack-32">۱. Call Stack</h2>
+<p>محل مدیریت فراخوانی‌های فعلی توابع.</p>
+<h2 id="۲-heap-33">۲. Heap</h2>
+<p>فضای حافظه مورد استفاده برای نگهداری اشیای برنامه.</p>
+<h2 id="۳-web-apis-یا-host-apis-34">۳. Web APIs یا Host APIs</h2>
+<p>قابلیت‌هایی که محیط میزبان در اختیار JavaScript قرار می‌دهد.</p>
+<p>در مرورگر نمونه‌هایی از این امکانات عبارت‌اند از:</p>
+<p>Timer API</p>
+<p>Fetch</p>
+<p>DOM Events</p>
+<p>Browser Storage</p>
+<p>نکته مهم: این قابلیت‌ها بخشی از خود زبان ECMAScript نیستند؛ بلکه توسط محیط میزبان مانند مرورگر ارائه می‌شوند.</p>
+<h2 id="۴-task-queue-35">۴. Task Queue</h2>
+<p>محل قرارگیری Taskهایی که برای اجرا آماده هستند.</p>
+<h2 id="۵-microtask-queue-36">۵. Microtask Queue</h2>
+<p>محل نگهداری Microtaskهایی که باید پس از اتمام اجرای فعلی و پیش از ادامه چرخه مربوطه پردازش شوند.</p>
+<h3 id="۳-۳-event-loop-چگونه-کار-می-کند-37">۳.۳. Event Loop چگونه کار می‌کند؟</h3>
+<h3 id="فرآیند-کلی-در-مرورگر-را-در-نظر-بگیر-38">فرآیند کلی در مرورگر را در نظر بگیر:</h3>
+<ol class="source-list visual-steps" role="list">
+<li>1. JavaScript کدهای هم‌زمان را اجرا می‌کند.</li>
+<li>2. عملیات غیرهم‌زمان به محیط میزبان واگذار می‌شوند.</li>
+<li>3. پس از تکمیل عملیات، Callback مربوطه در صف مناسب قرار می‌گیرد.</li>
+<li>4. وقتی Call Stack خالی شد، Event Loop اجرای کارهای آماده را مدیریت می‌کند.</li>
+<li>5. Microtaskهای آماده در زمان‌بندی مخصوص خود پردازش می‌شوند.</li>
+<li>6. مرورگر در فرصت مناسب می‌تواند Rendering و Paint را انجام دهد.</li>
+<li>7. چرخه ادامه پیدا می‌کند.</li>
+</ol>
+<p>نکته بسیار مهم: Event Loop صرفاً یک صف ساده نیست که همه Callbackها را به‌ترتیب اجرا کند. صف Task و صف Microtask اولویت و رفتار متفاوتی دارند.</p>
+<h3 id="۳-۴-آیا-javascript-واقعا-single-threaded-است-39">۳.۴. آیا JavaScript واقعاً Single-Threaded است؟</h3>
+<p>پاسخ دقیق این است:</p>
+<p>در مدل متداول اجرای JavaScript در یک صفحه، اجرای کد هر Agent روی یک رشته اجرایی انجام می‌شود؛ به همین دلیل اجرای هم‌زمان دستورات در Main Thread به شکل معمول انجام نمی‌شود.</p>
+<p>اما این به معنای آن نیست که کل محیط JavaScript یا مرورگر فقط یک Thread دارد.</p>
+<p>مرورگر می‌تواند کارهای مختلف را در Threadهای دیگر انجام دهد.</p>
+<p>همچنین Web Workerها و Shared Workerها می‌توانند Agentهای اجرایی جداگانه‌ای داشته باشند.</p>
+<p>بنابراین:</p>
+<p>اجرای معمول کد در Main Thread ترتیبی است.</p>
+<p>عملیات شبکه و بخشی از وظایف مرورگر می‌توانند خارج از Call Stack اصلی انجام شوند.</p>
+<p>Workerها امکان اجرای JavaScript در Agentهای جداگانه را فراهم می‌کنند.</p>
+<h3 id="۳-۵-run-to-completion-چیست-40">۳.۵. Run-to-Completion چیست؟</h3>
+<p>یکی از اصول مهم اجرای JavaScript این است که یک Job معمولی پس از شروع، تا پایان اجرا می‌شود و در میانه کار با اجرای یک Job دیگر قطع نمی‌شود.</p>
+<p>به این رفتار Run-to-Completion می‌گویند.</p>
+<p>مثلاً هنگامی که یک تابع در حال اجرای کد هم‌زمان خود است، Callback یک رویداد دیگر نمی‌تواند وسط اجرای آن وارد شود و بخشی از همان Call Stack را تصرف کند.</p>
+<p>این موضوع باعث قابل‌پیش‌بینی‌تر شدن اجرای برنامه می‌شود.</p>
+<p>اما اگر یک Job بیش‌ازحد طولانی باشد، Main Thread برای مدتی درگیر می‌شود و UI پاسخ‌گویی مناسبی نخواهد داشت.</p>
+<h3 id="۳-۶-تفاوت-event-loop-مرورگر-و-node-js-41">۳.۶. تفاوت Event Loop مرورگر و Node.js</h3>
+<p>این تفاوت برای مصاحبه‌های حرفه‌ای مفید است.</p>
+<p>در مرورگر، Event Loop با مدل پردازش Taskها، Microtaskها و فرصت‌های Rendering هماهنگ است.</p>
+<p>اما Node.js از مدل Event Loop مخصوص خودش استفاده می‌کند که با کتابخانه Libuv و فازهای مختلف مدیریت رویداد و I/O ارتباط دارد.</p>
+<p>بنابراین نباید تمام جزئیات Event Loop مرورگر را عیناً به Node.js تعمیم بدهی.</p>
+<p>برای مصاحبه React، تمرکز اصلی تو باید روی Event Loop مرورگر باشد.</p>
+<p>MDN</p><p>+2</p>
+<h3 id="۳-۷-چرا-event-loop-برای-react-مهم-است-42">۳.۷. چرا Event Loop برای React مهم است؟</h3>
+<p>فرض کن کاربر روی دکمه‌ای کلیک می‌کند که باعث اجرای یک عملیات سنگین محاسباتی می‌شود.</p>
+<p>اگر این عملیات Main Thread را برای مدت طولانی درگیر کند، حتی اگر خود React عملکرد خوبی داشته باشد، رابط کاربری ممکن است پاسخ‌گو نباشد.</p>
+<p>یا فرض کن یک درخواست API ارسال شده و قرار است نتیجه آن بعداً نمایش داده شود.</p>
+<p>وقتی درخواست تمام می‌شود، Callback مربوط به Promise در صف Microtask قرار می‌گیرد و پس از فراهم‌شدن فرصت اجرای آن، می‌تواند State برنامه را به‌روزرسانی کند.</p>
+<p>بنابراین Event Loop مستقیماً با موارد زیر ارتباط دارد:</p>
+<p>Responsive بودن UI</p>
+<p>مدیریت رویدادها</p>
+<p>درخواست‌های API</p>
+<p>Promiseها</p>
+<p>اجرای Effectها و Callbackها</p>
+<p>زمان‌بندی عملیات‌ها</p>
+<p>سؤال‌های مصاحبه‌ای
+سؤال: Event Loop چه کاری انجام می‌دهد؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>Event Loop اجرای کدهای هم‌زمان و غیرهم‌زمان را در محیط JavaScript هماهنگ می‌کند. بعد از اتمام Job فعلی و خالی‌شدن Call Stack، کارهای آماده را طبق قواعد صف‌های مربوطه اجرا می‌کند و در محیط مرورگر با فرصت‌های Rendering نیز هماهنگ است.</p>
+<p>سؤال: آیا Event Loop باعث اجرای هم‌زمان چند تابع در Main Thread می‌شود؟</p>
+<p>خیر. Event Loop زمان‌بندی اجرای کارها را مدیریت می‌کند؛ اما کد JavaScript در Main Thread به‌صورت ترتیبی اجرا می‌شود.</p>
+<p>سؤال: چرا عملیات سنگین باعث فریز شدن صفحه می‌شود؟</p>
+<p>چون عملیات هم‌زمان طولانی، Main Thread را اشغال می‌کند و مرورگر نمی‌تواند در آن مدت به‌موقع رویدادها و وظایف مرتبط با UI را پردازش کند.</p>
+<h2 id="۴-microtask-و-macrotask-43">۴. Microtask و Macrotask</h2>
+<p>این مبحث ادامه مستقیم Event Loop است و در مصاحبه‌ها معمولاً با سؤال ترتیب اجرای عملیات مطرح می‌شود.</p>
+<h3 id="۴-۱-task-چیست-44">۴.۱. Task چیست؟</h3>
+<p>Task واحدی از کار است که در Event Loop برای اجرا زمان‌بندی می‌شود.</p>
+<p>در مستندات مرورگر معمولاً از اصطلاح Task استفاده می‌شود.</p>
+<p>اصطلاح Macrotask نیز در آموزش‌های رایج JavaScript بسیار متداول است، اما اصطلاح رسمی و دقیق‌تر در مدل مرورگر Task است.</p>
+<p>نمونه‌هایی از منابع تولید Task:</p>
+<p>رویدادهای کاربر</p>
+<p>Timerها</p>
+<p>برخی Callbackهای شبکه و محیط میزبان</p>
+<p>اجرای اسکریپت‌های زمان‌بندی‌شده در شرایط مربوطه</p>
+<h3 id="۴-۲-microtask-چیست-45">۴.۲. Microtask چیست؟</h3>
+<p>Microtask نوعی کار زمان‌بندی‌شده است که پس از پایان اجرای Job فعلی و در زمان مشخصی پیش از ادامه چرخه Event Loop پردازش می‌شود.</p>
+<p>نمونه‌های مهم:</p>
+<p>Promise Then</p>
+<p>Promise Catch</p>
+<p>Promise Finally</p>
+<p>Mutation Observer</p>
+<p>Queue Microtask</p>
+<h3 id="۴-۳-تفاوت-microtask-و-task-46">۴.۳. تفاوت Microtask و Task</h3>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">Microtask</th><th scope="col">Task</th></tr></thead><tbody><tr><th scope="row">اولویت زمانی</th><td>پیش از Task بعدی، در نقطه تخلیه Microtask</td><td>طبق انتخاب Task قابل اجرا</td></tr><tr><th scope="row">مثال</th><td>Promise Callback</td><td>Timer Callback</td></tr><tr><th scope="row">زمان اجرا</th><td>پس از پایان اجرای فعلی</td><td>در نوبت Task</td></tr><tr><th scope="row">امکان ایجاد کار جدید</th><td>بله</td><td>بله</td></tr><tr><th scope="row">تأثیر بر Rendering</th><td>ممکن است Rendering را عقب بیندازد</td><td>پس از آن فرصت Rendering وجود دارد</td></tr></tbody></table>
+<h3 id="۴-۴-ترتیب-اجرای-microtaskها-47">۴.۴. ترتیب اجرای Microtaskها</h3>
+<p>نکته مهم این است که Microtask Queue معمولاً تا زمانی که خالی شود پردازش می‌شود.</p>
+<p>یعنی اگر یک Microtask، Microtask دیگری ایجاد کند، آن Microtask جدید نیز می‌تواند پیش از Task بعدی اجرا شود.</p>
+<p>این رفتار ممکن است خطرناک باشد.</p>
+<p>چرا؟</p>
+<p>چون اگر به‌صورت پیوسته Microtask جدید تولید شود، فرصت اجرای Taskهای دیگر یا Rendering به تأخیر می‌افتد.</p>
+<p>به این وضعیت گاهی Microtask Starvation گفته می‌شود.</p>
+<h3 id="۴-۵-تفاوت-promise-و-settimeout-از-نظر-زمان-بن-48">۴.۵. تفاوت Promise و setTimeout از نظر زمان‌بندی</h3>
+<p>Promise Callbackها معمولاً Microtask هستند.</p>
+<p>اما Callback مربوط به Timer در Task زمان‌بندی می‌شود.</p>
+<p>بنابراین در شرایط معمول مرورگر، وقتی هر دو بعد از پایان اجرای کد فعلی آماده باشند، Microtask پیش از Task بعدی پردازش می‌شود.</p>
+<p>نکته: زمان تعیین‌شده برای Timer تضمین نمی‌کند که Callback دقیقاً در همان لحظه اجرا شود. فقط مشخص می‌کند Callback زودتر از زمان تعیین‌شده نباید اجرا شود؛ اجرای آن به وضعیت Event Loop و Main Thread وابسته است.</p>
+<p>ترتیب مفهومی اجرای کارها در مرورگر</p>
+<p>اجرای کد هم‌زمان</p>
+<p>Call Stack کد فعلی را اجرا می‌کند.</p>
+<p>پایان Job فعلی</p>
+<p>Call Stack به حالت خالی می‌رسد.</p>
+<p>تخلیه Microtask Queue</p>
+<p>Microtaskهای آماده، از جمله Callbackهای Promise، پردازش می‌شوند.</p>
+<p>فرصت Rendering</p>
+<p>مرورگر در صورت نیاز می‌تواند صفحه را به‌روزرسانی کند.</p>
+<p>اجرای Task بعدی</p>
+<p>Event Loop کار بعدی را از Task Queue انتخاب می‌کند.</p>
+<p>این یک مدل ساده‌شده آموزشی از چرخه مرورگر است؛ جزئیات واقعی شامل چند Task Source و قواعد زمان‌بندی میزبان می‌شود.</p>
+<h3 id="۴-۶-ارتباط-با-react-49">۴.۶. ارتباط با React</h3>
+<p>فرض کن یک عملیات در React باعث تغییر State شده است.</p>
+<p>React ممکن است به‌روزرسانی‌ها را زمان‌بندی و دسته‌بندی کند.</p>
+<p>از طرف دیگر، Promise Callbackها نیز در Microtask Queue اجرا می‌شوند.</p>
+<p>بنابراین دانستن تفاوت این صف‌ها کمک می‌کند ترتیب اجرای برخی عملیات‌ها را بهتر تحلیل کنی.</p>
+<p>اما یک نکته مهم:</p>
+<p>زمان‌بندی رندر React دقیقاً برابر با زمان‌بندی Microtaskها نیست. React الگوریتم و سازوکار زمان‌بندی مخصوص خودش را نیز دارد.</p>
+<h3 id="سؤالات-مصاحبه-ای-50">سؤالات مصاحبه‌ای</h3>
+<p>سؤال: Microtask و Task چه تفاوتی دارند؟</p>
+<p>پاسخ:</p>
+<p>Microtaskها در زمان تخلیه صف Microtask و معمولاً پیش از اجرای Task بعدی پردازش می‌شوند. Taskها از منابع مختلفی مانند Timerها و رویدادهای مرورگر ایجاد می‌شوند و طبق قواعد Event Loop اجرا می‌شوند.</p>
+<p>سؤال: چرا Promise Callback معمولاً قبل از setTimeout اجرا می‌شود؟</p>
+<p>پاسخ:</p>
+<p>چون Callbackهای Promise در صف Microtask قرار می‌گیرند، درحالی‌که Callback مربوط به Timer یک Task است. مرورگر پس از اتمام Job فعلی ابتدا Microtaskهای آماده را پردازش می‌کند.</p>
+<p>MDN</p><p>+1</p>
+<h2 id="بخش-دوم-مدیریت-عملیات-غیرهم-زمان-51">بخش دوم: مدیریت عملیات غیرهم‌زمان</h2>
+<h2 id="۵-callback-functions-52">۵. Callback Functions</h2>
+<h3 id="۵-۱-callback-چیست-53">۵.۱. Callback چیست؟</h3>
+<p>Callback تابعی است که به‌عنوان ورودی به تابع دیگری داده می‌شود تا آن تابع در زمان مناسب آن را اجرا کند.</p>
+<p>به زبان ساده:</p>
+<p>یک تابع می‌تواند اجرای یک عملیات را به تابع دیگری بسپارد و مشخص کند بعد از انجام یک کار، چه رفتاری باید اتفاق بیفتد.</p>
+<p>Callback یکی از پایه‌ای‌ترین مفاهیم JavaScript است و در بسیاری از قسمت‌های زبان و محیط مرورگر استفاده می‌شود.</p>
+<h3 id="۵-۲-callback-در-چه-جاهایی-استفاده-می-شود-54">۵.۲. Callback در چه جاهایی استفاده می‌شود؟</h3>
+<p>نمونه‌های رایج:</p>
+<p>Event Listener</p>
+<p>Timerها</p>
+<p>عملیات شبکه</p>
+<p>پردازش آرایه‌ها</p>
+<p>عملیات مرتب‌سازی</p>
+<p>Promiseها</p>
+<p>تعامل با DOM</p>
+<p>برای مثال، وقتی کاربر روی یک دکمه کلیک می‌کند، تابعی که برای مدیریت کلیک در نظر گرفته‌ایم، به‌عنوان Callback اجرا می‌شود.</p>
+<p>یا وقتی داده‌های یک درخواست API آماده می‌شوند، Callback مربوط به نتیجه عملیات اجرا می‌شود.</p>
+<h3 id="۵-۳-تفاوت-callback-هم-زمان-و-غیرهم-زمان-55">۵.۳. تفاوت Callback هم‌زمان و غیرهم‌زمان</h3>
+<p>این تفاوت بسیار مهم است.</p>
+<p>Synchronous Callback</p>
+<p>تابعی که در همان جریان اجرای تابع فراخواننده اجرا می‌شود.</p>
+<p>مثلاً Callback مربوط به پردازش عناصر یک آرایه معمولاً در همان جریان اجرای عملیات اجرا می‌شود.</p>
+<p>Asynchronous Callback</p>
+<p>تابعی که اجرای آن برای زمان دیگری زمان‌بندی می‌شود.</p>
+<p>مثلاً Callback مربوط به Timer یا رویداد دریافت پاسخ یک عملیات شبکه‌ای.</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">Sync Callback</th><th scope="col">Async Callback</th></tr></thead><tbody><tr><th scope="row">زمان اجرا</th><td>در جریان اجرای فعلی</td><td>در زمان‌بندی بعدی</td></tr><tr><th scope="row">کنترل جریان</th><td>مستقیم‌تر</td><td>وابسته به محیط زمان‌بندی</td></tr><tr><th scope="row">نمونه</th><td>Callback پردازش آرایه</td><td>Timer Callback</td></tr><tr><th scope="row">ارتباط با Event Loop</th><td>لزوماً نیاز ندارد</td><td>معمولاً دارد</td></tr></tbody></table>
+<p>نکته: Callback به‌خودی‌خود به معنی Asynchronous بودن نیست.</p>
+<h3 id="۵-۴-callback-hell-چیست-56">۵.۴. Callback Hell چیست؟</h3>
+<p>Callback Hell زمانی به وجود می‌آید که چندین عملیات وابسته به یکدیگر به شکل زنجیره‌ای و تو در تو از Callbackها نوشته شوند.</p>
+<p>فرض کن در یک برنامه فروشگاهی لازم است:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. ابتدا اطلاعات کاربر دریافت شود.</li>
+<li>2. پس از آن سفارش‌های کاربر دریافت شوند.</li>
+<li>3. سپس جزئیات هر سفارش دریافت شود.</li>
+<li>4. بعد اطلاعات پرداخت بررسی شود.</li>
+</ol>
+<p>اگر هر عملیات فقط از طریق Callback مدیریت شود، ممکن است ساختار برنامه به‌شدت تو در تو و پیچیده شود.</p>
+<p>به این وضعیت Callback Hell یا Pyramid of Doom گفته می‌شود.</p>
+<p>مشکلات Callback Hell</p><p>کاهش خوانایی</p>
+<p>دشواری نگهداری</p>
+<p>سخت‌ترشدن مدیریت خطا</p>
+<p>وابستگی زیاد عملیات‌ها</p>
+<p>سخت‌ترشدن تست</p>
+<p>دشوارشدن تشخیص ترتیب اجرا</p>
+<p>ایجاد پیچیدگی در کنترل وضعیت</p>
+<h3 id="۵-۵-inversion-of-control-چیست-57">۵.۵. Inversion of Control چیست؟</h3>
+<p>یکی از مشکلات مفهومی Callbackها، واگذاری کنترل اجرای منطق به تابع یا کتابخانه دیگری است.</p>
+<p>وقتی یک تابع را به یک سیستم دیگر می‌دهیم، برای اجرای آن به رفتار صحیح آن سیستم اعتماد می‌کنیم.</p>
+<p>ممکن است مشکلاتی مانند این‌ها به وجود بیاید:</p>
+<p>Callback چند بار اجرا شود.</p>
+<p>Callback اصلاً اجرا نشود.</p>
+<p>ترتیب اجرا غیرمنتظره باشد.</p>
+<p>خطاهای Callback به‌درستی مدیریت نشوند.</p>
+<p>به این واگذاری کنترل، Inversion of Control گفته می‌شود.</p>
+<p>Promiseها بخشی از این مشکلات را با قرارداد مشخص‌تری برای مدیریت نتیجه عملیات حل می‌کنند.</p>
+<h3 id="۵-۶-callback-در-react-58">۵.۶. Callback در React</h3>
+<p>در React با Callbackهای زیادی سروکار داریم:</p>
+<p>Event Handlerها</p>
+<p>توابعی که به Componentهای فرزند ارسال می‌شوند</p>
+<p>توابع Update State</p>
+<p>Effect Cleanup</p>
+<p>Callbackهای مربوط به Timer</p>
+<p>Callbackهای API</p>
+<p>یک نکته مهم:</p>
+<p>وقتی یک Callback به Component فرزند ارسال می‌شود، آن تابع نیز مانند سایر مقادیر Prop است و تغییر هویت آن در رندرهای مختلف ممکن است در برخی معماری‌ها روی رفتار Re-render اثر بگذارد.</p>
+<p>این موضوع یکی از دلایل کاربرد useCallback است؛ البته Memoization نباید بدون دلیل استفاده شود.</p>
+<h3 id="سؤالات-مصاحبه-ای-59">سؤالات مصاحبه‌ای</h3>
+<h3 id="callback-چیست-60">Callback چیست؟</h3>
+<p>تابعی است که به تابع دیگری داده می‌شود تا در زمان مشخصی توسط آن اجرا شود.</p>
+<p>آیا همه Callbackها غیرهم‌زمان هستند؟</p>
+<p>خیر. بعضی Callbackها هم‌زمان اجرا می‌شوند و بعضی برای زمان آینده زمان‌بندی می‌شوند.</p>
+<h3 id="callback-hell-چیست-61">Callback Hell چیست؟</h3>
+<p>پیچیده‌شدن ساختار برنامه به دلیل تو در تو شدن چندین Callback وابسته به یکدیگر.</p>
+<h2 id="۶-promise-62">۶. Promise</h2>
+<p>Promise یکی از مهم‌ترین مفاهیم JavaScript برای مدیریت عملیات غیرهم‌زمان است.</p>
+<p>قبل از معرفی Promise، بسیاری از عملیات‌های Async با Callback مدیریت می‌شدند.</p>
+<p>اما این روش در پروژه‌های بزرگ مشکلاتی مانند Callback Hell و مدیریت دشوار خطا ایجاد می‌کرد.</p>
+<p>Promise برای ایجاد یک الگوی استانداردتر جهت مدیریت نتیجه عملیات‌های غیرهم‌زمان معرفی شد.</p>
+<h3 id="۶-۱-promise-چیست-63">۶.۱. Promise چیست؟</h3>
+<p>Promise یک Object است که نماینده نتیجه آینده یک عملیات غیرهم‌زمان محسوب می‌شود.</p>
+<p>به زبان ساده:</p>
+<p>وقتی عملیاتی آغاز می‌شود و نتیجه آن هنوز آماده نیست، می‌توانیم یک Promise داشته باشیم که وضعیت نتیجه آن را در آینده مشخص می‌کند.</p>
+<p>این نتیجه می‌تواند:</p>
+<p>موفق باشد.</p>
+<p>ناموفق باشد.</p>
+<p>هنوز در حال پردازش باشد.</p>
+<h3 id="۶-۲-سه-وضعیت-اصلی-promise-64">۶.۲. سه وضعیت اصلی Promise</h3>
+<p>Pending</p><p>در انتظار</p>
+<p>هنوز نتیجه نهایی عملیات مشخص نشده است.</p>
+<p>Fulfilled</p><p>موفق</p>
+<p>عملیات با موفقیت به نتیجه رسیده است.</p>
+<p>Rejected</p><p>ناموفق</p>
+<p>عملیات با خطا به پایان رسیده است.</p>
+<p>Promise پس از رسیدن به وضعیت نهایی دیگر به حالت Pending بازنمی‌گردد.</p>
+<h3 id="۶-۳-fulfilled-چیست-65">۶.۳. Fulfilled چیست؟</h3>
+<p>وقتی عملیات با موفقیت پایان پیدا می‌کند، Promise به وضعیت Fulfilled می‌رسد.</p>
+<p>در این حالت یک مقدار به‌عنوان نتیجه موفق در دسترس قرار می‌گیرد.</p>
+<p>مثلاً:</p>
+<p>دریافت موفق محصولات</p>
+<p>دریافت اطلاعات کاربر</p>
+<p>ذخیره موفق سفارش</p>
+<p>پردازش موفق یک عملیات</p>
+<h3 id="۶-۴-rejected-چیست-66">۶.۴. Rejected چیست؟</h3>
+<p>اگر عملیات ناموفق باشد یا خطایی رخ دهد، Promise به وضعیت Rejected می‌رسد.</p>
+<p>در این حالت یک مقدار به‌عنوان دلیل خطا یا Rejection Reason در دسترس قرار می‌گیرد.</p>
+<p>مثلاً:</p>
+<p>عدم دسترسی به Server</p>
+<p>خطای درخواست</p>
+<p>خطای پردازش</p>
+<p>ردشدن اعتبارسنجی</p>
+<p>خطای برنامه‌نویسی در عملیات مرتبط</p>
+<h3 id="۶-۵-settled-چیست-67">۶.۵. Settled چیست؟</h3>
+<p>Settled به هر دو وضعیت Fulfilled و Rejected گفته می‌شود.</p>
+<p>یعنی Promise دیگر Pending نیست و نتیجه نهایی آن مشخص شده است.</p>
+<h3 id="۶-۶-تفاوت-resolved-و-fulfilled-68">۶.۶. تفاوت Resolved و Fulfilled</h3>
+<p>این یکی از نکات ظریف و چالشی مصاحبه است.</p>
+<p>بسیاری از افراد تصور می‌کنند Resolved و Fulfilled دقیقاً یک معنا دارند؛ اما این‌طور نیست.</p>
+<p>Fulfilled: Promise با موفقیت و یک مقدار نهایی به نتیجه رسیده است.</p>
+<p>Resolved: وضعیت Promise تعیین تکلیف شده یا به نتیجه Promise یا Thenable دیگری وابسته شده است.</p>
+<p>برای مثال ممکن است Promise به Promise دیگری Resolve شود که هنوز Pending است.</p>
+<p>در این وضعیت Promise اول از نظر نتیجه به Promise دوم وابسته شده، اما هنوز Fulfilled نشده است.</p>
+<p>این تفاوت از نظر مفهومی مهم است.</p>
+<h3 id="۶-۷-promise-چگونه-کار-می-کند-69">۶.۷. Promise چگونه کار می‌کند؟</h3>
+<p>یک Promise معمولاً از طریق متدهای زیر مدیریت می‌شود:</p>
+<p>Then
+برای دریافت نتیجه موفق یا ثبت رفتار موردنظر پس از Fulfillment استفاده می‌شود.</p>
+<p>Catch
+برای مدیریت Rejection یا خطاهای ایجادشده در زنجیره Promise کاربرد دارد.</p>
+<p>Finally
+برای اجرای عملیات نهایی مستقل از موفق یا ناموفق بودن Promise استفاده می‌شود.</p>
+<p>مثلاً اگر یک درخواست API ارسال شده باشد، می‌خواهیم پس از اتمام آن، وضعیت Loading پایان یابد؛ چه درخواست موفق باشد و چه ناموفق.</p>
+<p>در این شرایط Finally مفهوم مناسبی است.</p>
+<h3 id="۶-۸-promise-chaining-چیست-70">۶.۸. Promise Chaining چیست؟</h3>
+<p>Promise Chaining به زنجیره‌کردن چند عملیات وابسته با استفاده از Promiseها گفته می‌شود.</p>
+<p>فرض کن در یک برنامه کاربری:</p>
+<ol class="source-list" role="list">
+<li>1. ابتدا شناسه کاربر دریافت شود.</li>
+<li>2. سپس با شناسه، پروفایل او دریافت شود.</li>
+<li>3. سپس اطلاعات سفارش‌هایش دریافت شوند.</li>
+</ol>
+<p>به‌جای تو در تو کردن Callbackها، می‌توان نتیجه هر Promise را وارد مرحله بعد کرد.</p>
+<p>نکته مهم این است که Then معمولاً یک Promise جدید برمی‌گرداند و نتیجه یا Promise بازگشتی از Callback آن وارد مرحله بعدی زنجیره می‌شود.</p>
+<p>این قابلیت باعث می‌شود جریان عملیات خواناتر و قابل‌کنترل‌تر شود.</p>
+<h3 id="۶-۹-promise-چگونه-خطا-را-منتقل-می-کند-71">۶.۹. Promise چگونه خطا را منتقل می‌کند؟</h3>
+<p>اگر در یکی از مراحل زنجیره یک خطا اتفاق بیفتد و به‌درستی مدیریت نشود، زنجیره وارد وضعیت Rejected می‌شود.</p>
+<p>این خطا می‌تواند از موارد زیر ناشی شود:</p>
+<p>Rejection یک Promise</p>
+<p>وقوع Exception در Callback</p>
+<p>پرتاب یک خطا در مراحل زنجیره</p>
+<p>سپس Catch مناسب می‌تواند خطا را مدیریت کند.</p>
+<p>نکته بسیار مهم:</p>
+<p>اگر خطا را در یک Catch مدیریت کنی و آن Catch یک مقدار معمولی برگرداند، زنجیره می‌تواند دوباره به وضعیت موفق بازگردد.</p>
+<p>پس Catch لزوماً به معنی پایان ناموفق کل زنجیره نیست.</p>
+<h3 id="۶-۱۰-promise-چه-مشکلاتی-را-نسبت-به-callback-ح-72">۶.۱۰. Promise چه مشکلاتی را نسبت به Callback حل می‌کند؟</h3>
+<p>Callback</p>
+<p>Promise</p>
+<p>امکان تو در تو شدن زیاد</p>
+<p>امکان زنجیره‌سازی منظم</p>
+<p>مدیریت خطا پراکنده</p>
+<p>مدیریت متمرکزتر خطا</p>
+<p>قرارداد اجرای Callback</p>
+<p>قرارداد وضعیت و نتیجه</p>
+<p>ترکیب عملیات دشوارتر</p>
+<p>ابزارهای ترکیب و هماهنگی</p>
+<p>کنترل جریان پیچیده‌تر</p>
+<p>جریان قابل‌پیش‌بینی‌تر</p>
+<p>البته Promise هم به‌تنهایی تمام مشکلات عملیات Async را حل نمی‌کند؛ باید درست از آن استفاده شود.</p>
+<p>سؤال‌های مصاحبه‌ای</p>
+<h3 id="سؤال-promise-چیست-73">سؤال: Promise چیست؟</h3>
+<p>پاسخ:</p>
+<p>Promise یک شیء نماینده نتیجه آینده یک عملیات غیرهم‌زمان است که سه وضعیت Pending، Fulfilled و Rejected دارد و امکان مدیریت نتیجه و خطا را از طریق Then، Catch و Finally فراهم می‌کند.</p>
+<p>سؤال: آیا Promise باعث اجرای هم‌زمان کد JavaScript می‌شود؟</p>
+<p>پاسخ:</p>
+<p>خیر. Promise ابزار مدیریت نتیجه عملیات غیرهم‌زمان است. Callbackهای Promise در Microtask Queue زمان‌بندی می‌شوند، اما اجرای معمول JavaScript در یک Agent همچنان ترتیبی است.</p>
+<h3 id="سؤال-تفاوت-fulfilled-و-resolved-چیست-74">سؤال: تفاوت Fulfilled و Resolved چیست؟</h3>
+<p>پاسخ:</p>
+<p>Fulfilled یعنی Promise با موفقیت به مقدار نهایی رسیده است. Resolved یعنی نتیجه Promise تعیین تکلیف شده یا به Promise دیگری وابسته شده است؛ بنابراین ممکن است یک Promise Resolved باشد اما هنوز Fulfilled نشده باشد.</p>
+<h2 id="۷-async-await-75">۷. Async / Await</h2>
+<h3 id="۷-۱-async-await-چیست-76">۷.۱. Async / Await چیست؟</h3>
+<p>Async و Await سازوکارهایی در JavaScript هستند که نوشتن و خواندن عملیات مبتنی بر Promise را ساده‌تر می‌کنند.</p>
+<p>هدف اصلی آن‌ها این است که عملیات‌های غیرهم‌زمان ساختاری شبیه کدهای ترتیبی و قابل‌خواندن داشته باشند.</p>
+<p>نکته مهم:</p>
+<p>Async/Await جایگزین Promise نیست؛ بلکه بر پایه Promise ساخته شده است.</p>
+<h3 id="۷-۲-async-function-چیست-77">۷.۲. Async Function چیست؟</h3>
+<p>تابعی که با مشخصه Async تعریف شده باشد، یک Async Function است.</p>
+<p>ویژگی بسیار مهم آن:</p>
+<p>خروجی Async Function همیشه Promise است.</p>
+<p>حتی اگر مقدار بازگشتی تابع یک مقدار معمولی باشد، نتیجه نهایی در قالب Promise ارائه می‌شود.</p>
+<h3 id="۷-۳-await-چیست-78">۷.۳. Await چیست؟</h3>
+<p>Await برای منتظرماندن تا تعیین تکلیف Promise درون یک Async Function استفاده می‌شود.</p>
+<p>به زبان ساده، وقتی اجرای تابع به Await می‌رسد:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. عملیات Promise بررسی می‌شود.</li>
+<li>2. اجرای ادامه همان Async Function تا آماده‌شدن نتیجه متوقف می‌شود.</li>
+<li>3. اما کل برنامه یا Main Thread متوقف نمی‌شود.</li>
+<li>4. سایر کارهای قابل اجرا در محیط JavaScript می‌توانند ادامه پیدا کنند.</li>
+<li>5. پس از تعیین تکلیف Promise، ادامه تابع زمان‌بندی و اجرا می‌شود.</li>
+</ol>
+<p>این موضوع یکی از مهم‌ترین تفاوت‌های مدل Async/Await با تصور ساده «توقف کل برنامه» است.</p>
+<h3 id="۷-۴-async-await-چگونه-promise-را-ساده-تر-می-ک-79">۷.۴. Async/Await چگونه Promise را ساده‌تر می‌کند؟</h3>
+<p>فرض کن باید چهار API وابسته به یکدیگر را فراخوانی کنی.</p>
+<p>در روش Promise Chaining، نتیجه هر مرحله وارد مرحله بعد می‌شود.</p>
+<p>اما در Async/Await، جریان عملیات شبیه یک توالی معمولی از مراحل نوشته می‌شود.</p>
+<p>در نتیجه:</p>
+<p>خوانایی بیشتر می‌شود.</p>
+<p>مدیریت خطا ساده‌تر می‌شود.</p>
+<p>تشخیص ترتیب عملیات راحت‌تر می‌شود.</p>
+<h3 id="ساختار-منطقی-برنامه-قابل-فهم-تر-می-شود-80">ساختار منطقی برنامه قابل‌فهم‌تر می‌شود.</h3>
+<h3 id="۷-۵-تفاوت-await-و-then-81">۷.۵. تفاوت Await و Then</h3>
+<p>Await</p>
+<p>Then</p>
+<h3 id="ساختار-خواناتر-و-ترتیبی-82">ساختار خواناتر و ترتیبی</h3>
+<h3 id="ساختار-مبتنی-بر-زنجیره-83">ساختار مبتنی بر زنجیره</h3>
+<p>داخل Async Function یا زمینه‌های مجاز دیگر</p>
+<p>قابل استفاده به‌صورت عمومی روی Promise</p>
+<p>خطا با Try/Catch قابل مدیریت است</p>
+<p>خطا با Catch قابل مدیریت است</p>
+<p>ادامه همان Async Function را متوقف می‌کند</p>
+<p>Callback مرحله بعدی را زمان‌بندی می‌کند</p>
+<h3 id="۷-۶-sequential-و-parallel-operations-84">۷.۶. Sequential و Parallel Operations</h3>
+<p>این بخش برای مصاحبه سطح Mid-Level بسیار مهم است.</p>
+<p>فرض کن برای نمایش صفحه Dashboard به اطلاعات سه API نیاز داری:</p>
+<p>اطلاعات کاربر</p>
+<p>آمار فروش</p>
+<p>فهرست سفارش‌ها</p>
+<p>اگر این سه درخواست مستقل از یکدیگر باشند، لازم نیست حتماً یکی پس از دیگری منتظر بمانیم.</p>
+<p>می‌توان آن‌ها را به‌صورت هم‌زمان آغاز کرد و در یک مرحله منتظر نتایجشان ماند.</p>
+<p>اما اگر نتیجه درخواست دوم به نتیجه درخواست اول وابسته باشد، اجرای ترتیبی منطقی‌تر است.</p>
+<p>اجرای ترتیبی</p>
+<p>اجرای هم‌زمان</p>
+<p>هر عملیات بعد از قبلی شروع می‌شود</p>
+<p>عملیات‌های مستقل با هم آغاز می‌شوند</p>
+<p>مناسب وابستگی داده</p>
+<p>مناسب عملیات مستقل</p>
+<p>زمان کل می‌تواند بیشتر باشد</p>
+<p>معمولاً زمان انتظار کمتری دارد</p>
+<p>کنترل ترتیب ساده‌تر</p>
+<p>مدیریت نتایج نیازمند هماهنگی است</p>
+<p>نکته مهم: هم‌زمان آغازشدن چند عملیات به معنای اجرای موازی JavaScript روی یک Thread نیست. هر عملیات می‌تواند از قابلیت‌های Async محیط میزبان استفاده کند.</p>
+<h3 id="۷-۷-خطا-در-async-await-85">۷.۷. خطا در Async/Await</h3>
+<p>برای مدیریت خطا می‌توان از Try/Catch استفاده کرد.</p>
+<p>اگر یک Await به Promise ردشده برسد، خطا در جریان اجرای تابع به شکل Exception قابل دریافت می‌شود.</p>
+<p>همچنین یک نکته مهم:</p>
+<p>اگر Async Function را فراخوانی کنی اما Promise برگشتی آن را مدیریت نکنی، ممکن است Unhandled Rejection ایجاد شود.</p>
+<p>بنابراین باید وضعیت عملیات‌های غیرهم‌زمان را به‌درستی مدیریت کرد.</p>
+<h3 id="۷-۸-await-در-سطح-ماژول-86">۷.۸. Await در سطح ماژول</h3>
+<p>در ES Modules امکان Top-Level Await وجود دارد.</p>
+<p>این ویژگی اجازه می‌دهد در سطح اصلی یک ماژول منتظر عملیات Promise بمانیم، بدون اینکه حتماً آن را داخل Async Function قرار دهیم.</p>
+<p>البته باید از آن با دقت استفاده کرد؛ چون می‌تواند روی زمان آماده‌شدن ماژول‌هایی که به آن وابسته‌اند تأثیر بگذارد.</p>
+<p>Async/Await در React
+یکی از مهم‌ترین کاربردهای آن در React، دریافت اطلاعات از API است.</p>
+<p>مثلاً:</p>
+<p>دریافت پروفایل کاربر</p>
+<p>دریافت محصولات</p>
+<p>ثبت سفارش</p>
+<p>به‌روزرسانی اطلاعات</p>
+<p>ارسال فرم</p>
+<p>اما Async/Await به‌تنهایی State مدیریت نمی‌کند.</p>
+<p>برای نمایش وضعیت عملیات، همچنان به مدیریت Loading، Data و Error نیاز داریم.</p>
+<p>نکته پیشرفته React:</p>
+<p>در Effect معمولاً خود Callback اصلی Effect را Async نمی‌کنیم؛ چون Effect باید قرارداد مشخصی برای Cleanup داشته باشد. به‌جای آن می‌توان عملیات Async را در یک تابع داخلی مدیریت کرد.</p>
+<p>همچنین باید به Race Condition، لغو درخواست و جلوگیری از اعمال نتایج قدیمی توجه کنیم.</p>
+<h3 id="سؤالات-مصاحبه-ای-87">سؤالات مصاحبه‌ای</h3>
+<p>سؤال: آیا Await کل JavaScript را متوقف می‌کند؟</p>
+<p>خیر. Await فقط ادامه اجرای همان Async Function را تا تعیین تکلیف Promise به تعویق می‌اندازد؛ سایر عملیات‌ها می‌توانند ادامه داشته باشند.</p>
+<h3 id="سؤال-تفاوت-async-await-و-promise-چیست-88">سؤال: تفاوت Async/Await و Promise چیست؟</h3>
+<p>Async/Await یک Syntax برای مدیریت خواناتر Promiseهاست و Promise سازوکار اصلی نمایش نتیجه عملیات غیرهم‌زمان محسوب می‌شود.</p>
+<p>سؤال: چرا اجرای سه API مستقل به‌صورت ترتیبی ممکن است اشتباه باشد؟</p>
+<p>چون هر درخواست مجبور است منتظر پایان درخواست قبلی بماند، درحالی‌که وابستگی مستقیمی میان آن‌ها وجود ندارد. در چنین شرایطی اجرای هم‌زمان و انتظار مشترک می‌تواند کارایی بهتری داشته باشد.</p>
+<p>MDN</p><p>+1</p>
+<h2 id="۸-promise-all-و-promise-race-و-سایر-متدهای-pr-89">۸. Promise.all و Promise.race و سایر متدهای Promise</h2>
+<p>JavaScript چند ابزار مهم برای مدیریت و ترکیب Promiseها دارد.</p>
+<p>این ابزارها به ما اجازه می‌دهند چند عملیات غیرهم‌زمان را براساس نیاز پروژه هماهنگ کنیم.</p>
+<p>چهار متد ترکیبی اصلی عبارت‌اند از:</p>
+<p>Promise.all</p>
+<p>Promise.allSettled</p>
+<p>Promise.race</p>
+<p>Promise.any</p>
+<p>علاوه بر آن‌ها، Promise.resolve و Promise.reject نیز اهمیت دارند.</p>
+<h3 id="۸-۱-promise-all-90">۸.۱. Promise.all</h3>
+<p>این متد برای انتظار موفقیت تمام عملیات‌ها استفاده می‌شود.</p>
+<p>فرض کن می‌خواهی یک صفحه Dashboard نمایش بدهی که به سه منبع داده مستقل نیاز دارد.</p>
+<p>اگر هر سه درخواست موفق باشند، Promise.all نتیجه هر سه را برمی‌گرداند.</p>
+<p>اما اگر حتی یکی از Promiseها Rejected شود، Promise خروجی Promise.all نیز Rejected خواهد شد.</p>
+<p>این رفتار را Fail Fast می‌نامند.</p>
+<p>نکات مهم:</p>
+<p>نتیجه‌ها به ترتیب ورودی برگردانده می‌شوند، نه ترتیب اتمام عملیات‌ها.</p>
+<p>با ردشدن یکی از Promiseها، Promise خروجی رد می‌شود.</p>
+<p>عملیات‌های دیگر به‌صورت خودکار لغو نمی‌شوند.</p>
+<p>برای موفقیت خروجی، همه ورودی‌ها باید با موفقیت تعیین تکلیف شوند.</p>
+<p>کاربرد: دریافت چند اطلاعات مستقل که برای نمایش صفحه همگی ضروری هستند.</p>
+<h3 id="۸-۲-promise-allsettled-91">۸.۲. Promise.allSettled</h3>
+<p>این متد منتظر می‌ماند تمام Promiseهای ورودی تعیین تکلیف شوند؛ چه موفق باشند و چه ناموفق.</p>
+<p>نتیجه شامل وضعیت هر عملیات است.</p>
+<p>مثلاً فرض کن یک داشبورد مدیریتی اطلاعات پنج سرویس مستقل دارد.</p>
+<p>نمی‌خواهی خطای یک سرویس مانع نمایش نتایج چهار سرویس دیگر شود.</p>
+<p>در این شرایط All Settled انتخاب مناسبی است.</p>
+<p>خروجی هر عملیات می‌تواند یکی از این دو وضعیت را داشته باشد:</p>
+<p>Fulfilled همراه با Value</p>
+<p>Rejected همراه با Reason</p>
+<p>کاربرد: زمانی که نتیجه تک‌تک عملیات‌ها مهم است، حتی اگر بعضی از آن‌ها شکست بخورند.</p>
+<h3 id="۸-۳-promise-race-92">۸.۳. Promise.race</h3>
+<p>این متد وضعیت نهایی اولین Promiseای را برمی‌گرداند که زودتر از بقیه به حالت Settled برسد.</p>
+<p>یعنی اولین موردی که:</p>
+<p>Fulfilled شود، یا</p>
+<p>Rejected شود.</p>
+<p>در این حالت نتیجه همان Promise برنده، نتیجه Promise خروجی خواهد بود.</p>
+<p>کاربرد:</p>
+<p>طراحی یک Timeout مفهومی</p>
+<p>رقابت چند منبع برای پاسخ اولیه</p>
+<p>انتخاب اولین نتیجه آماده</p>
+<p>نکته مهم: Promise.race عملیات‌های دیگر را لغو نمی‌کند.</p>
+<p>مثلاً اگر یک Timer به‌عنوان Timeout برنده شود، درخواست شبکه همچنان ممکن است در حال اجرا باشد؛ مگر اینکه به‌صورت جداگانه لغو شود.</p>
+<h3 id="۸-۴-promise-any-93">۸.۴. Promise.any</h3>
+<p>این متد منتظر اولین Promise موفق می‌ماند.</p>
+<h3 id="تفاوت-اصلی-آن-با-race-این-است-94">تفاوت اصلی آن با Race این است:</h3>
+<p>Race به اولین Promise تعیین‌تکلیف‌شده توجه می‌کند.</p>
+<p>Any به اولین Promise موفق توجه می‌کند.</p>
+<p>مثلاً فرض کن اطلاعات را از سه سرور جایگزین دریافت می‌کنی.</p>
+<p>اگر سرور اول خطا بدهد، Any منتظر پاسخ موفق سرورهای دیگر می‌ماند.</p>
+<p>فقط زمانی که همه Promiseها Rejected شوند، Promise.any نیز با AggregateError رد می‌شود.</p>
+<h3 id="۸-۵-مقایسه-چهار-متد-اصلی-95">۸.۵. مقایسه چهار متد اصلی</h3>
+<p>انتخاب متد مناسب Promise</p><p>متد</p>
+<p>شرط تکمیل</p>
+<p>all</p>
+<p>تمام عملیات‌ها موفق شوند</p>
+<p>allSettled</p>
+<p>تمام عملیات‌ها تعیین تکلیف شوند</p>
+<p>race</p>
+<p>اولین عملیات تعیین تکلیف شود</p>
+<p>any</p>
+<p>اولین عملیات موفق شود</p>
+<p>سناریوهای کاربردی</p>
+<p>all: برای صفحه‌ای که به تمام اطلاعات ضروری نیاز دارد.</p>
+<p>allSettled: برای داشبوردی که نتایج جزئی هم ارزشمند هستند.</p>
+<p>race: برای انتخاب سریع‌ترین نتیجه یا پیاده‌سازی الگوی Timeout.</p>
+<p>any: برای استفاده از چند منبع جایگزین و دریافت اولین پاسخ موفق.</p>
+<h3 id="۸-۶-promise-resolve-96">۸.۶. Promise.resolve</h3>
+<p>یک Promise موفق ایجاد می‌کند یا در صورت دریافت Promise یا Thenable، وضعیت آن را دنبال می‌کند.</p>
+<p>کاربرد آن بیشتر در یکپارچه‌سازی مقادیر معمولی و عملیات‌های Promise-based است.</p>
+<h3 id="۸-۷-promise-reject-97">۸.۷. Promise.reject</h3>
+<p>یک Promise ردشده ایجاد می‌کند.</p>
+<p>برای ایجاد یک نتیجه ناموفق به شکل Promise کاربرد دارد.</p>
+<h3 id="۸-۸-promise-finally-98">۸.۸. Promise.finally</h3>
+<p>متد Finally روی Promise استفاده می‌شود و بعد از تعیین تکلیف آن، چه موفق و چه ناموفق، Callback مربوطه را اجرا می‌کند.</p>
+<p>برای عملیات‌های پاک‌سازی و پایان کار مناسب است.</p>
+<p>نکته: Finally معمولاً مقدار اصلی نتیجه را عبور می‌دهد؛ اما اگر داخل آن خطای جدیدی رخ دهد یا Promise ردشده‌ای برگرداند، نتیجه زنجیره می‌تواند تغییر کند.</p>
+<h3 id="۸-۹-promise-withresolvers-99">۸.۹. Promise.withResolvers</h3>
+<p>یکی از قابلیت‌های جدیدتر Promise است.</p>
+<p>این متد یک Promise به‌همراه توابع Resolve و Reject متناظر با آن را در یک ساختار برمی‌گرداند.</p>
+<p>کاربرد آن در بعضی الگوهای مدیریت عملیات Async است که می‌خواهیم کنترل تعیین نتیجه Promise در بخش دیگری از سیستم باشد.</p>
+<p>برای مصاحبه Mid-Level آشنایی با مفهوم آن کافی است؛ مهم‌تر از حفظ نام آن، درک این نکته است که کنترل Resolve و Reject می‌تواند از محل ایجاد Promise جدا شود.</p>
+<h3 id="۸-۱۰-promise-try-100">۸.۱۰. Promise.try</h3>
+<p>این متد در نسخه‌های جدیدتر محیط‌های JavaScript برای یکسان‌سازی اجرای توابعی که ممکن است هم به‌صورت هم‌زمان و هم غیرهم‌زمان خطا بدهند، معرفی شده است.</p>
+<p>هدف آن این است که خروجی یک تابع و خطاهای هم‌زمان آن در قالب Promise مدیریت شوند.</p>
+<p>برای مصاحبه Mid-Level دانستن وجود آن مفید است؛ اما Promise.all، allSettled، race و any اولویت بیشتری دارند.</p>
+<p>MDN
++2
+نکته بسیار مهم درباره Promise.all و Parallelism
+وقتی از Promise.all استفاده می‌کنیم، خود این متد عملیات‌ها را به‌صورت جادویی موازی نمی‌کند.</p>
+<p>معمولاً عملیات‌ها پیش از ارسال به Promise.all آغاز شده‌اند.</p>
+<p>Promise.all فقط نتیجه آن‌ها را هماهنگ می‌کند و منتظر تکمیل شرط موردنظر می‌ماند.</p>
+<p>همچنین اگر یکی از آن‌ها Rejected شود، دیگران به‌طور خودکار متوقف نمی‌شوند.</p>
+<h3 id="سؤالات-مصاحبه-ای-101">سؤالات مصاحبه‌ای</h3>
+<h2 id="۱-تفاوت-promise-all-و-promise-allsettled-چیست-102">۱. تفاوت Promise.all و Promise.allSettled چیست؟</h2>
+<p>Promise.all با ردشدن حتی یک Promise، خروجی Rejected می‌دهد؛ اما Promise.allSettled منتظر تعیین تکلیف تمام Promiseها می‌ماند و نتیجه تک‌تک آن‌ها را برمی‌گرداند.</p>
+<h2 id="۲-تفاوت-promise-race-و-promise-any-چیست-103">۲. تفاوت Promise.race و Promise.any چیست؟</h2>
+<p>Race اولین Promise تعیین‌تکلیف‌شده را انتخاب می‌کند؛ Any اولین Promise موفق را انتخاب می‌کند.</p>
+<h2 id="۳-آیا-promise-race-باعث-لغو-درخواست-های-دیگر--104">۳. آیا Promise.race باعث لغو درخواست‌های دیگر می‌شود؟</h2>
+<p>خیر. این متد فقط نتیجه Promise خروجی را تعیین می‌کند. برای لغو درخواست‌های دیگر باید سازوکار جداگانه‌ای مانند AbortController استفاده شود.</p>
+<h2 id="۴-اگر-promise-all-یکی-از-عملیات-ها-را-reject--105">۴. اگر Promise.all یکی از عملیات‌ها را Reject کند، عملیات‌های دیگر چه می‌شوند؟</h2>
+<p>به‌طور معمول همچنان اجرا می‌شوند و Promise.all آن‌ها را لغو نمی‌کند.</p>
+<h2 id="۹-error-handling-در-javascript-106">۹. Error Handling در JavaScript</h2>
+<p>مدیریت خطا یکی از نشانه‌های مهم بلوغ فنی توسعه‌دهنده است.</p>
+<p>یک برنامه‌نویس Mid-Level نباید صرفاً بتواند کد را اجرا کند؛ باید بتواند رفتار برنامه را در شرایط غیرمنتظره نیز مدیریت کند.</p>
+<h3 id="۹-۱-error-handling-چیست-107">۹.۱. Error Handling چیست؟</h3>
+<p>Error Handling یا مدیریت خطا فرآیندی است که به کمک آن خطاهای احتمالی برنامه شناسایی، کنترل و به شکل مناسب مدیریت می‌شوند.</p>
+<p>هدف این نیست که فقط از نمایش خطا جلوگیری کنیم.</p>
+<p>بلکه باید:</p>
+<p>علت خطا را تشخیص دهیم.</p>
+<p>از خراب‌شدن جریان برنامه جلوگیری کنیم.</p>
+<p>اطلاعات مناسبی برای Debugging داشته باشیم.</p>
+<p>پیام مناسب به کاربر نمایش دهیم.</p>
+<p>امکان بازیابی از خطا را در صورت امکان فراهم کنیم.</p>
+<h3 id="۹-۲-انواع-خطا-در-javascript-108">۹.۲. انواع خطا در JavaScript</h3>
+<p>Syntax Error
+زمانی رخ می‌دهد که ساختار کد با قواعد نحوی زبان سازگار نباشد.</p>
+<p>برای مثال:</p>
+<h3 id="ساختار-ناقص-109">ساختار ناقص</h3>
+<p>اشتباه در علامت‌گذاری</p>
+<h3 id="ساختار-غیرمجاز-دستورات-110">ساختار غیرمجاز دستورات</h3>
+<p>Reference Error
+وقتی به متغیر یا مرجع ناموجود یا غیرقابل‌دسترسی دسترسی پیدا می‌کنیم.</p>
+<p>Type Error
+زمانی رخ می‌دهد که یک عملیات روی نوع داده نامناسب انجام شود.</p>
+<p>مثلاً استفاده از یک مقدار به‌عنوان تابع، درحالی‌که آن مقدار قابل فراخوانی نیست.</p>
+<p>Range Error
+زمانی رخ می‌دهد که مقداری خارج از محدوده مجاز یک عملیات قرار بگیرد.</p>
+<p>URI Error
+مرتبط با خطا در پردازش یا رمزگشایی ساختار URI است.</p>
+<p>Eval Error
+نوعی Error قدیمی مرتبط با Eval است و امروزه در کدنویسی عادی کاربرد محدودی دارد.</p>
+<h3 id="۹-۳-error-object-چیست-111">۹.۳. Error Object چیست؟</h3>
+<p>Error یک Object استاندارد در JavaScript است که اطلاعات مربوط به خطا را نگهداری می‌کند.</p>
+<p>مهم‌ترین اطلاعات:</p>
+<p>Name: نوع خطا</p>
+<p>Message: پیام خطا</p>
+<p>Stack: اطلاعات مربوط به مسیر فراخوانی‌ها، بسته به محیط</p>
+<p>وجود Stack Trace برای Debugging بسیار مهم است؛ چون کمک می‌کند بفهمیم خطا در کدام مسیر اجرای برنامه رخ داده است.</p>
+<h3 id="۹-۴-try-catch-و-finally-112">۹.۴. Try، Catch و Finally</h3>
+<p>این سه مفهوم برای مدیریت خطا به کار می‌روند.</p>
+<p>Try</p>
+<p>محدوده‌ای است که عملیات احتمالی خطادار در آن اجرا می‌شود.</p>
+<p>Catch</p>
+<p>زمانی اجرا می‌شود که در محدوده Try خطایی پرتاب شود.</p>
+<p>Finally</p>
+<p>در پایان ساختار Try/Catch اجرا می‌شود، چه خطایی رخ داده باشد و چه رخ نداده باشد؛ با این توضیح که انتقال کنترل یا خروج از محیط اجرا نیز قواعد خودش را دارد.</p>
+<h3 id="۹-۵-throw-چیست-113">۹.۵. Throw چیست؟</h3>
+<p>Throw برای پرتاب یک Exception استفاده می‌شود.</p>
+<p>این کار جریان عادی اجرای برنامه را تغییر می‌دهد و کنترل را به نزدیک‌ترین Handler مناسب منتقل می‌کند.</p>
+<h3 id="۹-۶-custom-error-چیست-114">۹.۶. Custom Error چیست؟</h3>
+<p>Custom Error به خطایی گفته می‌شود که توسعه‌دهنده برای یک نیاز خاص برنامه تعریف می‌کند.</p>
+<p>مثلاً در یک سیستم فروشگاهی:</p>
+<p>خطای نامعتبر بودن سفارش</p>
+<p>خطای نبود موجودی</p>
+<p>خطای مجوز دسترسی</p>
+<p>خطای نامعتبر بودن اطلاعات کاربر</p>
+<p>با تعریف خطاهای اختصاصی می‌توان دسته‌بندی و مدیریت خطاها را ساختاریافته‌تر کرد.</p>
+<h3 id="۹-۷-خطای-sync-و-async-چه-تفاوتی-دارند-115">۹.۷. خطای Sync و Async چه تفاوتی دارند؟</h3>
+<p>این مورد در مصاحبه بسیار مهم است.</p>
+<p>خطایی که در جریان اجرای هم‌زمان کد اتفاق می‌افتد، می‌تواند توسط Try/Catch همان مسیر مدیریت شود.</p>
+<p>اما خطایی که بعداً در یک Callback مستقل رخ می‌دهد، الزاماً توسط Try/Catch مربوط به محل آغاز عملیات گرفته نمی‌شود.</p>
+<p>برای مثال، یک Try/Catch که اطراف آغاز Timer قرار گرفته، الزاماً خطای داخل Callback آینده Timer را نمی‌گیرد.</p>
+<p>برای Promiseها نیز باید Rejection را مدیریت کرد.</p>
+<p>برای Async/Await، خطای Promise مورد انتظار می‌تواند از طریق Try/Catch مدیریت شود.</p>
+<h3 id="۹-۸-تفاوت-error-و-rejection-116">۹.۸. تفاوت Error و Rejection</h3>
+<p>Error معمولاً نماینده یک Exception یا وضعیت خطاست.</p>
+<p>Rejection وضعیت ناموفق Promise است.</p>
+<p>یک Promise ممکن است با یک Error رد شود، اما الزاماً تمام Rejectionها از نوع Error نیستند.</p>
+<p>به همین دلیل بهتر است در طراحی برنامه، خطاها به شکل ساختاریافته و قابل‌تشخیص مدیریت شوند.</p>
+<h3 id="۹-۹-مدیریت-خطا-در-react-117">۹.۹. مدیریت خطا در React</h3>
+<p>در پروژه React باید بین چند نوع خطا تفاوت قائل شویم:</p>
+<h2 id="۱-خطاهای-رندر-component-118">۱. خطاهای رندر Component</h2>
+<p>برای مدیریت برخی خطاهای هنگام Render از Error Boundary استفاده می‌شود.</p>
+<h2 id="۲-خطاهای-event-handler-119">۲. خطاهای Event Handler</h2>
+<p>باید در جریان اجرای تابع مدیریت شوند.</p>
+<h2 id="۳-خطاهای-درخواست-api-120">۳. خطاهای درخواست API</h2>
+<p>باید در لایه Data Fetching یا مدیریت درخواست‌ها کنترل شوند.</p>
+<h2 id="۴-خطاهای-promise-121">۴. خطاهای Promise</h2>
+<p>باید با Catch یا Try/Catch متناسب با ساختار برنامه کنترل شوند.</p>
+<h2 id="۵-خطاهای-محیط-مرورگر-122">۵. خطاهای محیط مرورگر</h2>
+<p>ممکن است از طریق ابزارهای Monitoring و Error Tracking نیز شناسایی شوند.</p>
+<p>نکته مهم:</p>
+<p>React Error Boundary به‌صورت پیش‌فرض تمام خطاهای داخل Event Handlerها یا Callbackهای Async را مدیریت نمی‌کند. این بخش‌ها باید سازوکار مدیریت خطای مستقل داشته باشند.</p>
+<h3 id="سؤالات-مصاحبه-ای-123">سؤالات مصاحبه‌ای</h3>
+<p>سؤال: آیا Catch خطای تمام Callbackهای Async را می‌گیرد؟</p>
+<p>خیر. Catch فقط خطاهای مربوط به Promise Chain خودش را مدیریت می‌کند. خطاهای Callbackهای مستقل یا عملیات‌هایی که خارج از زنجیره اجرا می‌شوند، ممکن است به مدیریت جداگانه نیاز داشته باشند.</p>
+<h3 id="سؤال-تفاوت-error-boundary-و-try-catch-چیست-124">سؤال: تفاوت Error Boundary و Try/Catch چیست؟</h3>
+<p>Try/Catch یک سازوکار عمومی JavaScript برای مدیریت Exception در جریان اجرای مشخص است؛ Error Boundary سازوکاری در React برای مدیریت برخی خطاهای رندر زیرشاخه Componentها و نمایش UI جایگزین است.</p>
+<p>MDN</p><p>+2</p>
+<h2 id="بخش-سوم-functional-programming-و-مدیریت-داده-125">بخش سوم: Functional Programming و مدیریت داده</h2>
+<h2 id="۱۰-functional-programming-126">۱۰. Functional Programming</h2>
+<h3 id="۱۰-۱-functional-programming-چیست-127">۱۰.۱. Functional Programming چیست؟</h3>
+<p>Functional Programming یا برنامه‌نویسی تابعی یک پارادایم برنامه‌نویسی است که در آن تابع‌ها نقش محوری در ساختار و منطق برنامه دارند.</p>
+<p>در این رویکرد، تلاش می‌کنیم منطق برنامه را با ترکیب توابع، پردازش داده‌ها و کاهش تغییرات ناخواسته State طراحی کنیم.</p>
+<p>به زبان ساده:</p>
+<p>به‌جای اینکه برنامه را صرفاً مجموعه‌ای از دستورات برای تغییر وضعیت سیستم ببینیم، آن را ترکیبی از توابع می‌بینیم که ورودی دریافت می‌کنند و خروجی تولید می‌کنند.</p>
+<h3 id="۱۰-۲-اصول-مهم-functional-programming-128">۱۰.۲. اصول مهم Functional Programming</h3>
+<h2 id="۱-pure-functions-129">۱. Pure Functions</h2>
+<p>ترجیح می‌دهیم توابع تا حد ممکن ورودی مشخص و خروجی قابل‌پیش‌بینی داشته باشند.</p>
+<h2 id="۲-immutability-130">۲. Immutability</h2>
+<p>به‌جای تغییر مستقیم اطلاعات موجود، نسخه جدیدی از داده را ایجاد می‌کنیم.</p>
+<h2 id="۳-first-class-functions-131">۳. First-Class Functions</h2>
+<p>تابع‌ها در JavaScript مانند سایر مقادیر قابل استفاده هستند.</p>
+<h2 id="۴-higher-order-functions-132">۴. Higher Order Functions</h2>
+<p>تابع‌ها می‌توانند تابع دریافت کنند یا تابع دیگری برگردانند.</p>
+<h2 id="۵-function-composition-133">۵. Function Composition</h2>
+<p>می‌توان چند تابع را به یکدیگر متصل کرد تا یک عملیات پیچیده‌تر ساخته شود.</p>
+<h2 id="۶-declarative-programming-134">۶. Declarative Programming</h2>
+<p>به‌جای توصیف جزئیات اجرای تک‌تک دستورات، بیشتر روی نتیجه موردنظر تمرکز می‌کنیم.</p>
+<h2 id="۷-کاهش-side-effects-135">۷. کاهش Side Effects</h2>
+<p>تلاش می‌کنیم تغییرات خارج از محدوده تابع را کنترل کنیم.</p>
+<h3 id="۱۰-۳-imperative-و-declarative-programming-136">۱۰.۳. Imperative و Declarative Programming</h3>
+<p>این تفاوت برای برنامه‌نویسان React بسیار مهم است.</p>
+<p>Imperative Programming</p>
+<p>در این رویکرد، به برنامه توضیح می‌دهیم که برای رسیدن به نتیجه دقیقاً چه مراحلی را باید اجرا کند.</p>
+<p>Declarative Programming</p>
+<p>در این رویکرد، بیشتر مشخص می‌کنیم نتیجه موردنظر چیست و ابزار یا چارچوب اجرایی، نحوه رسیدن به آن را مدیریت می‌کند.</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">Imperative</th><th scope="col">Declarative</th></tr></thead><tbody><tr><th scope="row">تمرکز</th><td>چگونگی انجام کار</td><td>نتیجه موردنظر</td></tr><tr><th scope="row">مدیریت مراحل</th><td>مستقیم‌تر</td><td>انتزاع‌شده‌تر</td></tr><tr><th scope="row">کنترل جزئیات</th><td>بیشتر</td><td>معمولاً کمتر</td></tr><tr><th scope="row">خوانایی</th><td>وابسته به پیاده‌سازی</td><td>معمولاً توصیفی‌تر</td></tr><tr><th scope="row">مثال در UI</th><td>دست‌کاری مستقیم DOM</td><td>توصیف UI بر اساس State</td></tr></tbody></table>
+<h3 id="۱۰-۴-ارتباط-functional-programming-با-react-137">۱۰.۴. ارتباط Functional Programming با React</h3>
+<p>React به شکل قابل‌توجهی از ایده‌های Functional Programming استفاده می‌کند.</p>
+<p>مثلاً:</p>
+<p>Componentها معمولاً به‌صورت تابع تعریف می‌شوند.</p>
+<p>Props ورودی Component هستند.</p>
+<p>خروجی Component توصیفی از رابط کاربری است.</p>
+<p>پردازش مجموعه داده‌ها با متدهایی مانند Map و Filter انجام می‌شود.</p>
+<p>مدیریت State به‌شکل Immutability اهمیت دارد.</p>
+<p>Custom Hookها امکان ترکیب منطق قابل‌استفاده مجدد را فراهم می‌کنند.</p>
+<p>نکته مهم:</p>
+<p>React کاملاً یک سیستم Functional خالص نیست؛ زیرا Componentها می‌توانند با State و Effectها با محیط بیرونی تعامل داشته باشند.</p>
+<p>اما طراحی React به‌شدت از اصول برنامه‌نویسی تابعی و Declarative Programming تأثیر گرفته است.</p>
+<h3 id="۱۰-۵-side-effect-چیست-138">۱۰.۵. Side Effect چیست؟</h3>
+<p>Side Effect یعنی یک تابع علاوه بر محاسبه خروجی، اثری خارج از محدوده محلی خودش بر محیط یا وضعیت سیستم ایجاد کند.</p>
+<p>مثلاً:</p>
+<p>تغییر یک متغیر Global</p>
+<p>تغییر مستقیم یک Object ورودی</p>
+<p>ارسال درخواست API</p>
+<p>خواندن یا نوشتن LocalStorage</p>
+<p>تغییر DOM</p>
+<p>ثبت اطلاعات در Console</p>
+<p>تغییر وضعیت یک سیستم خارجی</p>
+<p>Side Effect لزوماً بد نیست.</p>
+<p>در برنامه‌های واقعی بدون Side Effect نمی‌توان کارهایی مانند دریافت داده از API یا ذخیره اطلاعات انجام داد.</p>
+<p>هدف این است که Side Effectها قابل‌پیش‌بینی، کنترل‌شده و در محدوده مناسب مدیریت شوند.</p>
+<h3 id="سؤالات-مصاحبه-ای-139">سؤالات مصاحبه‌ای</h3>
+<h3 id="functional-programming-چیست-140">Functional Programming چیست؟</h3>
+<p>پارادایمی است که بر استفاده از تابع‌ها، ترکیب عملیات، کاهش تغییرات ناخواسته و استفاده از توابع قابل‌پیش‌بینی تمرکز دارد.</p>
+<p>آیا React یک کتابخانه کاملاً Functional است؟</p>
+<p>خیر. React از بسیاری از اصول Functional Programming استفاده می‌کند؛ اما برنامه‌های React می‌توانند دارای State، Effect و تعامل با محیط خارجی باشند.</p>
+<h2 id="۱۱-pure-functions-141">۱۱. Pure Functions</h2>
+<h3 id="۱۱-۱-pure-function-چیست-142">۱۱.۱. Pure Function چیست؟</h3>
+<p>Pure Function تابعی است که دو ویژگی اصلی دارد:</p>
+<ol class="source-list" role="list">
+<li>1. با ورودی یکسان، همیشه خروجی یکسان تولید می‌کند.</li>
+<li>2. هیچ Side Effect قابل مشاهده‌ای خارج از محدوده خودش ایجاد نمی‌کند.</li>
+</ol>
+<p>این دو ویژگی باعث می‌شوند تابع قابل‌پیش‌بینی باشد.</p>
+<h3 id="۱۱-۲-مثال-مفهومی-143">۱۱.۲. مثال مفهومی</h3>
+<p>فرض کن تابعی برای محاسبه مالیات یک محصول داریم.</p>
+<p>اگر قیمت محصول و نرخ مالیات یکسان باشند، نتیجه محاسبه همیشه باید یکسان باشد.</p>
+<p>اگر تابع صرفاً براساس همین ورودی‌ها محاسبه کند و اطلاعات دیگری را تغییر ندهد، می‌توان آن را Pure در نظر گرفت.</p>
+<p>اما فرض کن همان تابع علاوه بر محاسبه، اطلاعات موجود در Database یا یک متغیر Global را نیز تغییر دهد.</p>
+<p>در این صورت Pure نیست.</p>
+<h3 id="۱۱-۳-ویژگی-های-pure-function-144">۱۱.۳. ویژگی‌های Pure Function</h3>
+<p>خروجی قابل‌پیش‌بینی</p>
+<p>عدم وابستگی پنهان به وضعیت بیرونی</p>
+<p>عدم تغییر مستقیم داده‌های ورودی</p>
+<p>تست‌پذیری آسان‌تر</p>
+<p>امکان استفاده مجدد</p>
+<p>وابستگی مشخص به ورودی‌ها</p>
+<h3 id="۱۱-۴-مزایای-pure-function-145">۱۱.۴. مزایای Pure Function</h3>
+<h2 id="۱-تست-پذیری-146">۱. تست‌پذیری</h2>
+<p>چون تابع وابستگی پنهان ندارد، تست آن ساده‌تر است.</p>
+<h2 id="۲-debugging-آسان-تر-147">۲. Debugging آسان‌تر</h2>
+<p>برای فهم نتیجه تابع کافی است ورودی‌ها و منطق آن را بررسی کنیم.</p>
+<h2 id="۳-قابلیت-استفاده-مجدد-148">۳. قابلیت استفاده مجدد</h2>
+<p>تابع به وضعیت بیرونی وابستگی ندارد.</p>
+<h2 id="۴-پیش-بینی-رفتار-149">۴. پیش‌بینی رفتار</h2>
+<p>ورودی ثابت به خروجی ثابت منجر می‌شود.</p>
+<h2 id="۵-امکان-بهینه-سازی-150">۵. امکان بهینه‌سازی</h2>
+<p>توابع خالص در برخی شرایط برای Memoization مناسب‌اند؛ چون نتیجه آن‌ها به ورودی‌ها وابسته است.</p>
+<h3 id="۱۱-۵-pure-function-در-react-151">۱۱.۵. Pure Function در React</h3>
+<p>در React انتظار داریم بخش Render Componentها تا حد ممکن Pure باشد.</p>
+<p>یعنی اگر Props و State یکسان باشند، خروجی UI باید قابل‌پیش‌بینی باشد.</p>
+<p>به همین دلیل انجام عملیات‌هایی مانند درخواست API، تغییر مستقیم متغیرهای بیرونی یا دست‌کاری مستقیم DOM در جریان Render ایده مناسبی نیست.</p>
+<p>این عملیات‌ها باید در محل مناسب، مانند Event Handlerها یا Effectهای مرتبط، انجام شوند.</p>
+<h3 id="سؤال-مصاحبه-ای-152">سؤال مصاحبه‌ای</h3>
+<p>چرا Pure Function برای React مهم است؟</p>
+<p>پاسخ:</p>
+<p>Pure Function رفتار قابل‌پیش‌بینی دارد و با ورودی‌های مشخص خروجی ثابتی تولید می‌کند. این ویژگی با مدل رندر React هماهنگ است و باعث می‌شود تست، Debugging و بهینه‌سازی Componentها راحت‌تر شود.</p>
+<h2 id="۱۲-higher-order-functions-153">۱۲. Higher Order Functions</h2>
+<h3 id="۱۲-۱-higher-order-function-چیست-154">۱۲.۱. Higher Order Function چیست؟</h3>
+<p>Higher Order Function یا تابع مرتبه بالاتر، تابعی است که حداقل یکی از دو ویژگی زیر را داشته باشد:</p>
+<p>یک یا چند تابع را به‌عنوان ورودی دریافت کند.</p>
+<p>یک تابع دیگر را به‌عنوان خروجی برگرداند.</p>
+<p>این مفهوم یکی از ویژگی‌های مهم JavaScript است.</p>
+<h3 id="۱۲-۲-چرا-higher-order-function-اهمیت-دارد-155">۱۲.۲. چرا Higher Order Function اهمیت دارد؟</h3>
+<p>چون در JavaScript تابع‌ها First-Class Citizen هستند.</p>
+<p>یعنی می‌توانیم با تابع‌ها مانند سایر مقادیر رفتار کنیم:</p>
+<p>آن‌ها را داخل متغیر قرار دهیم.</p>
+<p>به تابع دیگری ارسال کنیم.</p>
+<p>از تابع دیگری برگردانیم.</p>
+<p>داخل ساختارهای داده نگهداری کنیم.</p>
+<p>به شکل پویا ایجاد کنیم.</p>
+<p>این قابلیت زمینه استفاده از Higher Order Functions را فراهم می‌کند.</p>
+<h3 id="۱۲-۳-higher-order-functionهای-مهم-javascript-156">۱۲.۳. Higher Order Functionهای مهم JavaScript</h3>
+<p>مهم‌ترین نمونه‌هایی که باید در مصاحبه بشناسی:</p>
+<p>Map</p>
+<p>برای تبدیل هر عنصر یک مجموعه به مقدار جدید و ایجاد مجموعه خروجی استفاده می‌شود.</p>
+<p>Filter</p>
+<p>برای انتخاب عناصر مطابق با یک شرط استفاده می‌شود.</p>
+<p>Reduce</p>
+<p>برای ترکیب عناصر مجموعه و رسیدن به یک نتیجه نهایی به کار می‌رود.</p>
+<p>ForEach</p>
+<p>برای اجرای یک عملیات روی تک‌تک عناصر استفاده می‌شود.</p>
+<p>Find</p>
+<p>اولین عنصر مطابق با شرط را پیدا می‌کند.</p>
+<p>Some</p>
+<p>بررسی می‌کند آیا حداقل یک عنصر با شرط موردنظر مطابقت دارد یا خیر.</p>
+<p>Every</p>
+<p>بررسی می‌کند آیا تمام عناصر با شرط موردنظر مطابقت دارند یا خیر.</p>
+<h3 id="۱۲-۴-تفاوت-map-و-filter-و-reduce-157">۱۲.۴. تفاوت Map و Filter و Reduce</h3>
+<p>این سه متد در مصاحبه‌های JavaScript بسیار پرتکرار هستند.</p>
+<p>متد</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">مسئولیت</th><th scope="col">نتیجه معمول</th><th scope="col">Map</th></tr></thead><tbody><tr><th scope="row">تبدیل عناصر</th><td>مجموعه جدید با تعداد عناصر متناظر</td><td>Filter</td></tr><tr><th scope="row">انتخاب عناصر</th><td>مجموعه جدید با عناصر منتخب</td><td>Reduce</td></tr><tr><th scope="row">تجمیع اطلاعات</th><td>یک مقدار نهایی یا ساختار داده</td><td>ForEach</td></tr><tr><th scope="row">انجام عملیات روی عناصر</th><td>مقدار بازگشتی undefined</td><td>یک نکته مهم:</td></tr></tbody></table>
+<p>Map و Filter به‌طور معمول آرایه جدید ایجاد می‌کنند و آرایه اصلی را تغییر نمی‌دهند؛ البته اگر عناصر داخل مجموعه اشیای قابل‌تغییر باشند، این به‌معنای Deep Copy شدن آن‌ها نیست.</p>
+<h3 id="۱۲-۵-تفاوت-map-و-foreach-158">۱۲.۵. تفاوت Map و ForEach</h3>
+<p>این سؤال بسیار مهم است.</p>
+<p>Map:</p>
+<p>برای ایجاد یک مجموعه جدید از نتایج حاصل از تبدیل عناصر به کار می‌رود.</p>
+<p>ForEach:</p>
+<p>برای اجرای یک عملیات روی عناصر استفاده می‌شود و برای ساخت یک مجموعه خروجی جدید طراحی نشده است.</p>
+<p>اگر هدف ما تبدیل داده‌ها باشد، Map انتخاب طبیعی‌تری است.</p>
+<p>اگر هدف اجرای یک عملیات جانبی روی هر عنصر باشد، ForEach می‌تواند مناسب باشد.</p>
+<h3 id="۱۲-۶-higher-order-function-و-react-159">۱۲.۶. Higher Order Function و React</h3>
+<p>یکی از کاربردهای اصلی Higher Order Function در React پردازش داده‌ها قبل از نمایش است.</p>
+<p>مثلاً فرض کن یک لیست از محصولات داریم:</p>
+<p>فقط محصولات موجود را انتخاب می‌کنیم.</p>
+<p>آن‌ها را براساس قیمت مرتب می‌کنیم.</p>
+<p>اطلاعات موردنیاز برای نمایش را استخراج می‌کنیم.</p>
+<p>در این فرایند از روش‌های تابعی JavaScript استفاده می‌شود.</p>
+<p>همچنین الگوهایی مانند Higher Order Components نیز از همین ایده تابع‌های مرتبه بالاتر استفاده می‌کنند.</p>
+<h3 id="higher-order-component-چیست-160">Higher Order Component چیست؟</h3>
+<p>Higher Order Component یا HOC یک الگوی طراحی React است که یک Component را دریافت می‌کند و Component جدیدی با قابلیت‌ها یا رفتار تکمیلی برمی‌گرداند.</p>
+<p>این الگو در کدهای قدیمی React کاربرد زیادی داشته و امروزه بسیاری از نیازهای آن با Composition و Custom Hooks حل می‌شوند.</p>
+<h3 id="سؤال-مصاحبه-ای-161">سؤال مصاحبه‌ای</h3>
+<h3 id="تفاوت-higher-order-function-و-callback-چیست-162">تفاوت Higher Order Function و Callback چیست؟</h3>
+<p>پاسخ:</p>
+<p>Callback تابعی است که به تابع دیگری ارسال می‌شود تا اجرا شود. Higher Order Function تابعی است که تابع دریافت یا برمی‌گرداند. بنابراین Callback می‌تواند ورودی یک Higher Order Function باشد؛ اما این دو مفهوم یکسان نیستند.</p>
+<h2 id="۱۳-immutability-163">۱۳. Immutability</h2>
+<h3 id="۱۳-۱-immutability-چیست-164">۱۳.۱. Immutability چیست؟</h3>
+<p>Immutability به معنای تغییرناپذیری داده است.</p>
+<p>در این رویکرد، وقتی یک داده ایجاد می‌شود، به‌جای تغییر مستقیم آن، برای ایجاد وضعیت جدید از یک نسخه جدید استفاده می‌کنیم.</p>
+<p>به زبان ساده:</p>
+<p>به‌جای تغییر اطلاعات قبلی، نسخه جدیدی از اطلاعات را تولید می‌کنیم.</p>
+<h3 id="۱۳-۲-چرا-immutability-اهمیت-دارد-165">۱۳.۲. چرا Immutability اهمیت دارد؟</h3>
+<p>فرض کن در یک برنامه React اطلاعات کاربر را نگهداری می‌کنی.</p>
+<p>کاربر نام خود را تغییر می‌دهد.</p>
+<p>یک رویکرد این است که مستقیماً همان Object قبلی را تغییر دهیم.</p>
+<p>رویکرد دیگر این است که یک Object جدید با اطلاعات به‌روزشده بسازیم.</p>
+<p>رویکرد دوم مزایای مهمی دارد:</p>
+<p>تشخیص تغییرات ساده‌تر می‌شود.</p>
+<p>وضعیت قبلی قابل مقایسه باقی می‌ماند.</p>
+<p>تست‌پذیری بیشتر می‌شود.</p>
+<p>امکان حفظ نسخه‌های قبلی وجود دارد.</p>
+<p>Re-renderها قابل‌پیش‌بینی‌تر می‌شوند.</p>
+<p>Debugging ساده‌تر می‌شود.</p>
+<h3 id="۱۳-۳-immutability-در-react-166">۱۳.۳. Immutability در React</h3>
+<p>React برای تشخیص تغییر بسیاری از مقادیر از مقایسه هویتی و Referential Equality استفاده می‌کند.</p>
+<p>اگر یک Object را مستقیماً تغییر دهیم ولی Reference آن ثابت باقی بماند، ممکن است React یا ابزارهای وابسته به Memoization نتوانند تغییر موردنظر را به شکل قابل‌انتظاری تشخیص دهند.</p>
+<p>به همین دلیل در مدیریت State باید از الگوهای Immutable استفاده شود.</p>
+<h3 id="۱۳-۴-shallow-copy-و-deep-copy-167">۱۳.۴. Shallow Copy و Deep Copy</h3>
+<p>این تفاوت بسیار مهم است.</p>
+<p>Shallow Copy</p>
+<p>فقط لایه اول ساختار داده را کپی می‌کند.</p>
+<p>اگر داده شامل Objectهای داخلی باشد، آن Objectهای داخلی همچنان می‌توانند Reference مشترک داشته باشند.</p>
+<p>Deep Copy</p>
+<p>تلاش می‌کند ساختار داخلی داده را نیز کپی کند تا نسخه جدید به شکل مستقل‌تری در اختیار قرار بگیرد.</p>
+<p>مثال مفهومی</p><p>فرض کن اطلاعات کاربر شامل موارد زیر باشد:</p>
+<p>نام</p>
+<p>ایمیل</p>
+<p>آدرس</p>
+<p>اطلاعات شهر</p>
+<p>اطلاعات کشور</p>
+<p>اگر فقط Object اصلی را Shallow Copy کنیم، ممکن است اطلاعات شهر و کشور همچنان با Object اولیه مشترک باشند.</p>
+<p>بنابراین تغییر ساختار داخلی می‌تواند اطلاعات نسخه قبلی را نیز تحت تأثیر قرار دهد.</p>
+<h3 id="۱۳-۵-آیا-immutability-به-معنی-کپی-کردن-همه-اط-168">۱۳.۵. آیا Immutability به معنی کپی‌کردن همه اطلاعات است؟</h3>
+<p>خیر.</p>
+<p>این یک اشتباه رایج است.</p>
+<p>در ساختارهای Immutable معمولاً فقط بخش‌هایی که تغییر کرده‌اند به‌صورت جدید ایجاد می‌شوند و بخش‌های بدون تغییر می‌توانند Reference قبلی را حفظ کنند.</p>
+<p>به این رویکرد Structural Sharing گفته می‌شود.</p>
+<p>این روش در مدیریت داده‌های پیچیده و Stateهای بزرگ اهمیت زیادی دارد.</p>
+<h3 id="۱۳-۶-object-freeze-چیست-169">۱۳.۶. Object.freeze چیست؟</h3>
+<p>این قابلیت JavaScript برای جلوگیری از برخی تغییرات روی یک Object استفاده می‌شود.</p>
+<p>اما نکته مهم:</p>
+<p>Freeze به‌صورت پیش‌فرض Shallow است.</p>
+<p>یعنی اگر Object شامل Objectهای داخلی باشد، آن Objectهای داخلی لزوماً Freeze نمی‌شوند.</p>
+<p>همچنین Freeze باعث Deep Copy یا ایجاد یک Object کاملاً Immutable به‌صورت بازگشتی نمی‌شود.</p>
+<h3 id="۱۳-۷-immutability-و-performance-170">۱۳.۷. Immutability و Performance</h3>
+<p>Immutability همیشه به معنای Performance بهتر نیست.</p>
+<p>ایجاد نسخه‌های جدید می‌تواند هزینه حافظه و پردازش داشته باشد.</p>
+<p>اما در معماری‌هایی مانند React، مزایای مربوط به تشخیص تغییرات، مقایسه Referenceها و نگهداری وضعیت قبلی معمولاً ارزشمند هستند.</p>
+<p>به همین دلیل باید از الگوهای Immutable هوشمندانه استفاده کرد.</p>
+<h3 id="سؤال-مصاحبه-ای-171">سؤال مصاحبه‌ای</h3>
+<p>چرا تغییر مستقیم State در React مشکل‌ساز است؟</p>
+<p>پاسخ:</p>
+<p>React برای مدیریت تغییرات State و تشخیص به‌روزرسانی‌ها به هویت و مقایسه مقادیر توجه می‌کند. اگر Object یا Array موجود را مستقیماً تغییر دهیم و Reference آن حفظ شود، ممکن است تغییر موردنظر به‌درستی شناسایی نشود. بنابراین باید State را به‌صورت Immutable به‌روزرسانی کنیم.</p>
+<h2 id="بخش-چهارم-prototype-و-مدل-شیءگرایی-javascript-172">بخش چهارم: Prototype و مدل شیءگرایی JavaScript</h2>
+<h2 id="۱۴-prototype-و-prototype-chain-173">۱۴. Prototype و Prototype Chain</h2>
+<p>این قسمت یکی از مهم‌ترین مفاهیم Advanced JavaScript است.</p>
+<p>در ابتدا ممکن است JavaScript را یک زبان مبتنی بر Class تصور کنیم، اما مدل وراثت اصلی آن مبتنی بر Prototype است.</p>
+<h3 id="۱۴-۱-prototype-چیست-174">۱۴.۱. Prototype چیست؟</h3>
+<p>Prototype یک Object است که Object دیگر می‌تواند از طریق یک ارتباط داخلی به ویژگی‌ها و متدهای آن دسترسی داشته باشد.</p>
+<p>در JavaScript هر Object معمولی می‌تواند یک Prototype داشته باشد؛ این ارتباط از طریق ویژگی داخلی‌ای به نام [[Prototype]] مدیریت می‌شود.</p>
+<p>اگر ویژگی موردنظر در خود Object وجود نداشته باشد، موتور JavaScript می‌تواند آن را در Prototype بررسی کند.</p>
+<h3 id="۱۴-۲-چرا-prototype-وجود-دارد-175">۱۴.۲. چرا Prototype وجود دارد؟</h3>
+<p>Prototype امکان اشتراک‌گذاری ویژگی‌ها و متدها میان اشیا را فراهم می‌کند.</p>
+<p>برای مثال، فرض کن تعداد زیادی از اشیای یک سیستم از یک نوع مشخص ایجاد شده‌اند.</p>
+<p>اگر همه آن‌ها متدهای مشترک را در خود نگهداری کنند، ممکن است حافظه بیشتری مصرف شود.</p>
+<p>با استفاده از Prototype می‌توان متدهای مشترک را در یک محل نگهداری کرد و Objectهای مختلف از آن‌ها استفاده کنند.</p>
+<h3 id="۱۴-۳-prototype-chain-چیست-176">۱۴.۳. Prototype Chain چیست؟</h3>
+<p>Prototype Chain زنجیره‌ای از Objectهاست که JavaScript برای پیدا کردن یک Property طی می‌کند.</p>
+<p>فرض کن یک Object داریم که ویژگی موردنظر در خودش وجود ندارد.</p>
+<p>موتور JavaScript ابتدا خود Object را بررسی می‌کند.</p>
+<p>اگر آن ویژگی پیدا نشود، Prototype را بررسی می‌کند.</p>
+<p>اگر آنجا نیز وجود نداشته باشد، به Prototype بعدی می‌رود.</p>
+<p>این بررسی تا پیدا شدن Property یا رسیدن به انتهای زنجیره ادامه پیدا می‌کند.</p>
+<p>انتهای زنجیره معمولاً به Objectی می‌رسد که Prototype آن Null است.</p>
+<p>JS Prototype and Prototype Chain. WN23 SI 579 Final Project — Yunqian Yao | by Yunqian | Medium</p>
+<h3 id="۱۴-۴-تفاوت-prototype-و-proto-177">۱۴.۴. تفاوت Prototype و proto</h3>
+<p>این سؤال بسیار پرتکرار است.</p>
+<p>Prototype</p>
+<p>در کاربرد متداول، وقتی درباره Objectها صحبت می‌کنیم، منظورمان شیء مرتبط با سازنده است که نمونه‌های ایجادشده از آن می‌توانند از آن ارث‌بری کنند.</p>
+<p>برای مثال، Constructor Function یک Property به نام Prototype دارد.</p>
+<p>proto</p>
+<p>یک Accessor قدیمی برای دسترسی یا تغییر Prototype داخلی Object است که از Object.prototype به ارث می‌رسد.</p>
+<p>این Accessor استاندارد پیشنهادی برای استفاده جدید نیست و Deprecated محسوب می‌شود.</p>
+<p>روش‌های مناسب‌تر:</p>
+<p>Object.getPrototypeOf</p>
+<p>Object.setPrototypeOf</p>
+<h3 id="۱۴-۵-تفاوت-constructor-prototype-و-object-pro-178">۱۴.۵. تفاوت Constructor.prototype و Object.[[Prototype]]</h3>
+<p>این مورد از نکات دقیق مصاحبه است.</p>
+<p>فرض کن یک Constructor داریم.</p>
+<p>Property به نام Prototype روی Constructor مشخص می‌کند Objectهای ساخته‌شده از آن از چه Objectی می‌توانند به‌عنوان Prototype استفاده کنند.</p>
+<p>اما [[Prototype]] ویژگی داخلی خود Object است که به Prototype آن اشاره می‌کند.</p>
+<p>بنابراین:</p>
+<p>Constructor.prototype یک Property قابل‌دسترسی روی Constructor است.</p>
+<p>Object.[[Prototype]] ارتباط داخلی نمونه ساخته‌شده با Prototype خودش است.</p>
+<p>این دو مفهوم مرتبط هستند، اما یکسان نیستند.</p>
+<h3 id="۱۴-۶-property-lookup-چیست-179">۱۴.۶. Property Lookup چیست؟</h3>
+<p>Property Lookup یعنی فرآیند جست‌وجوی یک ویژگی روی Object و زنجیره Prototype آن.</p>
+<p>هنگامی که یک Property فراخوانی یا خوانده می‌شود، JavaScript ابتدا خود Object را بررسی می‌کند.</p>
+<p>اگر Property پیدا نشود، زنجیره Prototype دنبال می‌شود.</p>
+<p>اگر هیچ نتیجه‌ای وجود نداشته باشد، مقدار حاصل معمولاً Undefined خواهد بود.</p>
+<h3 id="۱۴-۷-shadowing-چیست-180">۱۴.۷. Shadowing چیست؟</h3>
+<p>Shadowing زمانی اتفاق می‌افتد که یک Object ویژگی‌ای با نام مشابه Property موجود در Prototype خودش داشته باشد.</p>
+<p>در چنین شرایطی Property موجود در خود Object بر ویژگی ارث‌رسیده اولویت دارد.</p>
+<p>این اتفاق به‌معنای حذف یا تغییر Property والد نیست.</p>
+<p>صرفاً Property نمونه، مقدار ارث‌رسیده را برای آن نام می‌پوشاند.</p>
+<h3 id="۱۴-۸-ارتباط-prototype-با-array-و-function-181">۱۴.۸. ارتباط Prototype با Array و Function</h3>
+<p>Arrayها و Functionها نیز در مدل شیءگرایی JavaScript از Prototype استفاده می‌کنند.</p>
+<p>برای مثال، متدهای استاندارد آرایه‌ها از طریق Array.prototype در دسترس قرار می‌گیرند.</p>
+<p>این موضوع کمک می‌کند نمونه‌های مختلف Array بتوانند از رفتارهای مشترک استفاده کنند.</p>
+<h3 id="سؤالات-مصاحبه-ای-182">سؤالات مصاحبه‌ای</h3>
+<h3 id="سؤال-prototype-chain-چیست-183">سؤال: Prototype Chain چیست؟</h3>
+<p>پاسخ:</p>
+<p>زنجیره‌ای از اشیاست که JavaScript هنگام جست‌وجوی یک Property آن را دنبال می‌کند. اگر ویژگی در Object فعلی وجود نداشته باشد، جست‌وجو در Prototype آن ادامه پیدا می‌کند تا Property پیدا شود یا زنجیره به Null برسد.</p>
+<h3 id="سؤال-تفاوت-prototype-و-proto-چیست-184">سؤال: تفاوت Prototype و proto چیست؟</h3>
+<p>پاسخ:</p>
+<p>Prototype معمولاً به Property موجود روی Constructor Function اشاره دارد که برای تعیین Prototype نمونه‌ها استفاده می‌شود. در مقابل، proto یک Accessor قدیمی برای دسترسی به Prototype داخلی یک Object است.</p>
+<p>MDN</p>
+<h2 id="۱۵-prototypal-inheritance-185">۱۵. Prototypal Inheritance</h2>
+<h3 id="۱۵-۱-prototypal-inheritance-چیست-186">۱۵.۱. Prototypal Inheritance چیست؟</h3>
+<p>Prototypal Inheritance مدل وراثت در JavaScript است که در آن یک Object می‌تواند ویژگی‌ها و رفتارهای Object دیگری را از طریق Prototype به ارث ببرد.</p>
+<p>در زبان‌هایی مانند Java یا C++ معمولاً مدل کلاس‌محور را می‌بینیم.</p>
+<p>اما JavaScript در اصل از مدل وراثت Prototype-Based استفاده می‌کند.</p>
+<h3 id="۱۵-۲-وراثت-در-javascript-چگونه-اتفاق-می-افتد-187">۱۵.۲. وراثت در JavaScript چگونه اتفاق می‌افتد؟</h3>
+<p>فرض کن یک Object پایه داریم که شامل اطلاعات یا متدهای مشترک است.</p>
+<p>Object دیگری می‌تواند به آن به‌عنوان Prototype متصل شود.</p>
+<p>در این حالت Object دوم بدون اینکه متدهای مشترک را در خودش تعریف کند، می‌تواند به آن‌ها دسترسی داشته باشد.</p>
+<h3 id="۱۵-۳-class-در-javascript-چیست-188">۱۵.۳. Class در JavaScript چیست؟</h3>
+<p>JavaScript از نسخه ES2015 به بعد Syntax مبتنی بر Class را به‌صورت استاندارد ارائه کرده است.</p>
+<p>اما نکته بسیار مهم:</p>
+<p>Class در JavaScript یک مدل وراثت مستقل و کاملاً متفاوت از Prototype ایجاد نمی‌کند؛ بلکه Syntax سطح بالاتری برای استفاده از مکانیزم‌های مبتنی بر Prototype فراهم می‌کند.</p>
+<p>بنابراین حتی زمانی که از Class استفاده می‌کنیم، همچنان باید Prototype Chain را بشناسیم.</p>
+<h3 id="۱۵-۴-constructor-function-چیست-189">۱۵.۴. Constructor Function چیست؟</h3>
+<p>قبل از رایج‌شدن Class Syntax، از Constructor Function برای ایجاد Objectهای مشابه استفاده می‌شد.</p>
+<p>یک Constructor Function می‌تواند برای ساخت نمونه‌های متعدد استفاده شود.</p>
+<p>ویژگی‌ها و متدهای مشترک معمولاً از طریق Prototype در دسترس نمونه‌ها قرار می‌گیرند.</p>
+<h3 id="۱۵-۵-تفاوت-class-inheritance-و-prototypal-inh-190">۱۵.۵. تفاوت Class Inheritance و Prototypal Inheritance</h3>
+<p>ویژگی</p>
+<p>Class Syntax</p>
+<p>Prototype Model</p>
+<p>نوع مفهوم</p>
+<p>Syntax سطح بالاتر</p>
+<p>مکانیزم اصلی وراثت</p>
+<h3 id="ساختار-191">ساختار</h3>
+<p>کلاس و نمونه</p>
+<p>Object و Prototype</p>
+<p>ارث‌بری</p>
+<p>از طریق Extends</p>
+<p>از طریق ارتباط Prototype</p>
+<p>متدهای نمونه</p>
+<p>معمولاً روی Prototype کلاس</p>
+<p>روی Prototype مربوطه</p>
+<p>رفتار</p>
+<p>مبتنی بر Prototype</p>
+<p>مستقیم و بنیادی</p>
+<h3 id="۱۵-۶-method-overriding-چیست-192">۱۵.۶. Method Overriding چیست؟</h3>
+<p>زمانی که یک Object یا Class فرزند، متدی با نام مشابه متد به‌ارث‌رسیده تعریف کند، می‌تواند رفتار آن متد را در محدوده خود تغییر دهد.</p>
+<p>این مفهوم Override نام دارد.</p>
+<h3 id="۱۵-۷-مزایا-و-معایب-prototypal-inheritance-193">۱۵.۷. مزایا و معایب Prototypal Inheritance</h3>
+<p>مزایا:</p>
+<p>استفاده مجدد از رفتارها</p>
+<p>اشتراک متدها</p>
+<p>انعطاف‌پذیری</p>
+<p>امکان ساخت زنجیره‌های وراثتی</p>
+<p>کاهش تکرار بعضی اطلاعات</p>
+<h3 id="معایب-و-محدودیت-ها-194">معایب و محدودیت‌ها:</h3>
+<p>پیچیده‌شدن ساختارهای وراثتی عمیق</p>
+<p>دشواری Debugging در بعضی زنجیره‌ها</p>
+<p>احتمال تداخل Propertyها</p>
+<p>امکان تغییر ناخواسته Prototypeها</p>
+<p>خطرات مربوط به Prototype Pollution در بعضی سناریوها</p>
+<h3 id="۱۵-۸-prototype-pollution-چیست-195">۱۵.۸. Prototype Pollution چیست؟</h3>
+<p>یک آسیب‌پذیری امنیتی است که در آن مهاجم ممکن است از مسیرهای نامناسب تغییر Propertyها، Prototype اشیا را دست‌کاری کند.</p>
+<p>این مشکل می‌تواند باعث تغییر رفتار بخش‌های مختلف برنامه شود.</p>
+<p>در برنامه‌هایی که اطلاعات Object از ورودی‌های غیرقابل‌اعتماد دریافت می‌کنند، باید به این موضوع توجه کرد.</p>
+<p>همچنین نباید به‌صورت غیرضروری Native Prototypeهای زبان را تغییر بدهیم.</p>
+<h3 id="سؤال-مصاحبه-ای-196">سؤال مصاحبه‌ای</h3>
+<p>آیا Class در JavaScript همان Class در زبان Java است؟</p>
+<p>خیر. JavaScript از مدل Prototypal Inheritance استفاده می‌کند و Class بیشتر یک Syntax سطح بالاتر برای ساخت Objectها و مدیریت وراثت مبتنی بر Prototype است.</p>
+<h2 id="۱۶-map-و-set-197">۱۶. Map و Set</h2>
+<p>Map و Set دو ساختار داده مهم در JavaScript هستند.</p>
+<p>این دو ساختار برای نگهداری و مدیریت اطلاعات در سناریوهایی طراحی شده‌اند که Object و Array همیشه بهترین انتخاب نیستند.</p>
+<h3 id="۱۶-۱-map-چیست-198">۱۶.۱. Map چیست؟</h3>
+<p>Map یک ساختار داده برای نگهداری Key-Value Pair است.</p>
+<p>یعنی هر ورودی شامل یک کلید و یک مقدار است.</p>
+<p>تفاوت مهم Map با Object این است که در Map می‌توان از انواع مختلف مقادیر به‌عنوان Key استفاده کرد.</p>
+<p>مثلاً:</p>
+<p>String</p>
+<p>Number</p>
+<p>Object</p>
+<p>Function</p>
+<p>Symbol</p>
+<p>در Object معمولی، کلیدها عمدتاً String یا Symbol هستند.</p>
+<h3 id="۱۶-۲-ویژگی-های-مهم-map-199">۱۶.۲. ویژگی‌های مهم Map</h3>
+<p>نگهداری Key-Value</p>
+<p>یکتا بودن کلیدها</p>
+<p>حفظ ترتیب ورود کلیدها</p>
+<p>امکان استفاده از Object به‌عنوان Key</p>
+<p>دسترسی به تعداد عناصر از طریق Size</p>
+<p>امکان پیمایش و حذف اطلاعات</p>
+<p>نداشتن کلیدهای پیش‌فرض مانند Objectهای معمولی</p>
+<h3 id="۱۶-۳-map-چه-زمانی-کاربرد-دارد-200">۱۶.۳. Map چه زمانی کاربرد دارد؟</h3>
+<p>فرض کن در یک برنامه فروشگاهی نیاز به Cache اطلاعات محصولات داریم و می‌خواهیم هر محصول را با شناسه یا Object مشخصی نگهداری کنیم.</p>
+<p>Map می‌تواند ساختار مناسبی برای مدیریت این ارتباط باشد.</p>
+<p>همچنین برای نگهداری داده‌های موقت، Indexها و ارتباط میان اشیا کاربرد دارد.</p>
+<h3 id="۱۶-۴-تفاوت-map-و-object-201">۱۶.۴. تفاوت Map و Object</h3>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">Map</th><th scope="col">Object</th></tr></thead><tbody><tr><th scope="row">نوع Key</th><td>انواع مختلف</td><td>String و Symbol</td></tr><tr><th scope="row">ترتیب ورود</th><td>مشخص و حفظ‌شده</td><td>قواعد ترتیب مخصوص Propertyها</td></tr><tr><th scope="row">تعداد عناصر</th><td>Size</td><td>معمولاً نیازمند محاسبه</td></tr><tr><th scope="row">کلیدهای پیش‌فرض</th><td>ندارد</td><td>در حالت معمول Prototype دارد</td></tr><tr><th scope="row">مناسب برای</th><td>مجموعه‌های Key-Value</td><td>موجودیت‌ها و ساختارهای داده‌ای</td></tr><tr><th scope="row">قابلیت پیمایش</th><td>مستقیم‌تر</td><td>بسته به روش پیمایش</td></tr></tbody></table>
+<p>نکته: Object همچنان ابزار اصلی برای توصیف موجودیت‌ها و داده‌های ساختاری است؛ Map جایگزین کامل Object نیست.</p>
+<h3 id="۱۶-۵-set-چیست-202">۱۶.۵. Set چیست؟</h3>
+<p>Set ساختاری برای نگهداری مجموعه‌ای از مقادیر یکتا است.</p>
+<p>یعنی یک مقدار در یک Set فقط یک بار می‌تواند وجود داشته باشد.</p>
+<p>Set برای نگهداری مجموعه اطلاعاتی مناسب است که نیاز به یکتا بودن اعضا دارند.</p>
+<p>مثلاً:</p>
+<p>فهرست شناسه‌های منتخب</p>
+<p>مجموعه Permissionها</p>
+<p>آیتم‌های بدون تکرار</p>
+<p>مجموعه Tagها</p>
+<h3 id="۱۶-۶-ویژگی-های-set-203">۱۶.۶. ویژگی‌های Set</h3>
+<p>نگهداری مقادیر یکتا</p>
+<p>جلوگیری از ورود مقدار تکراری</p>
+<p>حفظ ترتیب ورود</p>
+<p>امکان افزودن</p>
+<p>امکان حذف</p>
+<p>امکان بررسی وجود مقدار</p>
+<p>امکان پیمایش</p>
+<p>نکته: یکتایی مقادیر براساس الگوریتم SameValueZero بررسی می‌شود. در مورد Objectها، هویت یا Reference آن‌ها اهمیت دارد.</p>
+<h3 id="۱۶-۷-تفاوت-set-و-array-204">۱۶.۷. تفاوت Set و Array</h3>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">Set</th><th scope="col">Array</th></tr></thead><tbody><tr><th scope="row">مقدار تکراری</th><td>نگهداری نمی‌شود</td><td>مجاز است</td></tr><tr><th scope="row">ترتیب ورود</th><td>حفظ می‌شود</td><td>حفظ می‌شود</td></tr><tr><th scope="row">دسترسی با Index</th><td>ندارد</td><td>دارد</td></tr><tr><th scope="row">بررسی وجود عنصر</th><td>ابزار اختصاصی دارد</td><td>معمولاً با جست‌وجو</td></tr><tr><th scope="row">کاربرد</th><td>مجموعه یکتا</td><td>فهرست ترتیبی</td></tr></tbody></table>
+<h3 id="۱۶-۸-تفاوت-map-و-set-205">۱۶.۸. تفاوت Map و Set</h3>
+<p>Map</p>
+<p>Set</p>
+<p>نگهداری Key-Value</p>
+<p>نگهداری مقدارهای یکتا</p>
+<p>هر ورودی دارای Key و Value است</p>
+<p>هر ورودی یک Value است</p>
+<p>برای ارتباط کلید و داده</p>
+<p>برای جلوگیری از تکرار</p>
+<p>هر Key یکتا است</p>
+<p>هر Value یکتا است</p>
+<h3 id="۱۶-۹-samevaluezero-چیست-206">۱۶.۹. SameValueZero چیست؟</h3>
+<p>الگوریتمی برای مقایسه مقادیر است که در Map و Set استفاده می‌شود.</p>
+<p>نکته جالب آن این است که NaN را با NaN برابر در نظر می‌گیرد.</p>
+<p>این در حالی است که در مقایسه معمولی Strict Equality، مقدار NaN با خودش برابر نیست.</p>
+<p>همچنین برای Objectها، Reference اهمیت دارد نه برابری محتوای داخلی آن‌ها.</p>
+<h3 id="سؤال-مصاحبه-ای-207">سؤال مصاحبه‌ای</h3>
+<p>چه زمانی Map را به Object ترجیح می‌دهی؟</p>
+<p>پاسخ:</p>
+<p>وقتی به یک مجموعه Key-Value با کلیدهای متنوع، ترتیب ورود مشخص، مدیریت ساده تعداد عناصر و عملیات اختصاصی نیاز داشته باشم، Map انتخاب مناسب‌تری است. اما برای نمایش و نگهداری ساختار یک موجودیت مانند اطلاعات کاربر، Object معمولاً طبیعی‌تر است.</p>
+<p>چه زمانی Set مناسب است؟</p>
+<p>وقتی به مجموعه‌ای از مقادیر یکتا نیاز داریم و نمی‌خواهیم مقدار تکراری در ساختار نگهداری شود.</p>
+<p>MDN</p><p>+1</p>
+<h2 id="۱۷-weakmap-و-weakset-208">۱۷. WeakMap و WeakSet</h2>
+<p>این دو ساختار نسخه‌های خاصی از Map و Set هستند که با مدل Garbage Collection ارتباط دارند.</p>
+<p>برای درک آن‌ها ابتدا باید مفهوم Weak Reference را بدانیم.</p>
+<h3 id="۱۷-۱-weak-reference-چیست-209">۱۷.۱. Weak Reference چیست؟</h3>
+<p>Weak Reference نوعی ارجاع به Object است که به‌تنهایی مانع Garbage Collection آن Object نمی‌شود.</p>
+<p>به زبان ساده:</p>
+<p>وقتی یک Object فقط از طریق ارجاع ضعیف قابل دسترسی باشد، سیستم مدیریت حافظه می‌تواند آن را به‌عنوان یک Object غیرقابل‌دسترسی در نظر بگیرد و در زمان مناسب جمع‌آوری کند.</p>
+<p>این مفهوم پایه WeakMap و WeakSet است.</p>
+<h3 id="۱۷-۲-weakmap-چیست-210">۱۷.۲. WeakMap چیست؟</h3>
+<p>WeakMap ساختاری شبیه Map است؛ اما کلیدهای آن باید Object یا Symbolهای غیرثبت‌شده‌ای باشند که شرایط خاص Weak Reference را داشته باشند.</p>
+<h3 id="تفاوت-اصلی-211">تفاوت اصلی:</h3>
+<p>WeakMap مانع Garbage Collection شدن Objectهایی که کلید آن هستند نمی‌شود.</p>
+<p>یعنی اگر Object کلید، دیگر از جای دیگری به‌صورت Strong Reference نگهداری نشود، می‌تواند جمع‌آوری شود.</p>
+<p>در این شرایط، ارتباط مربوط به آن نیز از WeakMap قابل استفاده نخواهد بود.</p>
+<h3 id="۱۷-۳-چرا-weakmap-نمی-تواند-کلیدها-را-پیمایش-ک-212">۱۷.۳. چرا WeakMap نمی‌تواند کلیدها را پیمایش کند؟</h3>
+<p>چون Garbage Collection زمان دقیق و قابل‌پیش‌بینی ندارد.</p>
+<p>اگر WeakMap اجازه می‌داد تمام کلیدها فهرست شوند، نتیجه پیمایش می‌توانست وابسته به زمان و تصمیمات Garbage Collector باشد.</p>
+<p>به همین دلیل WeakMap قابلیت‌هایی مانند پیمایش کل کلیدها و دریافت Size کلی را ارائه نمی‌دهد.</p>
+<h3 id="۱۷-۴-کاربرد-weakmap-213">۱۷.۴. کاربرد WeakMap</h3>
+<p>فرض کن می‌خواهیم اطلاعات جانبی یا Metadata یک Object را در اختیار داشته باشیم.</p>
+<p>اما نمی‌خواهیم نگهداری این Metadata باعث شود Object اصلی برای همیشه در حافظه بماند.</p>
+<p>WeakMap در چنین سناریوهایی می‌تواند مفید باشد.</p>
+<p>کاربردهای مفهومی:</p>
+<p>نگهداری Metadata مربوط به Objectها</p>
+<p>ذخیره اطلاعات جانبی مرتبط با اشیا</p>
+<p>نگهداری برخی داده‌های موقت</p>
+<p>ساخت Cacheهایی که باید با عمر Objectها هماهنگ باشند</p>
+<h3 id="۱۷-۵-weakset-چیست-214">۱۷.۵. WeakSet چیست؟</h3>
+<p>WeakSet ساختاری مشابه Set است؛ اما اعضای آن باید از نوع Object یا Symbolهای مناسب باشند.</p>
+<p>تفاوت مهم آن با Set این است که Reference اعضا ضعیف است و مانع Garbage Collection آن‌ها نمی‌شود.</p>
+<p>WeakSet برای نگهداری مجموعه‌ای از Objectها کاربرد دارد، زمانی که نیازی به نگهداری دائمی آن Objectها فقط به دلیل عضویت در مجموعه وجود ندارد.</p>
+<h3 id="۱۷-۶-تفاوت-map-و-weakmap-و-set-و-weakset-215">۱۷.۶. تفاوت Map و WeakMap و Set و WeakSet</h3>
+<p>ویژگی</p>
+<p>Map</p>
+<p>WeakMap</p>
+<p>Set</p>
+<p>WeakSet</p>
+<h3 id="ساختار-216">ساختار</h3>
+<p>Key-Value</p>
+<p>Key-Value</p>
+<p>مجموعه</p>
+<p>مجموعه</p>
+<p>نوع مقادیر یا کلیدها</p>
+<p>هر نوع</p>
+<p>Object و Symbol غیرثبت‌شده</p>
+<p>هر نوع</p>
+<p>Object و Symbol غیرثبت‌شده</p>
+<p>ارجاع</p>
+<p>Strong</p>
+<p>Weak برای کلید</p>
+<p>Strong</p>
+<p>Weak برای اعضا</p>
+<p>قابل پیمایش</p>
+<p>بله</p>
+<p>خیر</p>
+<p>بله</p>
+<p>خیر</p>
+<p>دارای Size</p>
+<p>بله</p>
+<p>خیر</p>
+<p>بله</p>
+<p>خیر</p>
+<p>اثر بر GC</p>
+<p>نگهداری Reference</p>
+<p>مانع GC کلید نیست</p>
+<p>نگهداری Reference</p>
+<p>مانع GC عضو نیست</p>
+<p>نکته بسیار مهم
+WeakMap و WeakSet ابزارهایی نیستند که به‌صورت جادویی تمام Memory Leakها را حل کنند.</p>
+<p>اگر Object موردنظر از مسیر دیگری همچنان Strong Reference داشته باشد، Garbage Collector نمی‌تواند آن را جمع‌آوری کند.</p>
+<p>همچنین در WeakMap، اگر Value به‌شکل دیگری به Objectهای دیگر ارجاع قوی داشته باشد، ممکن است آن Objectها همچنان در حافظه باقی بمانند.</p>
+<h3 id="سؤالات-مصاحبه-ای-217">سؤالات مصاحبه‌ای</h3>
+<p>سؤال: چرا WeakMap قابلیت پیمایش ندارد؟</p>
+<p>پاسخ:</p>
+<p>چون امکان جمع‌آوری کلیدها توسط Garbage Collector در زمان غیرقابل‌پیش‌بینی وجود دارد. بنابراین ارائه فهرست قطعی از کلیدها می‌تواند رفتاری غیرقابل‌اتکا ایجاد کند.</p>
+<h3 id="سؤال-تفاوت-map-و-weakmap-چیست-218">سؤال: تفاوت Map و WeakMap چیست؟</h3>
+<p>پاسخ:</p>
+<p>Map کلیدها را با ارجاع قوی نگهداری می‌کند و قابل پیمایش است؛ اما WeakMap نسبت به کلیدهای Object ارجاع ضعیف دارد، قابل پیمایش نیست و اندازه آن مستقیماً در دسترس نیست.</p>
+<p>MDN</p><p>+1</p>
+<h2 id="بخش-پنجم-modules-و-مدیریت-ساختار-javascript-219">بخش پنجم: Modules و مدیریت ساختار JavaScript</h2>
+<h2 id="۱۸-modules-و-es-modules-220">۱۸. Modules و ES Modules</h2>
+<p>این مبحث برای معماری پروژه‌های React بسیار مهم است؛ چون تقریباً تمام پروژه‌های React از سیستم Module برای تقسیم کد و مدیریت وابستگی‌ها استفاده می‌کنند.</p>
+<h3 id="۱۸-۱-module-چیست-221">۱۸.۱. Module چیست؟</h3>
+<p>Module به واحدی مستقل از کد گفته می‌شود که مسئولیت مشخصی دارد و می‌تواند قابلیت‌ها و اطلاعات خود را در اختیار بخش‌های دیگر برنامه قرار دهد.</p>
+<p>به زبان ساده، به‌جای اینکه تمام کد برنامه را در یک فایل بزرگ قرار بدهیم، آن را به بخش‌های کوچک‌تر و مستقل تقسیم می‌کنیم.</p>
+<p>هر Module می‌تواند شامل موارد زیر باشد:</p>
+<p>متغیرها</p>
+<p>توابع</p>
+<p>کلاس‌ها</p>
+<p>ثابت‌ها</p>
+<h3 id="ساختارهای-داده-222">ساختارهای داده</h3>
+<p>منطق مشخص یک بخش از برنامه</p>
+<p>مثلاً در یک فروشگاه اینترنتی می‌توانیم بخش‌های زیر را به‌عنوان Moduleهای مستقل در نظر بگیریم:</p>
+<p>مدیریت کاربران</p>
+<p>مدیریت محصولات</p>
+<p>مدیریت سبد خرید</p>
+<p>مدیریت سفارش‌ها</p>
+<p>مدیریت درخواست‌های API</p>
+<p>اعتبارسنجی فرم‌ها</p>
+<p>مدیریت احراز هویت</p>
+<h3 id="۱۸-۲-چرا-moduleها-اهمیت-دارند-223">۱۸.۲. چرا Moduleها اهمیت دارند؟</h3>
+<h2 id="۱-separation-of-concerns-224">۱. Separation of Concerns</h2>
+<p>هر بخش مسئولیت مشخصی دارد و از سایر قسمت‌ها مستقل‌تر می‌شود.</p>
+<h2 id="۲-reusability-225">۲. Reusability</h2>
+<p>قابلیت‌ها و توابع را می‌توان در قسمت‌های مختلف استفاده کرد.</p>
+<h2 id="۳-maintainability-226">۳. Maintainability</h2>
+<p>تغییر یک بخش لزوماً نیازمند دست‌کاری تمام قسمت‌های برنامه نیست.</p>
+<h2 id="۴-scalability-227">۴. Scalability</h2>
+<p>وقتی پروژه بزرگ می‌شود، ساختار آن همچنان قابل‌مدیریت‌تر باقی می‌ماند.</p>
+<h2 id="۵-encapsulation-228">۵. Encapsulation</h2>
+<p>اطلاعات و پیاده‌سازی داخلی هر Module می‌توانند از بخش‌های دیگر پنهان بمانند.</p>
+<h3 id="۱۸-۳-es-modules-چیست-229">۱۸.۳. ES Modules چیست؟</h3>
+<p>ES Modules یا ESM سیستم استاندارد Module در JavaScript است که از نسخه ECMAScript 2015 معرفی شد.</p>
+<p>دو مفهوم اصلی دارد:</p>
+<p>Export</p>
+<p>Import</p>
+<p>Export برای در دسترس قراردادن قابلیت‌های یک Module استفاده می‌شود.</p>
+<p>Import برای دریافت قابلیت‌های موردنیاز از Moduleهای دیگر به کار می‌رود.</p>
+<h3 id="۱۸-۴-named-export-230">۱۸.۴. Named Export</h3>
+<p>در Named Export، هر قابلیت با نام مشخصی از Module صادر می‌شود.</p>
+<p>ویژگی‌ها:</p>
+<p>یک Module می‌تواند چندین Named Export داشته باشد.</p>
+<p>هنگام Import معمولاً باید نام Export موردنظر مشخص باشد.</p>
+<p>امکان Import کردن فقط قابلیت‌های موردنیاز وجود دارد.</p>
+<p>نام‌ها در ساختار استاندارد Import و Export اهمیت دارند.</p>
+<h3 id="۱۸-۵-default-export-231">۱۸.۵. Default Export</h3>
+<p>در Default Export، یک مقدار به‌عنوان خروجی پیش‌فرض Module معرفی می‌شود.</p>
+<p>ویژگی‌ها:</p>
+<p>هر Module حداکثر یک Default Export دارد.</p>
+<p>هنگام Import می‌توان نام محلی دلخواهی برای آن انتخاب کرد.</p>
+<p>معمولاً زمانی مناسب است که Module یک قابلیت اصلی و محوری دارد.</p>
+<h3 id="۱۸-۶-تفاوت-named-export-و-default-export-232">۱۸.۶. تفاوت Named Export و Default Export</h3>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">Named Export</th><th scope="col">Default Export</th></tr></thead><tbody><tr><th scope="row">تعداد در هر Module</th><td>چندین مورد</td><td>حداکثر یک مورد</td></tr><tr><th scope="row">نام Import</th><td>باید با نام Export هماهنگ باشد</td><td>نام محلی قابل انتخاب است</td></tr><tr><th scope="row">دسترسی به چند قابلیت</th><td>مستقیم و مشخص</td><td>با ساختار متفاوت</td></tr><tr><th scope="row">کاربرد</th><td>ارائه چند قابلیت</td><td>معرفی خروجی اصلی</td></tr></tbody></table>
+<h3 id="۱۸-۷-live-binding-چیست-233">۱۸.۷. Live Binding چیست؟</h3>
+<p>یکی از ویژگی‌های مهم ES Modules مفهوم Live Binding است.</p>
+<p>یعنی Import یک متغیر در ESM به‌صورت یک نسخه مستقل و کپی‌شده از مقدار اولیه آن نیست.</p>
+<p>بلکه به Binding اصلی در Module صادرکننده متصل است.</p>
+<p>در نتیجه وقتی مقدار یک Binding قابل‌تغییر در Module اصلی تغییر کند، مصرف‌کننده آن نیز مقدار به‌روز را مشاهده می‌کند.</p>
+<p>نکته مهم:</p>
+<p>Live Binding به معنای اجازه تغییر مستقیم متغیر Exportشده از سمت Importکننده نیست.</p>
+<p>Importکننده نمی‌تواند Binding واردشده را مانند یک متغیر محلی معمولی مقداردهی مجدد کند.</p>
+<h3 id="۱۸-۸-module-scope-چیست-234">۱۸.۸. Module Scope چیست؟</h3>
+<p>در ES Modules متغیرها و توابع سطح اصلی فایل به‌صورت پیش‌فرض Global نمی‌شوند.</p>
+<p>هر Module محدوده مستقل خودش را دارد.</p>
+<p>این ویژگی از تداخل نام‌ها جلوگیری می‌کند و Encapsulation را بهتر می‌کند.</p>
+<p>این تفاوت مهمی با Scriptهای معمولی قدیمی است که متغیرهای سطح بالای آن‌ها می‌توانند با شرایط متفاوتی روی Global Environment اثر بگذارند.</p>
+<h3 id="۱۸-۹-strict-mode-در-es-modules-235">۱۸.۹. Strict Mode در ES Modules</h3>
+<p>یکی از ویژگی‌های مهم ES Modules این است که به‌صورت خودکار در Strict Mode اجرا می‌شوند.</p>
+<p>Strict Mode بعضی رفتارهای مبهم یا ناامن JavaScript را محدود می‌کند.</p>
+<p>این مسئله باعث می‌شود کد ساختاریافته‌تر و قابل‌پیش‌بینی‌تر باشد.</p>
+<h3 id="۱۸-۱۰-static-import-و-dynamic-import-236">۱۸.۱۰. Static Import و Dynamic Import</h3>
+<p>Static Import</p>
+<p>در ساختار اصلی Module و خارج از بدنه توابع یا بلوک‌های اجرایی عادی تعریف می‌شود.</p>
+<p>ویژگی مهم آن این است که ساختار وابستگی‌ها را از قبل برای ابزارهای پردازش قابل‌تشخیص می‌کند.</p>
+<p>این موضوع در Build، تحلیل وابستگی و Tree Shaking اهمیت دارد.</p>
+<p>Dynamic Import</p>
+<p>برای بارگذاری Module در زمان اجرا استفاده می‌شود.</p>
+<p>برخلاف Static Import، می‌توان آن را در نقطه‌ای از برنامه اجرا کرد که واقعاً به Module نیاز داریم.</p>
+<p>Dynamic Import خروجی Promise دارد.</p>
+<p>کاربرد Dynamic Import در React</p><p>فرض کن یک برنامه مدیریت سازمانی داریم که چند بخش بزرگ دارد:</p>
+<p>مدیریت کارکنان</p>
+<p>گزارش‌گیری</p>
+<p>مدیریت مالی</p>
+<p>تنظیمات</p>
+<p>لازم نیست تمام قسمت‌های برنامه برای اولین نمایش دریافت شوند.</p>
+<p>می‌توان بخش‌هایی از برنامه را در زمان نیاز بارگذاری کرد.</p>
+<p>این رویکرد با Code Splitting ارتباط دارد و می‌تواند Bundle اولیه را کوچک‌تر کند.</p>
+<h3 id="۱۸-۱۱-circular-dependency-چیست-237">۱۸.۱۱. Circular Dependency چیست؟</h3>
+<p>Circular Dependency زمانی اتفاق می‌افتد که چند Module به‌صورت چرخه‌ای به یکدیگر وابسته شوند.</p>
+<p>مثلاً:</p>
+<p>Module A به B وابسته است.</p>
+<p>Module B به C وابسته است.</p>
+<p>Module C دوباره به A وابسته است.</p>
+<p>این ساختار می‌تواند باعث پیچیدگی در مقداردهی اولیه، ترتیب ارزیابی Moduleها و نگهداری پروژه شود.</p>
+<p>در ES Modules چرخه‌های وابستگی مدیریت می‌شوند، اما نتیجه دسترسی به Bindingها به زمان و نحوه ارزیابی آن‌ها بستگی دارد و ممکن است خطاهای دسترسی زودهنگام ایجاد شود.</p>
+<p>راهکار معماری بهتر، کاهش وابستگی‌های چرخه‌ای و جداسازی مسئولیت‌هاست.</p>
+<h3 id="۱۸-۱۲-tree-shaking-چیست-238">۱۸.۱۲. Tree Shaking چیست؟</h3>
+<p>Tree Shaking تکنیکی برای حذف بخش‌هایی از کد خروجی است که مورد استفاده قرار نمی‌گیرند.</p>
+<p>این قابلیت در ابزارهای Build مانند بعضی تنظیمات Webpack و Vite اهمیت دارد.</p>
+<p>برای مثال، فرض کن یک کتابخانه ده‌ها قابلیت ارائه می‌کند اما پروژه فقط از چند قابلیت آن استفاده می‌کند.</p>
+<p>ابزار Build می‌تواند در شرایط مناسب بخش‌های بدون استفاده را از خروجی نهایی حذف کند.</p>
+<p>چه عواملی به Tree Shaking کمک می‌کنند؟
+استفاده از ES Modules</p>
+<p>مشخص‌بودن ساختار Import و Export</p>
+<p>مشخص‌بودن Side Effectهای Module</p>
+<p>قابل تحلیل بودن وابستگی‌ها</p>
+<p>تنظیم صحیح Bundler</p>
+<p>نکته مهم:</p>
+<p>Tree Shaking همیشه به معنی حذف تمام کدهایی نیست که به‌صورت مستقیم استفاده نشده‌اند؛ چون ممکن است یک Module حتی بدون Export مستقیم، Side Effect داشته باشد.</p>
+<h3 id="۱۸-۱۳-تفاوت-es-modules-و-commonjs-239">۱۸.۱۳. تفاوت ES Modules و CommonJS</h3>
+<p>این سؤال بیشتر در مصاحبه‌هایی مطرح می‌شود که شامل React، Node.js و معماری پروژه هستند.</p>
+<p>CommonJS سیستم Module قدیمی و متداول Node.js است.</p>
+<p>ES Modules سیستم استاندارد Module زبان JavaScript است.</p>
+<p>ویژگی</p>
+<p>ES Modules</p>
+<p>CommonJS</p>
+<p>استاندارد</p>
+<p>ECMAScript</p>
+<p>سیستم رایج در Node.js</p>
+<h3 id="ساختار-240">ساختار</h3>
+<p>Import / Export</p>
+<p>Require / Module Exports</p>
+<p>وابستگی‌ها</p>
+<h3 id="ساختار-ایستا-241">ساختار ایستا</h3>
+<p>معمولاً پویا‌تر</p>
+<p>Live Binding</p>
+<p>دارد</p>
+<p>مدل Binding متفاوت است</p>
+<p>بارگذاری داینامیک</p>
+<p>Dynamic Import</p>
+<p>Require با رفتار متفاوت</p>
+<p>Strict Mode</p>
+<p>به‌صورت خودکار</p>
+<p>به‌صورت خودکار نیست</p>
+<p>Tree Shaking</p>
+<p>مناسب‌تر</p>
+<p>تحلیل وابستگی‌ها دشوارتر</p>
+<p>نکته مهم درباره ESM و CommonJS
+امروزه Node.js از هر دو سیستم پشتیبانی می‌کند؛ اما تفاوت‌هایی در بارگذاری، تعیین نوع Module، تعامل میان دو سیستم و پیکربندی پروژه وجود دارد.</p>
+<p>نباید فرض کنیم هر فایل JavaScript در تمام محیط‌ها دقیقاً به یک شکل اجرا می‌شود.</p>
+<h3 id="سؤالات-مصاحبه-ای-242">سؤالات مصاحبه‌ای</h3>
+<h2 id="۱-module-چیست-243">۱. Module چیست؟</h2>
+<p>واحد مستقلی از کد است که مسئولیت مشخص دارد و می‌تواند قابلیت‌های خودش را با سایر قسمت‌های برنامه به اشتراک بگذارد.</p>
+<h2 id="۲-تفاوت-named-export-و-default-export-چیست-244">۲. تفاوت Named Export و Default Export چیست؟</h2>
+<p>Named Export به چند قابلیت مستقل با نام مشخص اجازه خروج می‌دهد؛ Default Export یک خروجی پیش‌فرض برای Module تعریف می‌کند.</p>
+<h2 id="۳-tree-shaking-چیست-245">۳. Tree Shaking چیست؟</h2>
+<p>فرآیندی در Build است که کدهای غیرضروری و استفاده‌نشده را در شرایط مناسب از خروجی نهایی حذف می‌کند.</p>
+<h2 id="۴-dynamic-import-چه-کاربردی-دارد-246">۴. Dynamic Import چه کاربردی دارد؟</h2>
+<p>برای بارگذاری تنبل یا Lazy Loading یک Module در زمان موردنیاز استفاده می‌شود و به کاهش حجم Bundle اولیه کمک می‌کند.</p>
+<h2 id="۵-circular-dependency-چه-مشکلی-ایجاد-می-کند-247">۵. Circular Dependency چه مشکلی ایجاد می‌کند؟</h2>
+<p>می‌تواند ساختار وابستگی را پیچیده کند و در بعضی شرایط باعث مشکل در ترتیب ارزیابی و دسترسی به Bindingها شود.</p>
+<h2 id="۶-تفاوت-esm-و-commonjs-چیست-248">۶. تفاوت ESM و CommonJS چیست؟</h2>
+<p>ESM سیستم استاندارد Module در JavaScript با Import و Export و Bindingهای زنده است؛ CommonJS سیستم Module متداول در Node.js با Require و Exports است.</p>
+<p>MDN</p><p>+1</p>
+<h2 id="بخش-ششم-مدیریت-حافظه-در-javascript-249">بخش ششم: مدیریت حافظه در JavaScript</h2>
+<p>این بخش از فصل بسیار مهم است؛ چون مفاهیم Garbage Collection و Memory Leak در پروژه‌های React بزرگ می‌توانند مستقیماً روی Performance و تجربه کاربر اثر بگذارند.</p>
+<h2 id="۱۹-garbage-collection-250">۱۹. Garbage Collection</h2>
+<h3 id="۱۹-۱-memory-management-چیست-251">۱۹.۱. Memory Management چیست؟</h3>
+<p>Memory Management یا مدیریت حافظه به فرآیند تخصیص، استفاده و آزادسازی حافظه در برنامه گفته می‌شود.</p>
+<p>هر برنامه هنگام اجرا به حافظه نیاز دارد.</p>
+<p>برای مثال:</p>
+<p>متغیرها</p>
+<p>Objectها</p>
+<p>Arrayها</p>
+<p>Functionها</p>
+<p>Closureها</p>
+<h3 id="ساختارهای-داده-252">ساختارهای داده</h3>
+<p>اطلاعات موقت درخواست‌ها</p>
+<p>همگی ممکن است از حافظه استفاده کنند.</p>
+<p>در زبان‌هایی مانند C مدیریت بخش مهمی از حافظه بر عهده برنامه‌نویس است.</p>
+<p>اما JavaScript از سیستم Automatic Memory Management استفاده می‌کند.</p>
+<p>یعنی موتور JavaScript به‌صورت خودکار حافظه موردنیاز را تخصیص می‌دهد و در صورت تشخیص بلااستفاده بودن داده‌ها، می‌تواند حافظه آن‌ها را آزاد کند.</p>
+<h3 id="۱۹-۲-garbage-collection-چیست-253">۱۹.۲. Garbage Collection چیست؟</h3>
+<p>Garbage Collection یا GC فرآیندی است که در آن موتور JavaScript اشیایی را که دیگر قابل دسترسی نیستند شناسایی می‌کند و حافظه مربوط به آن‌ها را در زمان مناسب بازیابی می‌کند.</p>
+<p>به زبان ساده:</p>
+<p>اگر یک Object دیگر هیچ استفاده‌ای در برنامه نداشته باشد و از مسیرهای قابل دسترسی نتوان به آن رسید، می‌تواند نامزد آزادسازی حافظه شود.</p>
+<p>نکته مهم:</p>
+<p>Garbage Collector زمان دقیق آزادسازی حافظه را به توسعه‌دهنده تضمین نمی‌کند.</p>
+<p>این فرآیند تحت مدیریت موتور JavaScript انجام می‌شود.</p>
+<h3 id="۱۹-۳-stack-و-heap-در-مدیریت-حافظه-254">۱۹.۳. Stack و Heap در مدیریت حافظه</h3>
+<p>برای درک ساده مدیریت حافظه، معمولاً از دو مفهوم Stack و Heap استفاده می‌کنیم.</p>
+<p>Stack</p>
+<p>برای مدیریت اطلاعات مربوط به اجرای توابع و Call Frameها استفاده می‌شود.</p>
+<p>Heap</p>
+<p>فضای اصلی نگهداری Objectها و داده‌های پویا محسوب می‌شود.</p>
+<p>مثلاً هنگام ایجاد یک Object، موتور JavaScript حافظه لازم را مدیریت می‌کند و از طریق متغیر یا Reference می‌توان به آن دسترسی پیدا کرد.</p>
+<p>اما باید بدانی که این یک مدل مفهومی است؛ پیاده‌سازی واقعی موتورهای JavaScript پیچیده‌تر است و همه جزئیات تخصیص حافظه دقیقاً به این تقسیم‌بندی ساده محدود نمی‌شوند.</p>
+<h3 id="۱۹-۴-reachability-چیست-255">۱۹.۴. Reachability چیست؟</h3>
+<p>Reachability یکی از مهم‌ترین معیارهای Garbage Collection است.</p>
+<p>یعنی موتور بررسی می‌کند آیا یک Object از مسیرهای مشخص و قابل دسترسی، هنوز قابل دستیابی است یا خیر.</p>
+<p>این مسیرها از ریشه‌های قابل دسترسی یا GC Roots شروع می‌شوند.</p>
+<p>نمونه‌های مهم Root:</p>
+<p>متغیرهای Global قابل دسترسی</p>
+<p>Contextهای فعال</p>
+<p>مقادیر و Referenceهای زنده</p>
+<p>بعضی ارجاع‌های داخلی محیط میزبان</p>
+<p>اگر Object از این مسیرها قابل دسترسی باشد، معمولاً نمی‌توان آن را به‌عنوان Garbage آزاد کرد.</p>
+<h3 id="۱۹-۵-mark-and-sweep-چیست-256">۱۹.۵. Mark and Sweep چیست؟</h3>
+<p>Mark and Sweep یکی از الگوریتم‌های شناخته‌شده Garbage Collection است.</p>
+<p>این الگوریتم را می‌توان در دو مرحله اصلی توضیح داد:</p>
+<p>مرحله اول: Mark</p>
+<p>از ریشه‌های قابل دسترسی شروع می‌شود و Objectهایی که هنوز قابل‌دسترسی هستند علامت‌گذاری می‌شوند.</p>
+<p>مرحله دوم: Sweep</p>
+<p>Objectهایی که قابل‌دسترسی تشخیص داده نشده‌اند، می‌توانند برای آزادسازی حافظه در نظر گرفته شوند.</p>
+<p>A Guide to Debugging Memory Leaks in SSR Environments (Part 2) - DEV Community</p>
+<h3 id="۱۹-۶-generational-garbage-collection-257">۱۹.۶. Generational Garbage Collection</h3>
+<p>بعضی موتورهای JavaScript از رویکردهای Generational Garbage Collection استفاده می‌کنند.</p>
+<p>ایده اصلی این است که همه Objectها عمر یکسانی ندارند.</p>
+<p>تعداد زیادی از Objectها عمر کوتاهی دارند و خیلی زود غیرقابل‌دسترسی می‌شوند.</p>
+<p>اما بعضی Objectها ممکن است مدت زیادی در برنامه باقی بمانند.</p>
+<p>به همین دلیل حافظه می‌تواند براساس طول عمر Objectها به نسل‌های مختلف تقسیم شود.</p>
+<p>به‌صورت مفهومی:</p>
+<p>Young Generation</p>
+<p>برای Objectهای تازه ایجادشده.</p>
+<p>Old Generation</p>
+<p>برای Objectهایی که مدت بیشتری زنده مانده‌اند.</p>
+<p>این روش می‌تواند فرآیند مدیریت حافظه را کارآمدتر کند.</p>
+<p>البته جزئیات الگوریتم و ساختار نسل‌ها وابسته به موتور JavaScript است و نباید آن را یک مدل ثابت برای تمام مرورگرها فرض کرد.</p>
+<h3 id="۱۹-۷-آیا-garbage-collection-همیشه-مشکل-حافظه--258">۱۹.۷. آیا Garbage Collection همیشه مشکل حافظه را حل می‌کند؟</h3>
+<p>خیر.</p>
+<p>Garbage Collector فقط می‌تواند اشیایی را جمع‌آوری کند که دیگر قابل‌دسترسی نیستند.</p>
+<p>اگر یک Object دیگر از نظر منطقی برای برنامه لازم نباشد اما همچنان از طریق یک Reference قابل دسترسی باشد، موتور ممکن است نتواند آن را جمع‌آوری کند.</p>
+<p>اینجاست که Memory Leak اتفاق می‌افتد.</p>
+<h2 id="۲۰-memory-leak-259">۲۰. Memory Leak</h2>
+<h3 id="۲۰-۱-memory-leak-چیست-260">۲۰.۱. Memory Leak چیست؟</h3>
+<p>Memory Leak یا نشت حافظه زمانی رخ می‌دهد که برنامه حافظه‌ای را برای اطلاعاتی نگه می‌دارد که دیگر واقعاً به آن‌ها نیاز ندارد.</p>
+<p>اما به دلیل وجود Referenceهای باقی‌مانده، این اطلاعات همچنان قابل‌دسترسی هستند و Garbage Collector نمی‌تواند آن‌ها را آزاد کند.</p>
+<p>به زبان ساده:</p>
+<p>برنامه اطلاعاتی را در حافظه نگه می‌دارد که دیگر کاربردی ندارند، اما به‌درستی از چرخه استفاده خارج نشده‌اند.</p>
+<h3 id="۲۰-۲-چرا-memory-leak-خطرناک-است-261">۲۰.۲. چرا Memory Leak خطرناک است؟</h3>
+<p>اگر نشت حافظه در طول زمان ادامه پیدا کند:</p>
+<p>مصرف RAM افزایش پیدا می‌کند.</p>
+<p>Performance برنامه کاهش می‌یابد.</p>
+<p>عملیات Garbage Collection ممکن است بیشتر شود.</p>
+<p>مرورگر ممکن است کند شود.</p>
+<p>صفحه می‌تواند پاسخ‌گویی خود را از دست بدهد.</p>
+<p>در شرایط شدید ممکن است Tab یا برنامه از کار بیفتد.</p>
+<h3 id="۲۰-۳-دلایل-رایج-memory-leak-در-javascript-262">۲۰.۳. دلایل رایج Memory Leak در JavaScript</h3>
+<h2 id="۱-global-variables-263">۱. Global Variables</h2>
+<p>اگر اطلاعات زیادی به‌صورت Global نگهداری شوند، ممکن است تا زمانی که برنامه فعال است قابل‌دسترسی باقی بمانند.</p>
+<p>نگهداری دائمی داده‌های غیرضروری در محدوده Global می‌تواند باعث افزایش مصرف حافظه شود.</p>
+<h2 id="۲-event-listeners-264">۲. Event Listeners</h2>
+<p>فرض کن یک Event Listener به یک عنصر یا محیط مرورگر اضافه می‌کنی.</p>
+<p>اگر دیگر به آن نیاز نداشته باشی اما آن را پاک نکنی، ممکن است Callback و اطلاعات مرتبط با آن همچنان در حافظه نگهداری شوند.</p>
+<p>این موضوع به‌خصوص در Componentهایی که Mount و Unmount می‌شوند اهمیت دارد.</p>
+<h2 id="۳-timers-و-intervals-265">۳. Timers و Intervals</h2>
+<p>اگر Timer یا Interval ایجاد شود و در زمان مناسب پاک‌سازی نشود، Callback آن ممکن است همچنان در محیط اجرا فعال باقی بماند.</p>
+<p>حتی ممکن است به اطلاعات Component یا ساختارهای بزرگ برنامه Reference داشته باشد.</p>
+<h2 id="۴-closures-266">۴. Closures</h2>
+<p>Closure می‌تواند متغیرهای محیط بیرونی را پس از پایان اجرای تابع والد زنده نگه دارد.</p>
+<p>این رفتار کاملاً طبیعی و مفید است.</p>
+<p>اما اگر Closure به اطلاعات بزرگ و غیرضروری Reference داشته باشد و خودش همچنان قابل‌دسترسی باشد، ممکن است باعث نگهداری ناخواسته حافظه شود.</p>
+<h2 id="۵-detached-dom-nodes-267">۵. Detached DOM Nodes</h2>
+<p>Detached DOM Node عنصری است که از سند اصلی حذف شده، اما هنوز یک Reference معتبر به آن وجود دارد.</p>
+<p>در نتیجه ممکن است Object مربوطه در حافظه باقی بماند.</p>
+<h2 id="۶-cacheهای-نامحدود-268">۶. Cacheهای نامحدود</h2>
+<p>فرض کن اطلاعات تمام درخواست‌ها را برای همیشه در یک ساختار داده نگهداری می‌کنی.</p>
+<p>اگر هیچ سیاستی برای حذف داده‌های قدیمی وجود نداشته باشد، مصرف حافظه می‌تواند پیوسته افزایش یابد.</p>
+<h2 id="۷-subscriptionها-269">۷. Subscriptionها</h2>
+<p>بعضی سرویس‌ها و Event Sourceها برای دریافت اطلاعات جدید از Subscription استفاده می‌کنند.</p>
+<p>اگر پس از پایان استفاده، Subscription لغو نشود، ممکن است همچنان Callbackها و Referenceهای وابسته باقی بمانند.</p>
+<h3 id="۲۰-۴-memory-leak-در-react-270">۲۰.۴. Memory Leak در React</h3>
+<p>این قسمت برای مصاحبه‌های تو اهمیت ویژه‌ای دارد.</p>
+<p>فرض کن Componentی در React داریم که در زمان Mount شدن:</p>
+<p>یک Timer ایجاد می‌کند.</p>
+<p>به یک Event Listener متصل می‌شود.</p>
+<p>به یک سرویس خارجی Subscribe می‌شود.</p>
+<p>یک عملیات شبکه‌ای را آغاز می‌کند.</p>
+<p>وقتی Component دیگر در صفحه وجود ندارد، باید منابعی که دیگر موردنیاز نیستند مدیریت شوند.</p>
+<p>در غیر این صورت ممکن است Referenceهای غیرضروری باقی بمانند.</p>
+<h3 id="۲۰-۵-cleanup-function-در-useeffect-271">۲۰.۵. Cleanup Function در useEffect</h3>
+<p>Cleanup Function برای آزادسازی یا پایان‌دادن به منابع و Subscriptionهایی استفاده می‌شود که توسط Effect ایجاد شده‌اند.</p>
+<p>کاربردهای رایج:</p>
+<p>پاک‌کردن Event Listener</p>
+<p>متوقف‌کردن Timer</p>
+<p>لغو Subscription</p>
+<p>آزادسازی منابع جانبی</p>
+<p>جلوگیری از ادامه برخی عملیات غیرضروری</p>
+<p>نکته مهم:</p>
+<p>Cleanup فقط برای Memory Leak نیست؛ بلکه برای جلوگیری از رفتارهای اشتباه و Race Condition نیز اهمیت دارد.</p>
+<h3 id="۲۰-۶-آیا-هر-درخواست-api-که-بعد-از-unmount-تما-272">۲۰.۶. آیا هر درخواست API که بعد از Unmount تمام شود، Memory Leak است؟</h3>
+<p>خیر.</p>
+<p>این موضوع یکی از اشتباهات رایج در مصاحبه است.</p>
+<p>صرف اینکه یک درخواست Async پس از Unmount شدن Component تمام شود، لزوماً به معنی Memory Leak نیست.</p>
+<p>اما اگر درخواست، Subscription یا Callback باعث باقی‌ماندن Referenceهای غیرضروری شود یا نتیجه آن به شکل نامناسب وارد سیستم شود، ممکن است مشکل ایجاد کند.</p>
+<p>در چنین سناریوهایی باید به لغو درخواست، کنترل نتیجه و پاک‌سازی منابع توجه کرد.</p>
+<h3 id="۲۰-۷-abortcontroller-چیست-273">۲۰.۷. AbortController چیست؟</h3>
+<p>AbortController یک Web API برای لغو بعضی عملیات‌های پشتیبانی‌کننده، مانند درخواست‌های Fetch است.</p>
+<p>برای مثال اگر کاربر هنگام جست‌وجوی محصولات، عبارت جست‌وجو را سریع تغییر دهد، ممکن است درخواست‌های قبلی دیگر لازم نباشند.</p>
+<p>در این شرایط می‌توان درخواست‌های قدیمی را لغو کرد.</p>
+<p>این کار کمک می‌کند:</p>
+<p>منابع غیرضروری مصرف نشوند.</p>
+<p>نتیجه قدیمی روی نتیجه جدید اثر نگذارد.</p>
+<p>احتمال برخی Race Conditionها کاهش پیدا کند.</p>
+<p>نکته: لغو درخواست همیشه به معنی لغو قطعی پردازش سمت سرور نیست. Abort در Client الزاماً عملیاتی را که Backend قبلاً آغاز کرده، متوقف نمی‌کند.</p>
+<h3 id="۲۰-۸-روش-های-تشخیص-memory-leak-274">۲۰.۸. روش‌های تشخیص Memory Leak</h3>
+<p>در مرورگر Chrome Developer Tools ابزارهای مهمی داریم:</p>
+<h2 id="۱-memory-panel-275">۱. Memory Panel</h2>
+<p>برای بررسی مصرف حافظه و گرفتن Heap Snapshot استفاده می‌شود.</p>
+<h2 id="۲-heap-snapshot-276">۲. Heap Snapshot</h2>
+<p>تصویری از ساختار اشیای قابل‌دسترسی در حافظه در یک زمان مشخص ارائه می‌کند.</p>
+<h2 id="۳-allocation-timeline-277">۳. Allocation Timeline</h2>
+<p>می‌تواند اطلاعات مربوط به تخصیص حافظه در طول زمان را برای تشخیص الگوی مصرف نشان دهد.</p>
+<h2 id="۴-performance-monitor-278">۴. Performance Monitor</h2>
+<p>برای مشاهده برخی شاخص‌های منابع و عملکرد صفحه کاربرد دارد.</p>
+<h2 id="۵-retainers-279">۵. Retainers</h2>
+<p>با بررسی Referenceهای نگهدارنده می‌توان متوجه شد چرا یک Object هنوز در حافظه قرار دارد.</p>
+<h3 id="۲۰-۹-روش-تشخیص-memory-leak-در-یک-پروژه-واقعی--280">۲۰.۹. روش تشخیص Memory Leak در یک پروژه واقعی React</h3>
+<p>فرض کن یک صفحه داشبورد داری که هر بار وارد آن می‌شوی مصرف حافظه افزایش پیدا می‌کند.</p>
+<p>رویکرد بررسی:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. یک Heap Snapshot در وضعیت اولیه تهیه می‌کنم.</li>
+<li>2. وارد صفحه موردنظر می‌شوم.</li>
+<li>3. عملیات‌های معمول را انجام می‌دهم.</li>
+<li>4. از صفحه خارج می‌شوم تا Componentها Unmount شوند.</li>
+<li>5. دوباره Snapshot می‌گیرم.</li>
+<li>6. این چرخه را چند بار تکرار می‌کنم.</li>
+<li>7. بررسی می‌کنم آیا تعداد Componentهای حذف‌شده یا Objectهای مرتبط با آن‌ها همچنان در حافظه افزایش پیدا می‌کند.</li>
+<li>8. از طریق Retainers علت باقی‌ماندن Referenceها را پیدا می‌کنم.</li>
+<li>9. مواردی مانند Event Listener، Timer، Subscription یا Cache را بررسی می‌کنم.</li>
+</ol>
+<p>این یک روش مفهومی برای تشخیص است؛ در عمل باید رشد حافظه را با درنظرگرفتن Cache، رفتار طبیعی مرورگر و زمان اجرای Garbage Collection تفسیر کرد.</p>
+<p>How to Use the Allocation Timeline Tool  |  Chrome DevTools  |  Chrome for Developers</p>
+<h3 id="تفاوت-memory-leak-و-high-memory-usage-281">تفاوت Memory Leak و High Memory Usage</h3>
+<p>این دو مفهوم یکسان نیستند.</p>
+<p>High Memory Usage</p>
+<p>یعنی برنامه در یک مقطع زمانی مصرف حافظه بالایی دارد.</p>
+<p>این موضوع ممکن است طبیعی باشد؛ مثلاً برنامه در حال پردازش مجموعه داده بزرگی است.</p>
+<p>Memory Leak</p>
+<p>یعنی حافظه‌ای که دیگر نیازی به آن نیست، به شکل ناخواسته همچنان نگهداری می‌شود و در طول زمان می‌تواند انباشته شود.</p>
+<h3 id="سؤالات-مصاحبه-ای-282">سؤالات مصاحبه‌ای</h3>
+<h2 id="۱-garbage-collection-چیست-283">۱. Garbage Collection چیست؟</h2>
+<p>فرآیندی خودکار برای شناسایی و آزادسازی حافظه اشیایی است که دیگر قابل‌دسترسی نیستند.</p>
+<h2 id="۲-آیا-javascript-حافظه-را-به-صورت-دستی-آزاد-م-284">۲. آیا JavaScript حافظه را به‌صورت دستی آزاد می‌کند؟</h2>
+<p>در حالت معمول خیر. JavaScript از Automatic Memory Management استفاده می‌کند و Garbage Collector مسئول مدیریت آزادسازی حافظه است.</p>
+<h2 id="۳-memory-leak-چیست-285">۳. Memory Leak چیست؟</h2>
+<p>زمانی اتفاق می‌افتد که Objectها با وجود غیرضروری بودن همچنان از مسیرهای قابل‌دسترسی Reference داشته باشند و قابل جمع‌آوری نباشند.</p>
+<h2 id="۴-closure-چگونه-می-تواند-باعث-memory-leak-شود-286">۴. Closure چگونه می‌تواند باعث Memory Leak شود؟</h2>
+<p>اگر Closure همچنان قابل‌دسترسی باشد و به اطلاعات بزرگی که دیگر نیاز نیستند Reference داشته باشد، آن اطلاعات می‌توانند در حافظه باقی بمانند.</p>
+<h2 id="۵-چرا-پاک-کردن-event-listener-اهمیت-دارد-287">۵. چرا پاک‌کردن Event Listener اهمیت دارد؟</h2>
+<p>چون Listener ممکن است Callback و Referenceهای وابسته را همچنان نگهداری کند و باعث باقی‌ماندن اطلاعات غیرضروری شود.</p>
+<h2 id="۶-آیا-weakmap-می-تواند-تمام-memory-leakها-را--288">۶. آیا WeakMap می‌تواند تمام Memory Leakها را برطرف کند؟</h2>
+<p>خیر. WeakMap فقط از طریق کلیدهای خود مانع Garbage Collection شدن Objectها نمی‌شود. اگر Object از جای دیگری قابل‌دسترسی باشد، همچنان می‌تواند در حافظه بماند.</p>
+<p>MDN</p><p>+1</p>
+<h2 id="بخش-هفتم-سؤالات-جامع-مصاحبه-javascript-advanc-289">بخش هفتم: سؤالات جامع مصاحبه JavaScript Advanced</h2>
+<p>این بخش را با دقت مطالعه کن. سؤالات را طوری انتخاب کرده‌ام که هم دانش مفهومی تو را بسنجند و هم قدرت تحلیل و تصمیم‌گیری فنی‌ات را.</p>
+<ol class="source-list" role="list">
+<li>۲۱. سؤالات Execution و Event Loop</li>
+</ol>
+<h2 id="۱-تفاوت-execution-context-و-call-stack-چیست-290">۱. تفاوت Execution Context و Call Stack چیست؟</h2>
+<p>Execution Context محیط اجرای یک بخش از کد است؛ Call Stack ساختاری است که Contextهای در حال اجرا را مدیریت می‌کند.</p>
+<h2 id="۲-چرا-javascript-را-single-threaded-می-نامند-291">۲. چرا JavaScript را Single-Threaded می‌نامند؟</h2>
+<p>چون اجرای معمول کد در یک Agent روی یک رشته اجرایی انجام می‌شود و دستورات به شکل ترتیبی اجرا می‌شوند. البته محیط میزبان می‌تواند از Threadهای دیگر و Workerها استفاده کند.</p>
+<h2 id="۳-تفاوت-call-stack-و-event-loop-چیست-292">۳. تفاوت Call Stack و Event Loop چیست؟</h2>
+<p>Call Stack مسئول مدیریت اجرای فعلی توابع است؛ Event Loop مسئول هماهنگی اجرای کارهای زمان‌بندی‌شده و غیرهم‌زمان است.</p>
+<h2 id="۴-microtask-چیست-293">۴. Microtask چیست؟</h2>
+<p>کاری است که پس از پایان اجرای Job فعلی و در نقطه تخلیه صف Microtask، پیش از اجرای Task بعدی پردازش می‌شود.</p>
+<h2 id="۵-چرا-microtask-می-تواند-باعث-تأخیر-در-render-294">۵. چرا Microtask می‌تواند باعث تأخیر در Rendering شود؟</h2>
+<p>چون مرورگر معمولاً ابتدا Microtaskهای آماده را تخلیه می‌کند. اگر این صف پیوسته با Microtaskهای جدید پر شود، فرصت Rendering می‌تواند به تأخیر بیفتد.</p>
+<h2 id="۶-تفاوت-web-api-و-javascript-engine-چیست-295">۶. تفاوت Web API و JavaScript Engine چیست؟</h2>
+<p>JavaScript Engine مسئول اجرای خود زبان JavaScript است؛ اما Web APIها توسط مرورگر فراهم می‌شوند و قابلیت‌هایی مانند DOM، Timer و Fetch را در اختیار برنامه قرار می‌دهند.</p>
+<h2 id="۷-آیا-settimeout-با-زمان-صفر-فورا-اجرا-می-شود-296">۷. آیا setTimeout با زمان صفر فوراً اجرا می‌شود؟</h2>
+<p>خیر. Callback آن در نوبت Task قرار می‌گیرد و پس از فراهم‌شدن شرایط اجرای آن، اجرا می‌شود.</p>
+<h2 id="۸-run-to-completion-چیست-297">۸. Run-to-Completion چیست؟</h2>
+<p>یعنی یک Job معمولی JavaScript پس از شروع تا پایان اجرا می‌شود و Job دیگری در وسط اجرای آن جایگزین نمی‌شود.</p>
+<ol class="source-list" role="list">
+<li>۲۲. سؤالات Callback و Promise</li>
+</ol>
+<h2 id="۹-تفاوت-callback-و-promise-چیست-298">۹. تفاوت Callback و Promise چیست؟</h2>
+<p>Callback یک تابع ارسالی برای اجرای عملیاتی مشخص است؛ Promise ساختاری استاندارد برای مدیریت نتیجه آینده و خطای عملیات‌های غیرهم‌زمان فراهم می‌کند.</p>
+<h2 id="۱۰-تفاوت-pending-و-settled-چیست-299">۱۰. تفاوت Pending و Settled چیست؟</h2>
+<p>Pending یعنی نتیجه هنوز نهایی نشده است؛ Settled یعنی Promise به Fulfilled یا Rejected رسیده است.</p>
+<h2 id="۱۱-تفاوت-resolve-و-fulfill-چیست-300">۱۱. تفاوت Resolve و Fulfill چیست؟</h2>
+<p>Resolve به تعیین تکلیف یا دنبال‌کردن نتیجه یک Promise اشاره دارد؛ Fulfill یعنی Promise با موفقیت به نتیجه نهایی رسیده است.</p>
+<h2 id="۱۲-promise-chaining-چیست-301">۱۲. Promise Chaining چیست؟</h2>
+<p>اتصال چند عملیات Promise به‌صورت زنجیره‌ای، به‌طوری که نتیجه یک مرحله بتواند ورودی مرحله بعدی باشد.</p>
+<h2 id="۱۳-آیا-promise-باعث-parallel-execution-می-شود-302">۱۳. آیا Promise باعث Parallel Execution می‌شود؟</h2>
+<p>خیر. Promise ابزار مدیریت عملیات غیرهم‌زمان است. امکان اجرای هم‌زمان عملیات‌های مختلف به محیط میزبان و نوع عملیات بستگی دارد.</p>
+<h2 id="۱۴-تفاوت-promise-all-و-promise-allsettled-چیس-303">۱۴. تفاوت Promise.all و Promise.allSettled چیست؟</h2>
+<p>All در صورت Rejection هر ورودی، Promise خروجی را Reject می‌کند؛ AllSettled منتظر تعیین تکلیف تمام ورودی‌ها می‌ماند.</p>
+<h2 id="۱۵-تفاوت-promise-race-و-promise-any-چیست-304">۱۵. تفاوت Promise.race و Promise.any چیست؟</h2>
+<p>Race اولین Promise تعیین‌تکلیف‌شده را انتخاب می‌کند؛ Any اولین Promise موفق را.</p>
+<h2 id="۱۶-اگر-یکی-از-promiseهای-promise-all-خطا-بدهد-305">۱۶. اگر یکی از Promiseهای Promise.all خطا بدهد، عملیات‌های دیگر چه می‌شوند؟</h2>
+<p>به‌صورت خودکار لغو نمی‌شوند و ممکن است همچنان اجرا شوند.</p>
+<h2 id="۱۷-async-function-چه-چیزی-برمی-گرداند-306">۱۷. Async Function چه چیزی برمی‌گرداند؟</h2>
+<p>همیشه Promise برمی‌گرداند؛ حتی اگر نتیجه محاسبه یک مقدار معمولی باشد.</p>
+<h2 id="۱۸-آیا-await-کل-برنامه-را-متوقف-می-کند-307">۱۸. آیا Await کل برنامه را متوقف می‌کند؟</h2>
+<p>خیر. فقط ادامه همان Async Function را به تعویق می‌اندازد.</p>
+<h2 id="۱۹-unhandled-rejection-چیست-308">۱۹. Unhandled Rejection چیست؟</h2>
+<p>زمانی اتفاق می‌افتد که Promise ردشده، Handler مناسب برای مدیریت Rejection نداشته باشد.</p>
+<h2 id="۲۰-آیا-finally-همیشه-مقدار-اصلی-promise-را-حف-309">۲۰. آیا Finally همیشه مقدار اصلی Promise را حفظ می‌کند؟</h2>
+<p>در حالت معمول بله؛ اما اگر Callback مربوط به Finally خطا بدهد یا Promise ردشده‌ای برگرداند، نتیجه زنجیره تغییر می‌کند.</p>
+<ol class="source-list" role="list">
+<li>۲۳. سؤالات Functional Programming</li>
+</ol>
+<h2 id="۲۱-functional-programming-چیست-310">۲۱. Functional Programming چیست؟</h2>
+<p>پارادایمی است که بر ترکیب توابع، کاهش تغییرات جانبی و استفاده از توابع قابل‌پیش‌بینی تمرکز دارد.</p>
+<h2 id="۲۲-pure-function-چه-ویژگی-هایی-دارد-311">۲۲. Pure Function چه ویژگی‌هایی دارد؟</h2>
+<p>برای ورودی یکسان خروجی یکسان دارد و Side Effect خارجی ایجاد نمی‌کند.</p>
+<h2 id="۲۳-تفاوت-pure-function-و-impure-function-چیست-312">۲۳. تفاوت Pure Function و Impure Function چیست؟</h2>
+<p>Pure Function فقط براساس ورودی‌هایش نتیجه تولید می‌کند؛ Impure Function می‌تواند به وضعیت بیرونی وابسته باشد یا آن را تغییر دهد.</p>
+<h2 id="۲۴-higher-order-function-چیست-313">۲۴. Higher Order Function چیست؟</h2>
+<p>تابعی است که تابع دیگری را به‌عنوان ورودی دریافت می‌کند یا تابع برمی‌گرداند.</p>
+<h2 id="۲۵-تفاوت-map-و-foreach-چیست-314">۲۵. تفاوت Map و ForEach چیست؟</h2>
+<p>Map برای ساخت آرایه جدید از تبدیل عناصر است؛ ForEach برای اجرای یک عملیات روی عناصر استفاده می‌شود.</p>
+<h2 id="۲۶-تفاوت-map-و-reduce-چیست-315">۲۶. تفاوت Map و Reduce چیست؟</h2>
+<p>Map عناصر را تبدیل می‌کند؛ Reduce مجموعه را به یک نتیجه یا ساختار تجمیع‌شده تبدیل می‌کند.</p>
+<h2 id="۲۷-immutability-چیست-316">۲۷. Immutability چیست؟</h2>
+<p>رویکردی برای جلوگیری از تغییر مستقیم داده‌های موجود و تولید وضعیت جدید به‌جای دست‌کاری وضعیت قبلی است.</p>
+<h2 id="۲۸-تفاوت-shallow-copy-و-deep-copy-چیست-317">۲۸. تفاوت Shallow Copy و Deep Copy چیست؟</h2>
+<p>Shallow Copy فقط سطح اول را کپی می‌کند؛ Deep Copy ساختار داخلی را نیز با هدف ایجاد نسخه مستقل‌تر کپی می‌کند.</p>
+<ol class="source-list" role="list">
+<li>۲۴. سؤالات Prototype و Data Structures</li>
+</ol>
+<h2 id="۲۹-prototype-چیست-318">۲۹. Prototype چیست؟</h2>
+<p>Objectی است که Object دیگری می‌تواند از طریق ارتباط داخلی به ویژگی‌ها و متدهای آن دسترسی پیدا کند.</p>
+<h2 id="۳۰-prototype-chain-چیست-319">۳۰. Prototype Chain چیست؟</h2>
+<p>زنجیره جست‌وجوی Propertyها در Object و Prototypeهای مرتبط با آن است.</p>
+<h2 id="۳۱-آیا-class-در-javascript-همان-class-در-زبان-320">۳۱. آیا Class در JavaScript همان Class در زبان‌های کلاس‌محور است؟</h2>
+<p>خیر. Class در JavaScript یک Syntax سطح بالاتر روی سازوکار Prototype-Based است.</p>
+<h2 id="۳۲-shadowing-چیست-321">۳۲. Shadowing چیست؟</h2>
+<p>وقتی یک Object ویژگی‌ای با نام مشابه ویژگی ارث‌رسیده خود تعریف کند و آن ویژگی ارث‌رسیده را در دسترسی عادی بپوشاند.</p>
+<h2 id="۳۳-تفاوت-map-و-object-چیست-322">۳۳. تفاوت Map و Object چیست؟</h2>
+<p>Map ساختار Key-Value با انواع مختلف Key و ترتیب ورود مشخص ارائه می‌کند؛ Object بیشتر برای نگهداری ساختارهای داده و موجودیت‌ها مناسب است.</p>
+<h2 id="۳۴-تفاوت-map-و-set-چیست-323">۳۴. تفاوت Map و Set چیست؟</h2>
+<p>Map داده‌ها را به شکل Key-Value نگهداری می‌کند؛ Set مجموعه‌ای از مقادیر یکتا نگهداری می‌کند.</p>
+<h2 id="۳۵-تفاوت-weakmap-و-map-چیست-324">۳۵. تفاوت WeakMap و Map چیست؟</h2>
+<p>WeakMap کلیدهای Object را به‌صورت Weak Reference نگهداری می‌کند و قابل پیمایش نیست؛ Map کلیدها را با ارجاع قوی نگه می‌دارد و قابل پیمایش است.</p>
+<ol class="source-list" role="list">
+<li>۲۵. سؤالات Modules و Memory Management</li>
+</ol>
+<h2 id="۳۶-es-modules-چیست-325">۳۶. ES Modules چیست؟</h2>
+<p>سیستم استاندارد ماژول‌بندی JavaScript است که با Import و Export قابلیت‌های مختلف را میان بخش‌های برنامه به اشتراک می‌گذارد.</p>
+<h2 id="۳۷-tree-shaking-چیست-326">۳۷. Tree Shaking چیست؟</h2>
+<p>حذف کدهای بدون استفاده از Bundle نهایی در فرآیند Build، در شرایطی که ابزار بتواند بدون خطر Side Effectها را تشخیص دهد.</p>
+<h2 id="۳۸-circular-dependency-چیست-327">۳۸. Circular Dependency چیست؟</h2>
+<p>وابستگی چرخه‌ای بین Moduleها که می‌تواند مدیریت ساختار، مقداردهی اولیه و نگهداری پروژه را پیچیده کند.</p>
+<h2 id="۳۹-garbage-collection-چیست-328">۳۹. Garbage Collection چیست؟</h2>
+<p>فرآیند خودکار شناسایی و آزادسازی حافظه Objectهایی که دیگر قابل دسترسی نیستند.</p>
+<h2 id="۴۰-memory-leak-چیست-329">۴۰. Memory Leak چیست؟</h2>
+<p>نگهداری ناخواسته اطلاعات غیرضروری در حافظه به دلیل باقی‌ماندن Referenceهای قابل‌دسترسی.</p>
+<h2 id="۴۱-closure-چگونه-می-تواند-memory-leak-ایجاد-ک-330">۴۱. Closure چگونه می‌تواند Memory Leak ایجاد کند؟</h2>
+<p>اگر Closure اطلاعات غیرضروری و حجیمی را نگه دارد و همچنان قابل‌دسترسی باشد، آن اطلاعات نیز ممکن است در حافظه باقی بمانند.</p>
+<h2 id="۴۲-چرا-cleanup-در-useeffect-اهمیت-دارد-331">۴۲. چرا Cleanup در useEffect اهمیت دارد؟</h2>
+<p>برای پاک‌سازی منابعی مانند Timer، Event Listener و Subscriptionهایی که دیگر موردنیاز نیستند.</p>
+<h2 id="۴۳-آیا-weakmap-تمام-مشکلات-memory-leak-را-حل--332">۴۳. آیا WeakMap تمام مشکلات Memory Leak را حل می‌کند؟</h2>
+<p>خیر. WeakMap فقط از نگهداری قوی کلیدهای خود جلوگیری می‌کند و اگر Object از مسیر دیگری قابل‌دسترسی باشد، همچنان در حافظه باقی می‌ماند.</p>
+<h2 id="بخش-هشتم-ارتباط-مستقیم-مباحث-با-پروژه-های-rea-333">بخش هشتم: ارتباط مستقیم مباحث با پروژه‌های React</h2>
+<p>این قسمت را مخصوص مصاحبه‌های React آماده کرده‌ام؛ چون مصاحبه‌کننده ممکن است بخواهد بداند چطور از مفاهیم JavaScript در پروژه واقعی استفاده می‌کنی.</p>
+<p>مفهوم JavaScript</p>
+<p>کاربرد در پروژه React</p>
+<p>Execution Context</p>
+<p>اجرای توابع و Componentها</p>
+<p>Call Stack</p>
+<p>مدیریت اجرای توابع و Event Handlerها</p>
+<p>Event Loop</p>
+<p>هماهنگی عملیات غیرهم‌زمان و UI</p>
+<p>Microtask</p>
+<p>مدیریت Callbackهای Promise</p>
+<p>Callback</p>
+<p>Event Handler و توابع ارسالی به Componentها</p>
+<p>Promise</p>
+<p>مدیریت نتیجه APIها</p>
+<p>Async/Await</p>
+<p>مدیریت عملیات‌های غیرهم‌زمان</p>
+<p>Promise.all</p>
+<p>دریافت هم‌زمان چند منبع داده مستقل</p>
+<p>Error Handling</p>
+<p>مدیریت خطاهای API و عملیات‌ها</p>
+<p>Functional Programming</p>
+<p>ساخت منطق قابل ترکیب و قابل پیش‌بینی</p>
+<p>Pure Functions</p>
+<p>محاسبات مستقل و Render قابل پیش‌بینی</p>
+<p>Higher Order Functions</p>
+<p>پردازش اطلاعات و Composition</p>
+<p>Immutability</p>
+<p>مدیریت صحیح State</p>
+<p>Prototype</p>
+<p>شناخت رفتار Objectها و کلاس‌ها</p>
+<p>Prototypal Inheritance</p>
+<p>شناخت سازوکار وراثت JavaScript</p>
+<p>Map و Set</p>
+<p>مدیریت داده‌های یکتا و Key-Value</p>
+<p>WeakMap و WeakSet</p>
+<p>نگهداری داده‌های وابسته به طول عمر Object</p>
+<p>ES Modules</p>
+<h3 id="ساختاردهی-پروژه-334">ساختاردهی پروژه</h3>
+<p>Garbage Collection</p>
+<p>مدیریت مصرف حافظه</p>
+<p>Memory Leak</p>
+<p>جلوگیری از باقی‌ماندن منابع غیرضروری</p>
+<h2 id="بخش-نهم-چک-لیست-تسلط-بر-فصل-چهارم-335">بخش نهم: چک‌لیست تسلط بر فصل چهارم</h2>
+<p>این چک‌لیست برای ارزیابی میزان آمادگی تو در مصاحبه در نظر گرفته شده است.</p>
+<p>میزان تسلط بر فصل</p>
+<p>0 / 72</p>
+<h2 id="1-مدل-اجرای-javascript-336">1. مدل اجرای JavaScript</h2>
+<p>Execution Context</p>
+<p>Global و Function و Eval Context</p>
+<p>Lexical Environment و This Binding</p>
+<h3 id="تفاوت-scope-و-execution-context-337">تفاوت Scope و Execution Context</h3>
+<p>Call Stack و Stack Frame</p>
+<p>Stack Overflow</p>
+<h3 id="تفاوت-stack-و-heap-338">تفاوت Stack و Heap</h3>
+<p>Event Loop</p>
+<p>Single Thread و Worker</p>
+<p>Run-to-Completion</p>
+<p>Task و Microtask</p>
+<h3 id="تفاوت-browser-و-node-event-loop-339">تفاوت Browser و Node Event Loop</h3>
+<h2 id="2-asynchronous-javascript-340">2. Asynchronous JavaScript</h2>
+<p>Callback Function</p>
+<h3 id="تفاوت-sync-و-async-callback-341">تفاوت Sync و Async Callback</h3>
+<p>Callback Hell</p>
+<p>Inversion of Control</p>
+<p>Promise و وضعیت‌های آن</p>
+<p>Resolved و Fulfilled</p>
+<p>Then و Catch و Finally</p>
+<p>Promise Chaining</p>
+<p>Async و Await</p>
+<p>Sequential و Concurrent Operations</p>
+<p>Promise.all</p>
+<p>Promise.allSettled</p>
+<p>Promise.race</p>
+<p>Promise.any</p>
+<p>Promise.resolve و Promise.reject</p>
+<p>AbortController</p>
+<h2 id="3-functional-programming-342">3. Functional Programming</h2>
+<p>Functional Programming</p>
+<p>Imperative و Declarative</p>
+<p>Side Effects</p>
+<p>Pure Functions</p>
+<p>Higher Order Functions</p>
+<p>Map و Filter و Reduce</p>
+<p>ForEach و Find و Some و Every</p>
+<p>Function Composition</p>
+<p>Immutability</p>
+<p>Shallow و Deep Copy</p>
+<p>Structural Sharing</p>
+<p>Object.freeze</p>
+<h2 id="4-prototype-و-ساختار-داده-ها-343">4. Prototype و ساختار داده‌ها</h2>
+<p>Prototype</p>
+<p>Prototype Chain</p>
+<p>Constructor.prototype</p>
+<p>Object Internal Prototype</p>
+<p>Property Lookup</p>
+<p>Shadowing</p>
+<p>Prototypal Inheritance</p>
+<p>JavaScript Classes</p>
+<p>Method Overriding</p>
+<p>Prototype Pollution</p>
+<p>Map</p>
+<p>Set</p>
+<p>WeakMap</p>
+<p>WeakSet</p>
+<p>SameValueZero</p>
+<h2 id="5-modules-و-memory-344">5. Modules و Memory</h2>
+<p>ES Modules</p>
+<p>Named و Default Export</p>
+<p>Live Binding</p>
+<p>Module Scope</p>
+<p>Strict Mode</p>
+<p>Static و Dynamic Import</p>
+<p>Circular Dependency</p>
+<p>Tree Shaking</p>
+<p>CommonJS</p>
+<p>Garbage Collection</p>
+<p>Reachability</p>
+<p>Mark and Sweep</p>
+<p>Generational GC</p>
+<p>Memory Leak</p>
+<p>Weak Reference</p>
+<p>Cleanup و AbortController</p>
+<p>Heap Snapshot و Memory Profiling</p>
+<h2 id="منابع-رسمی-برای-مطالعه-عمیق-تر-345">منابع رسمی برای مطالعه عمیق‌تر</h2>
+<p>برای تکمیل این فصل، منابع زیر را پیشنهاد می‌کنم:</p>
+<p>مبحث</p>
+<p>منبع</p>
+<p>Execution Context و Event Loop</p>
+<p>MDN – JavaScript Execution Model</p>
+<p>Microtask و Task</p>
+<p>MDN – Microtask Guide</p>
+<p>Promise و Async/Await</p>
+<p>MDN – Using Promises</p>
+<p>Promise Methods</p>
+<p>MDN – Promise Reference</p>
+<p>Prototype و Inheritance</p>
+<p>MDN – Prototype Chain</p>
+<p>Map و Set</p>
+<p>MDN – JavaScript Data Structures</p>
+<p>WeakMap</p>
+<p>MDN – WeakMap</p>
+<p>Modules</p>
+<p>MDN – JavaScript Modules</p>
+<p>Memory Management</p>
+<p>MDN – Memory Management</p>
+<p>پیشنهاد اولویت مطالعه برای مصاحبه Mid-Level</p><p>با توجه به اهمیت موضوعات در مصاحبه‌های React، پیشنهاد می‌کنم این ترتیب را در اولویت قرار بدهی:</p>
+<p>اولویت بسیار بالا</p><p>باید کاملاً مسلط باشی</p><p>Event Loop و Microtask و Task</p>
+<p>Promise و Async/Await</p>
+<p>Promise.all و Promise.race و سایر متدها</p>
+<p>Closure و ارتباط آن با Callbackها</p>
+<p>Immutability و Pure Functions</p>
+<p>Higher Order Functions</p>
+<p>اولویت بالا</p><p>باید بتوانی عمیق توضیح بدهی</p>
+<h2 id="۷-execution-context-و-call-stack-346">۷. Execution Context و Call Stack</h2>
+<p>Prototype و Prototypal Inheritance</p>
+<p>Map و Set و WeakMap و WeakSet</p>
+<p>Error Handling</p>
+<p>Garbage Collection و Memory Leak</p>
+<p>اولویت تکمیلی</p><p>برای تکمیل دانش فنی</p>
+<h2 id="۱۲-es-modules-و-commonjs-347">۱۲. ES Modules و CommonJS</h2>
+<p>Tree Shaking و Circular Dependency</p>
+<p>Promise.withResolvers و Promise.try</p>
+<p>یک نکته مهم برای آمادگی مصاحبه: اگر بتوانی Event Loop را به‌درستی توضیح بدهی، تفاوت Promise.all و Promise.race را با سناریوی واقعی بیان کنی، ارتباط Immutability با State در React را توضیح بدهی و علت Memory Leak در یک Component را تشخیص بدهی، بخش قابل‌توجهی از دانش JavaScript موردنیاز برای سطح Mid-Level را پوشش داده‌ای.</p>
+<p>فصل بعدی که باید با همین عمق مطالعه شود، JavaScript Fundamentals و مفاهیم Scope، Closure، Hoisting، this و Type Coercion است؛ چون این مباحث پیش‌نیاز درک بسیاری از موضوعات Advanced همین فصل هستند.</p></article>
+<details class="page-outline sticky rounded-2xl border" id="pageOutline" open="">
+<summary>در این صفحه</summary>
+<nav aria-label="پرش به سرفصل‌های این فصل"><ol class="heading-list" id="headingToc"></ol></nav>
+</details>
+</div>
+<section class="chapter-test-cta" aria-labelledby="chapterTestTitle">
+  <div class="chapter-test-copy">
+    <span class="chapter-test-kicker">MR · KNOWLEDGE CHECK</span>
+    <h2 id="chapterTestTitle">آمادگی خودت را در این فصل بسنج</h2>
+    <p>به پرسش‌های مرتبط با همین فصل پاسخ بده و بعد از فکر کردن، پاسخ تشریحی هر سؤال را بررسی کن.</p>
+  </div>
+  <a class="chapter-test-button" href="questions.html?chapter=4" aria-label="شروع آزمون فصل 4: JavaScript Advanced">
+    <span class="chapter-test-button-icon" aria-hidden="true">✓</span>
+    <span><strong>آزمون و تست این فصل</strong><small>مشاهده سؤال‌های مرتبط با فصل ۴</small></span>
+    <span class="chapter-test-arrow" aria-hidden="true">←</span>
+  </a>
+</section>
+
+<nav aria-label="ناوبری فصل‌ها" class="reader-footer-nav">
+<a aria-label="فصل قبلی" class="footer-card next flex items-center" href="index.html#toc" id="prevChapterFooter">
+<span aria-hidden="true" class="footer-arrow">→</span>
+<span class="footer-meta"><span class="footer-kicker">فصل قبلی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+</a>
+<a class="footer-card home-card flex items-center" href="index.html#toc" id="homeChapterFooter"><span aria-hidden="true">⌂</span><span class="footer-name">فهرست</span></a>
+<a aria-label="فصل بعدی" class="footer-card prev flex items-center" href="index.html#toc" id="nextChapterFooter">
+<span class="footer-meta"><span class="footer-kicker">فصل بعدی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+<span aria-hidden="true" class="footer-arrow">←</span>
+</a>
+</nav>
+</div>
+</main>
+<dialog aria-labelledby="globalSearchTitle" class="global-search-dialog" id="globalSearchDialog">
+<div class="global-search-panel" dir="rtl">
+<div class="global-search-heading">
+<div><span class="search-eyebrow">MR · جست‌وجوی هوشمند جزوه</span><h2 id="globalSearchTitle">دنبال چه موضوعی می‌گردی؟</h2></div>
+<button aria-label="بستن جست‌وجو" class="tool-btn search-close" data-search-close="" type="button">✕</button>
+</div>
+<label class="global-search-field">
+<span class="sr-only">عبارت جست‌وجو</span>
+<span aria-hidden="true">⌕</span>
+<input autocomplete="off" id="globalSearchInput" placeholder="نام فصل، سرفصل، مفهوم یا سؤال را بنویس…" type="search"/>
+<kbd>ESC</kbd>
+</label>
+<div class="global-search-meta"><span aria-live="polite" id="globalSearchCount">جست‌وجو در فصل‌ها، سرفصل‌ها و بانک سؤال</span><span class="search-shortcut-hint">Ctrl / ⌘ + K</span></div>
+<div aria-label="نتایج جست‌وجو" class="global-search-results" id="globalSearchResults" role="listbox"></div>
+<div class="global-search-empty" id="globalSearchEmpty">برای شروع، نام یک مفهوم یا بخشی از عنوان را وارد کن.</div>
+</div>
+</dialog></body>
+</html>

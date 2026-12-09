@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#faf8f3" name="theme-color"/>
+<meta content="جزوه فارسی آمادگی مصاحبه React در قالب کتاب‌خوان دیجیتال." name="description"/>
+<title>هوک‌های اصلی</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="preload"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.tailwindcss.com"></script>
+<script defer="True" src="assets/js/search-index.js"></script><script defer="" src="assets/js/main.js"></script>
+<script defer="" src="assets/js/reader-enhancements.js"></script><script defer="True" src="assets/js/search.js"></script>
+</head>
+<body data-chapter-id="8" data-page="chapter">
+<a class="skip-link" href="#mainContent">رفتن به محتوای اصلی</a>
+<div aria-label="پیشرفت مطالعه" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="reading-progress fixed top-0 inset-x-0 h-[3px]" id="readingProgressBar" role="progressbar"><span id="progressFill"></span></div>
+<header class="reader-topbar" role="banner">
+  <div class="topbar-brand-group">
+    <button aria-controls="readerSidebar" aria-expanded="true" aria-label="باز کردن فهرست فصل‌ها" class="tool-btn topbar-menu-toggle" id="menuToggle" type="button">
+      <span aria-hidden="true" class="tool-icon">☰</span><span class="tool-label">فهرست</span>
+    </button>
+    <a aria-label="MR — صفحه اصلی کتاب‌خوان React" class="topbar-brand" href="index.html">
+      <span aria-hidden="true" class="brand-mark">MR</span>
+      <span class="brand-name"><strong>MR</strong><small>React E-Reader</small></span>
+    </a>
+  </div>
+  <div class="topbar-context">
+    <span class="topbar-eyebrow">MR · READING SPACE</span>
+    <span class="topbar-title" id="currentChapterTitle">کتابخانه مطالعه</span>
+  </div>
+  <nav aria-label="ابزارهای مطالعه" class="topbar-tools">
+    <button aria-controls="globalSearchDialog" aria-haspopup="dialog" aria-label="جست‌وجوی سراسری فصل‌ها و سرفصل‌ها" class="tool-btn search-trigger" id="globalSearchToggle" type="button"><span aria-hidden="true" class="tool-icon">⌕</span><span class="tool-label">جست‌وجو</span></button>
+    <a aria-label="بانک مستقل سؤالات مصاحبه" class="tool-btn questions-nav-link" href="questions.html"><span aria-hidden="true" class="tool-icon">؟</span><span class="tool-label">بانک سؤال</span></a>
+    <div aria-label="تنظیم اندازه متن" class="toolbar-group font-tools">
+      <button aria-label="کوچک‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontDecrease" title="کوچک‌تر کردن قلم" type="button">A−</button>
+      <button aria-label="بزرگ‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontIncrease" title="بزرگ‌تر کردن قلم" type="button">A+</button>
+    </div>
+    <button aria-label="فعال‌کردن پوسته تاریک" aria-pressed="false" class="tool-btn theme-toggle" id="themeToggle" title="تغییر پوسته" type="button"><span aria-hidden="true" class="tool-icon" data-theme-icon="">☾</span></button>
+    <a aria-label="بازگشت به صفحه اصلی" class="tool-btn topbar-home-link" href="index.html"><span aria-hidden="true" class="tool-icon">⌂</span><span class="tool-label">خانه</span></a>
+    <div aria-label="جابجایی میان فصل‌ها" class="chapter-top-nav">
+      <a aria-label="فصل قبلی" class="tool-btn" href="index.html#toc" id="prevChapterTop"><span aria-hidden="true">→</span></a>
+      <a aria-label="فصل بعدی" class="tool-btn" href="index.html#toc" id="nextChapterTop"><span aria-hidden="true">←</span></a>
+    </div>
+  </nav>
+</header>
+<button aria-label="بستن فهرست فصل‌ها" class="drawer-backdrop" id="drawerBackdrop" type="button"></button>
+<aside aria-hidden="false" aria-label="فهرست فصل‌ها" class="reader-sidebar fixed right-0 z-50" id="readerSidebar">
+<div class="sidebar-heading">
+<div><h2>فهرست فصل‌ها</h2><div class="sidebar-subtitle" id="progressLabel">۲۰ فصل</div></div>
+<button aria-label="بستن فهرست" class="tool-btn sidebar-close" id="sidebarClose" type="button">✕</button>
+</div>
+<nav aria-label="ناوبری فصل‌ها"><ol class="toc-list" id="sidebarToc"></ol></nav>
+</aside>
+<main class="reader-main min-h-screen" id="mainContent" role="main">
+<div class="reader-shell mx-auto w-full">
+<div class="reader-layout grid items-start">
+<article aria-labelledby="chapterHeading" class="reader-article w-full" id="chapterArticle"><h1 class="chapter-title" id="chapterHeading">فصل ۸: هوک‌های اصلی React (React Hooks)</h1>
+<p>هوک‌ها یکی از مهم‌ترین بخش‌های React هستند. درک درست آن‌ها برای یک توسعه‌دهنده Mid-Level ضروری است؛ چون بسیاری از رفتارهای React، از مدیریت State و ارتباط با API گرفته تا کنترل چرخه اجرای Componentها، با هوک‌ها انجام می‌شود.</p>
+<p>برای تسلط بر این فصل، صرفاً دانستن کاربرد هر هوک کافی نیست. در مصاحبه معمولاً می‌خواهند بدانند:</p>
+<p>چرا هوک‌ها محدودیت نحوه فراخوانی دارند؟</p>
+<p>چرا نباید هوک را داخل شرط یا حلقه فراخوانی کرد؟</p>
+<h3 id="تفاوت-واقعی-useeffect-با-event-handler-چیست-1">تفاوت واقعی useEffect با Event Handler چیست؟</h3>
+<p>چرا استفاده نادرست از useEffect باعث حلقه بی‌نهایت می‌شود؟</p>
+<h3 id="تفاوت-useref-و-usestate-چیست-2">تفاوت useRef و useState چیست؟</h3>
+<p>چه زمانی باید از useReducer به‌جای useState استفاده کرد؟</p>
+<p>آیا Custom Hook واقعاً State را بین دو Component مشترک می‌کند؟</p>
+<p>چرا یک Custom Hook با یک Function معمولی تفاوت دارد؟</p>
+<p>ابتدا ساختار کلی هوک‌ها را بشناسیم و سپس هرکدام را به‌صورت جداگانه بررسی کنیم.</p>
+<h2 id="۱-مفهوم-hook-در-react-3">۱. مفهوم Hook در React</h2>
+<p>هوک یا Hook مکانیزمی در React است که به Functional Componentها اجازه می‌دهد از قابلیت‌های داخلی React استفاده کنند.</p>
+<p>پیش از معرفی هوک‌ها، مدیریت State و چرخه حیات Componentها عمدتاً با Class Componentها انجام می‌شد. اما با معرفی Hooks در React 16.8، امکان استفاده از این قابلیت‌ها در Functional Componentها فراهم شد.</p>
+<p>به کمک هوک‌ها می‌توانیم:</p>
+<p>وضعیت داخلی Component را مدیریت کنیم.</p>
+<p>به تغییرات State و Props واکنش نشان دهیم.</p>
+<p>با API و سیستم‌های خارجی ارتباط برقرار کنیم.</p>
+<p>به عناصر DOM دسترسی داشته باشیم.</p>
+<p>منطق مشترک را بین چند Component استفاده مجدد کنیم.</p>
+<p>Stateهای پیچیده را ساختاریافته مدیریت کنیم.</p>
+<p>به Context دسترسی داشته باشیم.</p>
+<h3 id="۱-۱-چرا-react-به-hook-نیاز-داشت-4">۱.۱. چرا React به Hook نیاز داشت؟</h3>
+<p>فرض کن یک فروشگاه اینترنتی داریم که چندین بخش مختلف دارد:</p>
+<p>سبد خرید</p>
+<p>فهرست محصولات</p>
+<p>فرم ورود</p>
+<p>پنل کاربری</p>
+<p>فیلتر محصولات</p>
+<p>سیستم اعلان‌ها</p>
+<p>هرکدام از این بخش‌ها ممکن است به State، درخواست‌های شبکه، مدیریت رویدادها یا ارتباط با سیستم‌های خارجی نیاز داشته باشند.</p>
+<p>بدون یک روش مناسب برای مدیریت این رفتارها، منطق برنامه به‌مرور در Componentها پراکنده می‌شود و تکرار کد افزایش پیدا می‌کند.</p>
+<p>هوک‌ها دو مسئله مهم را حل می‌کنند:</p>
+<p>اول: امکان استفاده از قابلیت‌های React در Functional Componentها.</p>
+<p>دوم: امکان استخراج و استفاده مجدد از منطق Stateful بدون نیاز به ساخت Componentهای اضافی یا استفاده از الگوهای پیچیده مبتنی بر Class.</p>
+<h3 id="۱-۲-انواع-هوک-ها-5">۱.۲. انواع هوک‌ها</h3>
+<p>هوک‌ها را می‌توان از نظر کاربرد به چند گروه تقسیم کرد:</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">گروه</th><th scope="col">هوک‌ها</th><th scope="col">کاربرد</th></tr></thead><tbody><tr><th scope="row">مدیریت State</th><td>useState، useReducer</td><td>نگهداری و به‌روزرسانی وضعیت</td></tr><tr><th scope="row">دسترسی به Context</th><td>useContext</td><td>دریافت داده مشترک از درخت Component</td></tr><tr><th scope="row">مدیریت Effect</th><td>useEffect</td><td>هماهنگی با سیستم‌های خارجی</td></tr><tr><th scope="row">نگهداری Reference</th><td>useRef</td><td>نگهداری مقدار پایدار بدون Re-render</td></tr><tr><th scope="row">منطق قابل استفاده مجدد</th><td>Custom Hooks</td><td>استخراج و اشتراک منطق</td></tr></tbody></table>
+<p>هوک‌های پیشرفته</p>
+<p>useMemo، useCallback، useId و...</p>
+<p>بهینه‌سازی و قابلیت‌های تخصصی‌تر</p>
+<p>در این فصل روی هوک‌هایی تمرکز می‌کنیم که در سرفصل مصاحبه مشخص شده‌اند.</p>
+<h2 id="۲-rules-of-hooks-6">۲. Rules of Hooks</h2>
+<p>قواعد هوک‌ها از مهم‌ترین مفاهیم این فصل هستند.</p>
+<p>React برای مدیریت وضعیت و رفتار هر Component باید بتواند تشخیص دهد هر هوک متعلق به کدام بخش از Component است.</p>
+<p>به همین دلیل هوک‌ها محدودیت‌هایی در نحوه فراخوانی دارند.</p>
+<p>دو قانون اصلی وجود دارد:</p>
+<p>هوک‌ها باید در سطح بالای Component یا Custom Hook فراخوانی شوند.</p>
+<p>هوک‌ها فقط باید از داخل Functional Component یا Custom Hook فراخوانی شوند.</p>
+<p>React</p><p>+1</p>
+<h3 id="۲-۱-قانون-اول-فراخوانی-hook-در-سطح-بالای-comp-7">۲.۱. قانون اول: فراخوانی Hook در سطح بالای Component</h3>
+<p>منظور از Top Level این است که هوک باید مستقیماً در بدنه اصلی Functional Component یا Custom Hook قرار بگیرد.</p>
+<p>هوک نباید داخل موارد زیر فراخوانی شود:</p>
+<p>شرط‌ها</p>
+<p>حلقه‌ها</p>
+<p>توابع داخلی</p>
+<p>Callbackها</p>
+<p>بلوک‌های تو در تو</p>
+<p>بلوک‌های try، catch و finally</p>
+<p>همچنین باید قبل از Returnهای شرطی فراخوانی شود.</p>
+<p>چرا فراخوانی شرطی Hook ممنوع است؟
+فرض کن یک Component دو هوک دارد:</p>
+<p>هوک اول برای نگهداری اطلاعات کاربر.</p>
+<p>هوک دوم برای نگهداری وضعیت سبد خرید.</p>
+<p>در رندر اول، هر دو هوک اجرا می‌شوند. در رندر دوم، اگر یکی از آن‌ها به دلیل یک شرط اجرا نشود، ترتیب فراخوانی هوک‌ها تغییر می‌کند.</p>
+<p>React برای نگهداری Stateها به ترتیب فراخوانی Hookها متکی است. بنابراین اگر ترتیب اجرای هوک‌ها در رندرهای مختلف تغییر کند، ممکن است React وضعیت یک Hook را با Hook دیگری اشتباه بگیرد.</p>
+<p>برای مثال، تصور کن React در رندر اول با این ترتیب مواجه شده باشد:</p>
+<div class="reader-table-scroll compact-table-scroll"><table aria-label="ترتیب فراخوانی Hookها در رندر اول" class="source-table compact-data-table hook-order-table" dir="rtl"><thead><tr><th scope="col">ترتیب</th><th scope="col">هوک</th><th scope="col">مسئولیت</th></tr></thead><tbody><tr><td>۱</td><td>Hook اول</td><td>اطلاعات کاربر</td></tr><tr><td>۲</td><td>Hook دوم</td><td>سبد خرید</td></tr><tr><td>۳</td><td>Hook سوم</td><td>وضعیت فرم</td></tr></tbody></table></div>
+<p>حالا در رندر بعدی، به دلیل وجود یک شرط، Hook دوم اجرا نشود.</p>
+<p>ترتیب جدید چنین خواهد شد:</p>
+<div class="reader-table-scroll compact-table-scroll"><table aria-label="ترتیب فراخوانی Hookها در رندر بعدی" class="source-table compact-data-table hook-order-table" dir="rtl"><thead><tr><th scope="col">ترتیب</th><th scope="col">هوک</th><th scope="col">مسئولیت</th></tr></thead><tbody><tr><td>۱</td><td>Hook اول</td><td>اطلاعات کاربر</td></tr><tr><td>۲</td><td>Hook سوم</td><td>وضعیت فرم</td></tr></tbody></table></div>
+<p>در نتیجه React ممکن است Hook سوم را با همان جایگاهی مرتبط کند که قبلاً متعلق به Hook دوم بوده است.</p>
+<p>این مسئله باعث به‌هم‌ریختگی وضعیت داخلی Component می‌شود.</p>
+<h3 id="دلیل-فنی-این-محدودیت-چیست-8">دلیل فنی این محدودیت چیست؟</h3>
+<p>React اطلاعات Hookها را به ترتیب مشخصی در ساختار داخلی مربوط به Component نگهداری می‌کند. در معماری Fiber، اطلاعات Hookهای یک Function Component در ارتباط با Fiber آن Component ذخیره می‌شوند.</p>
+<p>بنابراین React انتظار دارد ترتیب فراخوانی Hookها در هر بار اجرای Component ثابت بماند.</p>
+<p>نکته مهم مصاحبه:</p>
+<p>Rules of Hooks فقط یک قرارداد سلیقه‌ای نیست؛ بخشی از سازوکار مدیریت State و Hookها در React است.</p>
+<h3 id="۲-۲-قانون-دوم-فقط-از-react-functionها-استفاده-9">۲.۲. قانون دوم: فقط از React Functionها استفاده کن</h3>
+<p>هوک‌ها را فقط می‌توان از دو محل فراخوانی کرد:</p>
+<p>Functional Component</p>
+<p>Custom Hook</p>
+<p>یک Function معمولی JavaScript نمی‌تواند مستقیماً از هوک‌های React استفاده کند.</p>
+<p>برای مثال، یک تابع Utility که صرفاً وظیفه محاسبه قیمت نهایی محصول را برعهده دارد، نباید از useState یا useEffect استفاده کند.</p>
+<p>اما یک Custom Hook که وظیفه مدیریت منطق سبد خرید را دارد، می‌تواند از هوک‌های داخلی React استفاده کند.</p>
+<p>دلیل این محدودیت آن است که React باید در حال اجرای یک Component یا Custom Hook و در بستر فرآیند Rendering باشد تا بتواند هوک را به Component درست مرتبط کند.</p>
+<p>React</p><p>+1</p>
+<h3 id="۲-۳-آیا-می-توان-hook-را-داخل-event-handler-فر-10">۲.۳. آیا می‌توان Hook را داخل Event Handler فراخوانی کرد؟</h3>
+<p>خیر.</p>
+<p>برای مثال، کاربر روی دکمه ورود کلیک می‌کند. Event Handler مربوط به ورود اجازه ندارد در زمان کلیک، یک Hook جدید را فراخوانی کند.</p>
+<p>هوک باید در سطح بالای Component قرار بگیرد و Event Handler می‌تواند از امکاناتی که آن هوک فراهم کرده استفاده کند.</p>
+<p>این تفاوت بسیار مهم است:</p>
+<p>Hook در زمان اجرای Component و فرآیند Rendering فراخوانی می‌شود.</p>
+<p>Event Handler در پاسخ به تعامل کاربر اجرا می‌شود.</p>
+<h3 id="۲-۴-آیا-می-توان-در-custom-hook-از-hookهای-دیگ-11">۲.۴. آیا می‌توان در Custom Hook از Hookهای دیگر استفاده کرد؟</h3>
+<p>بله. یکی از مزیت‌های اصلی Custom Hook همین موضوع است.</p>
+<p>برای مثال، یک Custom Hook مربوط به وضعیت آنلاین بودن کاربر می‌تواند از این موارد استفاده کند:</p>
+<p>useState برای ذخیره وضعیت اتصال.</p>
+<p>useEffect برای ثبت Event Listenerهای مرورگر.</p>
+<p>Cleanup برای حذف Event Listenerها.</p>
+<p>این هوک می‌تواند تمام منطق مربوط به وضعیت اتصال را از Component اصلی جدا کند.</p>
+<h3 id="۲-۵-نقش-eslint-در-rules-of-hooks-12">۲.۵. نقش ESLint در Rules of Hooks</h3>
+<p>قواعد هوک‌ها معمولاً با کمک ابزار ESLint کنترل می‌شوند.</p>
+<p>پلاگین رسمی React برای ESLint می‌تواند مواردی مانند فراخوانی شرطی Hook یا استفاده نامناسب از آن را تشخیص دهد.</p>
+<p>در یک پروژه حرفه‌ای نباید رعایت این قوانین را صرفاً به حافظه توسعه‌دهنده وابسته کرد.</p>
+<p>نکات مصاحبه‌ای Rules of Hooks
+سؤال: چرا نمی‌توان Hook را داخل شرط فراخوانی کرد؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>React برای مدیریت وضعیت هوک‌ها به ترتیب فراخوانی آن‌ها در هر رندر وابسته است. اگر یک Hook به‌صورت شرطی فراخوانی شود، ممکن است ترتیب Hookها در رندرهای بعدی تغییر کند و React نتواند State مربوط به هر Hook را به‌درستی تشخیص دهد.</p>
+<p>سؤال: آیا Custom Hook می‌تواند Hook دیگری را فراخوانی کند؟</p>
+<p>بله. Custom Hook می‌تواند از هر Hook مجاز دیگری استفاده کند، به شرط اینکه قواعد فراخوانی Hookها را رعایت کند.</p>
+<p>سؤال: آیا Hook را می‌توان در یک Utility Function استفاده کرد؟</p>
+<p>خیر. Utility Function معمولی در چارچوب اجرای Component یا Custom Hook قرار ندارد و نباید Hookهای React را فراخوانی کند.</p>
+<h2 id="۳-usestate-13">۳. useState</h2>
+<p>useState یکی از پرکاربردترین هوک‌های React است.</p>
+<p>از آن برای نگهداری اطلاعاتی استفاده می‌شود که تغییر آن‌ها باید باعث به‌روزرسانی رابط کاربری شود.</p>
+<p>مثلاً:</p>
+<p>تعداد محصولات سبد خرید</p>
+<p>وضعیت باز یا بسته بودن Modal</p>
+<p>اطلاعات فرم</p>
+<p>وضعیت ورود کاربر</p>
+<p>تب فعال</p>
+<p>انتخاب فیلترها</p>
+<p>وضعیت نمایش منو</p>
+<h3 id="۳-۱-مفهوم-اصلی-usestate-14">۳.۱. مفهوم اصلی useState</h3>
+<p>هر Component ممکن است یک یا چند State داشته باشد.</p>
+<p>هر State شامل دو مفهوم است:</p>
+<p>مقدار فعلی وضعیت</p>
+<p>تابع به‌روزرسانی وضعیت</p>
+<p>وقتی مقدار State تغییر کند، React معمولاً یک رندر جدید برای Component برنامه‌ریزی می‌کند تا رابط کاربری بر اساس وضعیت جدید محاسبه شود.</p>
+<p>نکته مهم این است که State متعلق به یک Component Instance است، نه به یک متغیر عمومی JavaScript.</p>
+<h3 id="۳-۲-تفاوت-state-با-متغیر-معمولی-15">۳.۲. تفاوت State با متغیر معمولی</h3>
+<p>فرض کن داخل یک Component یک متغیر معمولی و یک State داشته باشیم.</p>
+<p>اگر متغیر معمولی تغییر کند، React از این تغییر اطلاعی ندارد.</p>
+<p>اما وقتی State از طریق تابع به‌روزرسانی خودش تغییر کند، React متوجه درخواست به‌روزرسانی می‌شود.</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">متغیر معمولی</th><th scope="col">State</th></tr></thead><tbody><tr><th scope="row">نگهداری مقدار بین رندرها</th><td>خیر، به‌صورت معمول</td><td>بله</td></tr><tr><th scope="row">اطلاع‌رسانی به React هنگام تغییر</th><td>خیر</td><td>بله</td></tr><tr><th scope="row">ایجاد Re-render هنگام تغییر</th><td>خیر</td><td>معمولاً بله</td></tr><tr><th scope="row">مناسب برای نمایش در UI</th><td>به‌تنهایی خیر</td><td>بله</td></tr><tr><th scope="row">مدیریت توسط React</th><td>خیر</td><td>بله</td></tr></tbody></table>
+<p>مثال ذهنی:</p>
+<p>در صفحه محصولات، کاربر تعداد محصول را از ۱ به ۲ افزایش می‌دهد.</p>
+<p>اگر تعداد فقط در یک متغیر معمولی ذخیره شده باشد، مقدار متغیر تغییر می‌کند، اما React الزاماً دوباره Component را اجرا نمی‌کند.</p>
+<p>بنابراین ممکن است رابط کاربری همچنان عدد ۱ را نشان دهد.</p>
+<p>اما اگر تعداد در State باشد، React برای محاسبه مجدد رابط کاربری برنامه‌ریزی می‌کند.</p>
+<h3 id="۳-۳-مقدار-اولیه-state-16">۳.۳. مقدار اولیه State</h3>
+<p>State می‌تواند مقدار اولیه متفاوتی داشته باشد:</p>
+<p>عدد</p>
+<p>رشته</p>
+<p>Boolean</p>
+<p>Array</p>
+<p>Object</p>
+<p>مقدار Null</p>
+<p>سایر مقادیر معتبر JavaScript</p>
+<p>مقدار اولیه State در اولین رندر برای مقداردهی اولیه استفاده می‌شود.</p>
+<p>نکته مهم این است که تغییر مقدار آرگومان اولیه در رندرهای بعدی باعث مقداردهی مجدد خودکار State نمی‌شود.</p>
+<p>یعنی اگر مقدار اولیه State از یک Prop دریافت شده باشد، تغییر آن Prop به این معنا نیست که React مقدار State را هم خودکار تغییر می‌دهد.</p>
+<p>این موضوع در مصاحبه‌ها بسیار مهم است؛ زیرا بعضی توسعه‌دهندگان تصور می‌کنند State همیشه با مقدار اولیه‌اش همگام است.</p>
+<h3 id="۳-۴-lazy-initialization-17">۳.۴. Lazy Initialization</h3>
+<p>گاهی مقداردهی اولیه State هزینه محاسباتی زیادی دارد.</p>
+<p>برای مثال، فرض کن هنگام باز شدن یک صفحه، بخواهیم اطلاعات زیادی را از یک منبع محلی بخوانیم و ساختاردهی کنیم.</p>
+<p>اگر محاسبه اولیه مستقیماً به‌صورت یک مقدار محاسباتی انجام شود، ممکن است در هر اجرای Component دوباره محاسبه شود؛ حتی اگر React فقط مقدار اولیه را لازم داشته باشد.</p>
+<p>Lazy Initialization اجازه می‌دهد محاسبه مقدار اولیه فقط هنگام مقداردهی اولیه State انجام شود.</p>
+<p>نکته مصاحبه:</p>
+<p>Lazy Initialization برای بهینه‌سازی محاسبه مقدار اولیه است، نه برای اجرای یک عملیات در هر رندر.</p>
+<p>در Strict Mode ممکن است تابع مقداردهی اولیه در محیط توسعه بیش از یک بار اجرا شود تا ناخالصی‌های احتمالی شناسایی شوند. بنابراین تابع اولیه باید Pure باشد. </p>
+<p>React</p>
+<h3 id="۳-۵-state-update-18">۳.۵. State Update</h3>
+<p>وقتی مقدار State به‌روزرسانی می‌شود، React مقدار جدید را در فرآیند مدیریت State قرار می‌دهد و رندر مجدد را برنامه‌ریزی می‌کند.</p>
+<p>اما یک نکته اساسی وجود دارد:</p>
+<p>State در هر رندر مانند یک Snapshot یا تصویر ثابت از وضعیت است.</p>
+<p>یعنی اگر در یک Event Handler مقدار State را تغییر دهیم، متغیری که در همان رندر به آن دسترسی داریم بلافاصله به مقدار جدید تبدیل نمی‌شود.</p>
+<p>React وضعیت جدید را برای رندر بعدی آماده می‌کند.</p>
+<p>این مسئله به‌خصوص هنگام انجام چند به‌روزرسانی پشت سر هم اهمیت دارد.</p>
+<p>به‌روزرسانی بر اساس مقدار قبلی
+گاهی مقدار جدید به مقدار فعلی State وابسته است.</p>
+<p>مثلاً در یک سبد خرید، تعداد محصول باید یک واحد بیشتر شود.</p>
+<p>در این شرایط استفاده از روش به‌روزرسانی مبتنی بر مقدار قبلی اهمیت دارد؛ چون React می‌تواند عملیات را بر اساس آخرین مقدار موجود در صف به‌روزرسانی محاسبه کند.</p>
+<p>این موضوع از بروز خطاهای مربوط به Snapshot و Closure جلوگیری می‌کند.</p>
+<h3 id="۳-۶-چرا-state-نباید-مستقیما-تغییر-داده-شود-19">۳.۶. چرا State نباید مستقیماً تغییر داده شود؟</h3>
+<p>فرض کن یک State شامل اطلاعات محصول باشد:</p>
+<p>عنوان</p>
+<p>قیمت</p>
+<p>تعداد</p>
+<p>وضعیت موجودی</p>
+<p>اگر آبجکت State را مستقیماً تغییر دهیم، React ممکن است نتواند تغییر را مطابق انتظار تشخیص دهد.</p>
+<p>React برای مقایسه مقدار قبلی و جدید از مقایسه‌ای مبتنی بر Object.is استفاده می‌کند.</p>
+<p>بنابراین بهتر است به‌جای تغییر مستقیم یک Object یا Array، مقدار جدیدی با ساختار مناسب ایجاد کنیم.</p>
+<p>این موضوع با مفهوم Immutability که در فصل مدیریت State بررسی کردیم، ارتباط مستقیم دارد.</p>
+<h3 id="۳-۷-چه-زمانی-usestate-انتخاب-مناسبی-است-20">۳.۷. چه زمانی useState انتخاب مناسبی است؟</h3>
+<p>زمانی که:</p>
+<p>State ساده باشد.</p>
+<p>تغییرات مستقل باشند.</p>
+<p>منطق به‌روزرسانی پیچیده نباشد.</p>
+<p>رویدادهای کمی وضعیت را تغییر دهند.</p>
+<p>مدیریت وضعیت به ساختار Action و Reducer نیاز نداشته باشد.</p>
+<p>برای مثال، وضعیت نمایش یک Modal یا انتخاب تب فعال معمولاً با useState به‌خوبی مدیریت می‌شود.</p>
+<h3 id="سؤالات-مصاحبه-ای-usestate-21">سؤالات مصاحبه‌ای useState</h3>
+<p>سؤال: آیا تغییر State باعث اجرای فوری Component می‌شود؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>تغییر State از طریق Setter به React اعلام می‌شود و React رندر مجدد را برنامه‌ریزی می‌کند. اجرای Component و اعمال تغییرات UI تحت کنترل فرآیند Rendering و زمان‌بندی React است؛ بنابراین نباید آن را مانند تغییر فوری یک متغیر معمولی در نظر گرفت.</p>
+<p>سؤال: چرا تغییر مستقیم Object در State اشتباه است؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>چون State باید به‌شکل immutable مدیریت شود. تغییر مستقیم Object ممکن است هویت مرجع آن را ثابت نگه دارد و React تغییر را مطابق انتظار تشخیص ندهد. همچنین باعث دشوار شدن پیش‌بینی وضعیت و Debug کردن برنامه می‌شود.</p>
+<p>سؤال: آیا تغییر Props باعث تغییر خودکار State اولیه می‌شود؟</p>
+<p>خیر. مقدار اولیه State فقط هنگام مقداردهی اولیه استفاده می‌شود. برای هماهنگ‌کردن State با Prop باید ابتدا بررسی کنیم که اصلاً به State جداگانه نیاز داریم یا می‌توان مقدار را مستقیماً از Prop محاسبه کرد.</p>
+<h2 id="۴-useeffect-22">۴. useEffect</h2>
+<p>useEffect یکی از مهم‌ترین و در عین حال پرخطاترین هوک‌های React است.</p>
+<p>بسیاری از مشکلات مربوط به Re-render، درخواست‌های تکراری API، حلقه بی‌نهایت، Memory Leak و مدیریت رویدادها از درک نادرست useEffect ناشی می‌شوند.</p>
+<p>مهم‌ترین نکته این است:</p>
+<p>useEffect برای هماهنگ‌کردن Component با سیستم‌های خارج از React استفاده می‌شود.</p>
+<p>سیستم‌های خارجی می‌توانند شامل موارد زیر باشند:</p>
+<p>API و شبکه</p>
+<p>Event Listenerهای مرورگر</p>
+<p>Timerها</p>
+<p>WebSocket</p>
+<p>DOM API</p>
+<p>کتابخانه‌های ثالث</p>
+<p>سرویس‌های خارجی</p>
+<p>Subscriptionها</p>
+<p>React تأکید می‌کند که Effect باید راه ارتباطی با سیستم‌های خارجی باشد؛ نه ابزار پیش‌فرض برای مدیریت جریان داده داخلی برنامه. </p>
+<p>React</p><p>+1</p>
+<h3 id="۴-۱-چرا-به-useeffect-نیاز-داریم-23">۴.۱. چرا به useEffect نیاز داریم؟</h3>
+<p>فرض کن یک Component داریم که اطلاعات کاربر را نمایش می‌دهد.</p>
+<p>هنگامی که Component نمایش داده می‌شود، لازم است به یک سرویس خارجی متصل شویم و اطلاعاتی دریافت کنیم.</p>
+<p>یا فرض کن در یک صفحه چت باید:</p>
+<p>اتصال WebSocket برقرار شود.</p>
+<p>پیام‌های دریافتی شنیده شوند.</p>
+<p>هنگام تغییر اتاق چت، اتصال قبلی بسته شود.</p>
+<p>هنگام خروج از صفحه، اتصال کاملاً قطع شود.</p>
+<p>این عملیات فقط محاسبه UI نیستند؛ بلکه با سیستم خارجی تعامل دارند.</p>
+<p>بنابراین Effect برای مدیریت این ارتباط‌ها مناسب است.</p>
+<h3 id="۴-۲-زمان-اجرای-useeffect-24">۴.۲. زمان اجرای useEffect</h3>
+<p>Effect در ارتباط با چرخه Rendering و Commit اجرا می‌شود.</p>
+<p>به‌صورت معمول:</p>
+<p>React Component را Render می‌کند.</p>
+<p>تغییرات لازم را در مرحله Commit اعمال می‌کند.</p>
+<p>Effect مربوطه را اجرا می‌کند.</p>
+<p>در کاربردهای معمول، Effect پس از Commit اجرا می‌شود؛ اما زمان دقیق آن نسبت به Paint مرورگر می‌تواند به نوع تعامل و شرایط اجرای React وابسته باشد.</p>
+<p>پس نباید این تصور را داشته باشیم که تمام Effectها همیشه دقیقاً در یک لحظه ثابت، مثلاً همیشه بعد از Paint، اجرا می‌شوند.</p>
+<p>در کنار useEffect، هوک useLayoutEffect هم وجود دارد که برای کارهای نیازمند اجرا پیش از Paint، مانند اندازه‌گیری Layout و اصلاح فوری چیدمان، مناسب‌تر است. </p>
+<p>React</p><p>+1</p>
+<h3 id="۴-۳-dependency-array-25">۴.۳. Dependency Array</h3>
+<p>Dependency Array مشخص می‌کند Effect به کدام مقادیر React وابسته است و چه زمانی باید دوباره Synchronize شود.</p>
+<p>سه حالت مهم وجود دارد.</p>
+<p>حالت اول: بدون Dependency Array
+در این حالت Effect پس از هر Commit مربوط به Component اجرا می‌شود.</p>
+<p>یعنی هر بار که Component به‌روزرسانی شود، Effect نیز دوباره اجرا خواهد شد.</p>
+<p>اگر داخل Effect، State را تغییر دهیم و این تغییر باعث Re-render شود، احتمال ایجاد حلقه بی‌نهایت وجود دارد.</p>
+<p>حالت دوم: Dependency Array خالی
+در این حالت Effect به مقدار Reactive مشخصی وابستگی اعلام نکرده است.</p>
+<p>Effect پس از Mount اجرا می‌شود و در شرایط عادی به علت تغییر Dependencyها دوباره اجرا نمی‌شود.</p>
+<p>با این حال، در Strict Mode محیط توسعه ممکن است یک چرخه اضافه Setup و Cleanup مشاهده شود.</p>
+<p>بنابراین نباید Dependency Array خالی را معادل «این کد در کل عمر اپلیکیشن دقیقاً یک‌بار اجرا می‌شود» بدانیم.</p>
+<p>بلکه باید آن را از نگاه طول عمر Component و Effect تفسیر کنیم.</p>
+<p>حالت سوم: Dependency Array دارای مقدار
+در این حالت Effect به مقادیر مشخصی وابسته است.</p>
+<p>هرگاه یکی از Dependencyها نسبت به مقدار قبلی تغییر کند، React Effect را دوباره Synchronize می‌کند.</p>
+<p>مقایسه Dependencyها با Object.is انجام می‌شود.</p>
+<p>برای مثال در صفحه چت، Effect ممکن است به این مقادیر وابسته باشد:</p>
+<p>شناسه اتاق چت</p>
+<p>آدرس سرور</p>
+<p>اگر شناسه اتاق تغییر کند، React باید اتصال قبلی را متوقف و اتصال جدید را برقرار کند.</p>
+<h3 id="۴-۴-dependencyها-را-چگونه-انتخاب-کنیم-26">۴.۴. Dependencyها را چگونه انتخاب کنیم؟</h3>
+<p>یکی از اشتباهات رایج این است که توسعه‌دهنده Dependencyها را بر اساس سلیقه خود انتخاب می‌کند.</p>
+<p>در واقع Dependencyهای Effect باید شامل مقادیر Reactive باشد که Effect از Component Scope می‌خواند.</p>
+<p>مقادیر Reactive شامل مواردی مانند:</p>
+<p>Props</p>
+<p>State</p>
+<p>مقادیر محاسبه‌شده در بدنه Component</p>
+<p>توابع یا Objectهایی که در رندر ساخته می‌شوند و Effect از آن‌ها استفاده می‌کند</p>
+<p>نباید صرفاً برای جلوگیری از اجرای مجدد Effect، Dependency ضروری را حذف کنیم.</p>
+<p>در چنین شرایطی ممکن است Effect به مقدار قدیمی State یا Prop دسترسی داشته باشد.</p>
+<p>مفهوم این مشکل را Stale Closure می‌نامند.</p>
+<p>مستندات React توصیه می‌کنند به‌جای حذف غیرمنطقی Dependencyها، ساختار Effect و داده‌های موردنیاز آن را اصلاح کنیم. </p>
+<p>React</p><p>+1</p>
+<h3 id="۴-۵-cleanup-function-27">۴.۵. Cleanup Function</h3>
+<p>یکی از مهم‌ترین قابلیت‌های useEffect، امکان تعریف Cleanup Function است.</p>
+<p>Cleanup برای متوقف‌کردن یا پاک‌سازی عملیاتی استفاده می‌شود که Effect قبلاً آغاز کرده است.</p>
+<p>مثال‌های رایج:</p>
+<p>عملیات در Effect</p>
+<p>عملیات در Cleanup</p>
+<p>ثبت Event Listener</p>
+<p>حذف Event Listener</p>
+<p>ایجاد Timer</p>
+<p>پاک‌کردن Timer</p>
+<p>اتصال WebSocket</p>
+<p>قطع اتصال</p>
+<p>ایجاد Subscription</p>
+<p>لغو Subscription</p>
+<p>اتصال به Chat Room</p>
+<p>قطع اتصال قبلی</p>
+<p>اجرای درخواست قابل لغو</p>
+<p>لغو درخواست یا نادیده گرفتن نتیجه نامعتبر</p>
+<p>Cleanup چه زمانی اجرا می‌شود؟
+سه موقعیت مهم وجود دارد:</p>
+<p>قبل از اجرای مجدد Effect، در صورتی که Dependencyها تغییر کرده باشند.</p>
+<p>هنگام Unmount شدن Component.</p>
+<p>در چرخه اضافه Setup و Cleanup مربوط به Strict Mode در محیط توسعه.</p>
+<p>مثلاً اگر کاربر از اتاق چت شماره ۱ به اتاق چت شماره ۲ برود:</p>
+<p>ابتدا اتصال اتاق قبلی Cleanup می‌شود.</p>
+<p>سپس اتصال مربوط به اتاق جدید برقرار می‌شود.</p>
+<p>این رفتار تضمین می‌کند اتصال قبلی به‌شکل کنترل‌شده متوقف شود.</p>
+<p>React</p><p>+1</p>
+<h3 id="۴-۶-تفاوت-effect-lifecycle-با-component-lifec-28">۴.۶. تفاوت Effect Lifecycle با Component Lifecycle</h3>
+<p>این دو مفهوم شبیه هم هستند اما یکسان نیستند.</p>
+<p>Component Lifecycle شامل Mount، Update و Unmount است.</p>
+<p>اما Effect Lifecycle شامل دو فعالیت اصلی است:</p>
+<p>شروع Synchronization</p>
+<p>توقف Synchronization</p>
+<p>یک Effect ممکن است در طول عمر یک Component چندین بار متوقف و دوباره شروع شود، بدون اینکه خود Component از بین برود.</p>
+<p>برای مثال، تغییر اتاق چت باعث شروع مجدد Synchronization می‌شود، نه لزوماً Unmount و Mount شدن Component.</p>
+<p>این یکی از نکات مهمی است که درک آن باعث می‌شود Effectها را درست طراحی کنیم. </p>
+<p>React</p>
+<h3 id="۴-۷-چه-کارهایی-نباید-با-useeffect-انجام-دهیم-29">۴.۷. چه کارهایی نباید با useEffect انجام دهیم؟</h3>
+<p>یکی از مهم‌ترین اشتباهات توسعه‌دهندگان React، استفاده بیش‌ازحد از Effect است.</p>
+<p>React صریحاً توضیح می‌دهد که بسیاری از کارهایی که توسعه‌دهندگان با Effect انجام می‌دهند، به Effect نیازی ندارند. </p>
+<p>React</p>
+<p>مورد اول: محاسبه داده‌های مشتق‌شده
+فرض کن لیستی از محصولات داریم و می‌خواهیم فقط محصولات موجود را نمایش دهیم.</p>
+<p>اگر این اطلاعات صرفاً از State و Props فعلی قابل محاسبه باشد، بهتر است هنگام Render محاسبه شود.</p>
+<p>نباید یک State جداگانه برای فهرست فیلترشده بسازیم و سپس با Effect آن را همگام کنیم.</p>
+<p>چون این کار می‌تواند باعث رندرهای اضافی و پیچیدگی غیرضروری شود.</p>
+<p>مورد دوم: پاسخ به رویداد کاربر
+فرض کن کاربر روی دکمه خرید کلیک کرده است.</p>
+<p>عملیات خرید باید در Event Handler مربوط به همان تعامل انجام شود.</p>
+<p>اینکه یک State جداگانه برای تشخیص کلیک بسازیم و سپس Effect را مسئول آغاز خرید کنیم، معمولاً طراحی مناسبی نیست.</p>
+<h3 id="تفاوت-اصلی-30">تفاوت اصلی:</h3>
+<p>Event Handler به یک تعامل مشخص کاربر وابسته است.</p>
+<p>Effect به نیاز Component برای Synchronize شدن با یک سیستم خارجی وابسته است.</p>
+<p>مورد سوم: همگام‌سازی بی‌دلیل دو State
+فرض کن State مربوط به تعداد محصولات و State مربوط به مجموع تعداد محصولات را داریم.</p>
+<p>اگر مجموع صرفاً از تعداد محصولات قابل محاسبه است، نگهداری جداگانه آن در State می‌تواند باعث ناسازگاری شود.</p>
+<p>در این شرایط مقدار مشتق‌شده را مستقیماً محاسبه می‌کنیم.</p>
+<p>مورد چهارم: استفاده از Effect برای مقداردهی اولیه همیشگی
+نباید هر عملیاتی را که قرار است در طول عمر برنامه فقط یک‌بار انجام شود، بدون بررسی در Effect مربوط به یک Component قرار دهیم.</p>
+<p>زیرا ممکن است Component Unmount و دوباره Mount شود، یا Strict Mode در محیط توسعه چرخه اضافه ایجاد کند.</p>
+<h3 id="۴-۸-حلقه-بی-نهایت-در-useeffect-31">۴.۸. حلقه بی‌نهایت در useEffect</h3>
+<p>این موضوع از سؤالات بسیار رایج مصاحبه است.</p>
+<p>حلقه بی‌نهایت معمولاً در شرایطی رخ می‌دهد که:</p>
+<p>Component Render می‌شود.</p>
+<p>Effect اجرا می‌شود.</p>
+<p>Effect باعث تغییر State می‌شود.</p>
+<p>تغییر State باعث Re-render می‌شود.</p>
+<p>Effect دوباره اجرا می‌شود.</p>
+<p>این چرخه ادامه پیدا می‌کند.</p>
+<p>البته هر تغییر State داخل Effect الزاماً مشکل‌ساز نیست.</p>
+<p>مسئله زمانی ایجاد می‌شود که Effect بدون کنترل مناسب مرتباً State را تغییر دهد و شرایط اجرای مجدد خودش را ایجاد کند.</p>
+<h3 id="۴-۹-مشکل-stale-closure-در-useeffect-32">۴.۹. مشکل Stale Closure در useEffect</h3>
+<p>Closure به تابع اجازه می‌دهد به متغیرهایی دسترسی داشته باشد که در محیط زمان تعریف آن وجود داشته‌اند.</p>
+<p>در React، هر رندر یک Snapshot از Props و State ایجاد می‌کند.</p>
+<p>بنابراین اگر یک Effect یا تابع داخلی به مقدار مربوط به یک رندر قدیمی دسترسی داشته باشد، ممکن است به‌جای مقدار جدید، همچنان مقدار قدیمی را بخواند.</p>
+<p>به این وضعیت Stale Closure گفته می‌شود.</p>
+<p>سناریوی نمونه:</p>
+<p>فرض کن یک Timer در صفحه داشبورد هر چند ثانیه اطلاعاتی را ثبت می‌کند. اگر تابعی که Timer اجرا می‌کند به State مربوط به رندر قدیمی وابسته باشد، ممکن است اطلاعات اشتباهی ثبت شود.</p>
+<p>برای جلوگیری از این مشکل باید Dependencyها و ساختار Effect را درست طراحی کنیم و در صورت لزوم از الگوی مناسب مدیریت مقادیر جدید استفاده کنیم.</p>
+<h3 id="۴-۱۰-مدیریت-درخواست-api-و-race-condition-33">۴.۱۰. مدیریت درخواست API و Race Condition</h3>
+<p>یکی از کاربردهای متداول Effect، دریافت اطلاعات از API است.</p>
+<p>اما یک مشکل مهم وجود دارد: Race Condition.</p>
+<p>فرض کن کاربر در صفحه جست‌وجو ابتدا کلمه «React» و بلافاصله کلمه «JavaScript» را جست‌وجو کند.</p>
+<p>دو درخواست ارسال می‌شود:</p>
+<p>درخواست اول برای React</p>
+<p>درخواست دوم برای JavaScript</p>
+<p>اگر پاسخ درخواست اول دیرتر از درخواست دوم برسد و بدون کنترل در State ذخیره شود، ممکن است نتایج قدیمی React جایگزین نتایج جدید JavaScript شوند.</p>
+<p>برای جلوگیری از این مشکل باید اعتبار نتیجه درخواست را کنترل کنیم یا درخواست قبلی را لغو کنیم.</p>
+<p>در پروژه‌های حرفه‌ای بهتر است دریافت و Cache کردن داده‌های سرور را تا حد امکان به ابزارهایی مانند TanStack Query، SWR یا امکانات Data Fetching فریم‌ورک مورد استفاده بسپاریم، نه اینکه تمام منطق را در Effectهای پراکنده پیاده‌سازی کنیم.</p>
+<h3 id="سؤالات-مصاحبه-ای-useeffect-34">سؤالات مصاحبه‌ای useEffect</h3>
+<h3 id="سؤال-تفاوت-useeffect-با-event-handler-چیست-35">سؤال: تفاوت useEffect با Event Handler چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Event Handler در واکنش به یک تعامل مشخص کاربر اجرا می‌شود؛ اما Effect زمانی اجرا می‌شود که Component نیاز دارد با یک سیستم خارجی هماهنگ شود. بنابراین عملیاتی که مستقیماً به یک کلیک یا Submit وابسته هستند معمولاً باید در Event Handler قرار بگیرند.</p>
+<h3 id="سؤال-تفاوت-dependency-array-خالی-و-نبود-depen-36">سؤال: تفاوت Dependency Array خالی و نبود Dependency Array چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>اگر Dependency Array خالی باشد، Effect در شرایط عادی پس از Mount اجرا می‌شود و به تغییر Dependency مشخصی وابسته نیست. اما اگر اصلاً Dependency Array نداشته باشیم، Effect پس از هر Commit مربوط به Component اجرا می‌شود.</p>
+<p>سؤال: Cleanup چه زمانی اجرا می‌شود؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>Cleanup قبل از اجرای مجدد Effect در صورت تغییر Dependencyها و همچنین هنگام Unmount اجرا می‌شود. در Strict Mode محیط توسعه نیز ممکن است چرخه اضافی Setup و Cleanup رخ دهد.</p>
+<p>سؤال: آیا برای محاسبه اطلاعات فیلترشده باید از useEffect استفاده کنیم؟</p>
+<p>خیر. اگر اطلاعات از State و Props فعلی قابل محاسبه باشند، معمولاً باید هنگام Render محاسبه شوند. استفاده از Effect برای این کار می‌تواند رندر اضافی و پیچیدگی غیرضروری ایجاد کند.</p>
+<h2 id="۵-usecontext-37">۵. useContext</h2>
+<p>useContext برای دریافت اطلاعات از Context در درخت Componentها استفاده می‌شود.</p>
+<p>فرض کن در یک برنامه فروشگاهی چندین Component نیاز دارند به اطلاعات کاربر واردشده دسترسی داشته باشند:</p>
+<p>Header</p>
+<p>منوی کاربری</p>
+<p>صفحه پروفایل</p>
+<p>سبد خرید</p>
+<p>صفحه پرداخت</p>
+<p>اگر اطلاعات کاربر را از Component والد به‌صورت Prop به تمام فرزندان منتقل کنیم، ممکن است با Prop Drilling مواجه شویم.</p>
+<p>Context این مشکل را کاهش می‌دهد.</p>
+<h3 id="۵-۱-مفهوم-context-38">۵.۱. مفهوم Context</h3>
+<p>Context سازوکاری برای انتقال اطلاعات در درخت Componentها است.</p>
+<p>در واقع، Context اجازه می‌دهد یک مقدار در بخشی از درخت React در دسترس Componentهای پایین‌تر قرار بگیرد.</p>
+<p>سه مفهوم مهم در Context داریم:</p>
+<p>Context Object</p>
+<p>Provider</p>
+<p>Consumer یا Component استفاده‌کننده</p>
+<p>Context Object نوع اطلاعات و کانال ارتباطی را مشخص می‌کند.</p>
+<p>Provider مقدار را برای بخش مشخصی از درخت فراهم می‌کند.</p>
+<p>Component مصرف‌کننده با استفاده از useContext مقدار مناسب را دریافت می‌کند.</p>
+<h3 id="۵-۲-usecontext-چگونه-مقدار-را-دریافت-می-کند-39">۵.۲. useContext چگونه مقدار را دریافت می‌کند؟</h3>
+<p>وقتی یک Component از useContext استفاده می‌کند، React نزدیک‌ترین Provider مربوط به آن Context را در بالای Component درخت جست‌وجو می‌کند.</p>
+<p>اگر Provider پیدا شود، مقدار آن به Component داده می‌شود.</p>
+<p>اگر Provider وجود نداشته باشد، مقدار پیش‌فرض Context برگردانده می‌شود.</p>
+<h3 id="نکته-مصاحبه-ای-40">نکته مصاحبه‌ای:</h3>
+<p>اگر در یک Component هم Context Provider ایجاد کنیم و هم در همان Component از useContext استفاده کنیم، مقدار Provider همان Component برای آن فراخوانی در دسترس نیست.</p>
+<p>زیرا Provider باید بالاتر از Component مصرف‌کننده در درخت قرار گرفته باشد. </p>
+<p>React</p>
+<h3 id="۵-۳-چه-اطلاعاتی-برای-context-مناسب-هستند-41">۵.۳. چه اطلاعاتی برای Context مناسب هستند؟</h3>
+<p>مواردی که در بخش‌های مختلف برنامه به آن‌ها نیاز داریم، می‌توانند گزینه مناسبی برای Context باشند:</p>
+<p>اطلاعات کاربر واردشده</p>
+<p>Theme برنامه</p>
+<p>زبان انتخاب‌شده</p>
+<p>تنظیمات عمومی</p>
+<p>مجوزهای دسترسی</p>
+<p>اطلاعات مرتبط با یک بخش مشخص از برنامه</p>
+<p>اما هر State مشترکی الزاماً نباید Global Context شود.</p>
+<p>برای مثال، اگر فقط دو Component مجاور به یک State نیاز دارند، شاید Lifting State به والد مشترک راه‌حل ساده‌تری باشد.</p>
+<h3 id="۵-۴-آیا-context-خودش-state-management-است-42">۵.۴. آیا Context خودش State Management است؟</h3>
+<p>این سؤال بسیار مهم است.</p>
+<p>Context به‌تنهایی یک سیستم کامل مدیریت State نیست.</p>
+<p>Context وظیفه انتقال مقدار در درخت Componentها را برعهده دارد.</p>
+<p>برای مدیریت State می‌توان آن را با هوک‌هایی مثل useState یا useReducer ترکیب کرد.</p>
+<p>در این حالت:</p>
+<p>useState یا useReducer وضعیت را نگهداری می‌کند.</p>
+<p>Context آن وضعیت و عملیات مرتبط را به Componentهای پایین‌تر منتقل می‌کند.</p>
+<p>useContext مقدار ارائه‌شده را دریافت می‌کند.</p>
+<h3 id="۵-۵-re-render-در-context-43">۵.۵. Re-render در Context</h3>
+<p>وقتی مقدار Provider تغییر کند، Componentهایی که از آن Context استفاده می‌کنند و مقدار جدید برایشان متفاوت باشد، به‌روزرسانی می‌شوند.</p>
+<p>React مقدار قبلی و جدید Context را با Object.is مقایسه می‌کند.</p>
+<p>یکی از اشتباهات رایج در استفاده از Context این است که یک Object جدید در هر رندر Provider ایجاد شود.</p>
+<p>مثلاً فرض کن Context شامل این موارد است:</p>
+<p>اطلاعات کاربر</p>
+<p>تابع خروج از حساب</p>
+<p>تنظیمات زبان</p>
+<p>Theme</p>
+<p>اگر در هر رندر یک Object جدید برای مقدار Context ایجاد کنیم، ممکن است مصرف‌کنندگان Context به‌صورت غیرضروری Re-render شوند.</p>
+<p>برای مدیریت این موضوع می‌توانیم:</p>
+<p>Contextهای مستقل برای داده‌های نامرتبط داشته باشیم.</p>
+<p>Context مربوط به State و عملیات را در صورت نیاز جدا کنیم.</p>
+<p>از پایدارسازی مناسب مقدارها با useMemo و useCallback استفاده کنیم.</p>
+<p>از ابزار مناسب برای Stateهای پیچیده یا پرتغییر بهره ببریم.</p>
+<p>نکته مهم این است که memo به‌تنهایی مانع دریافت Context جدید توسط Component مصرف‌کننده نمی‌شود. </p>
+<p>React</p>
+<h3 id="۵-۶-محدودیت-های-context-44">۵.۶. محدودیت‌های Context</h3>
+<p>Context ابزار قدرتمندی است، اما برای تمام سناریوها بهترین گزینه نیست.</p>
+<p>مشکلات احتمالی:</p>
+<p>افزایش تعداد Contextها</p>
+<p>Re-render شدن مصرف‌کنندگان در اثر تغییر مقدار</p>
+<p>دشوار شدن مدیریت وابستگی‌ها در برنامه‌های بزرگ</p>
+<p>ایجاد یک Context بسیار بزرگ با مسئولیت‌های نامرتبط</p>
+<p>سخت شدن فهم جریان داده در صورت طراحی نامناسب</p>
+<p>بنابراین بهتر است Context را بر اساس نیاز واقعی استفاده کنیم، نه اینکه تمام Stateهای برنامه را در یک Context بزرگ قرار دهیم.</p>
+<h3 id="سؤالات-مصاحبه-ای-usecontext-45">سؤالات مصاحبه‌ای useContext</h3>
+<p>سؤال: Context چه مشکلی را حل می‌کند؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>Context انتقال اطلاعات از یک بخش بالاتر در درخت Component به Componentهای پایین‌تر را بدون نیاز به عبور دادن دستی Prop از تمام Componentهای میانی ممکن می‌کند و در نتیجه Prop Drilling کاهش پیدا می‌کند.</p>
+<p>سؤال: آیا Context جایگزین Redux است؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>نه الزاماً. Context یک مکانیزم انتقال مقدار در درخت React است؛ اما ابزارهایی مانند Redux علاوه بر انتقال داده، امکانات ساختاریافته‌ای برای مدیریت، به‌روزرسانی، Middleware، ابزارهای Debug و کنترل جریان State فراهم می‌کنند.</p>
+<p>سؤال: چرا Context ممکن است باعث Re-render زیاد شود؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>چون Componentهایی که Context را مصرف می‌کنند، به تغییر مقدار Provider واکنش نشان می‌دهند. همچنین ساخت Object یا Function جدید در هر رندر Provider می‌تواند باعث متفاوت شدن Reference مقدار Context شود.</p>
+<h2 id="۶-useref-46">۶. useRef</h2>
+<p>useRef یکی از هوک‌هایی است که در نگاه اول ساده به نظر می‌رسد، اما درک تفاوت آن با State اهمیت زیادی دارد.</p>
+<p>مهم‌ترین ویژگی useRef این است:</p>
+<p>مقدار Ref بین رندرها حفظ می‌شود، اما تغییر آن به‌تنهایی باعث Re-render نمی‌شود.</p>
+<p>React</p><p>+1</p>
+<h3 id="۶-۱-ref-چیست-47">۶.۱. Ref چیست؟</h3>
+<p>Ref یک Object ساده است که ویژگی current دارد.</p>
+<p>می‌توانیم مقدار current را بخوانیم یا تغییر دهیم.</p>
+<p>React همان Object را در رندرهای بعدی به Component برمی‌گرداند.</p>
+<p>به همین دلیل Ref برای نگهداری اطلاعاتی مناسب است که باید بین رندرها حفظ شوند اما تغییرشان نیازی به به‌روزرسانی رابط کاربری ندارد.</p>
+<h3 id="۶-۲-کاربرد-اول-دسترسی-به-dom-48">۶.۲. کاربرد اول: دسترسی به DOM</h3>
+<p>یکی از رایج‌ترین کاربردهای Ref دسترسی مستقیم به DOM Element است.</p>
+<p>فرض کن در صفحه ورود، می‌خواهیم پس از باز شدن فرم، تمرکز خودکار روی فیلد نام کاربری قرار بگیرد.</p>
+<p>با Ref می‌توانیم مرجع عنصر ورودی را دریافت کرده و از API مرورگر برای Focus استفاده کنیم.</p>
+<p>مثال‌های دیگر:</p>
+<p>Scroll کردن به یک بخش صفحه</p>
+<p>کنترل یک عنصر ویدیویی</p>
+<p>اندازه‌گیری ابعاد یک عنصر</p>
+<p>Focus کردن یک Input</p>
+<p>استفاده از کتابخانه‌های مبتنی بر DOM</p>
+<p>React مقدار Ref متصل به DOM را در مرحله Commit تنظیم می‌کند؛ بنابراین نباید فرض کنیم عنصر DOM در تمام مراحل Render در دسترس است. </p>
+<p>React</p>
+<h3 id="۶-۳-کاربرد-دوم-نگهداری-مقدار-بدون-re-render-49">۶.۳. کاربرد دوم: نگهداری مقدار بدون Re-render</h3>
+<p>گاهی لازم است مقداری را بین رندرها نگهداری کنیم، اما نمی‌خواهیم تغییر آن UI را به‌روزرسانی کند.</p>
+<p>مثلاً:</p>
+<p>شناسه Timer</p>
+<p>شناسه Subscription</p>
+<p>مقدار قبلی یک داده</p>
+<p>وضعیت داخلی یک عملیات غیرمرتبط با نمایش UI</p>
+<p>نگهداری یک Instance از یک کلاس یا Object</p>
+<p>فرض کن یک Timer ایجاد کرده‌ایم و باید شناسه آن را برای توقف Timer در زمان مناسب حفظ کنیم.</p>
+<p>این اطلاعات الزاماً به UI ارتباطی ندارند، پس Ref می‌تواند انتخاب مناسبی باشد.</p>
+<h3 id="۶-۴-تفاوت-useref-و-usestate-50">۶.۴. تفاوت useRef و useState</h3>
+<p>این تفاوت از سؤال‌های پرتکرار مصاحبه است.</p>
+<p>ویژگی</p>
+<p>useState</p>
+<p>useRef</p>
+<p>حفظ مقدار بین رندرها</p>
+<p>بله</p>
+<p>بله</p>
+<p>تغییر مقدار باعث Re-render می‌شود؟</p>
+<p>معمولاً بله</p>
+<p>خیر</p>
+<p>مقدار قابل تغییر مستقیم</p>
+<p>خیر، باید از Setter استفاده شود</p>
+<p>بله، از طریق current</p>
+<p>مناسب برای نمایش در UI</p>
+<p>بله</p>
+<p>معمولاً خیر</p>
+<p>مناسب برای نگهداری DOM Reference</p>
+<p>خیر</p>
+<p>بله</p>
+<p>مناسب برای Timer ID</p>
+<p>در صورت نیاز به نمایش؛ بله</p>
+<p>معمولاً بله</p>
+<p>مثال مفهومی:</p>
+<p>در یک فرم، اگر مقدار فیلد باید روی صفحه نمایش داده شود و با تغییر آن UI به‌روزرسانی شود، State مناسب است.</p>
+<p>اما اگر بخواهیم فقط زمان آخرین اجرای یک عملیات را برای استفاده داخلی نگهداری کنیم و این مقدار نباید UI را تغییر دهد، Ref می‌تواند مناسب باشد.</p>
+<h3 id="۶-۵-چرا-نباید-مقدار-ref-را-مستقیما-در-render--51">۶.۵. چرا نباید مقدار Ref را مستقیماً در Render تغییر دهیم؟</h3>
+<p>React انتظار دارد فرآیند Render قابل پیش‌بینی و تا حد امکان Pure باشد.</p>
+<p>اگر در حین Render مقدار Ref را تغییر دهیم یا به اطلاعات متغیر آن وابسته شویم، ممکن است خروجی Component رفتار غیرقابل پیش‌بینی پیدا کند.</p>
+<p>قاعده کلی:</p>
+<p>مقداردهی اولیه Ref مجاز است.</p>
+<p>خواندن یا تغییر Ref در Event Handler مجاز است.</p>
+<p>استفاده از Ref در Effect مجاز است.</p>
+<p>دسترسی به DOM از طریق Ref پس از آماده‌شدن عنصر انجام می‌شود.</p>
+<p>خواندن و نوشتن Ref در بدنه معمول Render باید اجتناب شود، به‌جز مقداردهی اولیه مجاز.</p>
+<p>React</p><p>+1</p>
+<h3 id="۶-۶-ref-یک-state-مخفی-نیست-52">۶.۶. Ref یک State مخفی نیست</h3>
+<p>گاهی توسعه‌دهندگان از Ref برای نگهداری اطلاعاتی استفاده می‌کنند که در واقع باید روی UI اثر بگذارند.</p>
+<p>این کار اشتباه است.</p>
+<p>اگر تغییر یک مقدار باید باعث تغییر رابط کاربری شود، باید از State استفاده کنیم.</p>
+<p>Ref برای اطلاعاتی است که React نیازی ندارد تغییرات آن‌ها را در Render دنبال کند.</p>
+<h3 id="سؤالات-مصاحبه-ای-useref-53">سؤالات مصاحبه‌ای useRef</h3>
+<h3 id="سؤال-مهم-ترین-تفاوت-useref-و-usestate-چیست-54">سؤال: مهم‌ترین تفاوت useRef و useState چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>هر دو مقدار خود را بین رندرها حفظ می‌کنند، اما تغییر State باعث برنامه‌ریزی برای Re-render می‌شود؛ در حالی که تغییر ref.current به‌تنهایی React را از تغییر مطلع نمی‌کند و باعث Re-render نمی‌شود.</p>
+<p>سؤال: آیا useRef فقط برای دسترسی به DOM است؟</p>
+<p>خیر. علاوه بر DOM، برای نگهداری اطلاعات پایدار غیرمرتبط با UI مانند شناسه Timer، Subscription یا مقادیر داخلی نیز استفاده می‌شود.</p>
+<p>سؤال: آیا می‌توانیم اطلاعات قابل نمایش UI را در Ref نگهداری کنیم؟</p>
+<p>از نظر فنی می‌توان مقدار را نگهداری کرد، اما چون تغییر Ref باعث Re-render نمی‌شود، برای اطلاعاتی که باید در UI منعکس شوند مناسب نیست.</p>
+<h2 id="۷-usereducer-55">۷. useReducer</h2>
+<p>useReducer یک هوک برای مدیریت State است که بیشتر برای وضعیت‌های پیچیده یا تغییراتی با منطق مرتبط و چندمرحله‌ای استفاده می‌شود.</p>
+<p>از نظر هدف، useReducer با useState مشابه است؛ اما ساختار مدیریت تغییرات در آن متفاوت است.</p>
+<h3 id="۷-۱-چرا-usereducer-معرفی-شد-56">۷.۱. چرا useReducer معرفی شد؟</h3>
+<p>فرض کن یک فرم ثبت سفارش داریم.</p>
+<p>وضعیت این فرم ممکن است شامل موارد زیر باشد:</p>
+<p>اطلاعات مشتری</p>
+<p>آدرس</p>
+<p>فهرست محصولات</p>
+<p>روش پرداخت</p>
+<p>هزینه ارسال</p>
+<p>وضعیت اعتبارسنجی</p>
+<p>وضعیت ثبت سفارش</p>
+<p>حالا عملیات مختلفی داریم:</p>
+<p>اضافه کردن محصول</p>
+<p>حذف محصول</p>
+<p>تغییر تعداد</p>
+<p>تغییر آدرس</p>
+<p>انتخاب روش پرداخت</p>
+<p>پاک کردن فرم</p>
+<p>ثبت نهایی سفارش</p>
+<p>اگر تمام منطق تغییر این Stateها داخل Event Handlerهای مختلف قرار بگیرد، Component ممکن است بسیار پیچیده شود.</p>
+<p>useReducer امکان متمرکز کردن منطق تغییر State را فراهم می‌کند.</p>
+<h3 id="۷-۲-اجزای-اصلی-usereducer-57">۷.۲. اجزای اصلی useReducer</h3>
+<p>در useReducer سه مفهوم اصلی وجود دارد:</p>
+<h2 id="۱-state-58">۱. State</h2>
+<p>وضعیت فعلی برنامه را نگهداری می‌کند.</p>
+<h2 id="۲-action-59">۲. Action</h2>
+<p>توصیف‌کننده اتفاقی است که رخ داده است.</p>
+<p>مثلاً:</p>
+<p>PRODUCT_ADDED</p>
+<p>PRODUCT_REMOVED</p>
+<p>QUANTITY_CHANGED</p>
+<p>ADDRESS_UPDATED</p>
+<p>ORDER_SUBMITTED</p>
+<h2 id="۳-reducer-60">۳. Reducer</h2>
+<p>تابعی است که وضعیت فعلی و Action را دریافت می‌کند و وضعیت جدید را برمی‌گرداند.</p>
+<p>به این ترتیب، منطق تغییر State در یک محل مشخص متمرکز می‌شود.</p>
+<h3 id="۷-۳-reducer-باید-pure-باشد-61">۷.۳. Reducer باید Pure باشد</h3>
+<p>یکی از مهم‌ترین قواعد Reducer این است که باید Pure باشد.</p>
+<p>به این معنا که:</p>
+<p>به State فعلی و Action وابسته باشد.</p>
+<p>State قبلی را مستقیماً تغییر ندهد.</p>
+<p>نتیجه قابل پیش‌بینی تولید کند.</p>
+<p>عملیات جانبی مانند درخواست API یا تغییر مستقیم DOM انجام ندهد.</p>
+<p>برای مثال، اگر Action مربوط به افزایش تعداد محصول باشد، Reducer باید وضعیت جدیدی با تعداد به‌روزشده تولید کند.</p>
+<p>نباید Object قبلی را مستقیماً تغییر دهد.</p>
+<p>این موضوع با اصل Immutability ارتباط مستقیم دارد. </p>
+<p>React</p>
+<h3 id="۷-۴-dispatch-چیست-62">۷.۴. Dispatch چیست؟</h3>
+<p>Dispatch مکانیزمی است که با آن Action را به Reducer ارسال می‌کنیم.</p>
+<p>یعنی به‌جای آنکه مستقیماً State را تغییر دهیم، به React اعلام می‌کنیم چه اتفاقی افتاده است.</p>
+<p>Reducer بر اساس Action ارسال‌شده، وضعیت جدید را محاسبه می‌کند.</p>
+<p>برای مثال، در سبد خرید به‌جای پراکنده کردن منطق افزودن محصول در چند بخش مختلف، عملیات افزودن محصول را به‌صورت یک Action مشخص تعریف می‌کنیم.</p>
+<p>این ساختار خوانایی بیشتری ایجاد می‌کند.</p>
+<h3 id="۷-۵-مزایای-usereducer-63">۷.۵. مزایای useReducer</h3>
+<p>متمرکز شدن منطق تغییر State</p>
+<p>خوانایی بهتر در وضعیت‌های پیچیده</p>
+<p>مشخص بودن نوع عملیات</p>
+<p>سهولت تست Reducer</p>
+<p>جداسازی منطق تغییر State از رابط کاربری</p>
+<p>پیش‌بینی‌پذیری بهتر در تغییرات متعدد</p>
+<p>امکان استفاده از یک الگوی مشخص برای Actionها</p>
+<h3 id="۷-۶-معایب-usereducer-64">۷.۶. معایب useReducer</h3>
+<p>استفاده از آن همیشه بهترین انتخاب نیست.</p>
+<h3 id="ساختار-اولیه-پیچیده-تر-از-usestate-است-65">ساختار اولیه پیچیده‌تر از useState است.</h3>
+<p>باید Reducer و Actionها تعریف شوند.</p>
+<p>برای State ساده ممکن است کد غیرضروری تولید کند.</p>
+<p>نگهداری و سازمان‌دهی Actionها نیازمند دقت است.</p>
+<p>به همین دلیل نباید همه Stateهای برنامه را با useReducer مدیریت کرد.</p>
+<h3 id="۷-۷-تفاوت-usestate-و-usereducer-66">۷.۷. تفاوت useState و useReducer</h3>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">معیار</th><th scope="col">useState</th><th scope="col">useReducer</th></tr></thead><tbody><tr><th scope="row">پیچیدگی اولیه</th><td>کمتر</td><td>بیشتر</td></tr><tr><th scope="row">مناسب برای State ساده</th><td>بسیار مناسب</td><td>معمولاً غیرضروری</td></tr><tr><th scope="row">مناسب برای منطق پیچیده</th><td>در صورت نیاز</td><td>بسیار مناسب</td></tr><tr><th scope="row">روش تغییر</th><td>Setter</td><td>Dispatch و Action</td></tr><tr><th scope="row">محل منطق تغییر</th><td>معمولاً نزدیک Setter یا Handler</td><td>در Reducer</td></tr><tr><th scope="row">قابلیت تست مستقل منطق</th><td>محدودتر</td><td>مناسب‌تر</td></tr></tbody></table>
+<h3 id="ساختار-تغییرات-67">ساختار تغییرات</h3>
+<p>مستقیم‌تر</p>
+<p>Action-based</p>
+<p>React توصیه می‌کند زمانی سراغ Reducer برویم که منطق تغییر State پیچیده شده یا خطاهای ناشی از به‌روزرسانی‌های متعدد وجود دارد. </p>
+<p>React</p>
+<h3 id="۷-۸-ترکیب-usereducer-و-context-68">۷.۸. ترکیب useReducer و Context</h3>
+<p>در برنامه‌های بزرگ‌تر می‌توان useReducer را با Context ترکیب کرد.</p>
+<p>در این معماری:</p>
+<p>Reducer منطق تغییر State را مدیریت می‌کند.</p>
+<p>Dispatch عملیات را دریافت می‌کند.</p>
+<p>Context مقدار State یا Dispatch را به Componentهای پایین‌تر منتقل می‌کند.</p>
+<p>Componentهای مصرف‌کننده از طریق Context به اطلاعات موردنیاز دسترسی پیدا می‌کنند.</p>
+<p>این الگو می‌تواند برای بخش‌هایی مثل سبد خرید یا فرم‌های چندمرحله‌ای مفید باشد.</p>
+<p>اما باید توجه کنیم که Context و Reducer به‌تنهایی جایگزین تمام نیازهای یک سیستم مدیریت State بزرگ نیستند.</p>
+<h3 id="سؤالات-مصاحبه-ای-usereducer-69">سؤالات مصاحبه‌ای useReducer</h3>
+<p>سؤال: چه زمانی از useReducer به‌جای useState استفاده می‌کنیم؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>زمانی که State پیچیده باشد، چند عملیات مختلف روی آن انجام شود یا منطق تغییر State در Event Handlerهای مختلف پراکنده شده باشد. Reducer کمک می‌کند منطق تغییر وضعیت در یک محل متمرکز و قابل تست باشد.</p>
+<p>سؤال: آیا Reducer می‌تواند درخواست API ارسال کند؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>خیر. Reducer باید Pure باشد و فقط بر اساس State و Action، State جدید را محاسبه کند. عملیات جانبی مانند درخواست API باید در لایه مناسب دیگری مدیریت شوند.</p>
+<p>سؤال: آیا useReducer همیشه بهتر از useState است؟</p>
+<p>خیر. برای Stateهای ساده، useState خواناتر و کم‌هزینه‌تر است. انتخاب باید بر اساس پیچیدگی منطق تغییر وضعیت انجام شود.</p>
+<h2 id="۸-custom-hooks-70">۸. Custom Hooks</h2>
+<p>Custom Hook یکی از مهم‌ترین امکانات React برای معماری و استفاده مجدد از منطق برنامه است.</p>
+<p>در پروژه‌های حرفه‌ای، با بزرگ‌تر شدن برنامه، قرار دادن تمام منطق در Componentها باعث افزایش پیچیدگی می‌شود.</p>
+<p>Custom Hook اجازه می‌دهد منطق مرتبط با React را در یک تابع مستقل استخراج کنیم و در Componentهای مختلف استفاده کنیم.</p>
+<h3 id="۸-۱-مفهوم-custom-hook-71">۸.۱. مفهوم Custom Hook</h3>
+<p>Custom Hook تابعی است که نام آن با کلمه use شروع می‌شود و می‌تواند از Hookهای داخلی یا سایر Custom Hookها استفاده کند.</p>
+<p>برای مثال:</p>
+<p>useAuth</p>
+<p>useCart</p>
+<p>useOnlineStatus</p>
+<p>useDebounce</p>
+<p>useForm</p>
+<p>useWindowSize</p>
+<p>useFetch</p>
+<p>این‌ها نمونه‌هایی از نام‌گذاری متداول Custom Hook هستند.</p>
+<p>نکته مهم:</p>
+<p>Custom Hook برای اشتراک‌گذاری منطق است، نه الزاماً برای اشتراک‌گذاری یک نمونه State.</p>
+<p>React</p>
+<h3 id="۸-۲-چرا-به-custom-hook-نیاز-داریم-72">۸.۲. چرا به Custom Hook نیاز داریم؟</h3>
+<p>فرض کن در یک فروشگاه چند بخش نیاز دارند وضعیت آنلاین بودن کاربر را تشخیص دهند:</p>
+<p>نوار وضعیت اتصال</p>
+<p>دکمه ثبت سفارش</p>
+<p>بخش ارسال پیام</p>
+<p>صفحه پرداخت</p>
+<p>اگر منطق شناسایی وضعیت اتصال را در هر Component تکرار کنیم، با تکرار کد مواجه می‌شویم.</p>
+<p>به‌جای این کار می‌توانیم منطق مربوط به اتصال شبکه را در یک Custom Hook قرار دهیم.</p>
+<p>هر Componentی که به آن نیاز دارد، از این Hook استفاده می‌کند.</p>
+<p>در نتیجه:</p>
+<p>منطق در یک محل قابل نگهداری است.</p>
+<p>Componentها ساده‌تر می‌شوند.</p>
+<p>تست‌کردن آسان‌تر می‌شود.</p>
+<p>تغییر رفتار مشترک ساده‌تر انجام می‌شود.</p>
+<h3 id="۸-۳-آیا-custom-hook-باعث-اشتراک-state-می-شود-73">۸.۳. آیا Custom Hook باعث اشتراک State می‌شود؟</h3>
+<p>این یکی از مهم‌ترین سؤالات مصاحبه است.</p>
+<p>پاسخ: خیر، به‌صورت خودکار چنین کاری انجام نمی‌دهد.</p>
+<p>فرض کن دو Component مستقل، هر دو از یک Custom Hook استفاده می‌کنند.</p>
+<p>اگر داخل آن Custom Hook یک useState وجود داشته باشد، هر Component فراخوانی مستقل خودش از State را خواهد داشت.</p>
+<p>یعنی منطق مشترک است، اما State به‌صورت خودکار مشترک نیست.</p>
+<p>برای مثال:</p>
+<p>Component اول وضعیت سبد خرید خودش را دارد.</p>
+<p>Component دوم نیز از همان Custom Hook استفاده می‌کند.</p>
+<p>هرکدام State مستقل خودشان را دارند.</p>
+<p>برای مشترک کردن واقعی State باید از راهکارهایی مانند موارد زیر استفاده کنیم:</p>
+<p>Context</p>
+<p>State Management Library</p>
+<p>External Store</p>
+<p>بالا بردن State به Component والد مشترک</p>
+<p>این تفاوت را باید به‌خوبی درک کرد.</p>
+<p>React در مستندات Custom Hooks نیز صریحاً تأکید می‌کند که Custom Hook منطق Stateful را به اشتراک می‌گذارد، نه خود State را. </p>
+<p>React</p>
+<h3 id="۸-۴-custom-hook-چه-زمانی-باید-ایجاد-شود-74">۸.۴. Custom Hook چه زمانی باید ایجاد شود؟</h3>
+<p>هر تکه کد تکراری الزاماً به Custom Hook نیاز ندارد.</p>
+<p>زمانی Custom Hook مناسب است که:</p>
+<p>منطق React در چند Component تکرار می‌شود.</p>
+<p>چند State و Effect با هم یک مسئولیت مشخص دارند.</p>
+<p>یک رفتار مشترک در بخش‌های مختلف برنامه وجود دارد.</p>
+<p>بخواهیم جزئیات پیاده‌سازی از Component جدا شود.</p>
+<p>بخواهیم یک API مفهومی ساده برای یک رفتار ارائه کنیم.</p>
+<p>برای مثال، مدیریت اتصال به WebSocket می‌تواند در قالب یک Custom Hook قرار بگیرد.</p>
+<p>اما استخراج یک Hook فقط برای مخفی کردن یک محاسبه ساده JavaScript معمولاً ارزش زیادی ندارد.</p>
+<h3 id="۸-۵-طراحی-مناسب-custom-hook-75">۸.۵. طراحی مناسب Custom Hook</h3>
+<p>یک Custom Hook حرفه‌ای باید یک مسئولیت مشخص داشته باشد.</p>
+<p>مثلاً useAuth می‌تواند مسئول منطق مرتبط با احراز هویت باشد، شامل:</p>
+<p>وضعیت احراز هویت</p>
+<p>دریافت اطلاعات کاربر</p>
+<p>وضعیت بارگذاری</p>
+<p>خطاهای مربوط به احراز هویت</p>
+<p>عملیات مرتبط با ورود و خروج</p>
+<p>اما نباید بدون دلیل، تمام امکانات برنامه را در یک Hook بزرگ قرار دهیم.</p>
+<h3 id="ویژگی-های-custom-hook-خوب-76">ویژگی‌های Custom Hook خوب</h3>
+<p>نام معنادار</p>
+<p>نام Hook باید هدف آن را مشخص کند.</p>
+<p>مسئولیت مشخص</p>
+<p>هر Hook بهتر است یک موضوع مشخص را مدیریت کند.</p>
+<p>ورودی و خروجی مناسب</p>
+<p>Hook باید فقط اطلاعات و عملیاتی را ارائه کند که Component به آن نیاز دارد.</p>
+<p>قابلیت استفاده مجدد</p>
+<p>بهتر است منطق آن به یک Component خاص وابسته نباشد، مگر اینکه این وابستگی بخشی از طراحی باشد.</p>
+<p>رعایت Rules of Hooks</p>
+<p>Custom Hook نیز مانند Functional Component باید قواعد هوک‌ها را رعایت کند.</p>
+<h3 id="۸-۶-custom-hook-و-separation-of-concerns-77">۸.۶. Custom Hook و Separation of Concerns</h3>
+<p>فرض کن یک Component صفحه محصولات وظایف زیر را دارد:</p>
+<p>نمایش محصولات</p>
+<p>دریافت اطلاعات</p>
+<p>مدیریت فیلتر</p>
+<p>مدیریت جست‌وجو</p>
+<p>تشخیص وضعیت بارگذاری</p>
+<p>مدیریت خطا</p>
+<p>مرتب‌سازی</p>
+<p>مدیریت Pagination</p>
+<p>اگر تمام این منطق‌ها در یک Component قرار بگیرند، نگهداری آن دشوار می‌شود.</p>
+<p>می‌توانیم مسئولیت‌ها را به چند بخش تقسیم کنیم:</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table reference-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">مسئولیت</th><th scope="col">محل مناسب</th></tr></thead><tbody><tr><th scope="row">نمایش کارت محصولات</th><td>ProductCard</td></tr><tr><th scope="row">دریافت داده محصولات</th><td>Custom Hook یا لایه Data</td></tr><tr><th scope="row">مدیریت فیلترها</th><td>Custom Hook یا State محلی</td></tr><tr><th scope="row">نمایش خطا</th><td>Component نمایش خطا</td></tr><tr><th scope="row">نمایش Loading</th><td>Component نمایش Loading</td></tr><tr><th scope="row">محاسبات مرتبط با مرتب‌سازی</th><td>تابع Utility یا محاسبه در Render</td></tr></tbody></table>
+<p>در این ساختار Component بیشتر روی نمایش تمرکز می‌کند و منطق Stateful در محل مناسب خودش قرار می‌گیرد.</p>
+<h3 id="۸-۷-custom-hook-و-useeffect-78">۸.۷. Custom Hook و useEffect</h3>
+<p>یکی از کاربردهای مهم Custom Hook، بسته‌بندی رفتارهای Effect است.</p>
+<p>برای مثال:</p>
+<p>اتصال به Chat Room</p>
+<p>ثبت Event Listener</p>
+<p>تشخیص وضعیت اینترنت</p>
+<p>مدیریت Resize پنجره</p>
+<p>مدیریت Subscription</p>
+<p>ارتباط با یک کتابخانه خارجی</p>
+<p>وقتی یک رفتار Effect به‌صورت مستقل و معنادار قابل تعریف باشد، می‌توانیم آن را در Custom Hook قرار دهیم.</p>
+<p>مستندات React توصیه می‌کنند در مواردی که Effectهای تکراری و دارای هدف مشخص داریم، استخراج Custom Hook می‌تواند قصد و جریان داده را واضح‌تر کند. </p>
+<p>React</p><p>+1</p>
+<h3 id="۸-۸-اشتباهات-رایج-در-custom-hook-79">۸.۸. اشتباهات رایج در Custom Hook</h3>
+<p>اشتباه اول: تصور اینکه Custom Hook State مشترک ایجاد می‌کند.</p>
+<p>Custom Hook فقط منطق را به اشتراک می‌گذارد.</p>
+<p>اشتباه دوم: تبدیل هر تابع کوچک به Hook.</p>
+<p>قرار نیست هر محاسبه یا Utility Function به Custom Hook تبدیل شود.</p>
+<p>اشتباه سوم: نام‌گذاری بدون use.</p>
+<p>Custom Hook باید با use شروع شود تا ماهیت آن مشخص باشد و قواعد هوک‌ها در ابزارهای تحلیل استاتیک قابل تشخیص باشند.</p>
+<p>اشتباه چهارم: ایجاد Hook بسیار بزرگ.</p>
+<p>Hookی که مسئولیت‌های نامرتبط زیادی دارد، نگهداری را دشوار می‌کند.</p>
+<p>اشتباه پنجم: مخفی کردن منطق نامناسب در Hook.</p>
+<p>قرار دادن هر عملیات در Effect یا Hook باعث بهتر شدن معماری نمی‌شود. ابتدا باید مشخص کنیم آن عملیات واقعاً چه ماهیتی دارد.</p>
+<h3 id="سؤالات-مصاحبه-ای-custom-hooks-80">سؤالات مصاحبه‌ای Custom Hooks</h3>
+<h3 id="سؤال-custom-hook-چیست-81">سؤال: Custom Hook چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>تابعی است که با پیشوند use نام‌گذاری می‌شود و می‌تواند از Hookهای React استفاده کند. هدف اصلی آن استخراج و اشتراک منطق Stateful بین Componentهای مختلف است.</p>
+<p>سؤال: آیا Custom Hook باعث اشتراک State بین Componentها می‌شود؟</p>
+<p>خیر. هر بار که یک Component آن را فراخوانی می‌کند، Hookهای داخلی آن در ارتباط با همان Component اجرا می‌شوند و State مستقل ایجاد می‌کنند. برای اشتراک واقعی State باید از Context، State Management یا ساختار مناسب دیگری استفاده کرد.</p>
+<p>سؤال: آیا هر تابعی که با use شروع شود Custom Hook است؟</p>
+<p>صرف نام‌گذاری کافی نیست. یک Custom Hook باید در واقع منطق مبتنی بر Hookهای React را مدیریت کند و قواعد فراخوانی Hookها را رعایت کند.</p>
+<h2 id="۹-تفاوت-hook-و-function-معمولی-82">۹. تفاوت Hook و Function معمولی</h2>
+<p>این موضوع مستقیماً در سرفصل مصاحبه قرار گرفته و لازم است با دقت بررسی شود.</p>
+<p>از نظر زبان JavaScript، Hook و Function هر دو تابع هستند.</p>
+<p>اما از نظر رفتار در React، تفاوت مهمی دارند.</p>
+<p>یک Function معمولی صرفاً زمانی اجرا می‌شود که فراخوانی شود.</p>
+<p>اما Hook بخشی از سازوکار React برای مدیریت منطق وابسته به Rendering، State، Effect و دیگر قابلیت‌های React است.</p>
+<h3 id="۹-۱-تفاوت-در-ارتباط-با-react-83">۹.۱. تفاوت در ارتباط با React</h3>
+<p>Function معمولی:</p>
+<p>یک تابع JavaScript است.</p>
+<p>مستقل از چرخه حیات React است.</p>
+<p>می‌تواند برای محاسبه، تبدیل داده یا انجام عملیات عمومی استفاده شود.</p>
+<p>به‌خودی‌خود State یا Effect مدیریت نمی‌کند.</p>
+<p>Hook:</p>
+<p>تابعی در چارچوب React است.</p>
+<p>می‌تواند از قابلیت‌های React استفاده کند.</p>
+<p>باید در محل مجاز و در زمان مناسب فراخوانی شود.</p>
+<p>تحت قواعد مشخص React قرار دارد.</p>
+<h3 id="۹-۲-جدول-مقایسه-84">۹.۲. جدول مقایسه</h3>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">معیار</th><th scope="col">Function معمولی</th><th scope="col">Hook</th></tr></thead><tbody><tr><th scope="row">وابستگی به React</th><td>لزوماً ندارد</td><td>دارد</td></tr><tr><th scope="row">استفاده از useState</th><td>مجاز نیست</td><td>در Custom Hook مجاز است</td></tr><tr><th scope="row">استفاده از useEffect</th><td>مجاز نیست</td><td>در Custom Hook مجاز است</td></tr><tr><th scope="row">نیاز به رعایت Rules of Hooks</th><td>خیر</td><td>بله</td></tr><tr><th scope="row">کاربرد اصلی</th><td>منطق عمومی JavaScript</td><td>منطق وابسته به React</td></tr><tr><th scope="row">قابلیت استفاده خارج از Component</th><td>بله</td><td>فقط در محل‌های مجاز</td></tr><tr><th scope="row">مدیریت رفتار Stateful</th><td>به‌صورت مستقل ندارد</td><td>می‌تواند داشته باشد</td></tr><tr><th scope="row">کاربرد در Utilityها</th><td>بسیار مناسب</td><td>معمولاً مناسب نیست</td></tr></tbody></table>
+<h3 id="۹-۳-مثال-ذهنی-محاسبه-قیمت-محصول-85">۹.۳. مثال ذهنی: محاسبه قیمت محصول</h3>
+<p>فرض کن می‌خواهیم قیمت محصول را با در نظر گرفتن تخفیف محاسبه کنیم.</p>
+<p>این کار صرفاً یک محاسبه JavaScript است و به State، Context یا چرخه اجرای React نیاز ندارد.</p>
+<p>پس یک Function معمولی انتخاب مناسبی است.</p>
+<p>اما فرض کن می‌خواهیم وضعیت اتصال اینترنت کاربر را دنبال کنیم.</p>
+<p>این کار به وضعیت پایدار و ثبت Event Listener مرورگر نیاز دارد.</p>
+<p>در نتیجه Custom Hook انتخاب مناسبی است.</p>
+<h3 id="۹-۴-آیا-custom-hook-هم-یک-function-معمولی-است-86">۹.۴. آیا Custom Hook هم یک Function معمولی است؟</h3>
+<p>از نظر ساختار زبان JavaScript، بله؛ Custom Hook یک Function است.</p>
+<p>اما از نظر قرارداد استفاده، یک Hook محسوب می‌شود.</p>
+<p>به همین دلیل نمی‌توان آن را مانند هر تابع دیگری در هر قسمت از برنامه فراخوانی کرد.</p>
+<p>این تفاوت ظریف در مصاحبه‌ها اهمیت زیادی دارد.</p>
+<h2 id="۱۰-مقایسه-کاربردی-تمام-هوک-های-این-فصل-87">۱۰. مقایسه کاربردی تمام هوک‌های این فصل</h2>
+<p>در این بخش، کاربرد اصلی هر Hook را در یک نگاه مرور می‌کنیم.</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">Hook</th><th scope="col">مسئولیت اصلی</th><th scope="col">نمونه کاربرد</th></tr></thead><tbody><tr><th scope="row">useState</th><td>نگهداری State ساده</td><td>باز و بسته کردن Modal</td></tr><tr><th scope="row">useEffect</th><td>ارتباط با سیستم خارجی</td><td>اتصال به API یا WebSocket</td></tr><tr><th scope="row">useContext</th><td>دریافت داده از Context</td><td>اطلاعات کاربر یا Theme</td></tr><tr><th scope="row">useRef</th><td>نگهداری مقدار پایدار بدون Re-render</td><td>DOM و Timer ID</td></tr><tr><th scope="row">useReducer</th><td>مدیریت تغییرات پیچیده State</td><td>سبد خرید یا فرم چندمرحله‌ای</td></tr><tr><th scope="row">Custom Hook</th><td>استخراج منطق Stateful</td><td>مدیریت احراز هویت</td></tr></tbody></table>
+<h3 id="۱۰-۱-در-چه-شرایطی-کدام-hook-را-انتخاب-کنیم-88">۱۰.۱. در چه شرایطی کدام Hook را انتخاب کنیم؟</h3>
+<p>فرض کن در حال توسعه یک فروشگاه اینترنتی هستیم.</p>
+<p>سناریو اول: باز و بسته کردن منوی کاربری</p>
+<p>useState مناسب است؛ چون فقط یک وضعیت ساده داریم.</p>
+<p>سناریو دوم: اتصال به سرویس دریافت موجودی محصولات</p>
+<p>useEffect برای مدیریت Synchronization با سیستم خارجی می‌تواند مناسب باشد؛ البته در پروژه واقعی، لایه Data Fetching نیز باید بررسی شود.</p>
+<p>سناریو سوم: دسترسی چندین Component به اطلاعات کاربر</p>
+<p>useContext مناسب است؛ چون اطلاعاتی مشترک در چند بخش از درخت برنامه موردنیاز است.</p>
+<p>سناریو چهارم: Focus کردن فیلد جست‌وجو</p>
+<p>useRef مناسب است؛ چون نیاز به دسترسی مستقیم به DOM داریم.</p>
+<p>سناریو پنجم: مدیریت عملیات پیچیده سبد خرید</p>
+<p>useReducer می‌تواند مناسب باشد؛ چون عملیات مختلفی با منطق مرتبط روی State انجام می‌شود.</p>
+<p>سناریو ششم: استفاده مشترک از منطق تشخیص وضعیت آنلاین بودن</p>
+<p>Custom Hook مناسب است؛ چون منطق Stateful باید در چند Component استفاده شود.</p>
+<h2 id="۱۱-سناریوهای-مهم-مصاحبه-react-89">۱۱. سناریوهای مهم مصاحبه React</h2>
+<p>این بخش را با دقت مطالعه کن. در مصاحبه‌های Mid-Level معمولاً توانایی تحلیل چنین موقعیت‌هایی از حفظ کردن تعریف Hookها مهم‌تر است.</p>
+<p>سناریو اول: چرا نباید Hook داخل شرط باشد؟
+سؤال: فرض کن یک Component فقط زمانی که کاربر وارد حساب شده است از یک Hook استفاده می‌کند. آیا این طراحی درست است؟</p>
+<p>پاسخ:</p>
+<p>خیر. Hook باید در سطح بالای Component فراخوانی شود. شرط باید روی نتیجه Hook یا منطق مربوط به آن اعمال شود، نه روی خود فراخوانی Hook.</p>
+<p>سناریو دوم: Effect دائماً اجرا می‌شود
+سؤال: در یک Component، Effect باعث تغییر State می‌شود و با هر بار تغییر State، Effect مجدداً اجرا می‌شود. مشکل چیست؟</p>
+<p>پاسخ:</p>
+<p>احتمالاً Effect چرخه‌ای ایجاد کرده است که در آن تغییر State باعث Re-render می‌شود و Re-render نیز Effect را دوباره اجرا می‌کند. باید Dependencyها و ضرورت استفاده از Effect بررسی شوند.</p>
+<p>سناریو سوم: نتیجه API قدیمی نمایش داده می‌شود
+سؤال: کاربر چند جست‌وجو پشت سر هم انجام داده است، اما گاهی نتایج جست‌وجوی قبلی نمایش داده می‌شوند. مشکل چیست؟</p>
+<p>پاسخ:</p>
+<p>احتمال Race Condition وجود دارد. پاسخ درخواست قبلی ممکن است دیرتر از درخواست جدید برسد. باید درخواست قبلی لغو شود یا نتیجه آن در صورت منسوخ شدن نادیده گرفته شود.</p>
+<p>سناریو چهارم: تغییر Ref روی صفحه منعکس نمی‌شود
+سؤال: مقدار Ref را تغییر داده‌ایم اما UI تغییر نکرده است. آیا React ایراد دارد؟</p>
+<p>پاسخ:</p>
+<p>خیر. Ref برای نگهداری مقادیری است که تغییرشان نباید باعث Re-render شود. اگر UI باید تغییر کند، باید State استفاده شود.</p>
+<p>سناریو پنجم: چند Component از Custom Hook استفاده می‌کنند
+سؤال: دو Component از یک Custom Hook استفاده می‌کنند که داخل آن State قرار دارد. آیا تغییر State در Component اول روی Component دوم اثر می‌گذارد؟</p>
+<p>پاسخ:</p>
+<p>خیر. هر فراخوانی Custom Hook در ارتباط با Component مربوطه State مستقل ایجاد می‌کند. اشتراک منطق با اشتراک State تفاوت دارد.</p>
+<p>سناریو ششم: چرا Context باعث Re-render شده است؟
+سؤال: یک Context داریم که اطلاعات کاربر را ارائه می‌دهد. با هر رندر Provider، تعداد زیادی از Componentها دوباره Render می‌شوند. چرا؟</p>
+<p>پاسخ:</p>
+<p>ممکن است مقدار Provider یک Object یا Function جدید در هر رندر باشد و Reference آن تغییر کند. باید مقدار Context و ساختار Provider بررسی شود و در صورت نیاز Contextها تفکیک یا مقدارها بهینه شوند.</p>
+<p>سناریو هفتم: State یا Ref؟
+سؤال: می‌خواهیم شناسه یک Timer را ذخیره کنیم. آیا بهتر است از State استفاده کنیم یا Ref؟</p>
+<p>پاسخ:</p>
+<p>در صورتی که شناسه فقط برای کنترل Timer لازم باشد و در UI نمایش داده نشود، Ref انتخاب مناسب‌تری است؛ چون تغییر آن نباید باعث Re-render شود.</p>
+<p>سناریو هشتم: useState یا useReducer؟
+سؤال: یک فرم بزرگ چندمرحله‌ای داریم که ده‌ها عملیات مختلف وضعیت آن را تغییر می‌دهند. کدام مناسب‌تر است؟</p>
+<p>پاسخ:</p>
+<p>احتمالاً useReducer انتخاب مناسب‌تری است؛ چون می‌توان عملیات‌ها را به شکل Action تعریف کرد و منطق تغییر State را در یک Reducer متمرکز کرد.</p>
+<p>سناریو نهم: Effect یا Event Handler؟
+سؤال: کاربر روی دکمه حذف محصول کلیک می‌کند. آیا حذف محصول باید در Effect انجام شود؟</p>
+<p>پاسخ:</p>
+<p>خیر. حذف محصول مستقیماً به تعامل کاربر وابسته است و بهتر است در Event Handler مدیریت شود. Effect برای Synchronization با سیستم خارجی استفاده می‌شود.</p>
+<p>سناریو دهم: Dependency اشتباه
+سؤال: یک Effect به State نیاز دارد، اما Dependency آن State را ثبت نکرده‌ایم. چه مشکلی ممکن است ایجاد شود؟</p>
+<p>پاسخ:</p>
+<p>Effect ممکن است به مقدار قدیمی State دسترسی داشته باشد و با Stale Closure مواجه شویم. Dependencyها باید تمام مقادیر Reactive مورد استفاده در Effect را پوشش دهند.</p>
+<p>سناریو یازدهم: Strict Mode و اجرای دوباره Effect
+سؤال: چرا در محیط توسعه می‌بینیم Effect یک بار اجرا می‌شود، Cleanup اتفاق می‌افتد و سپس دوباره Effect اجرا می‌شود؟</p>
+<p>پاسخ:</p>
+<p>Strict Mode در محیط توسعه برای شناسایی مشکلات Effect، چرخه اضافه Setup و Cleanup را اجرا می‌کند. این رفتار به ما کمک می‌کند مطمئن شویم Effect و Cleanup به‌درستی طراحی شده‌اند و برنامه به اجرای مجدد و Mount مجدد مقاوم است.</p>
+<p>سناریو دوازدهم: Hook یا Utility Function؟
+سؤال: برای محاسبه مجموع قیمت محصولات از یک Hook استفاده کنیم یا Function معمولی؟</p>
+<p>پاسخ:</p>
+<p>Function معمولی مناسب‌تر است؛ زیرا این عملیات صرفاً یک محاسبه JavaScript است و به قابلیت‌های React نیاز ندارد. Hook زمانی مناسب است که رفتار موردنظر به State، Context، Effect یا دیگر قابلیت‌های React وابسته باشد.</p>
+<h2 id="۱۲-اشتباهات-رایج-در-استفاده-از-هوک-ها-90">۱۲. اشتباهات رایج در استفاده از هوک‌ها</h2>
+<p>در پروژه‌های واقعی، موارد زیر از خطاهای رایج هستند:</p>
+<p>اشتباه</p>
+<p>مشکل احتمالی</p>
+<p>راهکار</p>
+<p>فراخوانی Hook داخل شرط</p>
+<p>تغییر ترتیب Hookها</p>
+<p>رعایت Top Level</p>
+<p>استفاده بیش‌ازحد از useEffect</p>
+<p>پیچیدگی و رندر اضافی</p>
+<p>محاسبه مستقیم داده‌های مشتق‌شده</p>
+<p>حذف Dependency ضروری</p>
+<p>Stale Closure</p>
+<p>اصلاح وابستگی‌ها و ساختار Effect</p>
+<p>تغییر مستقیم State</p>
+<p>رفتار غیرقابل پیش‌بینی</p>
+<p>Immutability</p>
+<p>استفاده از Ref برای UI State</p>
+<p>عدم به‌روزرسانی UI</p>
+<p>استفاده از useState</p>
+<p>Context بسیار بزرگ</p>
+<p>Re-render گسترده و وابستگی زیاد</p>
+<p>تفکیک Contextها</p>
+<p>استفاده از Reducer برای State ساده</p>
+<p>پیچیدگی غیرضروری</p>
+<p>useState</p>
+<p>استفاده از Custom Hook برای Utility ساده</p>
+<p>پیچیدگی معماری</p>
+<p>Function معمولی</p>
+<p>تصور State مشترک در Custom Hook</p>
+<p>جدایی وضعیت Componentها</p>
+<p>Context یا Store مشترک</p>
+<p>نداشتن Cleanup مناسب</p>
+<p>Subscription یا Timer باقی‌مانده</p>
+<p>طراحی Cleanup</p>
+<h2 id="۱۳-چک-لیست-تسلط-بر-فصل-۸-91">۱۳. چک‌لیست تسلط بر فصل ۸</h2>
+<p>برای اینکه مطمئن شوی این فصل را در سطح Mid-Level یاد گرفته‌ای، باید بتوانی بدون مراجعه به جزوه به موارد زیر پاسخ دهی.</p>
+<p>پیشرفت یادگیری فصل ۸</p>
+<p>0٪</p><p>0 از 26 مورد تکمیل شده</p>
+<h2 id="1-rules-of-hooks-92">1. Rules of Hooks</h2>
+<p>دلیل ممنوعیت فراخوانی شرطی Hookها را توضیح می‌دهم.</p>
+<p>تفاوت محل مجاز فراخوانی Hook و Function معمولی را می‌دانم.</p>
+<p>می‌دانم چرا Hook باید قبل از Return شرطی فراخوانی شود.</p>
+<h2 id="2-usestate-93">2. useState</h2>
+<h3 id="تفاوت-state-و-متغیر-معمولی-را-توضیح-می-دهم-94">تفاوت State و متغیر معمولی را توضیح می‌دهم.</h3>
+<p>مفهوم State Snapshot را می‌دانم.</p>
+<p>تفاوت مقداردهی اولیه عادی و Lazy Initialization را می‌دانم.</p>
+<p>دلیل استفاده از Immutability را توضیح می‌دهم.</p>
+<h2 id="3-useeffect-95">3. useEffect</h2>
+<p>هدف اصلی Effect و کاربرد آن را می‌دانم.</p>
+<p>سه حالت Dependency Array را توضیح می‌دهم.</p>
+<p>چرخه Setup و Cleanup را درک می‌کنم.</p>
+<h3 id="تفاوت-effect-با-event-handler-را-توضیح-می-دهم-96">تفاوت Effect با Event Handler را توضیح می‌دهم.</h3>
+<p>Stale Closure و Race Condition را می‌شناسم.</p>
+<p>مواردی را که به Effect نیاز ندارند تشخیص می‌دهم.</p>
+<h2 id="4-usecontext-97">4. useContext</h2>
+<p>مفهوم Context و Provider را توضیح می‌دهم.</p>
+<p>می‌دانم نزدیک‌ترین Provider چگونه انتخاب می‌شود.</p>
+<h3 id="تفاوت-context-و-state-management-را-می-دانم-98">تفاوت Context و State Management را می‌دانم.</h3>
+<p>دلایل Re-render در مصرف‌کنندگان Context را درک می‌کنم.</p>
+<h2 id="5-useref-99">5. useRef</h2>
+<h3 id="تفاوت-useref-و-usestate-را-می-دانم-100">تفاوت useRef و useState را می‌دانم.</h3>
+<p>کاربرد Ref برای DOM را توضیح می‌دهم.</p>
+<p>کاربرد Ref برای نگهداری مقدار پایدار را می‌دانم.</p>
+<p>محدودیت خواندن و نوشتن Ref هنگام Render را درک می‌کنم.</p>
+<h2 id="6-usereducer-و-custom-hooks-101">6. useReducer و Custom Hooks</h2>
+<p>اجزای State، Action، Reducer و Dispatch را می‌شناسم.</p>
+<h3 id="تفاوت-usestate-و-usereducer-را-توضیح-می-دهم-102">تفاوت useState و useReducer را توضیح می‌دهم.</h3>
+<p>می‌دانم چرا Reducer باید Pure باشد.</p>
+<p>می‌دانم Custom Hook منطق را به اشتراک می‌گذارد، نه لزوماً State را.</p>
+<p>تفاوت Custom Hook و Function معمولی را توضیح می‌دهم.</p>
+<h2 id="۱۴-اولویت-مطالعه-برای-مصاحبه-mid-level-103">۱۴. اولویت مطالعه برای مصاحبه Mid-Level</h2>
+<p>از بین موضوعات این فصل، بهتر است زمان مطالعه را به این ترتیب تقسیم کنی:</p>
+<p>اولویت بسیار بالا</p>
+<p>ضروری</p><p>Rules of Hooks و دلیل فنی آن</p>
+<p>useEffect و Dependency Array</p>
+<p>Cleanup و چرخه Effect</p>
+<p>Stale Closure و حلقه بی‌نهایت</p>
+<h3 id="تفاوت-usestate-و-useref-104">تفاوت useState و useRef</h3>
+<h3 id="تفاوت-custom-hook-و-state-sharing-105">تفاوت Custom Hook و State Sharing</h3>
+<p>اولویت بالا</p>
+<p>مهم</p><p>useContext و تأثیر آن بر Re-render</p>
+<p>useReducer و مقایسه آن با useState</p>
+<p>تفکیک Effect از Event Handler</p>
+<p>Race Condition در درخواست‌ها</p>
+<p>اولویت تکمیلی</p>
+<p>تکمیلی</p><p>طراحی معماری Custom Hook</p>
+<p>ترکیب useReducer و Context</p>
+<p>بهینه‌سازی مقادیر Context</p>
+<h3 id="تفاوت-hook-و-function-معمولی-106">تفاوت Hook و Function معمولی</h3>
+<h2 id="۱۵-منابع-رسمی-برای-مطالعه-بیشتر-107">۱۵. منابع رسمی برای مطالعه بیشتر</h2>
+<p>برای تسلط عمیق‌تر، مستندات رسمی React را مطالعه کن. این منابع برای رفتار دقیق و به‌روز هوک‌ها مناسب هستند:</p>
+<p>Rules of Hooks — قواعد فراخوانی هوک‌ها.</p>
+<p>useState — مدیریت وضعیت.</p>
+<p>useEffect — مدیریت Effect.</p>
+<p>useContext — استفاده از Context.</p>
+<p>useRef — نگهداری Reference.</p>
+<p>useReducer — مدیریت State با Reducer.</p>
+<p>Reusing Logic with Custom Hooks — طراحی Custom Hook.</p>
+<p>You Might Not Need an Effect — تشخیص مواردی که به Effect نیاز ندارند.</p>
+<h2 id="جمع-بندی-نهایی-فصل-۸-108">جمع‌بندی نهایی فصل ۸</h2>
+<p>اگر بخواهیم تمام این فصل را در چند جمله خلاصه کنیم:</p>
+<p>useState برای مدیریت وضعیت‌هایی است که باید در UI منعکس شوند.</p>
+<p>useEffect برای Synchronization با سیستم‌های خارج از React است.</p>
+<p>useContext راهی برای دریافت داده از بخش‌های بالاتر درخت Componentها است.</p>
+<p>useRef برای نگهداری مقدار پایدار بدون ایجاد Re-render استفاده می‌شود.</p>
+<p>useReducer برای مدیریت Stateهایی با منطق تغییر پیچیده مناسب است.</p>
+<p>Custom Hook برای استخراج و استفاده مجدد از منطق Stateful کاربرد دارد.</p>
+<p>Rules of Hooks تضمین می‌کند React بتواند Hookها را به‌شکل صحیح مدیریت کند.</p>
+<p>Function معمولی برای منطق عمومی JavaScript و Hook برای منطق وابسته به قابلیت‌های React استفاده می‌شود.</p>
+<p>مهم‌ترین نکته این فصل برای مصاحبه: صرفاً نگو هر Hook چه کاری انجام می‌دهد؛ بتوان توضیح داد چرا از آن استفاده می‌کنیم، چه زمانی نباید از آن استفاده کنیم، و استفاده اشتباه از آن چه مشکلی در معماری یا رفتار برنامه ایجاد می‌کند.</p>
+<p>فصل بعدی را می‌توانیم با همین ساختار آموزشی و تمرکز بر سؤالات مصاحبه ادامه دهیم.</p></article>
+<details class="page-outline sticky rounded-2xl border" id="pageOutline" open="">
+<summary>در این صفحه</summary>
+<nav aria-label="پرش به سرفصل‌های این فصل"><ol class="heading-list" id="headingToc"></ol></nav>
+</details>
+</div>
+<section class="chapter-test-cta" aria-labelledby="chapterTestTitle">
+  <div class="chapter-test-copy">
+    <span class="chapter-test-kicker">MR · KNOWLEDGE CHECK</span>
+    <h2 id="chapterTestTitle">آمادگی خودت را در این فصل بسنج</h2>
+    <p>به پرسش‌های مرتبط با همین فصل پاسخ بده و بعد از فکر کردن، پاسخ تشریحی هر سؤال را بررسی کن.</p>
+  </div>
+  <a class="chapter-test-button" href="questions.html?chapter=8" aria-label="شروع آزمون فصل 8: هوک‌های اصلی">
+    <span class="chapter-test-button-icon" aria-hidden="true">✓</span>
+    <span><strong>آزمون و تست این فصل</strong><small>مشاهده سؤال‌های مرتبط با فصل ۸</small></span>
+    <span class="chapter-test-arrow" aria-hidden="true">←</span>
+  </a>
+</section>
+
+<nav aria-label="ناوبری فصل‌ها" class="reader-footer-nav">
+<a aria-label="فصل قبلی" class="footer-card next flex items-center" href="index.html#toc" id="prevChapterFooter">
+<span aria-hidden="true" class="footer-arrow">→</span>
+<span class="footer-meta"><span class="footer-kicker">فصل قبلی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+</a>
+<a class="footer-card home-card flex items-center" href="index.html#toc" id="homeChapterFooter"><span aria-hidden="true">⌂</span><span class="footer-name">فهرست</span></a>
+<a aria-label="فصل بعدی" class="footer-card prev flex items-center" href="index.html#toc" id="nextChapterFooter">
+<span class="footer-meta"><span class="footer-kicker">فصل بعدی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+<span aria-hidden="true" class="footer-arrow">←</span>
+</a>
+</nav>
+</div>
+</main>
+<dialog aria-labelledby="globalSearchTitle" class="global-search-dialog" id="globalSearchDialog">
+<div class="global-search-panel" dir="rtl">
+<div class="global-search-heading">
+<div><span class="search-eyebrow">MR · جست‌وجوی هوشمند جزوه</span><h2 id="globalSearchTitle">دنبال چه موضوعی می‌گردی؟</h2></div>
+<button aria-label="بستن جست‌وجو" class="tool-btn search-close" data-search-close="" type="button">✕</button>
+</div>
+<label class="global-search-field">
+<span class="sr-only">عبارت جست‌وجو</span>
+<span aria-hidden="true">⌕</span>
+<input autocomplete="off" id="globalSearchInput" placeholder="نام فصل، سرفصل، مفهوم یا سؤال را بنویس…" type="search"/>
+<kbd>ESC</kbd>
+</label>
+<div class="global-search-meta"><span aria-live="polite" id="globalSearchCount">جست‌وجو در فصل‌ها، سرفصل‌ها و بانک سؤال</span><span class="search-shortcut-hint">Ctrl / ⌘ + K</span></div>
+<div aria-label="نتایج جست‌وجو" class="global-search-results" id="globalSearchResults" role="listbox"></div>
+<div class="global-search-empty" id="globalSearchEmpty">برای شروع، نام یک مفهوم یا بخشی از عنوان را وارد کن.</div>
+</div>
+</dialog></body>
+</html>

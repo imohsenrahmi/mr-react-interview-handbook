@@ -1,0 +1,2754 @@
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#faf8f3" name="theme-color"/>
+<meta content="جزوه فارسی آمادگی مصاحبه React در قالب کتاب‌خوان دیجیتال." name="description"/>
+<title>ارتباط با Backend</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="preload"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.tailwindcss.com"></script>
+<script defer="True" src="assets/js/search-index.js"></script><script defer="" src="assets/js/main.js"></script>
+<script defer="" src="assets/js/reader-enhancements.js"></script><script defer="True" src="assets/js/search.js"></script>
+</head>
+<body data-chapter-id="11" data-page="chapter">
+<a class="skip-link" href="#mainContent">رفتن به محتوای اصلی</a>
+<div aria-label="پیشرفت مطالعه" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="reading-progress fixed top-0 inset-x-0 h-[3px]" id="readingProgressBar" role="progressbar"><span id="progressFill"></span></div>
+<header class="reader-topbar" role="banner">
+  <div class="topbar-brand-group">
+    <button aria-controls="readerSidebar" aria-expanded="true" aria-label="باز کردن فهرست فصل‌ها" class="tool-btn topbar-menu-toggle" id="menuToggle" type="button">
+      <span aria-hidden="true" class="tool-icon">☰</span><span class="tool-label">فهرست</span>
+    </button>
+    <a aria-label="MR — صفحه اصلی کتاب‌خوان React" class="topbar-brand" href="index.html">
+      <span aria-hidden="true" class="brand-mark">MR</span>
+      <span class="brand-name"><strong>MR</strong><small>React E-Reader</small></span>
+    </a>
+  </div>
+  <div class="topbar-context">
+    <span class="topbar-eyebrow">MR · READING SPACE</span>
+    <span class="topbar-title" id="currentChapterTitle">کتابخانه مطالعه</span>
+  </div>
+  <nav aria-label="ابزارهای مطالعه" class="topbar-tools">
+    <button aria-controls="globalSearchDialog" aria-haspopup="dialog" aria-label="جست‌وجوی سراسری فصل‌ها و سرفصل‌ها" class="tool-btn search-trigger" id="globalSearchToggle" type="button"><span aria-hidden="true" class="tool-icon">⌕</span><span class="tool-label">جست‌وجو</span></button>
+    <a aria-label="بانک مستقل سؤالات مصاحبه" class="tool-btn questions-nav-link" href="questions.html"><span aria-hidden="true" class="tool-icon">؟</span><span class="tool-label">بانک سؤال</span></a>
+    <div aria-label="تنظیم اندازه متن" class="toolbar-group font-tools">
+      <button aria-label="کوچک‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontDecrease" title="کوچک‌تر کردن قلم" type="button">A−</button>
+      <button aria-label="بزرگ‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontIncrease" title="بزرگ‌تر کردن قلم" type="button">A+</button>
+    </div>
+    <button aria-label="فعال‌کردن پوسته تاریک" aria-pressed="false" class="tool-btn theme-toggle" id="themeToggle" title="تغییر پوسته" type="button"><span aria-hidden="true" class="tool-icon" data-theme-icon="">☾</span></button>
+    <a aria-label="بازگشت به صفحه اصلی" class="tool-btn topbar-home-link" href="index.html"><span aria-hidden="true" class="tool-icon">⌂</span><span class="tool-label">خانه</span></a>
+    <div aria-label="جابجایی میان فصل‌ها" class="chapter-top-nav">
+      <a aria-label="فصل قبلی" class="tool-btn" href="index.html#toc" id="prevChapterTop"><span aria-hidden="true">→</span></a>
+      <a aria-label="فصل بعدی" class="tool-btn" href="index.html#toc" id="nextChapterTop"><span aria-hidden="true">←</span></a>
+    </div>
+  </nav>
+</header>
+<button aria-label="بستن فهرست فصل‌ها" class="drawer-backdrop" id="drawerBackdrop" type="button"></button>
+<aside aria-hidden="false" aria-label="فهرست فصل‌ها" class="reader-sidebar fixed right-0 z-50" id="readerSidebar">
+<div class="sidebar-heading">
+<div><h2>فهرست فصل‌ها</h2><div class="sidebar-subtitle" id="progressLabel">۲۰ فصل</div></div>
+<button aria-label="بستن فهرست" class="tool-btn sidebar-close" id="sidebarClose" type="button">✕</button>
+</div>
+<nav aria-label="ناوبری فصل‌ها"><ol class="toc-list" id="sidebarToc"></ol></nav>
+</aside>
+<main class="reader-main min-h-screen" id="mainContent" role="main">
+<div class="reader-shell mx-auto w-full">
+<div class="reader-layout grid items-start">
+<article aria-labelledby="chapterHeading" class="reader-article w-full" id="chapterArticle"><h1 class="chapter-title" id="chapterHeading">فصل ۱۱: ارتباط با Backend</h1>
+<p>ارتباط با Backend یکی از مهارت‌های اساسی هر توسعه‌دهنده React است. یک برنامه Frontend واقعی فقط مجموعه‌ای از Componentها و صفحات نیست؛ بلکه باید بتواند با سرور ارتباط برقرار کند، اطلاعات را دریافت و ارسال کند، خطاها را مدیریت کند، کاربران را احراز هویت کند و داده‌ها را به‌شکل امن و بهینه در اختیار رابط کاربری قرار دهد.</p>
+<p>در یک پروژه واقعی، توسعه‌دهنده React باید بتواند به این پرسش‌ها پاسخ دهد:</p>
+<ul class="source-list" role="list">
+<li>- درخواست HTTP چگونه از مرورگر به سرور ارسال می‌شود؟</li>
+<li>- چه زمانی باید از GET، POST، PUT یا PATCH استفاده کنیم؟</li>
+<li>- تفاوت کدهای وضعیت HTTP چیست؟</li>
+<li>- Fetch و Axios چه تفاوتی دارند؟</li>
+<li>- Interceptor چه کاربردی دارد؟</li>
+<li>- JWT و Cookie-Based Authentication چگونه کار می‌کنند؟</li>
+<li>- خطای 401 با 403 چه تفاوتی دارد؟</li>
+<li>- چرا ممکن است CORS مانع ارتباط Frontend و Backend شود؟</li>
+<li>- چگونه درخواست قبلی را لغو کنیم؟</li>
+<li>- Race Condition چیست و چطور از آن جلوگیری کنیم؟</li>
+<li>- چگونه اطلاعات زیاد را با Pagination یا Infinite Scrolling نمایش دهیم؟</li>
+<li>- چه زمانی از Debounce و چه زمانی از Throttle استفاده کنیم؟</li>
+<li>- API Caching چگونه باعث بهبود عملکرد برنامه می‌شود؟</li>
+</ul>
+<h2 id="نقشه-مفهومی-فصل-1">نقشه مفهومی فصل</h2>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">بخش</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>موضوعات</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">مبانی API</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>REST، HTTP Methods، Request، Response و JSON</td>
+</tr>
+<tr>
+<th scope="row">ارتباط با سرور</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Fetch API، Axios و Interceptors</td>
+</tr>
+<tr>
+<th scope="row">امنیت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Authentication، Authorization، JWT، Cookie و CORS</td>
+</tr>
+<tr>
+<th scope="row">مدیریت خطا</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>HTTP Errors، Network Errors و Error Handling</td>
+</tr>
+<tr>
+<th scope="row">مدیریت درخواست</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Cancellation و Race Condition</td>
+</tr>
+<tr>
+<th scope="row">مدیریت داده‌های حجیم</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Pagination و Infinite Scrolling</td>
+</tr>
+<tr>
+<th scope="row">بهینه‌سازی درخواست</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Debouncing و Throttling</td>
+</tr>
+<tr>
+<th scope="row">بهینه‌سازی دریافت داده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>API Caching</td>
+</tr>
+</tbody></table>
+<h2 id="۱-مفهوم-rest-api-2">۱. مفهوم REST API</h2>
+<p>برای ارتباط Frontend با Backend، یکی از رایج‌ترین معماری‌های مورد استفاده REST API است.</p>
+<p>REST مخفف عبارت Representational State Transfer است.</p>
+<p>REST یک سبک معماری برای طراحی سیستم‌های توزیع‌شده است که ارتباط میان Client و Server را بر اساس Resourceها و عملیات مشخص روی آن‌ها سازمان‌دهی می‌کند.</p>
+<h3 id="۱-۱-rest-api-چیست-3">۱.۱. REST API چیست؟</h3>
+<p>فرض کن یک فروشگاه اینترنتی داریم.</p>
+<p>در این فروشگاه منابع مختلفی وجود دارند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- کاربران</li>
+<li>- محصولات</li>
+<li>- دسته‌بندی‌ها</li>
+<li>- سفارش‌ها</li>
+<li>- سبدهای خرید</li>
+<li>- پرداخت‌ها</li>
+<li>- نظرات</li>
+<li>- موجودی انبار</li>
+</ul>
+<p>هرکدام از این موارد یک Resource یا منبع اطلاعاتی محسوب می‌شوند.</p>
+<p>Backend برای دسترسی به این منابع، مسیرهای مشخصی در اختیار Frontend قرار می‌دهد.</p>
+<p>برای نمونه:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">مسیر مفهومی</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Resource</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">/api/products</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مجموعه محصولات</td>
+</tr>
+<tr>
+<th scope="row">/api/products/25</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محصول با شناسه ۲۵</td>
+</tr>
+<tr>
+<th scope="row">/api/users/12</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کاربر با شناسه ۱۲</td>
+</tr>
+<tr>
+<th scope="row">/api/orders/700</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>سفارش با شناسه ۷۰۰</td>
+</tr>
+<tr>
+<th scope="row">/api/categories</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>فهرست دسته‌بندی‌ها</td>
+</tr>
+</tbody></table>
+<p>در این معماری، Frontend با ارسال درخواست به مسیرهای مربوط به Resourceها، اطلاعات را دریافت یا تغییر می‌دهد.</p>
+<h3 id="۱-۲-rest-چگونه-کار-می-کند-4">۱.۲. REST چگونه کار می‌کند؟</h3>
+<p>معمولاً فرآیند ارتباط به این شکل است:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. کاربر در رابط کاربری عملیاتی انجام می‌دهد.</li>
+<li>2. React متوجه نیاز به دریافت یا تغییر اطلاعات می‌شود.</li>
+<li>3. یک HTTP Request به Backend ارسال می‌شود.</li>
+<li>4. Backend درخواست را دریافت می‌کند.</li>
+<li>5. اعتبارسنجی، احراز هویت و بررسی مجوز انجام می‌شود.</li>
+<li>6. منطق تجاری اجرا و در صورت نیاز با دیتابیس ارتباط برقرار می‌شود.</li>
+<li>7. سرور یک HTTP Response برمی‌گرداند.</li>
+<li>8. Frontend پاسخ را پردازش می‌کند.</li>
+<li>9. State رابط کاربری به‌روزرسانی می‌شود.</li>
+</ol>
+<p>برای مثال، وقتی کاربر وارد صفحه محصولات می‌شود، Frontend درخواست دریافت فهرست محصولات را ارسال می‌کند و Backend اطلاعات موردنیاز را برمی‌گرداند.</p>
+<h3 id="۱-۳-اصول-مهم-rest-5">۱.۳. اصول مهم REST</h3><figure aria-label="اصول معماری REST" class="concept-cards-figure rest-principles" role="group"><div class="concept-visual-intro"><p>REST صرفاً به معنی ساخت Endpointهایی با خروجی JSON نیست. این سبک معماری چند اصل مهم دارد.</p></div><div class="concept-cards-grid"><div class="concept-card visual-principle-card"><p class="visual-card-label">الف) Client-Server</p><p>Client و Server مسئولیت‌های جداگانه دارند.</p><ul class="source-list" role="list">
+<li>- Frontend مسئول رابط کاربری و تعامل کاربر است.</li>
+<li>- Backend مسئول داده‌ها، منطق تجاری، امنیت و دسترسی به منابع است.</li>
+</ul><p>این جداسازی باعث می‌شود هر بخش مستقل‌تر توسعه پیدا کند.</p></div><div class="concept-card visual-principle-card"><p class="visual-card-label">ب) Stateless</p><p>در سبک REST، هر درخواست باید اطلاعات لازم برای پردازش خود را داشته باشد.</p><p>سرور نباید برای فهمیدن یک درخواست به وضعیت مخفی و وابسته به درخواست قبلی همان Client متکی باشد.</p><p>برای مثال، اگر درخواست نیازمند احراز هویت باشد، اطلاعات لازم برای شناسایی کاربر باید همراه درخواست باشد؛ مثلاً از طریق یک Token یا شناسه Session.</p><p>این مفهوم به معنی Stateless بودن خود Resourceها یا دیتابیس نیست؛ منظور وضعیت ارتباطی و وابستگی درخواست‌ها به یکدیگر است.</p></div><div class="concept-card visual-principle-card"><p class="visual-card-label">ج) Uniform Interface</p><p>ارتباط با Resourceها باید از یک رابط استاندارد و قابل‌پیش‌بینی استفاده کند.</p><p>HTTP Methods و Status Codes بخشی از این استانداردسازی هستند.</p><p>برای مثال، دریافت اطلاعات با GET و ایجاد یک Resource با POST، قرارداد ارتباطی را قابل‌فهم‌تر می‌کند.</p></div><div class="concept-card visual-principle-card"><p class="visual-card-label">د) Cacheable</p><p>پاسخ‌های مناسب باید قابلیت Cache شدن داشته باشند.</p><p>برای مثال، اطلاعات عمومی دسته‌بندی محصولات ممکن است برای مدت مشخصی در Cache نگهداری شوند تا درخواست‌های تکراری کاهش پیدا کنند.</p></div><div class="concept-card visual-principle-card"><p class="visual-card-label">هـ) Layered System</p><p>Client لازم نیست بداند درخواست دقیقاً از چه لایه‌هایی عبور می‌کند.</p><p>ممکن است درخواست از CDN، API Gateway، Load Balancer یا چند سرویس Backend عبور کند.</p></div><div class="concept-card visual-principle-card"><p class="visual-card-label">و) Code on Demand</p><p>این اصل در REST اختیاری است و به این معنی است که سرور در شرایطی می‌تواند کد اجرایی را برای Client ارسال کند.</p><p>این مورد در APIهای معمول JSON کمتر مورد توجه قرار می‌گیرد.</p><p>این اصول در تعریف معماری REST مطرح شده‌اند و APIهای RESTful معمولاً از آن‌ها برای ساخت قرارداد ارتباطی قابل‌پیش‌بینی استفاده می‌کنند. OWASP Cheat Sheet Series+1</p></div></div></figure>
+<h3 id="۱-۴-restful-api-با-api-معمولی-چه-تفاوتی-دارد-6">۱.۴. RESTful API با API معمولی چه تفاوتی دارد؟</h3>
+<p>هر API الزاماً RESTful نیست.</p>
+<p>API یک مفهوم عمومی برای ارتباط و تعامل نرم‌افزارهاست.</p>
+<p>REST یکی از سبک‌های طراحی API است.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- REST API از Resourceها و HTTP Semantics استفاده می‌کند.</li>
+<li>- GraphQL معمولاً یک نقطه ورودی و زبان Query مشخص دارد.</li>
+<li>- RPC بر فراخوانی عملیات یا تابع در سمت دیگر تمرکز می‌کند.</li>
+<li>- WebSocket ارتباط دوطرفه و مداوم فراهم می‌کند.</li>
+</ul>
+<p>بنابراین REST را نباید مترادف تمام انواع API دانست.</p>
+<h3 id="۱-۵-rest-در-پروژه-react-7">۱.۵. REST در پروژه React</h3>
+<p>در یک فروشگاه اینترنتی، می‌توانیم ارتباط با Backend را بر اساس Resourceها تقسیم کنیم:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">بخش برنامه</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>نوع عملیات</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">صفحه محصولات</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دریافت فهرست محصولات</td>
+</tr>
+<tr>
+<th scope="row">صفحه جزئیات محصول</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دریافت یک محصول</td>
+</tr>
+<tr>
+<th scope="row">فرم ثبت محصول</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ایجاد محصول</td>
+</tr>
+<tr>
+<th scope="row">فرم ویرایش محصول</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اصلاح اطلاعات محصول</td>
+</tr>
+<tr>
+<th scope="row">مدیریت محصولات</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>حذف محصول</td>
+</tr>
+<tr>
+<th scope="row">پنل سفارش‌ها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دریافت سفارش‌ها و تغییر وضعیت آن‌ها</td>
+</tr>
+</tbody></table>
+<p>نکته مهم این است که Frontend نباید منطق تجاری حساس را مرجع نهایی تصمیم‌گیری قرار دهد. حتی اگر رابط کاربری یک دکمه را مخفی کند، Backend باید مجوز عملیات را مستقل بررسی کند.</p>
+<h2 id="۲-http-methods-8">۲. HTTP Methods</h2>
+<p>HTTP Method مشخص می‌کند Client چه نوع عملیاتی را از سرور درخواست دارد.</p>
+<p>انتخاب صحیح Method اهمیت زیادی دارد؛ زیرا معنای درخواست، قابلیت Cache، رفتار در Retry و Idempotency به آن مرتبط است.</p>
+<h3 id="۲-۱-get-9">۲.۱. GET</h3>
+<p>برای دریافت اطلاعات استفاده می‌شود.</p>
+<p>مثال‌های مفهومی:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- دریافت فهرست محصولات</li>
+<li>- دریافت اطلاعات یک محصول</li>
+<li>- دریافت اطلاعات پروفایل کاربر</li>
+<li>- مشاهده جزئیات سفارش</li>
+</ul>
+<p>ویژگی مهم GET این است که باید برای خواندن اطلاعات استفاده شود، نه تغییر وضعیت Resource.</p>
+<p>اگر کاربر یک صفحه را چند بار Refresh کند، نباید صرفاً به دلیل استفاده از GET سفارش جدیدی ایجاد شود.</p>
+<h3 id="۲-۲-post-10">۲.۲. POST</h3>
+<p>برای ارسال داده به سرور و انجام عملیاتی مانند ایجاد Resource استفاده می‌شود.</p>
+<p>مثال‌ها:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ایجاد کاربر جدید</li>
+<li>- ثبت سفارش</li>
+<li>- ارسال نظر</li>
+<li>- ایجاد محصول</li>
+<li>- آغاز فرایند پرداخت</li>
+</ul>
+<p>POST معمولاً برای عملیاتی استفاده می‌شود که می‌توانند در سرور اثر جانبی ایجاد کنند.</p>
+<p>یکی از نکات مهم این است که تکرار یک POST ممکن است باعث تکرار عملیات شود.</p>
+<p>برای مثال، ارسال دوباره درخواست ثبت سفارش ممکن است سفارش دیگری ایجاد کند؛ مگر اینکه Backend سازوکار جلوگیری از تکرار داشته باشد.</p>
+<h3 id="۲-۳-put-11">۲.۳. PUT</h3>
+<p>برای جایگزینی کامل وضعیت یک Resource استفاده می‌شود.</p>
+<p>فرض کن اطلاعات یک محصول شامل این موارد است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نام</li>
+<li>- قیمت</li>
+<li>- توضیحات</li>
+<li>- وضعیت انتشار</li>
+<li>- دسته‌بندی</li>
+</ul>
+<p>اگر PUT برای جایگزینی کامل اطلاعات استفاده شود، درخواست باید نماینده وضعیت جدید Resource باشد.</p>
+<p>نکته اصلی: PUT در معنای HTTP یک Method از نوع Idempotent است؛ یعنی تکرار همان درخواست نباید اثر نهایی جدیدی روی وضعیت Resource ایجاد کند.</p>
+<h3 id="۲-۴-patch-12">۲.۴. PATCH</h3>
+<p>برای اصلاح بخشی از یک Resource استفاده می‌شود.</p>
+<p>برای مثال، مدیر فروشگاه فقط می‌خواهد قیمت یک محصول را تغییر دهد.</p>
+<p>در این حالت لازم نیست تمام اطلاعات محصول دوباره ارسال شوند.</p>
+<p>PATCH برای اعمال تغییرات جزئی مناسب است.</p>
+<p>نکته مهم: PATCH ذاتاً همیشه Idempotent نیست. این موضوع به نوع دستور تغییر و قرارداد API وابسته است.</p>
+<h3 id="۲-۵-delete-13">۲.۵. DELETE</h3>
+<p>برای حذف یک Resource استفاده می‌شود.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- حذف یک محصول</li>
+<li>- حذف یک نظر</li>
+<li>- حذف یک آدرس کاربر</li>
+<li>- حذف یک دسته‌بندی</li>
+</ul>
+<p>DELETE از نظر معنای HTTP، Idempotent است؛ یعنی اگر یک Resource حذف شده باشد، تکرار درخواست نباید باعث ایجاد اثر نهایی تازه‌ای شود.</p>
+<p>ممکن است پاسخ درخواست اول و دوم متفاوت باشد، اما وضعیت نهایی Resource می‌تواند یکسان باقی بماند.</p>
+<h3 id="۲-۶-head-14">۲.۶. HEAD</h3>
+<p>مانند GET برای دریافت اطلاعات مربوط به یک Resource استفاده می‌شود، اما بدنه پاسخ را برنمی‌گرداند.</p>
+<p>برای بررسی وجود Resource یا دریافت اطلاعات Header آن می‌تواند مفید باشد.</p>
+<h3 id="۲-۷-options-15">۲.۷. OPTIONS</h3>
+<p>برای دریافت اطلاعات درباره روش‌های ارتباطی پشتیبانی‌شده در یک Endpoint استفاده می‌شود.</p>
+<p>همچنین در فرآیند CORS، مرورگر ممکن است قبل از ارسال درخواست اصلی یک درخواست OPTIONS یا Preflight ارسال کند.</p>
+<h3 id="۲-۸-مقایسه-http-methods-16">۲.۸. مقایسه HTTP Methods</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">Method</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>کاربرد معمول</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Safe</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Idempotent</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">GET</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دریافت اطلاعات</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+</tr>
+<tr>
+<th scope="row">POST</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ایجاد یا اجرای عملیات</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+</tr>
+<tr>
+<th scope="row">PUT</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>جایگزینی کامل</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+</tr>
+<tr>
+<th scope="row">PATCH</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اصلاح جزئی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>لزوماً خیر</td>
+</tr>
+<tr>
+<th scope="row">DELETE</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>حذف</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+</tr>
+<tr>
+<th scope="row">HEAD</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دریافت Headerها</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+</tr>
+<tr>
+<th scope="row">OPTIONS</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بررسی قابلیت‌های ارتباطی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+</tr>
+</tbody></table>
+<p>Safe یعنی درخواست از نظر معنای HTTP قرار نیست وضعیت Resource را تغییر دهد.</p>
+<p>Idempotent یعنی اجرای چندباره یک درخواست یکسان، از نظر اثر موردنظر روی وضعیت سرور، معادل اجرای یک‌باره آن باشد.</p>
+<p>این دو ویژگی یکسان نیستند. برای مثال، DELETE یک Method امن یا Safe نیست، اما Idempotent محسوب می‌شود. MDN+1</p>
+<h3 id="۲-۹-تفاوت-put-و-patch-سؤال-مهم-مصاحبه-17">۲.۹. تفاوت PUT و PATCH؛ سؤال مهم مصاحبه</h3>
+<p>فرض کن یک محصول این اطلاعات را دارد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نام</li>
+<li>- قیمت</li>
+<li>- توضیحات</li>
+<li>- موجودی</li>
+</ul>
+<p>مدیر فقط می‌خواهد قیمت را تغییر دهد.</p>
+<ul class="source-list" role="list">
+<li>- PUT در قرارداد جایگزینی کامل، برای ارسال وضعیت کامل جدید Resource مناسب است.</li>
+<li>- PATCH برای ارسال تغییر محدود به قیمت مناسب‌تر است.</li>
+</ul>
+<p>نکته مهم: رفتار دقیق این دو باید در قرارداد API مستند شود. برخی Backendها ممکن است رفتارهای اختصاصی داشته باشند؛ بنابراین نباید صرفاً از نام Endpoint درباره رفتار واقعی آن نتیجه‌گیری کرد.</p>
+<h2 id="۳-http-status-codes-18">۳. HTTP Status Codes</h2>
+<p>HTTP Status Code مشخص می‌کند سرور در پاسخ به درخواست چه وضعیتی را گزارش می‌کند.</p>
+<p>این کدها به پنج گروه اصلی تقسیم می‌شوند:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">گروه</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>محدوده</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مفهوم</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">1xx</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>100 تا 199</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پاسخ‌های اطلاعاتی</td>
+</tr>
+<tr>
+<th scope="row">2xx</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>200 تا 299</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>موفقیت</td>
+</tr>
+<tr>
+<th scope="row">3xx</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>300 تا 399</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Redirect</td>
+</tr>
+<tr>
+<th scope="row">4xx</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>400 تا 499</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خطای مرتبط با درخواست Client</td>
+</tr>
+<tr>
+<th scope="row">5xx</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>500 تا 599</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خطای سمت سرور</td>
+</tr>
+</tbody></table>
+<p>MDN</p>
+<h3 id="۳-۱-کدهای-موفقیت-2xx-19">۳.۱. کدهای موفقیت 2xx</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">کد</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>نام</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>کاربرد</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">200</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>OK</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>درخواست با موفقیت انجام شده است.</td>
+</tr>
+<tr>
+<th scope="row">201</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Created</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>یک Resource جدید ایجاد شده است.</td>
+</tr>
+<tr>
+<th scope="row">202</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Accepted</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>درخواست پذیرفته شده، اما پردازش آن هنوز کامل نشده است.</td>
+</tr>
+<tr>
+<th scope="row">204</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>No Content</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>عملیات موفق بوده، اما بدنه پاسخ وجود ندارد.</td>
+</tr>
+<tr>
+<th scope="row">206</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Partial Content</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بخشی از محتوای Resource ارسال شده است.</td>
+</tr>
+</tbody></table>
+<h3 id="تفاوت-200-و-201-20">تفاوت 200 و 201</h3>
+<p>فرض کن کاربر محصول جدیدی ثبت می‌کند.</p>
+<p>اگر Backend محصول جدیدی ایجاد کرده باشد، 201 Created انتخاب معناداری است.</p>
+<p>اما وقتی کاربر فهرست محصولات را دریافت می‌کند، 200 OK معمولاً مناسب است.</p>
+<h3 id="تفاوت-200-و-204-21">تفاوت 200 و 204</h3>
+<p>200 معمولاً می‌تواند یک بدنه پاسخ داشته باشد.</p>
+<p>204 به این معنی است که عملیات موفق بوده، اما نباید انتظار بدنه پاسخ داشته باشیم.</p>
+<p>برای مثال، در حذف یک Resource ممکن است Backend پاسخ 204 برگرداند.</p>
+<p>در Frontend نباید در چنین شرایطی بدون بررسی، تلاش کنیم بدنه JSON را بخوانیم.
+مفهوم 202 Accepted
+202 به معنی موفقیت قطعی عملیات نهایی نیست؛ فقط نشان می‌دهد درخواست برای پردازش پذیرفته شده است.</p>
+<p>مثلاً ممکن است تولید یک گزارش بزرگ در Background آغاز شده باشد.</p>
+<p>در این حالت، Frontend باید برای دریافت وضعیت نهایی، یک جریان پیگیری جداگانه داشته باشد.</p>
+<h3 id="۳-۲-کدهای-انتقال-3xx-22">۳.۲. کدهای انتقال 3xx</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">کد</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مفهوم</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>کاربرد</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">301</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Moved Permanently</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>انتقال دائمی</td>
+</tr>
+<tr>
+<th scope="row">302</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Found</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>انتقال موقت</td>
+</tr>
+<tr>
+<th scope="row">303</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>See Other</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>هدایت به منبع دیگر، معمولاً با GET</td>
+</tr>
+<tr>
+<th scope="row">304</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Not Modified</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نسخه Cache‌شده همچنان معتبر است.</td>
+</tr>
+<tr>
+<th scope="row">307</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Temporary Redirect</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>انتقال موقت با حفظ Method</td>
+</tr>
+<tr>
+<th scope="row">308</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Permanent Redirect</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>انتقال دائمی با حفظ Method</td>
+</tr>
+</tbody></table>
+<p>کد 304 در مدیریت Cache اهمیت زیادی دارد. یعنی نسخه موجود در Cache تغییر نکرده و Client می‌تواند از همان نسخه قبلی استفاده کند.</p>
+<h3 id="۳-۳-کدهای-خطای-client-از-گروه-4xx-23">۳.۳. کدهای خطای Client از گروه 4xx</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">کد</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>نام</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مفهوم</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">400</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Bad Request</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>درخواست نامعتبر یا ناقص است.</td>
+</tr>
+<tr>
+<th scope="row">401</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Unauthorized</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>احراز هویت معتبر ارائه نشده است.</td>
+</tr>
+<tr>
+<th scope="row">403</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Forbidden</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کاربر شناسایی شده، اما مجوز لازم را ندارد.</td>
+</tr>
+<tr>
+<th scope="row">404</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Not Found</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>منبع پیدا نشده است.</td>
+</tr>
+<tr>
+<th scope="row">405</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Method Not Allowed</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Method درخواست برای این Endpoint مجاز نیست.</td>
+</tr>
+<tr>
+<th scope="row">409</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Conflict</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>درخواست با وضعیت فعلی Resource تعارض دارد.</td>
+</tr>
+<tr>
+<th scope="row">412</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Precondition Failed</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>شرط لازم برای انجام درخواست برقرار نیست.</td>
+</tr>
+<tr>
+<th scope="row">413</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Content Too Large</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>اندازه محتوای درخواست بیش از حد مجاز است.</td>
+</tr>
+<tr>
+<th scope="row">415</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Unsupported Media Type</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نوع محتوای ارسال‌شده پشتیبانی نمی‌شود.</td>
+</tr>
+<tr>
+<th scope="row">422</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Unprocessable Content</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ساختار درخواست قابل‌فهم است، اما پردازش معنایی یا اعتبارسنجی آن موفق نیست.</td>
+</tr>
+<tr>
+<th scope="row">429</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Too Many Requests</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعداد درخواست‌ها از محدودیت مجاز بیشتر شده است.</td>
+</tr>
+</tbody></table>
+<h3 id="۳-۴-تفاوت-401-و-403-24">۳.۴. تفاوت 401 و 403</h3>
+<p>یکی از پرتکرارترین سؤالات مصاحبه است.</p>
+<h2 id="401-unauthorized-25">401 Unauthorized</h2>
+<p>یعنی سرور اطلاعات احراز هویت معتبر ندارد یا کاربر احراز هویت نشده است.</p>
+<p>مثلاً کاربر Token معتبر ارسال نکرده است.</p>
+<h2 id="403-forbidden-26">403 Forbidden</h2>
+<p>یعنی کاربر شناسایی شده، اما مجوز دسترسی به عملیات یا Resource را ندارد.</p>
+<p>مثلاً کاربر عادی وارد سیستم شده، اما اجازه مشاهده گزارش مالی مدیر را ندارد.</p>
+<p>به‌خاطر داشته باش که در معنای استاندارد HTTP، 401 با احراز هویت و Challenge مرتبط است؛ در پروژه‌ها هم معمولاً برای Token نامعتبر یا منقضی‌شده استفاده می‌شود. 403 بیشتر برای رد دسترسی به‌کار می‌رود. OWASP Cheat Sheet Series+1</p>
+<h3 id="۳-۵-کدهای-خطای-server-از-گروه-5xx-27">۳.۵. کدهای خطای Server از گروه 5xx</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">کد</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>نام</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مفهوم</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">500</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Internal Server Error</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خطای غیرمنتظره در سرور</td>
+</tr>
+<tr>
+<th scope="row">501</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Not Implemented</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>قابلیت موردنظر پیاده‌سازی نشده است.</td>
+</tr>
+<tr>
+<th scope="row">502</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Bad Gateway</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Gateway از سرور بالادستی پاسخ نامعتبر دریافت کرده است.</td>
+</tr>
+<tr>
+<th scope="row">503</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Service Unavailable</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>سرویس موقتاً در دسترس نیست.</td>
+</tr>
+<tr>
+<th scope="row">504</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Gateway Timeout</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Gateway از سرور بالادستی در زمان مقرر پاسخ نگرفته است.</td>
+</tr>
+</tbody></table>
+<h3 id="۳-۶-چرا-شناخت-status-codeها-برای-react-ضروری--28">۳.۶. چرا شناخت Status Codeها برای React ضروری است؟</h3>
+<p>زیرا واکنش رابط کاربری باید بر اساس نوع خطا متفاوت باشد.</p>
+<p>برای مثال:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">وضعیت</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>واکنش پیشنهادی رابط کاربری</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">400</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش پیام نامعتبر بودن درخواست</td>
+</tr>
+<tr>
+<th scope="row">401</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بررسی وضعیت ورود و در صورت لزوم هدایت به ورود</td>
+</tr>
+<tr>
+<th scope="row">403</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش پیام عدم دسترسی</td>
+</tr>
+<tr>
+<th scope="row">404</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش محتوای پیدا نشد</td>
+</tr>
+<tr>
+<th scope="row">409</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش تعارض و درخواست به‌روزرسانی اطلاعات</td>
+</tr>
+<tr>
+<th scope="row">422</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش خطای اعتبارسنجی فیلدها</td>
+</tr>
+<tr>
+<th scope="row">429</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اطلاع از محدودیت درخواست و زمان تلاش مجدد</td>
+</tr>
+<tr>
+<th scope="row">500</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش خطای عمومی و امکان تلاش مجدد در صورت مناسب بودن</td>
+</tr>
+<tr>
+<th scope="row">503</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اطلاع از اختلال موقت سرویس</td>
+</tr>
+</tbody></table>
+<p>نکته مهم: همه خطاهای 4xx و 5xx نباید یک پیام یکسان داشته باشند. همچنین پیام فنی و حساس Backend نباید بدون پالایش به کاربر نمایش داده شود.</p>
+<h2 id="۴-request-و-response-29">۴. Request و Response</h2>
+<p>ارتباط HTTP بر پایه دو پیام اصلی انجام می‌شود:</p>
+<ul class="source-list" role="list">
+<li>- Request: پیامی که Client به سرور ارسال می‌کند.</li>
+<li>- Response: پیامی که سرور در پاسخ برمی‌گرداند.</li>
+</ul>
+<h3 id="۴-۱-ساختار-http-request-30">۴.۱. ساختار HTTP Request</h3>
+<p>یک درخواست معمولاً شامل قسمت‌های زیر است:
+الف) Method
+نوع عملیات را مشخص می‌کند.</p>
+<p>مانند GET، POST، PUT و DELETE.
+ب) URL
+مشخص می‌کند درخواست به کدام مسیر ارسال شود.</p>
+<p>این URL می‌تواند شامل موارد زیر باشد:</p>
+<ul class="source-list" role="list">
+<li>- Origin یا دامنه</li>
+<li>- Path</li>
+<li>- Query Parameters</li>
+</ul>
+<p>ج) Headers
+اطلاعات تکمیلی درباره درخواست را منتقل می‌کنند.</p>
+<p>Headerهای رایج:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">Header</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>کاربرد</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Accept</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نوع محتوای قابل‌قبول در پاسخ</td>
+</tr>
+<tr>
+<th scope="row">Content-Type</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نوع محتوای بدنه درخواست</td>
+</tr>
+<tr>
+<th scope="row">Authorization</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اطلاعات احراز هویت</td>
+</tr>
+<tr>
+<th scope="row">Cookie</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اطلاعات Cookieهای مرتبط</td>
+</tr>
+<tr>
+<th scope="row">Accept-Language</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>زبان ترجیحی</td>
+</tr>
+<tr>
+<th scope="row">Cache-Control</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کنترل سیاست Cache</td>
+</tr>
+<tr>
+<th scope="row">If-None-Match</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اعتبارسنجی نسخه Cache‌شده</td>
+</tr>
+<tr>
+<th scope="row">X-Request-ID</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>شناسه ردیابی درخواست، در صورت تعریف قرارداد</td>
+</tr>
+</tbody></table>
+<p>د) Body
+بدنه درخواست، داده‌ای است که به سرور ارسال می‌شود.</p>
+<p>برای مثال، در عملیات ایجاد محصول ممکن است این اطلاعات در Body قرار بگیرند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نام محصول</li>
+<li>- قیمت</li>
+<li>- توضیحات</li>
+<li>- شناسه دسته‌بندی</li>
+</ul>
+<p>همه Requestها الزاماً Body ندارند. برای مثال GET معمولاً برای دریافت اطلاعات استفاده می‌شود و قراردادهای HTTP معمولاً برای آن Body در نظر نمی‌گیرند.</p>
+<h3 id="۴-۲-ساختار-http-response-31">۴.۲. ساختار HTTP Response</h3>
+<p>Response معمولاً شامل این قسمت‌هاست:
+الف) Status Code
+نتیجه درخواست را نشان می‌دهد.
+ب) Headers
+اطلاعات تکمیلی درباره پاسخ را منتقل می‌کنند.</p>
+<p>مثل:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Content-Type</li>
+<li>- Cache-Control</li>
+<li>- ETag</li>
+<li>- Set-Cookie</li>
+<li>- Retry-After</li>
+</ul>
+<p>ج) Body
+داده‌ای که سرور به Client برمی‌گرداند.</p>
+<p>برای مثال، اطلاعات یک محصول یا فهرستی از سفارش‌ها.</p>
+<p>البته بعضی پاسخ‌ها مانند 204 و 304 بدنه ندارند. MDN+1</p>
+<h3 id="۴-۳-تفاوت-query-parameters-و-path-parameters-32">۴.۳. تفاوت Query Parameters و Path Parameters</h3>
+<p>این دو مفهوم در مصاحبه‌های Backend و Frontend مطرح می‌شوند.</p>
+<p>Path Parameter معمولاً برای شناسایی یک Resource در مسیر استفاده می‌شود.</p>
+<p>مثلاً مسیر مربوط به محصول با شناسه ۲۵.</p>
+<p>Query Parameter معمولاً برای فیلتر، مرتب‌سازی، جست‌وجو یا صفحه‌بندی استفاده می‌شود.</p>
+<p>برای مثال، دریافت محصولات با شرایط زیر:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- دسته‌بندی موبایل</li>
+<li>- مرتب‌سازی بر اساس قیمت</li>
+<li>- صفحه دوم</li>
+<li>- ۲۰ محصول در هر صفحه</li>
+</ul>
+<h3 id="تفاوت-مفهومی-33">تفاوت مفهومی:</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Path Parameter</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Query Parameter</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>شناسایی Resource یا زیرمسیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کنترل نحوه دریافت داده</td>
+</tr>
+<tr>
+<th scope="row">محل</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>داخل مسیر URL</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بعد از علامت سؤال</td>
+</tr>
+<tr>
+<th scope="row">کاربرد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>شناسه محصول</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>فیلتر، Sort، Pagination</td>
+</tr>
+</tbody></table>
+<h3 id="۴-۴-content-type-و-accept-چه-تفاوتی-دارند-34">۴.۴. Content-Type و Accept چه تفاوتی دارند؟</h3>
+<p>این دو Header اغلب با یکدیگر اشتباه گرفته می‌شوند.</p>
+<p>Content-Type می‌گوید داده‌ای که ارسال می‌کنیم از چه نوعی است.</p>
+<p>Accept می‌گوید چه نوع پاسخی را ترجیح می‌دهیم دریافت کنیم.</p>
+<p>مثلاً Frontend می‌تواند اعلام کند بدنه درخواست JSON است و در پاسخ نیز JSON را ترجیح می‌دهد.</p>
+<p>این دو Header بخشی از قرارداد تبادل Representation میان Client و Server هستند.</p>
+<h2 id="۵-json-35">۵. JSON</h2>
+<p>JSON مخفف JavaScript Object Notation است.</p>
+<p>JSON یک قالب متنی برای تبادل داده میان سیستم‌هاست.</p>
+<p>از آنجا که JSON ساده، خوانا و مستقل از زبان برنامه‌نویسی است، یکی از رایج‌ترین قالب‌های پاسخ و درخواست REST API محسوب می‌شود.</p>
+<h3 id="۵-۱-ساختارهای-json-36">۵.۱. ساختارهای JSON</h3>
+<p>JSON می‌تواند شامل این نوع داده‌ها باشد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Object</li>
+<li>- Array</li>
+<li>- String</li>
+<li>- Number</li>
+<li>- Boolean</li>
+<li>- Null</li>
+</ul>
+<p>برای مثال، Backend ممکن است اطلاعات یک محصول را به شکل یک Object منطقی برگرداند که شامل شناسه، نام، قیمت و وضعیت موجودی باشد.</p>
+<h3 id="۵-۲-json-در-ارتباط-react-و-backend-37">۵.۲. JSON در ارتباط React و Backend</h3>
+<h3 id="فرآیند-کلی-به-این-شکل-است-38">فرآیند کلی به این شکل است:</h3>
+<ol class="source-list visual-steps" role="list">
+<li>1. Frontend داده موردنیاز را درخواست می‌کند.</li>
+<li>2. Backend اطلاعات را از منبع داده دریافت می‌کند.</li>
+<li>3. داده به قالب JSON تبدیل می‌شود.</li>
+<li>4. پاسخ با Header مناسب، مانند application/json، ارسال می‌شود.</li>
+<li>5. Frontend پاسخ را دریافت می‌کند.</li>
+<li>6. متن JSON به ساختار قابل‌استفاده در JavaScript تبدیل می‌شود.</li>
+<li>7. داده در State، Cache یا لایه مدیریت Server State قرار می‌گیرد.</li>
+</ol>
+<h3 id="۵-۳-تفاوت-json-و-javascript-object-39">۵.۳. تفاوت JSON و JavaScript Object</h3>
+<p>JSON و Object در JavaScript یکسان نیستند.</p>
+<p>JSON یک فرمت متنی استاندارد است.</p>
+<p>JavaScript Object یک ساختار داده در محیط اجرای JavaScript است.</p>
+<p>برای همین در ارتباط با API معمولاً تبدیل میان متن JSON و ساختار JavaScript انجام می‌شود.</p>
+<h3 id="۵-۴-نکات-مهم-json-40">۵.۴. نکات مهم JSON</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- JSON مقدار undefined ندارد.</li>
+<li>- JSON مقدارهای Function را پشتیبانی نمی‌کند.</li>
+<li>- JSON برای تاریخ معمولاً از رشته متنی استفاده می‌کند.</li>
+<li>- Date پس از دریافت معمولاً باید به نوع Date تبدیل شود، در صورت نیاز.</li>
+<li>- JSON استاندارد برای اعداد صحیح بسیار بزرگ، محدودیت دقت Number در JavaScript را دارد.</li>
+<li>- ساختار داده‌ای ارسالی و دریافتی باید با قرارداد Backend سازگار باشد.</li>
+</ul>
+<h3 id="۵-۵-اعتبارسنجی-داده-دریافتی-41">۵.۵. اعتبارسنجی داده دریافتی</h3>
+<p>یک اشتباه رایج این است که توسعه‌دهنده فرض کند پاسخ Backend همیشه مطابق انتظار است.</p>
+<p>اما در برنامه حرفه‌ای باید داده ورودی اعتبارسنجی شود.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- آیا قیمت واقعاً عدد است؟</li>
+<li>- آیا شناسه وجود دارد؟</li>
+<li>- آیا فهرست محصولات آرایه است؟</li>
+<li>- آیا مقدار موجودی منفی نیست؟</li>
+<li>- آیا فیلدهای الزامی وجود دارند؟</li>
+</ul>
+<p>در پروژه‌های بزرگ، ابزارهایی مثل Zod یا Valibot می‌توانند برای اعتبارسنجی Runtime داده‌های API به کار بروند.</p>
+<h2 id="۶-fetch-api-42">۶. Fetch API</h2>
+<p>Fetch API یک API داخلی مرورگر برای ارسال HTTP Request و دریافت Response است.</p>
+<p>این API مبتنی بر Promise است و جایگزین مدرن‌تری برای XMLHttpRequest در بسیاری از سناریوها محسوب می‌شود.</p>
+<h3 id="۶-۱-fetch-چگونه-کار-می-کند-43">۶.۱. Fetch چگونه کار می‌کند؟</h3>
+<h3 id="مراحل-مفهومی-استفاده-از-fetch-44">مراحل مفهومی استفاده از Fetch:</h3>
+<ol class="source-list visual-steps" role="list">
+<li>1. ارسال درخواست به یک URL.</li>
+<li>2. دریافت Promise مربوط به درخواست.</li>
+<li>3. دریافت شیء Response پس از تکمیل پاسخ HTTP.</li>
+<li>4. بررسی Status Code و Headerها.</li>
+<li>5. خواندن بدنه پاسخ با روش متناسب با نوع محتوا.</li>
+<li>6. استفاده از داده در برنامه.</li>
+</ol>
+<p>نکته مهم: دریافت Response به معنی موفقیت HTTP نیست.</p>
+<p>Fetch در پاسخ‌هایی مانند 404 یا 500 نیز معمولاً Promise را با موفقیت Resolve می‌کند؛ بنابراین باید وضعیت پاسخ را جداگانه بررسی کنیم.</p>
+<p>اما خطاهایی مثل شکست شبکه، بعضی خطاهای ارتباطی یا لغو درخواست می‌توانند Promise را Reject کنند. MDN+1</p>
+<h3 id="۶-۲-ویژگی-های-fetch-45">۶.۲. ویژگی‌های Fetch</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- داخلی بودن در مرورگرهای مدرن</li>
+<li>- مبتنی بر Promise</li>
+<li>- پشتیبانی از HTTP Methods</li>
+<li>- پشتیبانی از Headers</li>
+<li>- ارسال و دریافت JSON</li>
+<li>- پشتیبانی از FormData</li>
+<li>- امکان لغو درخواست با AbortController</li>
+<li>- سازگاری با CORS</li>
+<li>- قابلیت استفاده در Service Worker و محیط‌های مدرن وب</li>
+</ul>
+<h3 id="۶-۳-fetch-به-صورت-خودکار-json-را-پردازش-نمی-ک-46">۶.۳. Fetch به‌صورت خودکار JSON را پردازش نمی‌کند</h3>
+<p>این نکته مهم است.</p>
+<p>Fetch پاسخ HTTP را دریافت می‌کند؛ اما برای دسترسی به محتوای JSON باید بدنه پاسخ پردازش شود.</p>
+<p>همچنین اگر Backend پاسخ 204 برگرداند، نباید بدون بررسی وضعیت، انتظار داشته باشیم بدنه JSON قابل‌خواندن وجود داشته باشد.</p>
+<h3 id="۶-۴-fetch-با-http-error-چگونه-رفتار-می-کند-47">۶.۴. Fetch با HTTP Error چگونه رفتار می‌کند؟</h3>
+<p>فرض کن سرور پاسخ 404 برگرداند.</p>
+<p>در بسیاری از برداشت‌های اولیه ممکن است تصور کنیم Fetch به‌صورت خودکار خطا تولید می‌کند.</p>
+<p>اما Fetch معمولاً Response مربوط به 404 را تحویل می‌دهد.</p>
+<p>پس توسعه‌دهنده باید بین این دو تفاوت بگذارد:</p>
+<p>HTTP Error: سرور پاسخ داده، اما Status Code نشان‌دهنده شکست درخواست است.</p>
+<p>Network Error: ارتباط با سرور برقرار نشده یا مرورگر نتوانسته پاسخ را در اختیار JavaScript قرار دهد.</p>
+<p>این تفاوت در طراحی Error Handling بسیار مهم است.</p>
+<h3 id="۶-۵-مزایای-fetch-48">۶.۵. مزایای Fetch</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- وابستگی خارجی ندارد.</li>
+<li>- استاندارد مرورگر است.</li>
+<li>- برای ارتباطات ساده API مناسب است.</li>
+<li>- به‌خوبی با AbortController کار می‌کند.</li>
+<li>- برای پروژه‌هایی که به امکانات خاص HTTP Client نیاز ندارند، گزینه مناسبی است.</li>
+</ul>
+<h3 id="۶-۶-محدودیت-های-fetch-49">۶.۶. محدودیت‌های Fetch</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- Interceptor داخلی مشابه Axios ندارد.</li>
+<li>- مدیریت HTTP Error نیازمند بررسی صریح است.</li>
+<li>- برای مدیریت Timeout و Retry معمولاً باید سازوکار مناسب طراحی شود.</li>
+<li>- پردازش خودکار داده‌ها و تنظیمات عمومی به اندازه یک HTTP Client کامل فراهم نیست.</li>
+<li>- برای مدیریت Token، Error Normalization و تنظیمات مشترک باید لایه کمکی طراحی شود.</li>
+</ul>
+<h2 id="۷-axios-50">۷. Axios</h2>
+<p>HTTP Client Library</p>
+<p>Axios یک کتابخانه برای ارسال HTTP Request در JavaScript است.</p>
+<p>Axios بر پایه Promise کار می‌کند و امکانات بیشتری برای مدیریت درخواست‌ها و پاسخ‌ها در اختیار توسعه‌دهنده قرار می‌دهد.</p>
+<h3 id="۷-۱-چرا-به-axios-نیاز-داریم-51">۷.۱. چرا به Axios نیاز داریم؟</h3>
+<p>فرض کن یک پنل مدیریتی بزرگ داریم که ده‌ها API مختلف دارد.</p>
+<p>در این برنامه باید بتوانیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- آدرس پایه API را یک‌بار تعریف کنیم.</li>
+<li>- تنظیمات مشترک درخواست‌ها را مدیریت کنیم.</li>
+<li>- اطلاعات احراز هویت را به درخواست‌ها اضافه کنیم.</li>
+<li>- خطاهای دریافتی را در یک نقطه مدیریت کنیم.</li>
+<li>- درخواست‌ها را در صورت نیاز لغو کنیم.</li>
+<li>- زمان انتظار را کنترل کنیم.</li>
+<li>- پاسخ‌های سرور را به شکل استاندارد پردازش کنیم.</li>
+</ul>
+<p>Axios برای ساده‌تر کردن این مسئولیت‌ها امکانات مناسبی دارد.</p>
+<h3 id="۷-۲-مهم-ترین-ویژگی-های-axios-52">۷.۲. مهم‌ترین ویژگی‌های Axios</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">ویژگی</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>کاربرد</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Base URL</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعریف آدرس پایه API</td>
+</tr>
+<tr>
+<th scope="row">Default Headers</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تنظیم Headerهای مشترک</td>
+</tr>
+<tr>
+<th scope="row">Request Interceptors</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پردازش درخواست پیش از ارسال</td>
+</tr>
+<tr>
+<th scope="row">Response Interceptors</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پردازش پاسخ پس از دریافت</td>
+</tr>
+<tr>
+<th scope="row">Timeout</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محدود کردن زمان انتظار</td>
+</tr>
+<tr>
+<th scope="row">Request Cancellation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>لغو درخواست</td>
+</tr>
+<tr>
+<th scope="row">Error Handling</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت ساختاریافته‌تر خطا</td>
+</tr>
+<tr>
+<th scope="row">Request Configuration</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تنظیمات مستقل برای هر درخواست</td>
+</tr>
+<tr>
+<th scope="row">Instance</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ایجاد Clientهای مستقل با تنظیمات متفاوت</td>
+</tr>
+</tbody></table>
+<h3 id="۷-۳-تفاوت-axios-و-fetch-53">۷.۳. تفاوت Axios و Fetch</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Fetch</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Axios</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">نوع</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>API استاندارد مرورگر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کتابخانه خارجی</td>
+</tr>
+<tr>
+<th scope="row">Promise</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">پردازش خودکار JSON</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً برای JSON انجام می‌دهد</td>
+</tr>
+<tr>
+<th scope="row">بررسی HTTP Error</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند بررسی Response</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>به‌طور پیش‌فرض Status خارج از محدوده موفقیت را Reject می‌کند</td>
+</tr>
+<tr>
+<th scope="row">Interceptor داخلی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ندارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">Timeout</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند تنظیم سازوکار مناسب</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پشتیبانی داخلی دارد</td>
+</tr>
+<tr>
+<th scope="row">Cancellation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>AbortController</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پشتیبانی از AbortController</td>
+</tr>
+<tr>
+<th scope="row">تنظیمات مشترک</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>باید طراحی شوند</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Instance و Default Config</td>
+</tr>
+<tr>
+<th scope="row">وابستگی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بدون کتابخانه اضافی در مرورگر مدرن</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند نصب کتابخانه</td>
+</tr>
+</tbody></table>
+<p>Axios به‌طور پیش‌فرض پاسخ‌های خارج از محدوده موفقیت تعریف‌شده خود را وارد مسیر خطا می‌کند؛ البته این رفتار با تنظیم validateStatus قابل تغییر است. Promise based HTTP client+1</p>
+<h3 id="۷-۴-چه-زمانی-fetch-مناسب-تر-است-54">۷.۴. چه زمانی Fetch مناسب‌تر است؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- پروژه کوچک یا متوسط</li>
+<li>- درخواست‌های ساده</li>
+<li>- نیاز نداشتن به Interceptor</li>
+<li>- تمایل به کاهش وابستگی خارجی</li>
+<li>- استفاده مستقیم از قابلیت‌های استاندارد مرورگر</li>
+</ul>
+<h3 id="۷-۵-چه-زمانی-axios-مناسب-تر-است-55">۷.۵. چه زمانی Axios مناسب‌تر است؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- تعداد زیاد APIها</li>
+<li>- نیاز به تنظیمات مشترک</li>
+<li>- نیاز به Interceptor</li>
+<li>- مدیریت متمرکز Authentication</li>
+<li>- نیاز به Error Normalization</li>
+<li>- ارتباط با چند Backend یا چند سرویس مستقل</li>
+</ul>
+<h3 id="۷-۶-آیا-axios-از-fetch-سریع-تر-است-56">۷.۶. آیا Axios از Fetch سریع‌تر است؟</h3>
+<p>لزوماً خیر.</p>
+<p>Axios و Fetch هر دو از سازوکارهای شبکه محیط اجرا استفاده می‌کنند. انتخاب آن‌ها معمولاً بیشتر به امکانات موردنیاز، معماری برنامه، سادگی نگهداری و مدیریت خطا مربوط است تا اینکه یکی را ذاتاً سریع‌تر بدانیم.</p>
+<p>نکته مصاحبه: Axios جایگزین Backend یا پروتکل HTTP نیست؛ فقط ابزار سمت Client برای ساده‌تر کردن ارتباط HTTP است.</p>
+<h2 id="۸-request-interceptors-57">۸. Request Interceptors</h2>
+<p>Interceptor به معنی واسطه یا میان‌افزاری است که پیش از ارسال درخواست یا پس از دریافت پاسخ، امکان اجرای منطق مشترک را فراهم می‌کند.</p>
+<p>Request Interceptor قبل از ارسال درخواست به سرور اجرا می‌شود.</p>
+<h3 id="۸-۱-request-interceptor-چیست-58">۸.۱. Request Interceptor چیست؟</h3>
+<p>فرض کن در یک پروژه ۱۰۰ درخواست API وجود دارد.</p>
+<p>تقریباً همه این درخواست‌ها باید موارد زیر را داشته باشند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- آدرس پایه مشخص</li>
+<li>- Headerهای مشترک</li>
+<li>- زبان موردنظر کاربر</li>
+<li>- Token احراز هویت، در صورت نیاز</li>
+<li>- شناسه ردیابی درخواست</li>
+</ul>
+<p>اگر این تنظیمات را در تمام درخواست‌ها جداگانه انجام دهیم، کد تکراری و مستعد خطا ایجاد می‌شود.</p>
+<p>Request Interceptor کمک می‌کند این منطق در یک نقطه متمرکز شود.</p>
+<h3 id="۸-۲-کاربردهای-request-interceptor-59">۸.۲. کاربردهای Request Interceptor</h3>
+<p>الف) افزودن اطلاعات Authentication
+اگر معماری پروژه از Bearer Token استفاده کند، می‌توان اطلاعات لازم برای احراز هویت را پیش از ارسال درخواست اضافه کرد.</p>
+<p>البته افزودن Token فقط باید در درخواست‌هایی انجام شود که مقصد آن‌ها مجاز و مورداعتماد است.</p>
+<p>نباید Token محرمانه را بی‌قیدوشرط برای هر دامنه یا سرویس خارجی ارسال کرد.
+ب) افزودن زبان برنامه
+برای مثال، زبان رابط کاربری ممکن است فارسی یا انگلیسی باشد.</p>
+<p>Interceptor می‌تواند زبان انتخاب‌شده را در Header مناسب ارسال کند.
+ج) افزودن Request ID
+در سیستم‌های بزرگ، برای ردیابی یک درخواست بین Frontend، API Gateway و Backend می‌توان از شناسه هم‌بسته‌سازی استفاده کرد.
+د) تنظیم Headerهای عمومی
+Headerهایی مانند Accept یا سایر اطلاعات قراردادی می‌توانند در یک نقطه مدیریت شوند.</p>
+<h3 id="۸-۳-مزایای-request-interceptor-60">۸.۳. مزایای Request Interceptor</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- کاهش کد تکراری</li>
+<li>- یکپارچگی درخواست‌ها</li>
+<li>- نگهداری ساده‌تر</li>
+<li>- مدیریت مرکزی اطلاعات مشترک</li>
+<li>- کاهش احتمال فراموش شدن تنظیمات</li>
+</ul>
+<h3 id="۸-۴-ترتیب-اجرای-interceptorها-61">۸.۴. ترتیب اجرای Interceptorها</h3>
+<p>یک نکته تخصصی درباره Axios:</p>
+<p>طبق مستندات فعلی Axios، Request Interceptorها به ترتیب معکوس ثبت‌شدن اجرا می‌شوند؛ یعنی LIFO.</p>
+<p>اما Response Interceptorها به ترتیب ثبت‌شدن اجرا می‌شوند؛ یعنی FIFO.</p>
+<p>این نکته در پروژه‌هایی که چند Interceptor دارند اهمیت دارد؛ زیرا ترتیب اجرای آن‌ها ممکن است روی نتیجه نهایی تأثیر بگذارد. Promise based HTTP client+1</p>
+<h2 id="۹-response-interceptors-62">۹. Response Interceptors</h2>
+<p>Response Interceptor پس از دریافت پاسخ سرور اجرا می‌شود.</p>
+<p>این بخش برای مدیریت متمرکز پاسخ‌ها و خطاها بسیار مفید است.</p>
+<h3 id="۹-۱-response-interceptor-چیست-63">۹.۱. Response Interceptor چیست؟</h3>
+<p>فرض کن Backend در تمام درخواست‌های موفق اطلاعات را در یک ساختار مشخص برمی‌گرداند.</p>
+<p>همچنین ممکن است پاسخ‌های خطا دارای ساختار مشترکی باشند.</p>
+<p>به‌جای اینکه هر Component پاسخ را جداگانه بررسی کند، Response Interceptor می‌تواند پردازش عمومی را انجام دهد.</p>
+<h3 id="۹-۲-کاربردهای-response-interceptor-64">۹.۲. کاربردهای Response Interceptor</h3>
+<p>الف) یکپارچه‌سازی پاسخ
+می‌توان ساختار پاسخ را به شکل استاندارد به لایه بالاتر برنامه تحویل داد.
+ب) مدیریت خطاهای عمومی
+برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- خطای شبکه</li>
+<li>- خطای 401</li>
+<li>- خطای 403</li>
+<li>- خطای 500</li>
+<li>- خطای Timeout</li>
+</ul>
+<p>می‌توانند وارد یک مسیر پردازش مشترک شوند.
+ج) مدیریت Token منقضی‌شده
+در معماری‌هایی که از Refresh Token استفاده می‌کنند، ممکن است پاسخ 401 باعث آغاز فرآیند تمدید دسترسی شود.</p>
+<p>اما این فرآیند نیازمند طراحی دقیق است.</p>
+<p>برای مثال، اگر چند درخواست هم‌زمان Token منقضی‌شده داشته باشند، نباید چندین فرآیند Refresh مستقل و متداخل اجرا شوند.</p>
+<p>همچنین باید از حلقه بی‌نهایت Retry جلوگیری کرد.
+د) ثبت اطلاعات خطا
+می‌توان اطلاعات عمومی و غیرحساس خطا را برای مانیتورینگ ثبت کرد.</p>
+<h3 id="۹-۳-تفاوت-request-و-response-interceptor-65">۹.۳. تفاوت Request و Response Interceptor</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Request Interceptor</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Response Interceptor</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">زمان اجرا</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>قبل از ارسال</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بعد از دریافت</td>
+</tr>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>آماده‌سازی درخواست</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پردازش پاسخ</td>
+</tr>
+<tr>
+<th scope="row">نمونه کاربرد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>افزودن Header</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت خطای 401</td>
+</tr>
+<tr>
+<th scope="row">جهت جریان</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Client به سمت Server</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Server به سمت Client</td>
+</tr>
+</tbody></table>
+<h3 id="۹-۴-نکات-مهم-در-استفاده-حرفه-ای-66">۹.۴. نکات مهم در استفاده حرفه‌ای</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- از ثبت چندباره Interceptor در هر Render خودداری کن.</li>
+<li>- Interceptorها باید در محل مناسب و با چرخه عمر مشخص نصب و در صورت نیاز حذف شوند.</li>
+<li>- خطاهای Interceptor نباید بدون دلیل بلعیده شوند.</li>
+<li>- Refresh Token باید در برابر اجرای هم‌زمان مدیریت شود.</li>
+<li>- اطلاعات حساس نباید در Logها قرار بگیرند.</li>
+<li>- درخواست‌های تکراری نباید بدون سیاست مشخص دوباره ارسال شوند.</li>
+</ul>
+<h2 id="۱۰-authentication-و-authorization-67">۱۰. Authentication و Authorization</h2>
+<p>این دو مفهوم در معماری Backend و امنیت برنامه‌ها اهمیت بسیار زیادی دارند.</p>
+<p>بسیاری از توسعه‌دهندگان در سطح ابتدایی، Authentication و Authorization را یک مفهوم در نظر می‌گیرند؛ اما این دو مسئولیت کاملاً متفاوتی دارند.</p>
+<h3 id="۱۰-۱-authentication-چیست-68">۱۰.۱. Authentication چیست؟</h3>
+<p>Authentication یا احراز هویت، فرآیند تشخیص هویت کاربر است.</p>
+<p>یعنی سیستم بررسی می‌کند:</p>
+<p>این شخص یا Client چه کسی است؟</p>
+<p>برای مثال، کاربر در فروشگاه اینترنتی اطلاعات ورود خود را وارد می‌کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نام کاربری یا شماره تلفن</li>
+<li>- رمز عبور</li>
+<li>- کد یک‌بارمصرف</li>
+<li>- اطلاعات امنیتی دیگر</li>
+</ul>
+<p>Backend اطلاعات را بررسی می‌کند و در صورت معتبر بودن، هویت کاربر را تأیید می‌کند.</p>
+<h3 id="۱۰-۲-authorization-چیست-69">۱۰.۲. Authorization چیست؟</h3>
+<p>Authorization یا مجوزدهی، مشخص می‌کند کاربر احراز هویت‌شده اجازه انجام چه کاری را دارد.</p>
+<p>یعنی سیستم بررسی می‌کند:</p>
+<p>این کاربر اجازه دسترسی به این Resource یا اجرای این عملیات را دارد؟</p>
+<p>برای مثال، در پنل مدیریتی:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- مدیر می‌تواند محصولات را حذف کند.</li>
+<li>- کارمند فروش می‌تواند سفارش‌ها را مشاهده کند.</li>
+<li>- مشتری می‌تواند سفارش‌های متعلق به خودش را مشاهده کند.</li>
+<li>- کاربر عادی اجازه تغییر نقش مدیر را ندارد.</li>
+</ul>
+<h3 id="۱۰-۳-تفاوت-authentication-و-authorization-70">۱۰.۳. تفاوت Authentication و Authorization</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Authentication</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Authorization</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">سؤال اصلی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کاربر چه کسی است؟</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>چه کاری اجازه دارد؟</td>
+</tr>
+<tr>
+<th scope="row">وظیفه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>شناسایی هویت</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بررسی مجوز</td>
+</tr>
+<tr>
+<th scope="row">زمان</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً پیش از تصمیم مجوزدهی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پس از شناسایی هویت یا بر اساس هویت و سیاست دسترسی</td>
+</tr>
+<tr>
+<th scope="row">مثال</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ورود موفق</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>اجازه مشاهده گزارش</td>
+</tr>
+<tr>
+<th scope="row">خروجی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>هویت یا Session معتبر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Allow یا Deny</td>
+</tr>
+</tbody></table>
+<h3 id="۱۰-۴-نقش-backend-در-authorization-71">۱۰.۴. نقش Backend در Authorization</h3>
+<p>یک اشتباه بسیار خطرناک این است که تصور کنیم مخفی کردن یک دکمه در React به معنی محافظت از عملیات است.</p>
+<p>فرض کن کاربر عادی دکمه حذف محصول را نمی‌بیند.</p>
+<p>اما ممکن است درخواست حذف را مستقیماً از ابزارهای مرورگر یا یک HTTP Client ارسال کند.</p>
+<p>اگر Backend مجوز حذف را بررسی نکند، عملیات همچنان قابل انجام است.</p>
+<p>بنابراین:</p>
+<p>Frontend مسئول تجربه کاربری است، اما مرجع نهایی تصمیم امنیتی Backend است.</p>
+<p>هر Endpoint باید مجوز دسترسی مناسب را بررسی کند. OWASP Cheat Sheet Series</p>
+<h3 id="۱۰-۵-rbac-و-abac-72">۱۰.۵. RBAC و ABAC</h3>
+<p>دو مدل رایج کنترل دسترسی عبارت‌اند از:</p>
+<p>RBAC یا Role-Based Access Control</p>
+<p>دسترسی بر اساس نقش کاربر تعیین می‌شود.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Admin</li>
+<li>- Manager</li>
+<li>- Employee</li>
+<li>- Customer</li>
+</ul>
+<p>ABAC یا Attribute-Based Access Control</p>
+<p>تصمیم دسترسی بر اساس Attributeها یا ویژگی‌های کاربر، Resource، عملیات و محیط گرفته می‌شود.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- کاربر چه واحد سازمانی‌ای دارد؟</li>
+<li>- سفارش متعلق به کدام شعبه است؟</li>
+<li>- کاربر در چه شرایطی درخواست را ارسال کرده؟</li>
+<li>- آیا این عملیات در ساعات مجاز انجام می‌شود؟</li>
+</ul>
+<p>در سیستم‌های کوچک RBAC ساده‌تر است، اما در سیستم‌های پیچیده ممکن است ترکیب RBAC و ABAC انعطاف بیشتری ایجاد کند.</p>
+<h3 id="۱۰-۶-سناریوی-واقعی-73">۱۰.۶. سناریوی واقعی</h3>
+<p>فرض کن یک کارمند وارد پنل فروشگاه شده است.</p>
+<p>Authentication تشخیص می‌دهد که کاربر، کارمند شماره ۱۲ است.</p>
+<p>Authorization بررسی می‌کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- آیا امکان مشاهده سفارش‌ها را دارد؟</li>
+<li>- آیا امکان تغییر وضعیت سفارش را دارد؟</li>
+<li>- آیا اجازه مشاهده اطلاعات مالی را دارد؟</li>
+<li>- آیا اجازه حذف کاربر را دارد؟</li>
+</ul>
+<p>پس ورود موفق به معنی دسترسی نامحدود به همه امکانات نیست.</p>
+<h2 id="۱۱-jwt-74">۱۱. JWT</h2>
+<p>JWT مخفف JSON Web Token است.</p>
+<p>JWT یک قالب استاندارد برای انتقال اطلاعات یا Claimها بین دو طرف است.</p>
+<p>JWT در سیستم‌های Authentication و Authorization کاربرد زیادی دارد، اما خود JWT به‌تنهایی یک سیستم کامل احراز هویت نیست.</p>
+<h3 id="۱۱-۱-jwt-چیست-75">۱۱.۱. JWT چیست؟</h3>
+<p>فرض کن کاربر وارد برنامه شده است و Backend باید اطلاعات لازم برای درخواست‌های بعدی را در اختیار Client قرار دهد.</p>
+<p>یکی از راهکارها استفاده از Token است.</p>
+<p>JWT می‌تواند اطلاعاتی درباره هویت یا مجوزهای کاربر داشته باشد و با سازوکار رمزنگاری یا امضای دیجیتال، صحت آن بررسی شود.</p>
+<h3 id="۱۱-۲-ساختار-jwt-76">۱۱.۲. ساختار JWT</h3>
+<p>یک JWT رایج از سه بخش اصلی تشکیل می‌شود:</p>
+<ol class="source-list" role="list">
+<li>1. Header</li>
+<li>2. Payload</li>
+</ol>
+<h2 id="3-signature-77">3. Signature</h2>
+<p>این سه قسمت با نقطه از یکدیگر جدا می‌شوند.
+الف) Header
+اطلاعاتی درباره نوع Token و الگوریتم مورد استفاده در امضا دارد.
+ب) Payload
+شامل Claimها یا ادعاهای مرتبط با Token است.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- شناسه کاربر</li>
+<li>- Issuer</li>
+<li>- Audience</li>
+<li>- زمان صدور</li>
+<li>- زمان انقضا</li>
+<li>- شناسه Token</li>
+<li>- اطلاعات Scope یا Role در صورت نیاز</li>
+</ul>
+<p>ج) Signature
+برای بررسی صحت و یکپارچگی Token استفاده می‌شود.</p>
+<p>اگر کسی اطلاعات Payload را تغییر دهد، امضای Token دیگر معتبر نخواهد بود.</p>
+<h3 id="۱۱-۳-آیا-jwt-رمزنگاری-شده-است-78">۱۱.۳. آیا JWT رمزنگاری شده است؟</h3>
+<p>این نکته بسیار مهم است.</p>
+<p>JWTهای رایج که از ساختار JWS استفاده می‌کنند، معمولاً امضا شده‌اند، نه رمزگذاری‌شده.</p>
+<p>یعنی Payload آن‌ها محرمانه نیست و با Base64URL فقط Encode شده است.</p>
+<p>هر شخصی که Token را داشته باشد می‌تواند بخش‌های Header و Payload آن را بخواند.</p>
+<p>بنابراین:</p>
+<ul class="source-list" role="list">
+<li>- رمز عبور نباید در Payload قرار بگیرد.</li>
+<li>- اطلاعات بانکی محرمانه نباید در Payload قرار بگیرد.</li>
+<li>- اطلاعات شخصی حساس نباید بدون نیاز وارد Token شوند.</li>
+</ul>
+<p>امضا، صحت اطلاعات را محافظت می‌کند، نه محرمانگی آن را.</p>
+<p>JWT استاندارد می‌تواند در قالب‌های مختلفی مانند JWS و JWE استفاده شود؛ اما نباید JWT امضاشده را با Token رمزگذاری‌شده اشتباه گرفت.</p>
+<h3 id="۱۱-۴-claimهای-مهم-jwt-79">۱۱.۴. Claimهای مهم JWT</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">Claim</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مفهوم</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">iss</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>صادرکننده Token</td>
+</tr>
+<tr>
+<th scope="row">sub</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>موضوع یا شناسه اصلی Token</td>
+</tr>
+<tr>
+<th scope="row">aud</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مخاطب موردنظر</td>
+</tr>
+<tr>
+<th scope="row">exp</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>زمان انقضا</td>
+</tr>
+<tr>
+<th scope="row">nbf</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>زمانی که Token قبل از آن نباید معتبر باشد</td>
+</tr>
+<tr>
+<th scope="row">iat</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>زمان صدور</td>
+</tr>
+<tr>
+<th scope="row">jti</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>شناسه یکتای Token</td>
+</tr>
+</tbody></table>
+<p>Backend باید Claimهای موردنیاز را با توجه به قرارداد امنیتی خود بررسی کند.</p>
+<p>برای مثال، فقط معتبر بودن Signature کافی نیست؛ باید Audience، Issuer و Expiration نیز متناسب با کاربرد Token بررسی شوند. OWASP Cheat Sheet Series</p>
+<h3 id="۱۱-۵-access-token-80">۱۱.۵. Access Token</h3>
+<p>Access Token برای دسترسی به APIهای محافظت‌شده استفاده می‌شود.</p>
+<p>برای مثال، کاربر پس از ورود، هنگام مشاهده سفارش‌های خود باید مجوز لازم را به Backend ارائه دهد.</p>
+<p>Access Token معمولاً عمر محدود دارد.</p>
+<p>هدف از محدود کردن عمر آن، کاهش ریسک سوءاستفاده در صورت افشا شدن Token است.</p>
+<h3 id="۱۱-۶-refresh-token-81">۱۱.۶. Refresh Token</h3>
+<p>Refresh Token برای دریافت Access Token جدید استفاده می‌شود.</p>
+<p>فرض کن کاربر چند ساعت در برنامه فعال است.</p>
+<p>اگر Access Token خیلی کوتاه‌عمر باشد، کاربر مجبور می‌شود مرتباً دوباره وارد سیستم شود.</p>
+<p>Refresh Token این امکان را فراهم می‌کند که Backend، در صورت معتبر بودن نشست و رعایت سیاست امنیتی، Access Token جدید صادر کند.</p>
+<h3 id="تفاوت-access-token-و-refresh-token-82">تفاوت Access Token و Refresh Token</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Access Token</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Refresh Token</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دسترسی به API</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دریافت Access Token جدید</td>
+</tr>
+<tr>
+<th scope="row">استفاده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>در درخواست‌های محافظت‌شده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>در فرآیند تمدید دسترسی</td>
+</tr>
+<tr>
+<th scope="row">طول عمر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً کوتاه‌تر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً طولانی‌تر</td>
+</tr>
+<tr>
+<th scope="row">حساسیت امنیتی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بالا</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بسیار بالا</td>
+</tr>
+<tr>
+<th scope="row">سیاست نگهداری</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>وابسته به معماری</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند حفاظت و چرخش امن</td>
+</tr>
+</tbody></table>
+<h3 id="۱۱-۷-مشکلات-رایج-jwt-83">۱۱.۷. مشکلات رایج JWT</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- ذخیره ناامن Token</li>
+<li>- عدم بررسی Expiration</li>
+<li>- اعتبارسنجی نکردن Audience</li>
+<li>- اعتماد کردن به Role ارسالی بدون تأیید</li>
+<li>- استفاده از کلید امضای ضعیف</li>
+<li>- عدم امکان ابطال مناسب Token</li>
+<li>- عدم چرخش Refresh Token</li>
+<li>- ارسال Token به دامنه‌های نامطمئن</li>
+</ul>
+<p>نکته مهم: JWT ذاتاً به معنی Stateless بودن کامل سیستم نیست. در برخی معماری‌ها، برای Logout، ابطال Token یا بررسی Session همچنان به اطلاعات سمت سرور نیاز داریم.</p>
+<h3 id="۱۱-۸-محل-نگهداری-token-در-مرورگر-84">۱۱.۸. محل نگهداری Token در مرورگر</h3>
+<p>این قسمت یکی از مهم‌ترین نکات امنیتی برای توسعه‌دهندگان Frontend است.</p>
+<p>چند محل رایج برای نگهداری اطلاعات وجود دارد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- متغیرهای حافظه برنامه</li>
+<li>- LocalStorage</li>
+<li>- SessionStorage</li>
+<li>- Cookie</li>
+</ul>
+<p>نباید فرض کنیم LocalStorage همیشه محل مناسبی برای نگهداری Token است.</p>
+<p>اگر در برنامه آسیب‌پذیری XSS وجود داشته باشد، کد مخرب اجراشده در همان Origin می‌تواند به Token ذخیره‌شده در Web Storage دسترسی پیدا کند.</p>
+<p>راهنمای فعلی OWASP توصیه می‌کند اطلاعاتی مانند Session ID، JWT و Refresh Token در LocalStorage و SessionStorage نگهداری نشوند و در طراحی مرورگری، Cookieهای مناسب یا الگوی BFF در نظر گرفته شوند. OWASP Cheat Sheet Series+1</p>
+<h2 id="۱۲-cookie-based-authentication-85">۱۲. Cookie-Based Authentication</h2>
+<p>در این روش، مرورگر اطلاعات احراز هویت را در قالب Cookie نگهداری می‌کند و بر اساس قوانین Cookie، آن را همراه درخواست‌های مناسب به سرور ارسال می‌کند.</p>
+<p>Cookie یکی از مکانیزم‌های قدیمی و همچنان مهم در ارتباطات وب است.</p>
+<h3 id="۱۲-۱-cookie-چیست-86">۱۲.۱. Cookie چیست؟</h3>
+<p>Cookie یک داده کوچک است که سرور می‌تواند از طریق پاسخ HTTP برای مرورگر ارسال کند.</p>
+<p>مرورگر آن را ذخیره می‌کند و در درخواست‌های بعدی، با توجه به ویژگی‌هایی مانند Domain، Path، Secure و SameSite، ممکن است آن را به سرور بفرستد.</p>
+<p>برای مثال، پس از ورود کاربر به پنل مدیریت، Backend می‌تواند یک Session Cookie صادر کند.</p>
+<p>پس از آن مرورگر در درخواست‌های مجاز Cookie را ارسال می‌کند و سرور از طریق Session ID، کاربر را شناسایی می‌کند.</p>
+<h3 id="۱۲-۲-session-based-authentication-87">۱۲.۲. Session-Based Authentication</h3>
+<p>در مدل سنتی Session-Based Authentication:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. کاربر اطلاعات ورود را ارسال می‌کند.</li>
+<li>2. Backend هویت او را بررسی می‌کند.</li>
+<li>3. سرور یک Session ایجاد می‌کند.</li>
+<li>4. شناسه Session را در Cookie قرار می‌دهد.</li>
+<li>5. مرورگر Cookie را ذخیره می‌کند.</li>
+<li>6. در درخواست‌های بعدی Cookie ارسال می‌شود.</li>
+<li>7. سرور Session را بررسی و کاربر را شناسایی می‌کند.</li>
+</ol>
+<p>در این روش معمولاً اطلاعات اصلی Session در سمت سرور نگهداری می‌شود.</p>
+<p>نکته: Session-Based Authentication می‌تواند از Cookie استفاده کند، اما Cookie الزاماً به معنی Session-Based Authentication نیست. می‌توان JWT را نیز در Cookie قرار داد.</p>
+<h3 id="۱۲-۳-ویژگی-های-امنیتی-مهم-cookie-88">۱۲.۳. ویژگی‌های امنیتی مهم Cookie</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">ویژگی</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>کاربرد</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">HttpOnly</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>جلوگیری از دسترسی مستقیم JavaScript به Cookie</td>
+</tr>
+<tr>
+<th scope="row">Secure</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ارسال Cookie فقط روی ارتباط امن HTTPS</td>
+</tr>
+<tr>
+<th scope="row">SameSite</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محدود کردن ارسال Cookie در درخواست‌های Cross-Site</td>
+</tr>
+<tr>
+<th scope="row">Domain</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مشخص کردن دامنه‌های معتبر</td>
+</tr>
+<tr>
+<th scope="row">Path</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محدود کردن مسیرهایی که Cookie در آن‌ها ارسال می‌شود</td>
+</tr>
+<tr>
+<th scope="row">Max-Age</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مشخص کردن مدت اعتبار Cookie</td>
+</tr>
+<tr>
+<th scope="row">Expires</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعیین زمان انقضای Cookie</td>
+</tr>
+</tbody></table>
+<p>HttpOnly
+اگر Cookie دارای HttpOnly باشد، JavaScript سمت مرورگر نمی‌تواند مستقیماً مقدار آن را با APIهای معمول Cookie بخواند.</p>
+<p>این ویژگی در برابر سرقت مستقیم Cookie از طریق بعضی حملات XSS کمک‌کننده است.</p>
+<p>اما دقت کن: HttpOnly جلوی اجرای درخواست مخرب از داخل مرورگر کاربر را به‌طور کامل نمی‌گیرد. مهاجم ممکن است در صورت موفقیت XSS همچنان اقداماتی را با نشست کاربر انجام دهد.
+Secure
+این ویژگی باعث می‌شود Cookie فقط در ارتباطات امن HTTPS ارسال شود.</p>
+<p>برای اطلاعات Authentication، استفاده از HTTPS و Secure اهمیت زیادی دارد.
+SameSite
+این ویژگی مشخص می‌کند Cookie در چه شرایطی همراه درخواست‌های Cross-Site ارسال شود.</p>
+<p>سه مقدار شناخته‌شده آن:</p>
+<ul class="source-list" role="list">
+<li>- Strict</li>
+<li>- Lax</li>
+<li>- None</li>
+</ul>
+<p>Strict محدودکننده‌تر است.</p>
+<p>Lax در بسیاری از سناریوهای معمول وب تعادلی بین امنیت و تجربه کاربری ایجاد می‌کند.</p>
+<p>None برای سناریوهایی که Cookie باید در درخواست‌های Cross-Site ارسال شود به‌کار می‌رود و همراه Secure لازم است.</p>
+<p>جزئیات رفتار Cookie به مرورگر، زمینه درخواست و سیاست‌های حریم خصوصی نیز وابسته است. MDN+1</p>
+<h3 id="۱۲-۴-تفاوت-jwt-و-cookie-based-authentication-89">۱۲.۴. تفاوت JWT و Cookie-Based Authentication</h3>
+<p>این دو الزاماً رقیب یکدیگر نیستند.</p>
+<p>JWT قالبی برای نمایش Claimها و اطلاعات Token است.</p>
+<p>Cookie روشی برای نگهداری و انتقال داده در مرورگر است.</p>
+<p>پس ممکن است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- JWT در Authorization Header ارسال شود.</li>
+<li>- JWT داخل Cookie قرار بگیرد.</li>
+<li>- یک Session ID ساده در Cookie قرار بگیرد.</li>
+<li>- یک سیستم از Tokenهای مختلف در بخش‌های مختلف معماری استفاده کند.</li>
+</ul>
+<h3 id="۱۲-۵-مقایسه-کلی-token-در-localstorage-و-cooki-90">۱۲.۵. مقایسه کلی Token در LocalStorage و Cookie</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>LocalStorage</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Cookie امن HttpOnly</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">دسترسی مستقیم JavaScript</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+</tr>
+<tr>
+<th scope="row">ارسال خودکار توسط مرورگر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله، طبق قواعد Cookie</td>
+</tr>
+<tr>
+<th scope="row">ریسک سرقت مستقیم در XSS</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بالا</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کاهش‌یافته، به‌دلیل HttpOnly</td>
+</tr>
+<tr>
+<th scope="row">نیاز به توجه به CSRF</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>متناسب با نحوه ارسال</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مهم، به‌دلیل ارسال خودکار</td>
+</tr>
+<tr>
+<th scope="row">تنظیم SameSite</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ندارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">محدودیت اندازه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بیشتر از Cookie</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>محدودتر</td>
+</tr>
+</tbody></table>
+<p>هیچ‌کدام را نباید بدون بررسی معماری امنیتی، بهترین گزینه برای تمام سیستم‌ها در نظر گرفت.</p>
+<p>راهنمای فعلی OWASP استفاده از Cookieهای مناسب یا الگوی BFF را برای حفاظت از اعتبارنامه‌ها در برنامه‌های مرورگری توصیه می‌کند و درباره خطر قرار دادن Token در Web Storage هشدار می‌دهد. OWASP Cheat Sheet Series</p>
+<h3 id="۱۲-۶-csrf-در-cookie-based-authentication-91">۱۲.۶. CSRF در Cookie-Based Authentication</h3>
+<p>وقتی مرورگر Cookie را به شکل خودکار ارسال می‌کند، امکان بروز حملات Cross-Site Request Forgery یا CSRF مطرح می‌شود.</p>
+<p>در CSRF، مهاجم تلاش می‌کند مرورگر کاربرِ دارای نشست معتبر را به ارسال درخواستی ناخواسته به یک سایت وادار کند.</p>
+<p>برای کاهش ریسک CSRF می‌توان از ترکیبی از این راهکارها استفاده کرد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- SameSite Cookie</li>
+<li>- CSRF Token</li>
+<li>- بررسی Origin و Referer در شرایط مناسب</li>
+<li>- محدود کردن عملیات تغییر وضعیت</li>
+<li>- اعتبارسنجی سمت سرور</li>
+<li>- جلوگیری از اجرای عملیات حساس با درخواست‌های ساده و ناخواسته</li>
+</ul>
+<p>نکته مهم: HttpOnly به‌تنهایی راهکار کامل CSRF نیست؛ چون هدف آن جلوگیری از دسترسی JavaScript به Cookie است، نه جلوگیری از ارسال خودکار Cookie توسط مرورگر.</p>
+<h2 id="۱۳-cors-92">۱۳. CORS</h2>
+<p>CORS مخفف Cross-Origin Resource Sharing است.</p>
+<p>یکی از موضوعات پرتکرار در توسعه Frontend، به‌خصوص هنگام ارتباط برنامه React با Backend، همین مفهوم است.</p>
+<h3 id="۱۳-۱-cors-چیست-93">۱۳.۱. CORS چیست؟</h3>
+<p>مرورگرها سیاستی به نام Same-Origin Policy دارند.</p>
+<p>بر اساس این سیاست، دسترسی اسکریپت‌های یک Origin به پاسخ منابع Origin دیگر محدود می‌شود.</p>
+<p>CORS مکانیزمی مبتنی بر HTTP Header است که به سرور اجازه می‌دهد مشخص کند کدام Originها مجاز هستند پاسخ منابع آن را از طریق مرورگر دریافت کنند.</p>
+<h3 id="۱۳-۲-origin-چیست-94">۱۳.۲. Origin چیست؟</h3>
+<p>Origin از سه بخش تشکیل می‌شود:</p>
+<ul class="source-list" role="list">
+<li>- Scheme یا پروتکل</li>
+<li>- Host یا دامنه</li>
+<li>- Port یا پورت</li>
+</ul>
+<p>برای مثال، این سه آدرس از نظر Origin با یکدیگر تفاوت دارند:</p>
+<ul class="source-list" role="list">
+<li>- آدرس با پروتکل HTTP</li>
+<li>- همان دامنه با HTTPS</li>
+<li>- همان دامنه و پروتکل با پورت متفاوت</li>
+</ul>
+<p>حتی اگر دامنه یکسان باشد، تفاوت پروتکل یا Port می‌تواند باعث Cross-Origin شدن درخواست شود.</p>
+<h3 id="۱۳-۳-چرا-cors-به-وجود-آمده-است-95">۱۳.۳. چرا CORS به وجود آمده است؟</h3>
+<p>فرض کن برنامه React روی یک Origin اجرا می‌شود و Backend روی Origin دیگری قرار دارد.</p>
+<p>مرورگر برای جلوگیری از دسترسی کنترل‌نشده اسکریپت‌ها به منابع سایر Originها، پاسخ‌های Cross-Origin را تحت سیاست Same-Origin بررسی می‌کند.</p>
+<p>اگر Backend اجازه لازم را اعلام نکرده باشد، مرورگر اجازه دسترسی JavaScript به پاسخ را نمی‌دهد.</p>
+<p>بنابراین ممکن است Backend درخواست را دریافت و حتی پردازش کرده باشد، اما مرورگر پاسخ را در اختیار JavaScript قرار ندهد.</p>
+<p>این نکته مهم است:</p>
+<p>CORS معمولاً موضوعی در سطح سیاست امنیتی مرورگر است، نه خطایی که React به‌تنهایی بتواند آن را حل کند. MDN+1</p>
+<h3 id="۱۳-۴-preflight-request-96">۱۳.۴. Preflight Request</h3>
+<p>یکی از مفاهیم مهم CORS، Preflight است.</p>
+<p>در برخی درخواست‌های Cross-Origin، مرورگر قبل از ارسال درخواست اصلی یک درخواست مقدماتی با Method از نوع OPTIONS ارسال می‌کند.</p>
+<p>هدف این درخواست بررسی این موارد است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- آیا Origin مجاز است؟</li>
+<li>- آیا HTTP Method موردنظر مجاز است؟</li>
+<li>- آیا Headerهای درخواست مجاز هستند؟</li>
+<li>- آیا در شرایط لازم Credential می‌تواند استفاده شود؟</li>
+</ul>
+<p>برای مثال، درخواست‌هایی که از Header خاص Authorization یا Methodهایی مانند PUT استفاده می‌کنند، معمولاً باعث Preflight می‌شوند.</p>
+<p>همچنین ارسال برخی Content-Typeها مانند application/json در درخواست Cross-Origin می‌تواند باعث Preflight شود.</p>
+<p>مرورگر بر اساس پاسخ Preflight تصمیم می‌گیرد درخواست اصلی را ارسال کند یا نه. MDN+1</p>
+<h3 id="۱۳-۵-headerهای-مهم-cors-97">۱۳.۵. Headerهای مهم CORS</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">Header</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>کاربرد</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Access-Control-Allow-Origin</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مشخص کردن Origin مجاز</td>
+</tr>
+<tr>
+<th scope="row">Access-Control-Allow-Methods</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعیین Methodهای مجاز</td>
+</tr>
+<tr>
+<th scope="row">Access-Control-Allow-Headers</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعیین Headerهای مجاز</td>
+</tr>
+<tr>
+<th scope="row">Access-Control-Allow-Credentials</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اعلام اجازه استفاده از Credential</td>
+</tr>
+<tr>
+<th scope="row">Access-Control-Expose-Headers</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مشخص کردن Headerهایی که Client می‌تواند بخواند</td>
+</tr>
+<tr>
+<th scope="row">Access-Control-Max-Age</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدت Cache شدن نتیجه Preflight</td>
+</tr>
+<tr>
+<th scope="row">Origin</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معرفی Origin درخواست‌دهنده</td>
+</tr>
+</tbody></table>
+<h3 id="۱۳-۶-cors-همراه-با-cookie-98">۱۳.۶. CORS همراه با Cookie</h3>
+<p>فرض کن Frontend از یک دامنه و Backend از دامنه دیگری استفاده می‌کند و قرار است Cookie نیز ارسال شود.</p>
+<p>در این حالت باید موارد مختلفی با هم هماهنگ باشند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- سمت Client باید ارسال Credential را مجاز کند.</li>
+<li>- سمت Server باید Origin مشخص و مجاز را اعلام کند.</li>
+<li>- سرور باید در صورت نیاز اجازه Credential را اعلام کند.</li>
+<li>- Cookie باید از نظر SameSite و Secure برای این سناریو مناسب باشد.</li>
+<li>- سیاست‌های Cookie مرورگر نیز باید اجازه ارسال بدهند.</li>
+</ul>
+<p>یک نکته بسیار مهم:</p>
+<p>در درخواست‌های دارای Credential، پاسخ سرور نباید Access-Control-Allow-Origin: * داشته باشد؛ باید Origin مشخص و مجاز را اعلام کند. MDN+2</p>
+<h3 id="۱۳-۷-آیا-cors-یک-مکانیزم-authentication-است-99">۱۳.۷. آیا CORS یک مکانیزم Authentication است؟</h3>
+<p>خیر.</p>
+<p>CORS جایگزین Authentication یا Authorization نیست.</p>
+<p>CORS مشخص می‌کند اسکریپت‌های مرورگر از چه Originهایی اجازه خواندن پاسخ را دارند.</p>
+<p>اما Backend همچنان باید اعتبار کاربر و مجوز دسترسی به Resource را بررسی کند.</p>
+<p>همچنین CORS جلوی ارسال درخواست از ابزارهایی مانند Postman، cURL یا یک سرور دیگر را نمی‌گیرد.</p>
+<p>پس نباید تصور کنیم با تنظیم CORS، API به‌صورت کامل امن شده است.</p>
+<h3 id="۱۳-۸-اشتباهات-رایج-در-cors-100">۱۳.۸. اشتباهات رایج در CORS</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- تصور اینکه باید CORS را در React حل کرد.</li>
+<li>- استفاده از Origin عمومی بدون بررسی امنیت.</li>
+<li>- استفاده از * همراه Credential.</li>
+<li>- فراموش کردن پاسخ به OPTIONS.</li>
+<li>- مجاز نکردن Header مربوط به Authorization.</li>
+<li>- اشتباه گرفتن CORS با Authentication.</li>
+<li>- تصور اینکه درخواست به‌دلیل CORS اصلاً به سرور نرسیده است.</li>
+<li>- استفاده از no-cors به‌عنوان راه‌حل عمومی.</li>
+</ul>
+<p>در واقع no-cors معمولاً پاسخ Opaque ایجاد می‌کند و JavaScript نمی‌تواند محتوای آن را مانند یک Response عادی بخواند؛ بنابراین راه‌حل عمومی برای مصرف API نیست. MDN+1</p>
+<h3 id="سؤال-مصاحبه-ای-101">سؤال مصاحبه‌ای</h3>
+<p>چرا CORS Error را نمی‌توان صرفاً با تغییر کد React حل کرد؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>چون اجازه دسترسی Cross-Origin از طریق Headerهای پاسخ سرور و سیاست مرورگر کنترل می‌شود. در نتیجه معمولاً Backend باید Origin، Method و Headerهای مجاز را تنظیم کند. Frontend فقط می‌تواند درخواست را مطابق قرارداد CORS ارسال کند.</p>
+<h2 id="۱۴-مدیریت-خطاهای-api-102">۱۴. مدیریت خطاهای API</h2>
+<p>در یک برنامه واقعی، درخواست API همیشه موفق نیست.</p>
+<p>ممکن است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- شبکه قطع شود.</li>
+<li>- سرور در دسترس نباشد.</li>
+<li>- Token منقضی شود.</li>
+<li>- اطلاعات ورودی نامعتبر باشد.</li>
+<li>- دسترسی کاربر رد شود.</li>
+<li>- درخواست Timeout شود.</li>
+<li>- پاسخ Backend ساختار نامعتبر داشته باشد.</li>
+<li>- درخواست لغو شود.</li>
+</ul>
+<p>مدیریت حرفه‌ای خطا یعنی این وضعیت‌ها را به شکل قابل‌تشخیص و مناسب برای کاربر و توسعه‌دهنده مدیریت کنیم.</p>
+<h3 id="۱۴-۱-دسته-بندی-خطاهای-api-103">۱۴.۱. دسته‌بندی خطاهای API</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">نوع خطا</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مثال</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>منشأ</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Validation Error</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>قیمت واردشده نامعتبر است</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ورودی</td>
+</tr>
+<tr>
+<th scope="row">Authentication Error</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Token معتبر نیست</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>هویت</td>
+</tr>
+<tr>
+<th scope="row">Authorization Error</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دسترسی مجاز نیست</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مجوز</td>
+</tr>
+<tr>
+<th scope="row">Network Error</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اتصال برقرار نمی‌شود</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>شبکه</td>
+</tr>
+<tr>
+<th scope="row">Timeout Error</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پاسخ در زمان مقرر نمی‌رسد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>زمان ارتباط</td>
+</tr>
+<tr>
+<th scope="row">Server Error</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خطای داخلی Backend</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>سرور</td>
+</tr>
+<tr>
+<th scope="row">Parsing Error</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پاسخ JSON معتبر نیست</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پردازش پاسخ</td>
+</tr>
+<tr>
+<th scope="row">Cancellation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>درخواست لغو شده است</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Client یا جریان برنامه</td>
+</tr>
+</tbody></table>
+<h3 id="۱۴-۲-چرا-باید-error-handling-متمرکز-باشد-104">۱۴.۲. چرا باید Error Handling متمرکز باشد؟</h3>
+<p>فرض کن در یک پروژه ۵۰ Component وجود دارد و هرکدام API مستقلی صدا می‌زنند.</p>
+<p>اگر تمام خطاها در هر Component با منطق متفاوت مدیریت شوند، مشکلات زیر ایجاد می‌شوند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- کد تکراری</li>
+<li>- پیام‌های ناسازگار</li>
+<li>- مدیریت اشتباه 401</li>
+<li>- نمایش خطاهای فنی به کاربر</li>
+<li>- دشواری مانیتورینگ</li>
+<li>- پیچیدگی نگهداری</li>
+</ul>
+<p>بهتر است یک لایه مرکزی برای پردازش و استانداردسازی خطاهای API داشته باشیم.</p>
+<h3 id="۱۴-۳-تفکیک-خطا-در-لایه-api-و-ui-105">۱۴.۳. تفکیک خطا در لایه API و UI</h3>
+<p>یک معماری مناسب می‌تواند چند بخش داشته باشد:</p>
+<p>API Client Layer</p>
+<p>مسئول برقراری ارتباط HTTP، تنظیم Headerها و دریافت پاسخ است.</p>
+<p>Error Normalization Layer</p>
+<p>خطاهای متفاوت را به ساختار قابل‌پیش‌بینی تبدیل می‌کند.</p>
+<p>Application Layer</p>
+<p>مشخص می‌کند هر خطا در منطق برنامه چه معنایی دارد.</p>
+<p>UI Layer</p>
+<p>پیام و رفتار مناسب را به کاربر نمایش می‌دهد.</p>
+<p>برای مثال، UI لازم نیست بداند خطای شبکه از کدام کتابخانه HTTP آمده است. کافی است یک وضعیت مشخص و قابل‌فهم دریافت کند.</p>
+<h3 id="۱۴-۴-حالت-های-رایج-ui-هنگام-ارتباط-با-api-106">۱۴.۴. حالت‌های رایج UI هنگام ارتباط با API</h3>
+<p>در یک صفحه دریافت اطلاعات، حداقل این وضعیت‌ها را باید در نظر بگیریم:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">State</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مفهوم</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Idle</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>هنوز درخواستی آغاز نشده است.</td>
+</tr>
+<tr>
+<th scope="row">Loading</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>درخواست در حال اجراست.</td>
+</tr>
+<tr>
+<th scope="row">Success</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>داده با موفقیت دریافت شده است.</td>
+</tr>
+<tr>
+<th scope="row">Empty</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>درخواست موفق بوده، اما داده‌ای وجود ندارد.</td>
+</tr>
+<tr>
+<th scope="row">Error</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>درخواست یا پردازش آن با خطا روبه‌رو شده است.</td>
+</tr>
+<tr>
+<th scope="row">Refetching</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>داده قبلی وجود دارد و دریافت نسخه جدید در جریان است.</td>
+</tr>
+</tbody></table>
+<h3 id="تفاوت-مهم-empty-و-error-107">تفاوت مهم Empty و Error:</h3>
+<p>اگر فهرست سفارش‌ها خالی باشد، این لزوماً خطا نیست.</p>
+<p>اگر سرور نتواند سفارش‌ها را دریافت کند، با خطا روبه‌رو شده‌ایم.</p>
+<p>این دو وضعیت باید تجربه کاربری متفاوتی داشته باشند.</p>
+<h3 id="۱۴-۵-retry-یا-تلاش-مجدد-108">۱۴.۵. Retry یا تلاش مجدد</h3>
+<p>در برخی شرایط تلاش مجدد منطقی است.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- اختلال موقت شبکه</li>
+<li>- خطای موقت 503</li>
+<li>- بعضی Timeoutها</li>
+<li>- خطای 429 با رعایت Retry-After</li>
+</ul>
+<p>اما هر خطایی نباید به‌صورت خودکار Retry شود.</p>
+<p>مثلاً اگر کاربر اطلاعات نامعتبر ارسال کرده باشد، تکرار همان درخواست بدون اصلاح داده احتمالاً نتیجه‌ای ایجاد نمی‌کند.</p>
+<p>همچنین تکرار یک عملیات Mutation مانند ثبت سفارش می‌تواند باعث ایجاد داده تکراری شود.</p>
+<h3 id="۱۴-۶-exponential-backoff-109">۱۴.۶. Exponential Backoff</h3>
+<p>برای Retryهای خودکار می‌توان از Exponential Backoff استفاده کرد.</p>
+<p>یعنی فاصله زمانی میان تلاش‌ها به‌تدریج افزایش پیدا می‌کند.</p>
+<p>برای مثال:</p>
+<ul class="source-list" role="list">
+<li>- تلاش اول پس از یک تأخیر کوتاه</li>
+<li>- تلاش دوم با تأخیر بیشتر</li>
+<li>- تلاش سوم با تأخیر باز هم بیشتر</li>
+</ul>
+<p>در سیستم‌های واقعی معمولاً از Jitter نیز استفاده می‌شود تا تعداد زیادی Client هم‌زمان در یک زمان مشخص دوباره درخواست ارسال نکنند.</p>
+<h3 id="۱۴-۷-idempotency-key-110">۱۴.۷. Idempotency Key</h3>
+<p>این مفهوم برای جلوگیری از عملیات تکراری مهم است.</p>
+<p>فرض کن کاربر روی ثبت سفارش کلیک می‌کند و پاسخ به‌دلیل مشکل شبکه به مرورگر نمی‌رسد.</p>
+<p>کاربر دوباره کلیک می‌کند.</p>
+<p>ممکن است Backend درخواست اول را پردازش کرده باشد؛ اما Frontend هنوز از نتیجه مطلع نباشد.</p>
+<p>با استفاده از Idempotency Key، درخواست‌های تکراری مربوط به یک عملیات منطقی می‌توانند با یک شناسه مشخص شناسایی شوند.</p>
+<p>Backend می‌تواند از ایجاد سفارش تکراری جلوگیری کند.</p>
+<p>این مکانیزم باید در سمت سرور پیاده‌سازی شود؛ صرف ساخت یک شناسه در React کافی نیست.</p>
+<h2 id="۱۵-request-cancellation-111">۱۵. Request Cancellation</h2>
+<p>Request Cancellation یعنی لغو یک درخواست Async در حال اجرا.</p>
+<p>این قابلیت در برنامه‌های React اهمیت زیادی دارد.</p>
+<h3 id="۱۵-۱-چرا-باید-درخواست-را-لغو-کنیم-112">۱۵.۱. چرا باید درخواست را لغو کنیم؟</h3>
+<p>فرض کن کاربر وارد صفحه جست‌وجوی محصولات می‌شود.</p>
+<p>او عبارت «گوشی» را جست‌وجو می‌کند و درخواست اول ارسال می‌شود.</p>
+<p>بلافاصله عبارت را به «گوشی سامسونگ» تغییر می‌دهد.</p>
+<p>حالا درخواست جدیدی ارسال شده است.</p>
+<p>اگر دیگر نیازی به درخواست قبلی نداشته باشیم، بهتر است آن را لغو کنیم.</p>
+<p>همچنین وقتی کاربر از یک صفحه خارج می‌شود، ممکن است درخواست قبلی هنوز در جریان باشد؛ در این صورت ادامه پردازش نتیجه آن دیگر ضرورتی نداشته باشد.</p>
+<h3 id="۱۵-۲-abortcontroller-113">۱۵.۲. AbortController</h3>
+<p>مرورگر API استانداردی به نام AbortController دارد.</p>
+<p>این API می‌تواند سیگنال لغو را در اختیار عملیات Async قرار دهد.</p>
+<p>در Fetch می‌توان سیگنال را به درخواست متصل کرد و در صورت نیاز عملیات را Abort کرد.</p>
+<p>Axios نیز از نسخه‌های جدید، از AbortController پشتیبانی می‌کند. MDN+1</p>
+<h3 id="۱۵-۳-کاربردهای-request-cancellation-در-react-114">۱۵.۳. کاربردهای Request Cancellation در React</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- تغییر سریع عبارت جست‌وجو</li>
+<li>- خروج از صفحه</li>
+<li>- تعویض فیلترها</li>
+<li>- تغییر شناسه محصول</li>
+<li>- لغو درخواست جزئیات قبلی</li>
+<li>- جلوگیری از پردازش نتایج منسوخ‌شده</li>
+<li>- کاهش مصرف منابع غیرضروری</li>
+</ul>
+<h3 id="۱۵-۴-request-cancellation-و-cleanup-در-react-115">۱۵.۴. Request Cancellation و Cleanup در React</h3>
+<p>فرض کن Component هنگام Mount شدن اطلاعات دریافت می‌کند.</p>
+<p>اگر قبل از تکمیل درخواست، Component از صفحه حذف شود، بهتر است درخواست مرتبط در صورت امکان لغو شود یا نتیجه آن دیگر در UI استفاده نشود.</p>
+<p>این موضوع با Cleanup در Effect ارتباط دارد.</p>
+<h3 id="۱۵-۵-آیا-لغو-درخواست-به-معنی-لغو-عملیات-سمت-س-116">۱۵.۵. آیا لغو درخواست به معنی لغو عملیات سمت سرور است؟</h3>
+<p>خیر. این نکته بسیار مهم است.</p>
+<p>وقتی مرورگر درخواست را Abort می‌کند، الزاماً به این معنی نیست که Backend عملیات خود را متوقف کرده است.</p>
+<p>ممکن است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- درخواست هنوز به سرور نرسیده باشد.</li>
+<li>- درخواست به سرور رسیده باشد، اما هنوز پردازش نشده باشد.</li>
+<li>- عملیات در حال اجرا باشد.</li>
+<li>- عملیات در دیتابیس کامل شده باشد و فقط پاسخ به Client نرسیده باشد.</li>
+</ul>
+<p>بنابراین لغو درخواست سمت Client را نباید با Rollback عملیات سمت Server اشتباه گرفت.</p>
+<p>برای عملیات حساس، Backend باید سازوکارهای جداگانه‌ای برای کنترل وضعیت و تکرار درخواست داشته باشد.</p>
+<h2 id="۱۶-race-condition-117">۱۶. Race Condition</h2>
+<p>Race Condition یکی از مشکلات مهم در برنامه‌های Async است.</p>
+<p>در ارتباط با API، این مشکل معمولاً زمانی رخ می‌دهد که چند درخواست به‌صورت هم‌زمان یا با ترتیب متفاوت اجرا شوند و نتیجه آن‌ها با ترتیب مورد انتظار برنامه مطابقت نداشته باشد.</p>
+<h3 id="۱۶-۱-race-condition-چیست-118">۱۶.۱. Race Condition چیست؟</h3>
+<p>فرض کن کاربر در یک فرم جست‌وجو عبارت‌ها را پشت‌سرهم وارد می‌کند:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. ابتدا «موبایل» را جست‌وجو می‌کند.</li>
+<li>2. درخواست اول ارسال می‌شود.</li>
+<li>3. سپس عبارت را به «موبایل سامسونگ» تغییر می‌دهد.</li>
+<li>4. درخواست دوم ارسال می‌شود.</li>
+</ol>
+<p>حالا ممکن است درخواست دوم سریع‌تر پاسخ دهد، چون پردازش آن ساده‌تر یا مسیر شبکه آن بهتر بوده است.</p>
+<p>پس نتیجه دوم زودتر به برنامه می‌رسد.</p>
+<p>اما کمی بعد درخواست اول نیز پاسخ می‌دهد.</p>
+<p>اگر برنامه بدون بررسی، هر پاسخی را در State قرار دهد، ممکن است اطلاعات جست‌وجوی قدیمی روی نتایج جدید نوشته شوند.</p>
+<p>این یک Race Condition رایج است.</p>
+<h3 id="۱۶-۲-چرا-race-condition-رخ-می-دهد-119">۱۶.۲. چرا Race Condition رخ می‌دهد؟</h3>
+<p>دلایل مختلفی دارد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تأخیر متفاوت درخواست‌ها</li>
+<li>- اجرای هم‌زمان عملیات Async</li>
+<li>- تغییر سریع State</li>
+<li>- دریافت پاسخ‌ها با ترتیب متفاوت</li>
+<li>- درخواست‌های تکراری</li>
+<li>- عدم لغو عملیات قدیمی</li>
+<li>- عدم کنترل آخرین درخواست معتبر</li>
+</ul>
+<h3 id="۱۶-۳-روش-های-جلوگیری-از-race-condition-120">۱۶.۳. روش‌های جلوگیری از Race Condition</h3>
+<p>روش اول: Request Cancellation
+با تغییر ورودی، درخواست قبلی را لغو می‌کنیم.</p>
+<p>این روش برای بسیاری از درخواست‌های قابل‌لغو مناسب است.
+روش دوم: Latest Request Wins
+برای هر درخواست یک شناسه یا ترتیب مشخص در نظر می‌گیریم.</p>
+<p>وقتی پاسخ برمی‌گردد بررسی می‌کنیم آیا هنوز متعلق به آخرین درخواست معتبر است یا خیر.</p>
+<p>اگر پاسخ قدیمی باشد، نتیجه آن در UI اعمال نمی‌شود.
+روش سوم: Debouncing
+به‌جای ارسال درخواست برای هر تغییر کوچک ورودی، پس از توقف تایپ درخواست ارسال می‌شود.</p>
+<p>این روش تعداد درخواست‌های هم‌زمان را کاهش می‌دهد.
+روش چهارم: Query Cache
+کتابخانه‌های مدیریت Server State مانند TanStack Query و SWR می‌توانند درخواست‌ها را بر اساس Query Key مدیریت کنند و بخشی از پیچیدگی همگام‌سازی داده‌ها را کاهش دهند.</p>
+<h3 id="۱۶-۴-race-condition-در-عملیات-حساس-121">۱۶.۴. Race Condition در عملیات حساس</h3>
+<p>فرض کن دو کاربر هم‌زمان در حال خرید آخرین واحد یک محصول هستند.</p>
+<p>این مسئله فقط مشکل Frontend نیست.</p>
+<p>حتی اگر React به‌درستی درخواست‌ها را مدیریت کند، Backend باید از سازوکارهای دیتابیسی مانند Transaction، قفل‌گذاری یا کنترل هم‌زمانی برای جلوگیری از فروش بیش از موجودی استفاده کند.</p>
+<p>بنابراین باید تفاوت دو مسئله را بشناسیم:</p>
+<ul class="source-list" role="list">
+<li>- Race Condition در نمایش و پردازش نتایج Frontend</li>
+<li>- Race Condition در تغییر هم‌زمان داده‌های Backend</li>
+</ul>
+<h3 id="تفاوت-cancellation-و-race-condition-122">تفاوت Cancellation و Race Condition</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Request Cancellation</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Race Condition</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">مفهوم</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>لغو عملیات غیرضروری</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تداخل زمانی عملیات</td>
+</tr>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>حذف کار غیرضروری</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>حفظ صحت نتیجه</td>
+</tr>
+<tr>
+<th scope="row">راهکار</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>AbortController</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>لغو، بررسی شناسه و هماهنگ‌سازی</td>
+</tr>
+<tr>
+<th scope="row">ارتباط</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>یکی از راهکارهای کنترل</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مسئله‌ای که ممکن است به آن کمک کند</td>
+</tr>
+</tbody></table>
+<h2 id="۱۷-pagination-123">۱۷. Pagination</h2>
+<p>Pagination یا صفحه‌بندی روشی برای تقسیم یک مجموعه داده بزرگ به بخش‌های کوچک‌تر است.</p>
+<p>فرض کن فروشگاه اینترنتی ۱۰۰ هزار محصول دارد.</p>
+<p>اگر Backend تمام این محصولات را در یک درخواست برگرداند، ممکن است مشکلات زیر ایجاد شوند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- پاسخ بسیار بزرگ شود.</li>
+<li>- مصرف حافظه افزایش پیدا کند.</li>
+<li>- پردازش داده‌ها طولانی شود.</li>
+<li>- زمان نمایش اولیه صفحه افزایش یابد.</li>
+<li>- فشار بیشتری به شبکه و سرور وارد شود.</li>
+</ul>
+<p>Pagination کمک می‌کند در هر درخواست فقط بخش موردنیاز دریافت شود.</p>
+<h3 id="۱۷-۱-pagination-چگونه-کار-می-کند-124">۱۷.۱. Pagination چگونه کار می‌کند؟</h3>
+<p>فرض کن می‌خواهیم محصولات را در صفحه‌هایی با ۲۰ محصول نمایش دهیم.</p>
+<p>در این حالت:</p>
+<ul class="source-list" role="list">
+<li>- صفحه اول، محصولات اولیه را دریافت می‌کند.</li>
+<li>- صفحه دوم، بخش بعدی محصولات را دریافت می‌کند.</li>
+<li>- صفحه سوم، بخش بعدی را نمایش می‌دهد.</li>
+</ul>
+<p>Frontend اطلاعات صفحه فعلی را نگه می‌دارد و بر اساس تعامل کاربر درخواست مناسب را ارسال می‌کند.</p>
+<h3 id="۱۷-۲-offset-based-pagination-125">۱۷.۲. Offset-Based Pagination</h3>
+<p>این روش بر اساس شماره صفحه یا تعداد رکوردهای ردشده کار می‌کند.</p>
+<p>معمولاً دو پارامتر مفهومی دارد:</p>
+<ul class="source-list" role="list">
+<li>- page: شماره صفحه</li>
+<li>- limit یا pageSize: تعداد آیتم‌ها در هر صفحه</li>
+</ul>
+<p>یا به‌جای شماره صفحه، از Offset و Limit استفاده می‌شود.</p>
+<p>مثلاً اگر در هر صفحه ۲۰ محصول نمایش داده شود، صفحه سوم به بخش محصولات بعد از ۴۰ رکورد اول مربوط خواهد بود.</p>
+<h3 id="مزایای-offset-pagination-126">مزایای Offset Pagination</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- ساده و قابل‌فهم</li>
+<li>- مناسب برای فهرست‌های معمولی</li>
+<li>- پشتیبانی راحت از رفتن به صفحه مشخص</li>
+<li>- امکان نمایش شماره صفحات</li>
+<li>- مناسب برای پنل‌های مدیریتی</li>
+</ul>
+<h3 id="معایب-offset-pagination-127">معایب Offset Pagination</h3>
+<ul class="source-list" role="list">
+<li>- در داده‌های بسیار بزرگ ممکن است Queryهای Offset سنگین شوند.</li>
+<li>- با اضافه یا حذف داده بین درخواست‌ها ممکن است آیتم تکراری یا جاافتاده ایجاد شود.</li>
+<li>- جابه‌جایی زیاد در صفحات بزرگ ممکن است پرهزینه باشد.</li>
+</ul>
+<h3 id="۱۷-۳-cursor-based-pagination-128">۱۷.۳. Cursor-Based Pagination</h3>
+<p>در این روش به‌جای شماره صفحه یا تعداد رکوردهای ردشده، از یک نشانگر یا Cursor برای ادامه دریافت اطلاعات استفاده می‌شود.</p>
+<p>فرض کن آخرین محصول دریافت‌شده شناسه مشخصی دارد.</p>
+<p>درخواست بعدی از Backend می‌خواهد اطلاعات پس از آن موقعیت را برگرداند.</p>
+<p>Backend ممکن است اطلاعاتی مانند موارد زیر را برگرداند:</p>
+<ul class="source-list" role="list">
+<li>- فهرست داده</li>
+<li>- Cursor بعدی</li>
+<li>- وضعیت وجود صفحه بعدی</li>
+</ul>
+<h3 id="مزایای-cursor-pagination-129">مزایای Cursor Pagination</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- مناسب برای مجموعه داده‌های بزرگ</li>
+<li>- عملکرد بهتر در بسیاری از Queryهای پیوسته</li>
+<li>- پایداری بیشتر هنگام تغییر داده‌ها نسبت به Offset در بسیاری از سناریوها</li>
+<li>- مناسب برای Feeds و Infinite Scrolling</li>
+</ul>
+<h3 id="معایب-cursor-pagination-130">معایب Cursor Pagination</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- رفتن مستقیم به یک شماره صفحه مشخص دشوارتر است.</li>
+<li>- طراحی و پیاده‌سازی Backend پیچیده‌تر است.</li>
+<li>- به Sort پایدار نیاز دارد.</li>
+<li>- Cursor باید با ترتیب داده‌ها و فیلترها هماهنگ باشد.</li>
+</ul>
+<h3 id="۱۷-۴-تفاوت-offset-و-cursor-131">۱۷.۴. تفاوت Offset و Cursor</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Offset-Based</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Cursor-Based</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">مبنا</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>شماره صفحه یا موقعیت عددی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نشانگر موقعیت داده</td>
+</tr>
+<tr>
+<th scope="row">پیاده‌سازی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ساده‌تر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پیچیده‌تر</td>
+</tr>
+<tr>
+<th scope="row">رفتن به صفحه مشخص</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ساده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دشوارتر</td>
+</tr>
+<tr>
+<th scope="row">مجموعه‌های بزرگ</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ممکن است پرهزینه باشد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>اغلب مناسب‌تر</td>
+</tr>
+<tr>
+<th scope="row">تغییر داده‌ها هنگام صفحه‌بندی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>احتمال جابه‌جایی نتایج بیشتر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>با طراحی مناسب پایدارتر</td>
+</tr>
+<tr>
+<th scope="row">کاربرد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پنل مدیریت و صفحات معمولی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Feeds و فهرست‌های پیوسته</td>
+</tr>
+</tbody></table>
+<h3 id="۱۷-۵-نقش-frontend-در-pagination-132">۱۷.۵. نقش Frontend در Pagination</h3>
+<p>React باید چند موضوع را مدیریت کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- صفحه یا Cursor فعلی</li>
+<li>- اندازه صفحه</li>
+<li>- فیلترهای فعال</li>
+<li>- ترتیب نمایش</li>
+<li>- وضعیت Loading</li>
+<li>- وضعیت Error</li>
+<li>- وجود یا عدم وجود صفحه بعدی</li>
+<li>- بازنشانی صفحه هنگام تغییر فیلترها</li>
+</ul>
+<p>برای مثال، اگر کاربر در صفحه پنجم محصولات باشد و دسته‌بندی را تغییر دهد، معمولاً باید صفحه‌بندی به موقعیت اولیه برگردد؛ زیرا ممکن است تعداد صفحات و داده‌های موردنیاز تغییر کرده باشند.</p>
+<h3 id="۱۷-۶-نکته-مهم-pagination-باید-با-sort-پایدار--133">۱۷.۶. نکته مهم: Pagination باید با Sort پایدار همراه باشد</h3>
+<p>فرض کن Backend محصولات را فقط بر اساس قیمت مرتب می‌کند.</p>
+<p>ممکن است چندین محصول قیمت یکسان داشته باشند.</p>
+<p>اگر ترتیب آن‌ها در هر درخواست تغییر کند، احتمال تکرار یا جاافتادن آیتم‌ها افزایش می‌یابد.</p>
+<p>به همین دلیل بهتر است Sort بر اساس یک معیار پایدار و در صورت نیاز یک معیار تکمیلی مانند شناسه نیز انجام شود.</p>
+<h2 id="۱۸-infinite-scrolling-134">۱۸. Infinite Scrolling</h2>
+<p>Infinite Scrolling یا اسکرول بی‌نهایت روشی برای بارگذاری تدریجی داده‌ها هنگام حرکت کاربر در صفحه است.</p>
+<p>در این مدل، کاربر لازم نیست برای دیدن داده‌های بعدی همیشه روی شماره صفحه کلیک کند.</p>
+<p>وقتی به انتهای فهرست نزدیک می‌شود، Frontend بخش بعدی اطلاعات را دریافت می‌کند.</p>
+<h3 id="۱۸-۱-مثال-واقعی-135">۱۸.۱. مثال واقعی</h3>
+<p>فرض کن یک شبکه اجتماعی یا فروشگاه دارای فهرست بسیار طولانی است.</p>
+<p>کاربر صفحه را پایین می‌برد.</p>
+<p>وقتی به انتهای محصولات نمایش‌داده‌شده نزدیک شد:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. Frontend متوجه نزدیک‌شدن کاربر به انتهای فهرست می‌شود.</li>
+<li>2. بررسی می‌کند که آیا صفحه بعدی وجود دارد یا خیر.</li>
+<li>3. بررسی می‌کند آیا درخواست قبلی هنوز در حال اجراست یا خیر.</li>
+<li>4. اطلاعات صفحه بعدی دریافت می‌شود.</li>
+<li>5. نتایج جدید به فهرست قبلی اضافه می‌شوند.</li>
+<li>6. کاربر بدون تغییر دستی صفحه، آیتم‌های جدید را مشاهده می‌کند.</li>
+</ol>
+<h3 id="۱۸-۲-ارتباط-infinite-scrolling-و-pagination-136">۱۸.۲. ارتباط Infinite Scrolling و Pagination</h3>
+<p>Infinite Scrolling جایگزین مفهوم Pagination در Backend نیست.</p>
+<p>در واقع معمولاً از یک API صفحه‌بندی‌شده استفاده می‌کند؛ با این تفاوت که Frontend دریافت صفحات را به‌صورت خودکار و هنگام نیاز آغاز می‌کند.</p>
+<h3 id="۱۸-۳-intersection-observer-137">۱۸.۳. Intersection Observer</h3>
+<p>یکی از روش‌های مناسب برای تشخیص نزدیک‌شدن کاربر به انتهای فهرست، API مرورگر به نام Intersection Observer است.</p>
+<p>این API بررسی می‌کند یک عنصر مشخص چه زمانی وارد محدوده مشاهده صفحه می‌شود.</p>
+<p>مثلاً می‌توان یک عنصر نامرئی در انتهای لیست قرار داد.</p>
+<p>وقتی این عنصر به محدوده مشاهده نزدیک شد، درخواست صفحه بعد آغاز می‌شود.</p>
+<h3 id="۱۸-۴-چالش-های-infinite-scrolling-138">۱۸.۴. چالش‌های Infinite Scrolling</h3>
+<p>الف) جلوگیری از درخواست‌های هم‌زمان
+ممکن است عنصر انتهایی چند بار فعال شود.</p>
+<p>اگر وضعیت درخواست کنترل نشود، چند درخواست مشابه برای صفحه بعد ارسال می‌شوند.
+ب) تشخیص پایان داده‌ها
+وقتی Backend اعلام کند صفحه دیگری وجود ندارد، نباید درخواست بعدی ارسال شود.
+ج) مدیریت خطا
+اگر دریافت صفحه بعد شکست بخورد، باید امکان تلاش مجدد وجود داشته باشد.
+د) جلوگیری از داده تکراری
+گاهی ممکن است به‌دلیل تغییر داده‌ها یا رفتار Pagination، آیتم تکراری در پاسخ‌های متوالی دریافت شود.</p>
+<p>Frontend باید در صورت نیاز داده‌ها را با شناسه یکتا کنترل کند.
+هـ) مصرف حافظه
+اگر هزاران آیتم در DOM نگهداری شوند، ممکن است عملکرد صفحه کاهش پیدا کند.</p>
+<p>در چنین شرایطی Virtualization یا Windowing می‌تواند مفید باشد.
+و) دسترس‌پذیری
+کاربرانی که با صفحه‌کلید یا Screen Reader کار می‌کنند، باید بتوانند به داده‌های جدید دسترسی داشته باشند.</p>
+<p>بهتر است وضعیت Loading و پایان داده‌ها نیز به‌صورت قابل‌دسترسی اعلام شود.</p>
+<h3 id="۱۸-۵-infinite-scrolling-یا-load-more-139">۱۸.۵. Infinite Scrolling یا Load More؟</h3>
+<p>در بعضی پروژه‌ها به‌جای بارگذاری خودکار، دکمه «نمایش بیشتر» مناسب‌تر است.</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Infinite Scrolling</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Load More</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">تجربه کاربری</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پیوسته و خودکار</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کنترل‌شده توسط کاربر</td>
+</tr>
+<tr>
+<th scope="row">کنترل بارگذاری</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خودکار</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دستی</td>
+</tr>
+<tr>
+<th scope="row">دسترس‌پذیری</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند توجه بیشتر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً قابل‌پیش‌بینی‌تر</td>
+</tr>
+<tr>
+<th scope="row">مناسب برای</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Feed، شبکه اجتماعی، کاتالوگ</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>فهرست‌های مدیریتی و محتوای قابل‌کنترل</td>
+</tr>
+</tbody></table>
+<h3 id="۱۸-۶-infinite-scrolling-در-react-140">۱۸.۶. Infinite Scrolling در React</h3>
+<p>در یک پیاده‌سازی مفهومی باید این Stateها یا وضعیت‌های داده را مدیریت کنیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- داده‌های دریافت‌شده</li>
+<li>- صفحه یا Cursor بعدی</li>
+<li>- آیا داده بیشتری وجود دارد؟</li>
+<li>- آیا درخواست در حال اجراست؟</li>
+<li>- آیا خطا رخ داده است؟</li>
+<li>- آیا درخواست بعدی باید Retry شود؟</li>
+</ul>
+<p>کتابخانه‌هایی مانند TanStack Query قابلیت مدیریت Infinite Queries را فراهم می‌کنند و برای فهرست‌های پیوسته، بسیاری از مسئولیت‌های تکراری را کاهش می‌دهند.</p>
+<h2 id="۱۹-debouncing-141">۱۹. Debouncing</h2>
+<p>Debouncing یک تکنیک برای کاهش تعداد اجرای عملیات در بازه زمانی کوتاه است.</p>
+<p>این تکنیک در جست‌وجوهای API و ورودی‌های پرتکرار بسیار کاربرد دارد.</p>
+<h3 id="۱۹-۱-debouncing-چیست-142">۱۹.۱. Debouncing چیست؟</h3>
+<p>فرض کن کاربر در کادر جست‌وجوی محصولات شروع به تایپ می‌کند.</p>
+<p>اگر برای هر حرف یک درخواست API ارسال شود، ممکن است تعداد زیادی درخواست ایجاد شود.</p>
+<p>مثلاً کاربر عبارت «لپ‌تاپ» را تایپ می‌کند.</p>
+<p>در حالت بدون Debounce، ممکن است درخواست‌های جداگانه‌ای برای عبارت‌های ناقص نیز ارسال شوند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ل</li>
+<li>- لپ</li>
+<li>- لپ‌ت</li>
+<li>- لپ‌تا</li>
+<li>- لپ‌تاپ</li>
+</ul>
+<p>در Debouncing، اجرای عملیات تا زمانی که ورودی برای مدت مشخصی تغییر نکند، به تعویق می‌افتد.</p>
+<p>وقتی کاربر برای مدت تعیین‌شده تایپ را متوقف کند، درخواست ارسال می‌شود.</p>
+<h3 id="۱۹-۲-debouncing-چگونه-کار-می-کند-143">۱۹.۲. Debouncing چگونه کار می‌کند؟</h3>
+<p>فرض کن یک بازه زمانی ۴۰۰ میلی‌ثانیه انتخاب شده است.</p>
+<ul class="source-list topic-grid" role="list">
+<li>- کاربر اولین حرف را وارد می‌کند.</li>
+<li>- شمارش زمان آغاز می‌شود.</li>
+<li>- کاربر حرف دیگری وارد می‌کند.</li>
+<li>- زمان قبلی از ابتدا محاسبه می‌شود.</li>
+<li>- این اتفاق تا توقف تایپ ادامه پیدا می‌کند.</li>
+<li>- پس از ۴۰۰ میلی‌ثانیه بدون تغییر، عملیات اجرا می‌شود.</li>
+</ul>
+<p>در این حالت به‌جای چندین درخواست، معمولاً یک درخواست نهایی ارسال می‌شود.</p>
+<h3 id="۱۹-۳-کاربردهای-debouncing-144">۱۹.۳. کاربردهای Debouncing</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- جست‌وجوی محصولات</li>
+<li>- پیشنهادهای جست‌وجو</li>
+<li>- اعتبارسنجی آنلاین فرم</li>
+<li>- بررسی یکتایی نام کاربری</li>
+<li>- فیلترهای متنی</li>
+<li>- ذخیره خودکار تنظیمات</li>
+<li>- درخواست پیشنهاد آدرس</li>
+</ul>
+<h3 id="۱۹-۴-مزایای-debouncing-145">۱۹.۴. مزایای Debouncing</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- کاهش تعداد درخواست‌های API</li>
+<li>- کاهش بار Backend</li>
+<li>- کاهش پردازش غیرضروری</li>
+<li>- بهبود تجربه کاربری</li>
+<li>- کاهش احتمال Race Condition در برخی سناریوهای جست‌وجو</li>
+</ul>
+<h3 id="۱۹-۵-محدودیت-های-debouncing-146">۱۹.۵. محدودیت‌های Debouncing</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- کاربر برای دریافت نتیجه باید مدتی منتظر بماند.</li>
+<li>- زمان بسیار طولانی می‌تواند تجربه جست‌وجو را کند کند.</li>
+<li>- اگر کاربر به‌طور پیوسته تایپ کند، ممکن است عملیات بسیار دیر اجرا شود.</li>
+<li>- Debouncing به‌تنهایی مانع بازگشت پاسخ قدیمی نمی‌شود.</li>
+</ul>
+<p>طبق تعریف MDN، Debouncing عملیات‌های نزدیک به یکدیگر را در یک بازه زمانی تجمیع می‌کند و معمولاً اجرای نهایی را به پس از توقف رویدادهای پرتکرار موکول می‌کند. MDN+1</p>
+<h3 id="۱۹-۶-debouncing-در-react-147">۱۹.۶. Debouncing در React</h3>
+<p>یک نکته مهم:</p>
+<p>نباید به‌خاطر Debouncing، مقدار Input را با تأخیر به‌روزرسانی کنیم.</p>
+<p>بهتر است مقدار ورودی کاربر فوراً در رابط کاربری تغییر کند، اما اجرای درخواست API با Debounce انجام شود.</p>
+<p>به این شکل:</p>
+<ul class="source-list" role="list">
+<li>- تایپ کاربر سریع و بدون تأخیر است.</li>
+<li>- درخواست شبکه فقط پس از توقف تایپ ارسال می‌شود.</li>
+</ul>
+<p>این جداسازی برای تجربه کاربری بسیار مهم است.</p>
+<h2 id="۲۰-throttling-148">۲۰. Throttling</h2>
+<p>Throttling تکنیکی برای محدود کردن نرخ اجرای یک عملیات است.</p>
+<p>برخلاف Debounce که منتظر توقف رویدادها می‌ماند، Throttle اجازه می‌دهد عملیات در طول یک جریان پرتکرار با یک فاصله زمانی مشخص اجرا شود.</p>
+<h3 id="۲۰-۱-throttling-چیست-149">۲۰.۱. Throttling چیست؟</h3>
+<p>فرض کن کاربر صفحه را Scroll می‌کند.</p>
+<p>رویداد Scroll ممکن است بسیار پرتکرار اتفاق بیفتد.</p>
+<p>اگر با هر تغییر کوچک Scroll یک عملیات سنگین اجرا شود، ممکن است عملکرد صفحه کاهش پیدا کند.</p>
+<p>Throttle اجازه می‌دهد عملیات مثلاً حداکثر یک‌بار در هر بازه زمانی مشخص اجرا شود.</p>
+<h3 id="۲۰-۲-کاربردهای-throttling-150">۲۰.۲. کاربردهای Throttling</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- Scroll Event</li>
+<li>- Resize Event</li>
+<li>- به‌روزرسانی موقعیت عناصر</li>
+<li>- ردیابی فعالیت کاربر</li>
+<li>- ارسال آمار تعاملات</li>
+<li>- عملیات پرتکرار در رابط کاربری</li>
+<li>- جلوگیری از ارسال بیش‌ازحد درخواست‌های یک عملیات مشخص</li>
+</ul>
+<h3 id="۲۰-۳-تفاوت-debounce-و-throttle-151">۲۰.۳. تفاوت Debounce و Throttle</h3>
+<p>این تفاوت از سؤالات بسیار رایج مصاحبه است.</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Debounce</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Throttle</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اجرای عملیات پس از توقف رویدادها</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>محدود کردن تعداد اجرا در زمان</td>
+</tr>
+<tr>
+<th scope="row">رفتار</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>صبر می‌کند تا ورودی آرام شود</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>در حین جریان هم اجرا می‌شود</td>
+</tr>
+<tr>
+<th scope="row">مناسب برای</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>جست‌وجو</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Scroll</td>
+</tr>
+<tr>
+<th scope="row">تعداد اجرا</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً یک اجرا پس از توقف</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>اجرا در بازه‌های محدود</td>
+</tr>
+<tr>
+<th scope="row">وابستگی به سکوت ورودی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>زیاد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ندارد</td>
+</tr>
+</tbody></table>
+<h3 id="۲۰-۴-مثال-ذهنی-برای-تفاوت-152">۲۰.۴. مثال ذهنی برای تفاوت</h3>
+<p>فرض کن کاربر یک دقیقه در حال Scroll کردن صفحه است.</p>
+<p>با Debounce ممکن است عملیات تا زمانی که Scroll متوقف نشود اجرا نشود.</p>
+<p>اما با Throttle عملیات می‌تواند در طول Scroll، با فاصله زمانی کنترل‌شده اجرا شود.</p>
+<p>بنابراین:</p>
+<p>Debounce برای زمانی مناسب است که فقط نتیجه نهایی پس از توقف فعالیت مهم باشد؛ Throttle برای زمانی مناسب است که در طول فعالیت نیز به‌روزرسانی‌های محدود و منظم لازم باشند.</p>
+<p>این تمایز در تعریف MDN نیز توضیح داده شده است. MDN+1</p>
+<h3 id="۲۰-۵-آیا-debounce-و-throttle-جایگزین-api-rate-153">۲۰.۵. آیا Debounce و Throttle جایگزین API Rate Limiting هستند؟</h3>
+<p>خیر.</p>
+<p>Debounce و Throttle می‌توانند تعداد عملیات از سمت Client را محدود کنند.</p>
+<p>اما Rate Limiting سمت Backend یک سیاست امنیتی و عملیاتی مستقل است.</p>
+<p>Backend باید خودش تعداد درخواست‌های مجاز را کنترل کند؛ زیرا Client قابل‌اعتماد نیست و می‌توان محدودیت‌های Frontend را دور زد.</p>
+<h2 id="۲۱-api-caching-154">۲۱. API Caching</h2>
+<p>API Caching یکی از مهم‌ترین تکنیک‌ها برای بهبود عملکرد و کاهش درخواست‌های غیرضروری است.</p>
+<p>وقتی یک داده چند بار درخواست می‌شود، ممکن است لازم نباشد هر بار دوباره از سرور دریافت شود.</p>
+<p>در چنین شرایطی می‌توان نتیجه قبلی را برای مدت یا شرایط مشخصی ذخیره و مجدداً استفاده کرد.</p>
+<h3 id="۲۱-۱-api-caching-چیست-155">۲۱.۱. API Caching چیست؟</h3>
+<p>فرض کن در صفحه فروشگاه، اطلاعات دسته‌بندی‌ها نمایش داده می‌شود.</p>
+<p>این اطلاعات ممکن است در طول چند دقیقه تغییر نکنند.</p>
+<p>اگر کاربر چندین بار بین صفحات جابه‌جا شود، لازم نیست در تمام دفعات اطلاعات دسته‌بندی را از Backend دریافت کنیم.</p>
+<p>می‌توان نتیجه قبلی را Cache کرد و در صورت معتبر بودن از آن استفاده کرد.</p>
+<h3 id="۲۱-۲-چرا-cache-مهم-است-156">۲۱.۲. چرا Cache مهم است؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- کاهش تعداد Requestها</li>
+<li>- کاهش فشار روی Backend</li>
+<li>- کاهش مصرف شبکه</li>
+<li>- نمایش سریع‌تر اطلاعات</li>
+<li>- کاهش تأخیر تجربه کاربری</li>
+<li>- کاهش مصرف منابع در برنامه‌های بزرگ</li>
+</ul>
+<h3 id="۲۱-۳-انواع-cache-در-معماری-frontend-157">۲۱.۳. انواع Cache در معماری Frontend</h3>
+<p>الف) Browser HTTP Cache
+مرورگر می‌تواند پاسخ HTTP را بر اساس Headerهای Cache-Control و سایر قواعد HTTP Cache ذخیره کند.
+ب) Memory Cache
+داده در حافظه برنامه نگهداری می‌شود.</p>
+<p>این نوع Cache معمولاً به طول عمر برنامه و مدیریت حافظه وابسته است.
+ج) Application Query Cache
+کتابخانه‌های مدیریت Server State مانند TanStack Query و SWR می‌توانند نتایج درخواست‌ها را بر اساس Query Key نگهداری کنند.
+د) Service Worker Cache
+Service Worker می‌تواند برای سناریوهای مشخص، پاسخ‌های شبکه را مدیریت و Cache کند.</p>
+<p>این قابلیت در معماری‌های Offline-First و PWA اهمیت دارد.
+هـ) CDN Cache
+در معماری‌های توزیع‌شده، CDN می‌تواند محتوای قابل Cache را در نقاط مختلف شبکه نگهداری کند تا پاسخ نزدیک‌تر به کاربر تحویل داده شود.</p>
+<p>این نوع Cache بیشتر در سطح زیرساخت و شبکه قرار می‌گیرد.</p>
+<h3 id="۲۱-۴-http-cache-control-158">۲۱.۴. HTTP Cache-Control</h3>
+<p>یکی از Headerهای اصلی برای مدیریت Cache، Cache-Control است.</p>
+<p>این Header به Client و Cacheهای واسط اعلام می‌کند پاسخ چه سیاستی برای نگهداری و استفاده مجدد دارد.</p>
+<p>چند Directive مهم:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">Directive</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مفهوم</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">max-age</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدت زمانی که پاسخ تازه محسوب می‌شود</td>
+</tr>
+<tr>
+<th scope="row">public</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پاسخ می‌تواند در Cacheهای عمومی ذخیره شود</td>
+</tr>
+<tr>
+<th scope="row">private</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پاسخ فقط باید در Cache خصوصی کاربر ذخیره شود</td>
+</tr>
+<tr>
+<th scope="row">no-cache</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پیش از استفاده مجدد باید اعتبار پاسخ بررسی شود</td>
+</tr>
+<tr>
+<th scope="row">no-store</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پاسخ نباید ذخیره شود</td>
+</tr>
+<tr>
+<th scope="row">must-revalidate</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پس از منقضی‌شدن تازگی، باید اعتبارسنجی انجام شود</td>
+</tr>
+<tr>
+<th scope="row">stale-while-revalidate</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>در شرایط تعریف‌شده می‌توان پاسخ قدیمی را نمایش داد و هم‌زمان آن را به‌روزرسانی کرد</td>
+</tr>
+</tbody></table>
+<p>نکته مهم:</p>
+<p>no-cache به معنی «اصلاً Cache نکن» نیست؛ بلکه یعنی پیش از استفاده مجدد از پاسخ ذخیره‌شده باید اعتبار آن بررسی شود.</p>
+<p>no-store برای جلوگیری از ذخیره پاسخ است.</p>
+<p>این تفاوت در طراحی APIهای حساس اهمیت زیادی دارد. MDN+1</p>
+<h3 id="۲۱-۵-etag-و-اعتبارسنجی-cache-159">۲۱.۵. ETag و اعتبارسنجی Cache</h3>
+<p>ETag یک شناسه برای نسخه مشخصی از یک Resource است.</p>
+<p>فرض کن مرورگر اطلاعات یک دسته‌بندی را دریافت کرده و سرور برای آن ETag تعیین کرده است.</p>
+<p>در درخواست بعدی، مرورگر می‌تواند شناسه نسخه قبلی را برای سرور بفرستد.</p>
+<p>سرور بررسی می‌کند آیا Resource تغییر کرده است یا نه.</p>
+<p>اگر تغییر نکرده باشد، می‌تواند پاسخ 304 Not Modified برگرداند.</p>
+<p>در این حالت لازم نیست تمام داده دوباره ارسال شود و مرورگر می‌تواند نسخه Cache‌شده را استفاده کند.</p>
+<p>اگر داده تغییر کرده باشد، سرور نسخه جدید را با 200 OK برمی‌گرداند.</p>
+<p>این روش باعث کاهش مصرف شبکه می‌شود. MDN+1</p>
+<h3 id="۲۱-۶-api-cache-در-کتابخانه-های-مدیریت-داده-160">۲۱.۶. API Cache در کتابخانه‌های مدیریت داده</h3>
+<p>در برنامه‌های React، استفاده از یک Query Cache می‌تواند به شکل قابل‌توجهی مدیریت داده‌های Backend را ساده کند.</p>
+<p>برای مثال، TanStack Query می‌تواند داده‌ها را بر اساس یک Query Key مشخص نگهداری کند.</p>
+<p>فرض کن فهرست محصولات با این ویژگی‌ها دریافت شده باشد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- دسته‌بندی</li>
+<li>- فیلتر قیمت</li>
+<li>- مرتب‌سازی</li>
+<li>- شماره صفحه</li>
+</ul>
+<p>هر ترکیب از این پارامترها باید هویت مشخصی در Cache داشته باشد.</p>
+<p>اگر Query Key به‌درستی طراحی نشود، ممکن است داده یک فیلتر اشتباهاً به‌جای نتیجه فیلتر دیگر نمایش داده شود.</p>
+<h3 id="۲۱-۷-stale-time-و-garbage-collection-161">۲۱.۷. Stale Time و Garbage Collection</h3>
+<p>در کتابخانه‌های مدیریت Server State، معمولاً باید بین دو مفهوم تفاوت بگذاریم:</p>
+<p>Stale Time</p>
+<p>مدتی که داده از دید کتابخانه تازه یا Fresh محسوب می‌شود.</p>
+<p>Garbage Collection Time</p>
+<p>مدتی که داده غیر‌فعال می‌تواند در Cache باقی بماند تا در صورت عدم نیاز حذف شود.</p>
+<p>این دو مفهوم یکسان نیستند.</p>
+<p>ممکن است یک داده دیگر Fresh محسوب نشود، اما هنوز در Cache موجود باشد تا بتوان از آن به‌عنوان داده قبلی استفاده کرد یا آن را مجدداً اعتبارسنجی کرد.</p>
+<h3 id="۲۱-۸-invalidation-162">۲۱.۸. Invalidation</h3>
+<p>یکی از چالش‌های اصلی Cache، تازه نگه‌داشتن داده‌هاست.</p>
+<p>فرض کن اطلاعات محصولات را Cache کرده‌ایم.</p>
+<p>حالا مدیر یک محصول جدید اضافه می‌کند.</p>
+<p>اگر Cache فهرست محصولات به‌روز نشود، ممکن است محصول جدید در فهرست نمایش داده نشود.</p>
+<p>Invalidation یعنی اعلام کنیم یک Cache دیگر قابل‌اعتماد نیست و باید مجدداً دریافت یا به‌روزرسانی شود.</p>
+<p>مثال‌های مهم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- بعد از ایجاد محصول، فهرست محصولات Invalidate شود.</li>
+<li>- بعد از تغییر قیمت، اطلاعات همان محصول و فهرست‌های مرتبط به‌روز شوند.</li>
+<li>- بعد از حذف سفارش، داده‌های مربوط به سفارش‌ها مجدداً دریافت شوند.</li>
+<li>- پس از Logout، داده‌های خصوصی کاربر از Cache مناسب پاک یا از دسترس خارج شوند.</li>
+</ul>
+<h3 id="۲۱-۹-optimistic-update-و-cache-163">۲۱.۹. Optimistic Update و Cache</h3>
+<p>در فصل قبل با مفهوم Optimistic UI آشنا شدیم.</p>
+<p>این دو مفهوم می‌توانند در کنار یکدیگر استفاده شوند.</p>
+<p>فرض کن کاربر محصولی را به سبد خرید اضافه می‌کند.</p>
+<p>به‌جای انتظار برای پاسخ سرور، Cache مربوط به سبد خرید بلافاصله به‌روزرسانی می‌شود.</p>
+<p>پس از پاسخ Backend:</p>
+<ul class="source-list" role="list">
+<li>- در صورت موفقیت، Cache با نتیجه واقعی هماهنگ می‌شود.</li>
+<li>- در صورت شکست، مقدار قبلی بازگردانده می‌شود.</li>
+</ul>
+<p>این روش تجربه کاربری سریعی ایجاد می‌کند؛ اما نیازمند مدیریت صحیح Rollback و جلوگیری از از دست رفتن تغییرات هم‌زمان است.</p>
+<h3 id="۲۱-۱۰-اشتباهات-رایج-در-api-caching-164">۲۱.۱۰. اشتباهات رایج در API Caching</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- Cache کردن اطلاعات حساس به‌صورت عمومی</li>
+<li>- استفاده از Query Key ناقص</li>
+<li>- فراموش کردن Invalidation پس از Mutation</li>
+<li>- نمایش داده قدیمی بدون اطلاع‌رسانی مناسب</li>
+<li>- مخلوط کردن داده کاربران مختلف</li>
+<li>- Cache کردن پاسخ بدون توجه به مجوز و هویت کاربر</li>
+<li>- فرض کردن اینکه تمام داده‌ها عمر یکسان دارند</li>
+<li>- یکی دانستن Browser Cache و Query Cache</li>
+</ul>
+<h3 id="۲۱-۱۱-چه-داده-هایی-را-cache-کنیم-165">۲۱.۱۱. چه داده‌هایی را Cache کنیم؟</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">نوع داده</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>سیاست احتمالی</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">دسته‌بندی محصولات</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Cache نسبتاً طولانی</td>
+</tr>
+<tr>
+<th scope="row">فهرست عمومی برندها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Cache نسبتاً طولانی</td>
+</tr>
+<tr>
+<th scope="row">جزئیات محصول</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Cache با Invalidation پس از تغییر</td>
+</tr>
+<tr>
+<th scope="row">موجودی محصول</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Cache کوتاه‌تر یا اعتبارسنجی مکرر</td>
+</tr>
+<tr>
+<th scope="row">وضعیت سفارش</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Cache کوتاه یا Refetch متناسب با نیاز</td>
+</tr>
+<tr>
+<th scope="row">اطلاعات پروفایل</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Cache خصوصی با مدیریت هویت</td>
+</tr>
+<tr>
+<th scope="row">اطلاعات پرداخت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>سیاست بسیار محتاطانه و متناسب با حساسیت</td>
+</tr>
+<tr>
+<th scope="row">داده‌های عمومی و ثابت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Cache طولانی‌تر</td>
+</tr>
+</tbody></table>
+<p>این جدول یک الگوی تصمیم‌گیری است، نه قانون ثابت؛ مدت Cache باید بر اساس میزان تغییر داده، نیاز تازگی، حساسیت اطلاعات و معماری سیستم تعیین شود.</p>
+<h2 id="۲۲-ترکیب-مفاهیم-در-یک-پروژه-واقعی-react-166">۲۲. ترکیب مفاهیم در یک پروژه واقعی React</h2>
+<p>فرض کن در حال توسعه یک فروشگاه اینترنتی هستیم که امکانات زیر را دارد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- مشاهده محصولات</li>
+<li>- جست‌وجو و فیلتر</li>
+<li>- ورود و ثبت‌نام</li>
+<li>- مدیریت سبد خرید</li>
+<li>- ثبت سفارش</li>
+<li>- پنل مدیریت</li>
+<li>- مدیریت موجودی انبار</li>
+</ul>
+<p>حالا ببینیم این مفاهیم در یک سناریوی واقعی چگونه کنار هم قرار می‌گیرند.
+سناریو اول: دریافت محصولات</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. کاربر وارد صفحه فروشگاه می‌شود.</li>
+<li>2. Frontend برای دریافت محصولات یک GET Request ارسال می‌کند.</li>
+<li>3. Backend اطلاعات را به شکل JSON برمی‌گرداند.</li>
+<li>4. اگر اطلاعات قبلاً در Cache باشد و هنوز معتبر باشد، ممکن است نیازی به درخواست جدید نباشد.</li>
+<li>5. در غیر این صورت اطلاعات دریافت و در Query Cache ذخیره می‌شوند.</li>
+<li>6. محصولات در UI نمایش داده می‌شوند.</li>
+</ol>
+<p>سناریو دوم: جست‌وجوی محصولات</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. کاربر شروع به تایپ می‌کند.</li>
+<li>2. مقدار Input فوراً در UI تغییر می‌کند.</li>
+<li>3. Debounce از ارسال درخواست برای هر حرف جلوگیری می‌کند.</li>
+<li>4. پس از توقف تایپ، درخواست جست‌وجو ارسال می‌شود.</li>
+<li>5. اگر درخواست جدیدی ایجاد شود، درخواست قدیمی در صورت امکان لغو می‌شود.</li>
+<li>6. نتیجه فقط در صورتی روی UI اعمال می‌شود که همچنان متعلق به آخرین جست‌وجوی معتبر باشد.</li>
+</ol>
+<p>سناریو سوم: ورود کاربر</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. کاربر اطلاعات ورود را ارسال می‌کند.</li>
+<li>2. Backend اطلاعات را بررسی می‌کند.</li>
+<li>3. در صورت موفقیت، سازوکار Session یا Token فعال می‌شود.</li>
+<li>4. اطلاعات لازم برای درخواست‌های بعدی در اختیار مرورگر قرار می‌گیرند.</li>
+<li>5. درخواست‌های محافظت‌شده با اطلاعات Authentication ارسال می‌شوند.</li>
+<li>6. Backend در هر Endpoint مجوز موردنیاز را بررسی می‌کند.</li>
+</ol>
+<p>سناریو چهارم: ثبت سفارش</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. کاربر سفارش را تأیید می‌کند.</li>
+<li>2. Frontend درخواست ایجاد سفارش را ارسال می‌کند.</li>
+<li>3. Backend Authentication را بررسی می‌کند.</li>
+<li>4. Authorization برای انجام خرید و دسترسی به منابع مرتبط بررسی می‌شود.</li>
+<li>5. اعتبار موجودی و قیمت در سمت سرور بررسی می‌شود.</li>
+<li>6. عملیات در Transaction مناسب انجام می‌شود.</li>
+<li>7. Backend نتیجه را برمی‌گرداند.</li>
+<li>8. Frontend وضعیت سفارش و Cacheهای مرتبط را به‌روزرسانی می‌کند.</li>
+</ol>
+<p>در این فرآیند، امنیت و صحت عملیات نباید صرفاً به اطلاعاتی وابسته باشد که Frontend ارسال کرده است.
+سناریو پنجم: نمایش سفارش‌ها</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. کاربر وارد صفحه سفارش‌ها می‌شود.</li>
+<li>2. Frontend درخواست را همراه اطلاعات احراز هویت ارسال می‌کند.</li>
+<li>3. Backend فقط سفارش‌های مجاز برای آن کاربر را برمی‌گرداند.</li>
+<li>4. اطلاعات با Pagination دریافت می‌شوند.</li>
+<li>5. با حرکت کاربر به انتهای صفحه، درخواست بعدی ارسال می‌شود.</li>
+<li>6. Infinite Scrolling داده‌های جدید را به فهرست اضافه می‌کند.</li>
+<li>7. Cache مناسب برای داده‌ها حفظ می‌شود.</li>
+</ol>
+<h2 id="۲۳-اشتباهات-رایج-توسعه-دهندگان-react-در-ارتبا-167">۲۳. اشتباهات رایج توسعه‌دهندگان React در ارتباط با Backend</h2>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">اشتباه</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>برداشت صحیح</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Fetch برای پاسخ 404 حتماً Reject می‌شود.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Fetch معمولاً Response را Resolve می‌کند؛ باید Status بررسی شود.</td>
+</tr>
+<tr>
+<th scope="row">POST و PUT یکسان هستند.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معنای استاندارد آن‌ها متفاوت است؛ POST برای پردازش یا ایجاد و PUT برای جایگزینی است.</td>
+</tr>
+<tr>
+<th scope="row">PATCH همیشه Idempotent است.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Idempotency آن به قرارداد و نوع تغییر بستگی دارد.</td>
+</tr>
+<tr>
+<th scope="row">401 و 403 یکسان هستند.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>401 مربوط به احراز هویت و 403 مربوط به مجوز دسترسی است.</td>
+</tr>
+<tr>
+<th scope="row">JWT رمزنگاری‌شده است.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>JWT امضاشده الزاماً رمزگذاری‌شده نیست.</td>
+</tr>
+<tr>
+<th scope="row">Authentication یعنی Authorization.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>شناسایی کاربر با بررسی مجوز او متفاوت است.</td>
+</tr>
+<tr>
+<th scope="row">مخفی کردن دکمه، امنیت ایجاد می‌کند.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مجوز باید در Backend بررسی شود.</td>
+</tr>
+<tr>
+<th scope="row">HttpOnly جلوی تمام حملات XSS را می‌گیرد.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>فقط دسترسی مستقیم JavaScript به Cookie را محدود می‌کند.</td>
+</tr>
+<tr>
+<th scope="row">Cookie امن نیازی به CSRF Protection ندارد.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ارسال خودکار Cookie می‌تواند ریسک CSRF ایجاد کند.</td>
+</tr>
+<tr>
+<th scope="row">CORS را باید در React برطرف کرد.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تنظیم مجوز Cross-Origin عمدتاً بر عهده سرور است.</td>
+</tr>
+<tr>
+<th scope="row">لغو درخواست یعنی عملیات سرور متوقف شده است.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Abort در Client لزوماً عملیات Backend را Rollback نمی‌کند.</td>
+</tr>
+<tr>
+<th scope="row">Debounce مشکل Race Condition را به‌طور کامل حل می‌کند.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>همچنان باید پاسخ‌های قدیمی و هم‌زمان مدیریت شوند.</td>
+</tr>
+<tr>
+<th scope="row">Infinite Scrolling به Pagination نیاز ندارد.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اغلب از API صفحه‌بندی‌شده استفاده می‌کند.</td>
+</tr>
+<tr>
+<th scope="row">Throttle و Debounce یکسان هستند.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>یکی نرخ اجرا را محدود می‌کند و دیگری منتظر توقف رویداد می‌ماند.</td>
+</tr>
+<tr>
+<th scope="row">Cache همیشه خوب است.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Cache اشتباه می‌تواند داده قدیمی یا متعلق به کاربر دیگر را نمایش دهد.</td>
+</tr>
+<tr>
+<th scope="row">هر خطای API باید Retry شود.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Retry باید بر اساس نوع خطا و Idempotency انجام شود.</td>
+</tr>
+<tr>
+<th scope="row">Interceptor می‌تواند جایگزین تمام مدیریت خطا شود.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خطاهای تجاری و رفتار UI همچنان به مدیریت در لایه‌های بالاتر نیاز دارند.</td>
+</tr>
+</tbody></table>
+<h2 id="۲۴-سؤالات-مهم-مصاحبه-از-فصل-۱۱-168">۲۴. سؤالات مهم مصاحبه از فصل ۱۱</h2>
+<p>در این بخش، سؤالات را در سطح Mid-Level در نظر گرفته‌ام؛ یعنی پاسخ باید علاوه بر تعریف، کاربرد و دلیل انتخاب را هم توضیح دهد.</p>
+<h3 id="سؤال-۱-rest-api-چیست-169">سؤال ۱: REST API چیست؟</h3>
+<p>REST یک سبک معماری برای ارتباط سیستم‌های توزیع‌شده است که بر پایه Resourceها، URIها، HTTP Methods و قراردادهای استاندارد ارتباطی طراحی می‌شود. در این معماری، Client و Server مسئولیت‌های مستقل دارند و درخواست‌ها باید اطلاعات لازم برای پردازش خود را ارائه کنند.</p>
+<h3 id="سؤال-۲-تفاوت-get-و-post-چیست-170">سؤال ۲: تفاوت GET و POST چیست؟</h3>
+<p>GET برای دریافت اطلاعات استفاده می‌شود و Safe و Idempotent است. POST برای ارسال داده و انجام عملیات سمت سرور استفاده می‌شود و به‌صورت پیش‌فرض Idempotent نیست.</p>
+<h3 id="سؤال-۳-تفاوت-put-و-patch-چیست-171">سؤال ۳: تفاوت PUT و PATCH چیست؟</h3>
+<p>PUT برای جایگزینی کامل وضعیت یک Resource و PATCH برای اعمال تغییرات جزئی آن استفاده می‌شود. PUT از نظر HTTP Idempotent است، اما PATCH لزوماً چنین خاصیتی ندارد.</p>
+<h3 id="سؤال-۴-تفاوت-safe-و-idempotent-چیست-172">سؤال ۴: تفاوت Safe و Idempotent چیست؟</h3>
+<p>Safe به این معنی است که درخواست طبق معنای HTTP نباید وضعیت Resource را تغییر دهد. Idempotent یعنی تکرار درخواست، اثر نهایی موردنظر روی وضعیت سرور را تغییر ندهد. GET هر دو ویژگی را دارد، اما DELETE فقط Idempotent است.</p>
+<h3 id="سؤال-۵-تفاوت-401-و-403-چیست-173">سؤال ۵: تفاوت 401 و 403 چیست؟</h3>
+<p>401 زمانی استفاده می‌شود که اطلاعات احراز هویت معتبر وجود ندارد یا ارائه نشده است. 403 زمانی است که هویت کاربر مشخص است، اما مجوز انجام عملیات را ندارد.</p>
+<h3 id="سؤال-۶-تفاوت-fetch-و-axios-چیست-174">سؤال ۶: تفاوت Fetch و Axios چیست؟</h3>
+<p>Fetch یک API استاندارد مرورگر برای HTTP Request است و وابستگی خارجی ندارد. Axios یک HTTP Client با امکاناتی مانند Interceptor، تنظیمات مشترک، Timeout و پردازش ساختاریافته‌تر پاسخ‌هاست. Fetch برای HTTP Error نیاز به بررسی Response دارد، درحالی‌که Axios به‌صورت پیش‌فرض پاسخ‌های خارج از محدوده موفقیت را وارد مسیر Reject می‌کند.</p>
+<h3 id="سؤال-۷-interceptor-چیست-175">سؤال ۷: Interceptor چیست؟</h3>
+<p>Interceptor واسطه‌ای برای پردازش درخواست قبل از ارسال یا پاسخ بعد از دریافت است. Request Interceptor برای تنظیمات مشترک، Headerها و اطلاعات Authentication استفاده می‌شود. Response Interceptor می‌تواند پاسخ‌ها، خطاهای عمومی و بعضی جریان‌های Token را مدیریت کند.</p>
+<h3 id="سؤال-۸-تفاوت-authentication-و-authorization-چ-176">سؤال ۸: تفاوت Authentication و Authorization چیست؟</h3>
+<p>Authentication هویت کاربر را مشخص می‌کند، اما Authorization بررسی می‌کند که آن کاربر چه مجوزهایی دارد. ممکن است کاربر احراز هویت شده باشد، اما اجازه دسترسی به یک بخش خاص را نداشته باشد.
+سؤال ۹: JWT از چه قسمت‌هایی تشکیل شده است؟
+JWT رایج سه بخش Header، Payload و Signature دارد. Header الگوریتم و نوع Token را مشخص می‌کند، Payload شامل Claimهاست و Signature برای بررسی صحت و یکپارچگی Token استفاده می‌شود. Payload در JWT امضاشده لزوماً محرمانه نیست.</p>
+<h3 id="سؤال-۱۰-تفاوت-access-token-و-refresh-token-چی-177">سؤال ۱۰: تفاوت Access Token و Refresh Token چیست؟</h3>
+<p>Access Token برای دسترسی به APIهای محافظت‌شده استفاده می‌شود و معمولاً عمر کوتاه‌تری دارد. Refresh Token برای دریافت Access Token جدید استفاده می‌شود و باید با سیاست‌های امنیتی قوی‌تری نگهداری و مدیریت شود.
+سؤال ۱۱: چرا LocalStorage برای نگهداری JWT ریسک دارد؟
+چون JavaScriptهای اجراشده در همان Origin به LocalStorage دسترسی دارند. در صورت موفقیت حمله XSS، مهاجم می‌تواند Token را سرقت کند. باید روش نگهداری Token با توجه به مدل تهدید و معماری امنیتی انتخاب شود.</p>
+<h3 id="سؤال-۱۲-تفاوت-session-based-و-jwt-based-authe-178">سؤال ۱۲: تفاوت Session-Based و JWT-Based Authentication چیست؟</h3>
+<p>در مدل Session-Based معمولاً اطلاعات اصلی نشست در سرور نگهداری می‌شود و مرورگر شناسه Session را ارسال می‌کند. در مدل JWT-Based، Token شامل Claimهای امضاشده است که سرور آن‌ها را اعتبارسنجی می‌کند. با این حال JWT نیز می‌تواند نیازمند مدیریت Session، ابطال و وضعیت سمت سرور باشد.
+سؤال ۱۳: CORS چیست و چرا رخ می‌دهد؟
+CORS مکانیزمی مبتنی بر HTTP Header برای کنترل دسترسی Cross-Origin در مرورگر است. وقتی Frontend از Origin متفاوتی نسبت به Backend درخواست ارسال می‌کند، سرور باید مجوز مناسب را اعلام کند تا مرورگر پاسخ را در اختیار JavaScript قرار دهد.</p>
+<h3 id="سؤال-۱۴-preflight-request-چیست-179">سؤال ۱۴: Preflight Request چیست؟</h3>
+<p>در بعضی درخواست‌های Cross-Origin، مرورگر پیش از ارسال درخواست اصلی، یک درخواست OPTIONS می‌فرستد تا پشتیبانی سرور از Origin، Method و Headerهای موردنیاز را بررسی کند.
+سؤال ۱۵: چگونه خطاهای API را مدیریت می‌کنی؟
+ابتدا خطاها را به دسته‌هایی مانند Network، HTTP، Authentication، Authorization، Validation و Parsing تقسیم می‌کنم. سپس یک لایه مشترک برای استانداردسازی خطاها در نظر می‌گیرم و در لایه UI پیام متناسب با هر وضعیت را نمایش می‌دهم.
+سؤال ۱۶: Request Cancellation چه کاربردی دارد؟
+برای لغو درخواست‌هایی استفاده می‌شود که دیگر لازم نیستند؛ مثلاً درخواست جست‌وجوی قبلی یا درخواستی که با خروج کاربر از صفحه منسوخ شده است. در مرورگر می‌توان از AbortController استفاده کرد. البته لغو سمت Client الزاماً عملیات انجام‌شده در سرور را متوقف نمی‌کند.</p>
+<h3 id="سؤال-۱۷-race-condition-در-درخواست-api-چیست-180">سؤال ۱۷: Race Condition در درخواست API چیست؟</h3>
+<p>زمانی رخ می‌دهد که چند درخواست هم‌زمان یا پشت‌سرهم اجرا شوند و پاسخ‌ها با ترتیب متفاوتی برسند. اگر پاسخ قدیمی بعد از پاسخ جدید دریافت شود و بدون بررسی روی State قرار بگیرد، داده قدیمی ممکن است جای داده جدید را بگیرد.
+سؤال ۱۸: چگونه Race Condition را کنترل می‌کنی؟
+می‌توان از Cancellation، شناسه درخواست و Latest Request Wins، Debouncing و مدیریت مناسب Query Cache استفاده کرد. در عملیات حساس و تغییر داده‌های مشترک نیز Backend باید کنترل هم‌زمانی انجام دهد.</p>
+<h3 id="سؤال-۱۹-تفاوت-pagination-و-infinite-scrolling-181">سؤال ۱۹: تفاوت Pagination و Infinite Scrolling چیست؟</h3>
+<p>Pagination داده‌ها را به صفحات مشخص تقسیم می‌کند و معمولاً کاربر شماره صفحه را انتخاب می‌کند. Infinite Scrolling دریافت صفحات را با نزدیک‌شدن کاربر به انتهای فهرست به‌صورت خودکار آغاز می‌کند؛ اما همچنان معمولاً از یک API صفحه‌بندی‌شده استفاده می‌کند.</p>
+<h3 id="سؤال-۲۰-تفاوت-offset-و-cursor-pagination-چیست-182">سؤال ۲۰: تفاوت Offset و Cursor Pagination چیست؟</h3>
+<p>Offset بر اساس شماره صفحه یا تعداد رکوردهای ردشده کار می‌کند. Cursor از موقعیت یک رکورد یا نشانگر ادامه استفاده می‌کند. Cursor برای فهرست‌های بزرگ و در حال تغییر می‌تواند مناسب‌تر باشد، اما رفتن مستقیم به شماره صفحه مشخص در آن دشوارتر است.</p>
+<h3 id="سؤال-۲۱-تفاوت-debounce-و-throttle-چیست-183">سؤال ۲۱: تفاوت Debounce و Throttle چیست؟</h3>
+<p>Debounce اجرای عملیات را تا توقف رویدادهای پرتکرار به تعویق می‌اندازد؛ مثلاً جست‌وجو پس از توقف تایپ. Throttle تعداد اجرا را در یک بازه زمانی محدود می‌کند؛ مثلاً پردازش Scroll حداکثر در فواصل مشخص.</p>
+<h3 id="سؤال-۲۲-api-caching-چیست-184">سؤال ۲۲: API Caching چیست؟</h3>
+<p>ذخیره پاسخ‌های API برای استفاده مجدد در شرایط معتبر است. Cache می‌تواند در مرورگر، حافظه برنامه، Query Cache، Service Worker یا CDN قرار داشته باشد. سیاست Cache باید براساس تازگی داده، حساسیت اطلاعات و احتمال تغییر آن تعیین شود.</p>
+<h3 id="سؤال-۲۳-تفاوت-no-cache-و-no-store-چیست-185">سؤال ۲۳: تفاوت no-cache و no-store چیست؟</h3>
+<p>no-cache یعنی پیش از استفاده مجدد از پاسخ ذخیره‌شده باید اعتبار آن بررسی شود. no-store یعنی پاسخ نباید ذخیره شود.
+سؤال ۲۴: ETag چه کاربردی دارد؟
+ETag شناسه یک نسخه مشخص از Resource است. Client می‌تواند آن را هنگام درخواست مجدد ارسال کند و Backend در صورت تغییر نکردن Resource پاسخ 304 بدهد تا داده کامل دوباره منتقل نشود.
+سؤال ۲۵: چرا Cache باید بعد از Mutation مدیریت شود؟
+چون ایجاد، ویرایش یا حذف اطلاعات ممکن است Cacheهای قبلی را نامعتبر کند. اگر Cache به‌روزرسانی یا Invalidate نشود، UI ممکن است اطلاعات قدیمی را نمایش دهد.</p>
+<h2 id="۲۵-چک-لیست-تسلط-بر-فصل-۱۱-186">۲۵. چک‌لیست تسلط بر فصل ۱۱</h2>
+<p>این چک‌لیست برای مرور نهایی و تشخیص موضوعاتی است که هنوز باید روی آن‌ها تمرین کنی.
+پیشرفت یادگیری فصل ۱۱
+0٪
+0 از 42 مورد تکمیل شده</p>
+<h2 id="1-rest-و-http-187">1. REST و HTTP</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] مفهوم REST و Resource را توضیح می‌دهم.</li>
+<li>[ ] اصول مهم REST را می‌شناسم.</li>
+<li>[ ] تفاوت API و REST API را می‌دانم.</li>
+<li>[ ] تفاوت GET، POST، PUT و PATCH را توضیح می‌دهم.</li>
+<li>[ ] Safe و Idempotent را از هم تفکیک می‌کنم.</li>
+<li>[ ] کدهای مهم HTTP Status را می‌شناسم.</li>
+<li>[ ] تفاوت 401 و 403 را توضیح می‌دهم.</li>
+<li>[ ] ساختار Request و Response را می‌شناسم.</li>
+<li>[ ] تفاوت Content-Type و Accept را می‌دانم.</li>
+<li>[ ] JSON و تفاوت آن با JavaScript Object را درک می‌کنم.</li>
+</ul>
+<h2 id="2-fetch-axios-و-interceptors-188">2. Fetch، Axios و Interceptors</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] چرخه کاری Fetch API را می‌شناسم.</li>
+<li>[ ] می‌دانم Fetch برای HTTP Error چه رفتاری دارد.</li>
+<li>[ ] تفاوت Fetch و Axios را توضیح می‌دهم.</li>
+<li>[ ] کاربرد Axios Instance و Base URL را می‌دانم.</li>
+<li>[ ] Request Interceptor و Response Interceptor را تفکیک می‌کنم.</li>
+<li>[ ] ترتیب اجرای Axios Interceptors را می‌شناسم.</li>
+<li>[ ] کاربرد Interceptor در مدیریت Authentication را توضیح می‌دهم.</li>
+</ul>
+<h2 id="3-امنیت-و-احراز-هویت-189">3. امنیت و احراز هویت</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] Authentication و Authorization را تفکیک می‌کنم.</li>
+<li>[ ] RBAC و ABAC را می‌شناسم.</li>
+<li>[ ] ساختار سه‌قسمتی JWT را توضیح می‌دهم.</li>
+<li>[ ] تفاوت JWT امضاشده و رمزگذاری‌شده را می‌دانم.</li>
+<li>[ ] Access Token و Refresh Token را تفکیک می‌کنم.</li>
+<li>[ ] محدودیت‌های امنیتی LocalStorage را می‌شناسم.</li>
+<li>[ ] ویژگی‌های HttpOnly، Secure و SameSite را توضیح می‌دهم.</li>
+<li>[ ] مفهوم CSRF را می‌شناسم.</li>
+<li>[ ] CORS و Same-Origin Policy را توضیح می‌دهم.</li>
+<li>[ ] Preflight و Headerهای CORS را می‌شناسم.</li>
+</ul>
+<h2 id="4-خطا-درخواست-و-هم-زمانی-190">4. خطا، درخواست و هم‌زمانی</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] خطاهای HTTP و Network را تفکیک می‌کنم.</li>
+<li>[ ] Loading، Success، Empty و Error را می‌شناسم.</li>
+<li>[ ] سیاست Retry و Exponential Backoff را توضیح می‌دهم.</li>
+<li>[ ] مفهوم Idempotency Key را می‌دانم.</li>
+<li>[ ] Request Cancellation و AbortController را توضیح می‌دهم.</li>
+<li>[ ] Race Condition را با یک مثال واقعی توضیح می‌دهم.</li>
+<li>[ ] روش Latest Request Wins را می‌شناسم.</li>
+</ul>
+<h2 id="5-داده-های-حجیم-و-بهینه-سازی-191">5. داده‌های حجیم و بهینه‌سازی</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] Offset و Cursor Pagination را مقایسه می‌کنم.</li>
+<li>[ ] Infinite Scrolling و چالش‌های آن را می‌شناسم.</li>
+<li>[ ] مفهوم Intersection Observer را می‌دانم.</li>
+<li>[ ] Debounce و Throttle را تفکیک می‌کنم.</li>
+<li>[ ] HTTP Cache و Query Cache را از هم تشخیص می‌دهم.</li>
+<li>[ ] Cache-Control، ETag و 304 را توضیح می‌دهم.</li>
+<li>[ ] Cache Invalidation را در زمان Mutation درک می‌کنم.</li>
+<li>[ ] می‌دانم Cache داده‌های خصوصی باید با هویت کاربر هماهنگ باشد.</li>
+</ul>
+<p>پاک کردن تیک‌ها</p>
+<h2 id="۲۶-اولویت-مطالعه-برای-مصاحبه-mid-level-192">۲۶. اولویت مطالعه برای مصاحبه Mid-Level</h2>
+<p>با توجه به اینکه قرار است درباره React و توسعه Full-Stack نیز صحبت کنی، پیشنهاد می‌کنم این فصل را به این ترتیب اولویت‌بندی کنی:
+اولویت بسیار بالا
+ضروری</p>
+<ul class="source-list topic-grid" role="list">
+<li>- REST API و HTTP Methods</li>
+<li>- HTTP Status Codes، خصوصاً 200، 201، 204، 400، 401، 403، 404، 422 و 500</li>
+<li>- تفاوت Fetch و Axios</li>
+<li>- Request و Response</li>
+<li>- Authentication و Authorization</li>
+<li>- JWT و Cookie-Based Authentication</li>
+<li>- CORS و Preflight</li>
+<li>- Error Handling</li>
+</ul>
+<p>اولویت بالا</p><p>مهم</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Request و Response Interceptors</li>
+<li>- Request Cancellation</li>
+<li>- Race Condition</li>
+<li>- Pagination</li>
+<li>- API Caching و Cache Invalidation</li>
+<li>- Debouncing و Throttling</li>
+</ul>
+<p>اولویت تکمیلی</p><p>تخصصی</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Cursor-Based Pagination</li>
+<li>- Infinite Scrolling و Virtualization</li>
+<li>- ETag و Conditional Requests</li>
+<li>- Refresh Token Rotation</li>
+<li>- Idempotency Key</li>
+<li>- Exponential Backoff و Jitter</li>
+<li>- Query Cache و مدیریت Server State</li>
+</ul>
+<h2 id="۲۷-منابع-رسمی-و-معتبر-193">۲۷. منابع رسمی و معتبر</h2>
+<p>برای مطالعه عمیق‌تر و مرور استانداردها، منابع زیر را پیشنهاد می‌کنم:</p>
+<p>مبانی HTTP و REST</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. MDN — HTTP Overview — مبانی HTTP و ارتباط Client و Server.</li>
+<li>2. MDN — HTTP Request Methods — معنای Methodها، Safe و Idempotent.</li>
+<li>3. MDN — HTTP Status Codes — گروه‌بندی و مفهوم Status Codeها.</li>
+<li>4. MDN — HTTP Messages — ساختار Request و Response.</li>
+<li>5. OWASP — REST Security Cheat Sheet — طراحی امن REST API.</li>
+</ol>
+<p>Fetch و Axios</p>
+<ol class="source-list visual-steps" role="list">
+<li>6. MDN — Using Fetch — ارسال درخواست و دریافت پاسخ با Fetch.</li>
+<li>7. Axios — Interceptors — Request و Response Interceptors.</li>
+<li>8. Axios — Cancellation — لغو درخواست‌ها.</li>
+<li>9. Axios — Error Handling — مدیریت خطاهای Axios.</li>
+</ol>
+<p>امنیت و Authentication</p>
+<ol class="source-list visual-steps" role="list">
+<li>10. OWASP — Session Management — مدیریت نشست و نگهداری امن اعتبارنامه‌ها.</li>
+<li>11. OWASP — REST Security — امنیت JWT و کنترل دسترسی در API.</li>
+<li>12. MDN — Set-Cookie — ویژگی‌های Cookie.</li>
+<li>13. MDN — CORS — Same-Origin Policy، Preflight و Credentialها.</li>
+<li>14. MDN — CORS Configuration — تنظیم CORS سمت سرور.</li>
+</ol>
+<p>مدیریت درخواست و Cache</p>
+<ol class="source-list visual-steps" role="list">
+<li>15. MDN — AbortController — لغو عملیات Async.</li>
+<li>16. MDN — Debounce — مفهوم Debouncing.</li>
+<li>17. MDN — Throttle — مفهوم Throttling.</li>
+<li>18. MDN — HTTP Caching — اصول و راهبردهای HTTP Cache.</li>
+<li>19. MDN — Cache-Control — سیاست‌های Cache.</li>
+<li>20. MDN — ETag — اعتبارسنجی نسخه Resource.</li>
+<li>21. TanStack Query — Official Documentation — مدیریت Server State و Query Cache.</li>
+</ol>
+<h2 id="جمع-بندی-نهایی-فصل-۱۱-194">جمع‌بندی نهایی فصل ۱۱</h2>
+<p>در این فصل یاد گرفتی که ارتباط React و Backend صرفاً ارسال یک درخواست و دریافت JSON نیست؛ بلکه یک چرخه کامل از قرارداد ارتباطی، امنیت، مدیریت داده، خطا و بهینه‌سازی است.</p>
+<p>مهم‌ترین مفاهیم:</p>
+<ul class="source-list" role="list">
+<li>- REST API: روشی ساختاریافته برای ارتباط با Resourceهای Backend.</li>
+<li>- HTTP Methods: تعیین‌کننده نوع عملیات روی منابع.</li>
+<li>- HTTP Status Codes: مشخص‌کننده نتیجه درخواست.</li>
+<li>- Request و Response: پیام‌های اصلی ارتباط Client و Server.</li>
+<li>- JSON: قالب رایج تبادل داده.</li>
+<li>- Fetch: API استاندارد مرورگر برای HTTP.</li>
+<li>- Axios: کتابخانه HTTP Client با امکانات مدیریتی بیشتر.</li>
+<li>- Interceptors: ابزار متمرکزسازی پردازش Request و Response.</li>
+<li>- Authentication: تشخیص هویت کاربر.</li>
+<li>- Authorization: تعیین مجوزهای کاربر.</li>
+<li>- JWT: قالبی برای انتقال Claimهای امضاشده یا رمزگذاری‌شده.</li>
+<li>- Cookie-Based Authentication: یکی از روش‌های رایج مدیریت Authentication در مرورگر.</li>
+<li>- CORS: مکانیزم کنترل دسترسی Cross-Origin در مرورگر.</li>
+<li>- Error Handling: مدیریت ساختاریافته خطاهای شبکه، HTTP و برنامه.</li>
+<li>- Request Cancellation: لغو درخواست‌های غیرضروری.</li>
+<li>- Race Condition: کنترل نتایج عملیات هم‌زمان و با ترتیب نامشخص.</li>
+<li>- Pagination: دریافت داده در بخش‌های کوچک.</li>
+<li>- Infinite Scrolling: دریافت خودکار بخش بعدی داده هنگام پیمایش.</li>
+<li>- Debouncing: اجرای عملیات پس از توقف رویدادهای پرتکرار.</li>
+<li>- Throttling: محدود کردن نرخ اجرای عملیات.</li>
+<li>- API Caching: استفاده مجدد از داده‌های معتبر برای کاهش درخواست و تأخیر.</li>
+</ul>
+<p>نکته کلیدی برای مصاحبه: صرفاً نام ابزارها را حفظ نکن. بتوانی توضیح دهی چرا در جست‌وجوی محصولات از Debounce استفاده می‌کنی، چرا درخواست قدیمی را Cancel می‌کنی، چرا 401 با 403 متفاوت است، چرا JWT امضاشده لزوماً محرمانه نیست و چرا Cache بعد از Mutation باید Invalidate شود. این نوع پاسخ‌ها نشان می‌دهند که فقط با APIها آشنا نیستی، بلکه درک معماری و تجربه توسعه پروژه واقعی را هم داری.</p></article>
+<details class="page-outline sticky rounded-2xl border" id="pageOutline" open="">
+<summary>در این صفحه</summary>
+<nav aria-label="پرش به سرفصل‌های این فصل"><ol class="heading-list" id="headingToc"></ol></nav>
+</details>
+</div>
+<section class="chapter-test-cta" aria-labelledby="chapterTestTitle">
+  <div class="chapter-test-copy">
+    <span class="chapter-test-kicker">MR · KNOWLEDGE CHECK</span>
+    <h2 id="chapterTestTitle">آمادگی خودت را در این فصل بسنج</h2>
+    <p>به پرسش‌های مرتبط با همین فصل پاسخ بده و بعد از فکر کردن، پاسخ تشریحی هر سؤال را بررسی کن.</p>
+  </div>
+  <a class="chapter-test-button" href="questions.html?chapter=11" aria-label="شروع آزمون فصل 11: ارتباط با Backend">
+    <span class="chapter-test-button-icon" aria-hidden="true">✓</span>
+    <span><strong>آزمون و تست این فصل</strong><small>مشاهده سؤال‌های مرتبط با فصل ۱۱</small></span>
+    <span class="chapter-test-arrow" aria-hidden="true">←</span>
+  </a>
+</section>
+
+<nav aria-label="ناوبری فصل‌ها" class="reader-footer-nav">
+<a aria-label="فصل قبلی" class="footer-card next flex items-center" href="index.html#toc" id="prevChapterFooter">
+<span aria-hidden="true" class="footer-arrow">→</span>
+<span class="footer-meta"><span class="footer-kicker">فصل قبلی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+</a>
+<a class="footer-card home-card flex items-center" href="index.html#toc" id="homeChapterFooter"><span aria-hidden="true">⌂</span><span class="footer-name">فهرست</span></a>
+<a aria-label="فصل بعدی" class="footer-card prev flex items-center" href="index.html#toc" id="nextChapterFooter">
+<span class="footer-meta"><span class="footer-kicker">فصل بعدی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+<span aria-hidden="true" class="footer-arrow">←</span>
+</a>
+</nav>
+</div>
+</main>
+<dialog aria-labelledby="globalSearchTitle" class="global-search-dialog" id="globalSearchDialog">
+<div class="global-search-panel" dir="rtl">
+<div class="global-search-heading">
+<div><span class="search-eyebrow">MR · جست‌وجوی هوشمند جزوه</span><h2 id="globalSearchTitle">دنبال چه موضوعی می‌گردی؟</h2></div>
+<button aria-label="بستن جست‌وجو" class="tool-btn search-close" data-search-close="" type="button">✕</button>
+</div>
+<label class="global-search-field">
+<span class="sr-only">عبارت جست‌وجو</span>
+<span aria-hidden="true">⌕</span>
+<input autocomplete="off" id="globalSearchInput" placeholder="نام فصل، سرفصل، مفهوم یا سؤال را بنویس…" type="search"/>
+<kbd>ESC</kbd>
+</label>
+<div class="global-search-meta"><span aria-live="polite" id="globalSearchCount">جست‌وجو در فصل‌ها، سرفصل‌ها و بانک سؤال</span><span class="search-shortcut-hint">Ctrl / ⌘ + K</span></div>
+<div aria-label="نتایج جست‌وجو" class="global-search-results" id="globalSearchResults" role="listbox"></div>
+<div class="global-search-empty" id="globalSearchEmpty">برای شروع، نام یک مفهوم یا بخشی از عنوان را وارد کن.</div>
+</div>
+</dialog></body>
+</html>

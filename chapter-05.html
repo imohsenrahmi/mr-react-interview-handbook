@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#faf8f3" name="theme-color"/>
+<meta content="جزوه فارسی آمادگی مصاحبه React در قالب کتاب‌خوان دیجیتال." name="description"/>
+<title>معماری و مفاهیم اصلی React</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="preload"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.tailwindcss.com"></script>
+<script defer="True" src="assets/js/search-index.js"></script><script defer="" src="assets/js/main.js"></script>
+<script defer="" src="assets/js/reader-enhancements.js"></script><script defer="True" src="assets/js/search.js"></script>
+</head>
+<body data-chapter-id="5" data-page="chapter">
+<a class="skip-link" href="#mainContent">رفتن به محتوای اصلی</a>
+<div aria-label="پیشرفت مطالعه" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="reading-progress fixed top-0 inset-x-0 h-[3px]" id="readingProgressBar" role="progressbar"><span id="progressFill"></span></div>
+<header class="reader-topbar" role="banner">
+  <div class="topbar-brand-group">
+    <button aria-controls="readerSidebar" aria-expanded="true" aria-label="باز کردن فهرست فصل‌ها" class="tool-btn topbar-menu-toggle" id="menuToggle" type="button">
+      <span aria-hidden="true" class="tool-icon">☰</span><span class="tool-label">فهرست</span>
+    </button>
+    <a aria-label="MR — صفحه اصلی کتاب‌خوان React" class="topbar-brand" href="index.html">
+      <span aria-hidden="true" class="brand-mark">MR</span>
+      <span class="brand-name"><strong>MR</strong><small>React E-Reader</small></span>
+    </a>
+  </div>
+  <div class="topbar-context">
+    <span class="topbar-eyebrow">MR · READING SPACE</span>
+    <span class="topbar-title" id="currentChapterTitle">کتابخانه مطالعه</span>
+  </div>
+  <nav aria-label="ابزارهای مطالعه" class="topbar-tools">
+    <button aria-controls="globalSearchDialog" aria-haspopup="dialog" aria-label="جست‌وجوی سراسری فصل‌ها و سرفصل‌ها" class="tool-btn search-trigger" id="globalSearchToggle" type="button"><span aria-hidden="true" class="tool-icon">⌕</span><span class="tool-label">جست‌وجو</span></button>
+    <a aria-label="بانک مستقل سؤالات مصاحبه" class="tool-btn questions-nav-link" href="questions.html"><span aria-hidden="true" class="tool-icon">؟</span><span class="tool-label">بانک سؤال</span></a>
+    <div aria-label="تنظیم اندازه متن" class="toolbar-group font-tools">
+      <button aria-label="کوچک‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontDecrease" title="کوچک‌تر کردن قلم" type="button">A−</button>
+      <button aria-label="بزرگ‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontIncrease" title="بزرگ‌تر کردن قلم" type="button">A+</button>
+    </div>
+    <button aria-label="فعال‌کردن پوسته تاریک" aria-pressed="false" class="tool-btn theme-toggle" id="themeToggle" title="تغییر پوسته" type="button"><span aria-hidden="true" class="tool-icon" data-theme-icon="">☾</span></button>
+    <a aria-label="بازگشت به صفحه اصلی" class="tool-btn topbar-home-link" href="index.html"><span aria-hidden="true" class="tool-icon">⌂</span><span class="tool-label">خانه</span></a>
+    <div aria-label="جابجایی میان فصل‌ها" class="chapter-top-nav">
+      <a aria-label="فصل قبلی" class="tool-btn" href="index.html#toc" id="prevChapterTop"><span aria-hidden="true">→</span></a>
+      <a aria-label="فصل بعدی" class="tool-btn" href="index.html#toc" id="nextChapterTop"><span aria-hidden="true">←</span></a>
+    </div>
+  </nav>
+</header>
+<button aria-label="بستن فهرست فصل‌ها" class="drawer-backdrop" id="drawerBackdrop" type="button"></button>
+<aside aria-hidden="false" aria-label="فهرست فصل‌ها" class="reader-sidebar fixed right-0 z-50" id="readerSidebar">
+<div class="sidebar-heading">
+<div><h2>فهرست فصل‌ها</h2><div class="sidebar-subtitle" id="progressLabel">۲۰ فصل</div></div>
+<button aria-label="بستن فهرست" class="tool-btn sidebar-close" id="sidebarClose" type="button">✕</button>
+</div>
+<nav aria-label="ناوبری فصل‌ها"><ol class="toc-list" id="sidebarToc"></ol></nav>
+</aside>
+<main class="reader-main min-h-screen" id="mainContent" role="main">
+<div class="reader-shell mx-auto w-full">
+<div class="reader-layout grid items-start">
+<article aria-labelledby="chapterHeading" class="reader-article w-full" id="chapterArticle"><h1 class="chapter-title" id="chapterHeading">فصل پنجم: معماری و مفاهیم اصلی React</h1>
+<p>جزوه جامع آمادگی مصاحبه React | سطح Mid-Level تا Advanced | آموزش مفهومی، بدون کدنویسی</p>
+<p>این فصل را باید یکی از مهم‌ترین فصل‌های جزوه بدانیم؛ چون تقریباً تمام مباحث بعدی React، از State و Hooks گرفته تا Performance، Reconciliation و مدیریت Componentها، روی مفاهیم این فصل بنا شده‌اند.</p>
+<p>هدف این نیست که فقط بدانیم React چگونه رابط کاربری تولید می‌کند؛ بلکه باید بفهمیم:</p>
+<p>React دقیقاً چه مشکلی را حل می‌کند؟</p>
+<p>Component چیست و چرا رابط کاربری را به Componentهای کوچک تقسیم می‌کنیم؟</p>
+<p>JSX واقعاً چیست و مرورگر چگونه آن را پردازش می‌کند؟</p>
+<h3 id="تفاوت-component-و-element-چیست-1">تفاوت Component و Element چیست؟</h3>
+<p>React چگونه تغییرات رابط کاربری را تشخیص می‌دهد؟</p>
+<p>چرا Key در لیست‌ها اهمیت دارد؟</p>
+<p>React چگونه State یک Component را در طول رندرهای مختلف حفظ می‌کند؟</p>
+<p>Portal چه مشکلی را حل می‌کند؟</p>
+<p>React DOM چه تفاوتی با خود React دارد؟</p>
+<p>Fiber چگونه به React کمک می‌کند تا رندرینگ و به‌روزرسانی رابط کاربری را مدیریت کند؟</p>
+<p>برای درک این فصل، ابتدا باید از مفهوم اصلی React شروع کنیم.</p>
+<h2 id="بخش-اول-شناخت-react-و-معماری-آن-2">بخش اول: شناخت React و معماری آن</h2>
+<h2 id="۱-react-چیست-و-چه-مشکلی-را-حل-می-کند-3">۱. React چیست و چه مشکلی را حل می‌کند؟</h2>
+<h3 id="۱-۱-react-چیست-4">۱.۱. React چیست؟</h3>
+<p>React یک کتابخانه JavaScript برای ساخت رابط کاربری (User Interface) است.</p>
+<p>React به توسعه‌دهنده اجازه می‌دهد رابط کاربری را به بخش‌های کوچک، مستقل، قابل‌استفاده مجدد و قابل‌ترکیب به نام Component تقسیم کند.</p>
+<p>به‌جای اینکه تمام ساختار یک صفحه را به‌صورت یکپارچه مدیریت کنیم، می‌توانیم بخش‌های مختلف آن را به Componentهای جداگانه تبدیل کنیم.</p>
+<p>برای مثال، یک فروشگاه اینترنتی را در نظر بگیر.</p>
+<p>این فروشگاه می‌تواند از Componentهای زیر تشکیل شود:</p>
+<div class="component-catalog" role="list"><span class="component-catalog-item" role="listitem">Header</span><span class="component-catalog-item" role="listitem">Navigation</span><span class="component-catalog-item" role="listitem">Search</span><span class="component-catalog-item" role="listitem">ProductCard</span><span class="component-catalog-item" role="listitem">ProductList</span><span class="component-catalog-item" role="listitem">ShoppingCart</span><span class="component-catalog-item" role="listitem">UserProfile</span><span class="component-catalog-item" role="listitem">Footer</span><span class="component-catalog-item" role="listitem">Sidebar</span><span class="component-catalog-item" role="listitem">Modal</span></div>
+<p>هر Component می‌تواند مسئولیت مشخصی داشته باشد و در صورت نیاز در بخش‌های مختلف برنامه استفاده شود.</p>
+<p>OpenClassrooms</p>
+<h3 id="۱-۲-react-چه-مشکلی-را-حل-کرد-5">۱.۲. React چه مشکلی را حل کرد؟</h3>
+<p>برای درک اهمیت React باید شرایط توسعه Frontend قبل از رواج کتابخانه‌هایی مانند React را بشناسیم.</p>
+<p>در برنامه‌های سنتی JavaScript، توسعه‌دهنده معمولاً باید به‌شکل مستقیم با DOM کار می‌کرد.</p>
+<p>یعنی هنگام رخ‌دادن هر تعامل کاربر، مسئولیت موارد زیر بر عهده توسعه‌دهنده بود:</p>
+<p>پیدا کردن عناصر موردنظر</p>
+<p>تغییر محتوای عناصر</p>
+<p>اضافه‌کردن یا حذف عناصر</p>
+<p>مدیریت Eventها</p>
+<p>هماهنگ‌کردن بخش‌های مختلف UI</p>
+<p>نگهداری وضعیت صفحه</p>
+<p>جلوگیری از ناسازگاری میان داده و رابط کاربری</p>
+<p>فرض کن در یک فروشگاه اینترنتی، تعداد یک محصول تغییر کند.</p>
+<p>این تغییر ممکن است روی چند قسمت تأثیر داشته باشد:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. تعداد محصول در کارت خرید تغییر کند.</li>
+<li>2. تعداد کل کالاهای سبد خرید تغییر کند.</li>
+<li>3. مبلغ کل سفارش تغییر کند.</li>
+<li>4. مبلغ تخفیف مجدداً محاسبه شود.</li>
+<li>5. مبلغ نهایی خرید تغییر کند.</li>
+</ol>
+<p>در یک معماری مبتنی بر دست‌کاری مستقیم DOM، توسعه‌دهنده باید تمام این تغییرات را به‌درستی مدیریت و هماهنگ کند.</p>
+<p>هرچه برنامه بزرگ‌تر شود، احتمال ایجاد ناسازگاری بیشتر می‌شود.</p>
+<p>React این مسئله را با یک مدل متفاوت مدیریت می‌کند:</p>
+<p>به‌جای اینکه مستقیماً بگوییم کدام قسمت DOM باید تغییر کند، وضعیت و خروجی موردانتظار رابط کاربری را توصیف می‌کنیم و React مسئول هماهنگ‌سازی تغییرات می‌شود.</p>
+<p>این همان ایده Declarative UI است.</p>
+<h3 id="۱-۳-react-چه-وظایفی-را-بر-عهده-دارد-6">۱.۳. React چه وظایفی را بر عهده دارد؟</h3>
+<p>React مسئول موارد زیر است:</p>
+<h3 id="ساختاردهی-رابط-کاربری-با-componentها-7">ساختاردهی رابط کاربری با Componentها</h3>
+<p>مدیریت ارتباط Componentها</p>
+<p>دریافت Props</p>
+<p>مدیریت چرخه رندرینگ</p>
+<p>مدیریت State از طریق سازوکارهای React</p>
+<p>هماهنگ‌سازی UI با تغییرات داده‌ها</p>
+<p>مدیریت هویت Componentها در درخت رابط کاربری</p>
+<p>فراهم‌کردن زیرساخت لازم برای تعاملات</p>
+<p>اما React به‌تنهایی موارد زیر را فراهم نمی‌کند:</p>
+<p>مدیریت کامل Routing</p>
+<p>ارتباط Backend به‌عنوان یک سیستم API</p>
+<p>Database</p>
+<p>مدیریت کامل Global State با تمام قابلیت‌های موردنیاز پروژه</p>
+<p>سیستم Build و Deployment</p>
+<p>مدیریت کامل فرم‌های پیچیده</p>
+<p>سیستم احراز هویت آماده</p>
+<p>برای این نیازها از APIهای مرورگر، کتابخانه‌ها، ابزارها و Frameworkهای مکمل استفاده می‌کنیم.</p>
+<h3 id="۱-۴-آیا-react-یک-framework-است-8">۱.۴. آیا React یک Framework است؟</h3>
+<p>خیر. React رسماً یک Library برای ساخت UI است.</p>
+<h3 id="تفاوت-مهم-9">تفاوت مهم:</h3>
+<p>Library: مجموعه‌ای از قابلیت‌ها برای انجام وظیفه‌ای مشخص ارائه می‌کند و توسعه‌دهنده آن را در معماری برنامه خود استفاده می‌کند.</p>
+<p>Framework: معمولاً ساختار و قواعد گسترده‌تری برای سازمان‌دهی و اجرای برنامه تعریف می‌کند و بخش بیشتری از معماری را در اختیار می‌گیرد.</p>
+<p>React عمدتاً روی رابط کاربری تمرکز دارد؛ اما ابزارهایی مانند Next.js امکانات گسترده‌تری برای ساخت برنامه‌های وب فراهم می‌کنند.</p>
+<p>البته در گفت‌وگوهای عمومی گاهی از اصطلاح React Framework به شکل غیررسمی استفاده می‌شود؛ اما برای مصاحبه بهتر است تفاوت دقیق را بدانی.</p>
+<h3 id="۱-۵-react-چه-تفاوتی-با-javascript-دارد-10">۱.۵. React چه تفاوتی با JavaScript دارد؟</h3>
+<p>JavaScript زبان برنامه‌نویسی است.</p>
+<p>React کتابخانه‌ای است که با JavaScript ساخته شده و برای ساخت رابط کاربری استفاده می‌شود.</p>
+<p>JavaScript امکانات اصلی مانند موارد زیر را فراهم می‌کند:</p>
+<p>متغیرها</p>
+<p>توابع</p>
+<p>شرط‌ها</p>
+<p>حلقه‌ها</p>
+<p>Objectها</p>
+<p>Promiseها</p>
+<p>Event Handling</p>
+<p>React از این قابلیت‌ها استفاده می‌کند تا ساخت و مدیریت رابط کاربری را ساده‌تر کند.</p>
+<p>سؤال‌های مهم مصاحبه‌ای</p>
+<h3 id="سؤال-۱-react-چیست-11">سؤال ۱: React چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>React یک کتابخانه JavaScript برای ساخت رابط کاربری است که با استفاده از Componentهای قابل‌ترکیب و مدل Declarative کمک می‌کند رابط کاربری را بر اساس داده‌ها و وضعیت برنامه مدیریت کنیم.</p>
+<p>سؤال ۲: React چه مشکلی را حل می‌کند؟</p>
+<p>پاسخ:</p>
+<p>React پیچیدگی مدیریت رابط‌های کاربری پویا را کاهش می‌دهد. به‌جای دست‌کاری مستقیم و پراکنده DOM، UI را براساس State و Props توصیف می‌کنیم و React مسئول هماهنگ‌سازی تغییرات است.</p>
+<p>سؤال ۳: آیا React جایگزین JavaScript است؟</p>
+<p>خیر. React یک کتابخانه مبتنی بر JavaScript است و برای استفاده از آن باید مفاهیم JavaScript را به‌خوبی بدانیم.</p>
+<p>سؤال ۴: آیا React به‌تنهایی برای ساخت یک برنامه کامل وب کافی است؟</p>
+<p>برای ساخت رابط کاربری بله؛ اما برای نیازهایی مانند Routing، مدیریت Server State، SSR و سایر بخش‌های معماری ممکن است به کتابخانه‌ها و ابزارهای مکمل نیاز داشته باشیم.</p>
+<p>منبع: React Official – Introduction و React Quick Start.</p>
+<h2 id="۲-ویژگی-ها-و-مزایای-react-12">۲. ویژگی‌ها و مزایای React</h2>
+<p>React چند ویژگی اصلی دارد که باعث محبوبیت آن در توسعه Frontend شده‌اند.</p>
+<h3 id="۲-۱-component-based-architecture-13">۲.۱. Component-Based Architecture</h3>
+<p>مهم‌ترین ویژگی React، معماری مبتنی بر Component است.</p>
+<p>رابط کاربری به بخش‌های کوچک‌تر تقسیم می‌شود و هر Component مسئولیت مشخصی بر عهده می‌گیرد.</p>
+<h3 id="۲-۲-declarative-ui-14">۲.۲. Declarative UI</h3>
+<p>در React مشخص می‌کنیم رابط کاربری در یک وضعیت مشخص چه چیزی را نمایش دهد.</p>
+<p>خود React نحوه اعمال تغییرات در UI را مدیریت می‌کند.</p>
+<h3 id="۲-۳-reusability-15">۲.۳. Reusability</h3>
+<p>Componentها قابلیت استفاده مجدد دارند.</p>
+<p>مثلاً یک Button Component می‌تواند در بخش‌های مختلف برنامه استفاده شود.</p>
+<h3 id="۲-۴-one-way-data-flow-16">۲.۴. One-Way Data Flow</h3>
+<p>جریان اطلاعات در معماری متداول React عمدتاً از والد به فرزند است.</p>
+<p>یعنی Parent اطلاعات را از طریق Props به Child منتقل می‌کند.</p>
+<p>این مدل باعث می‌شود مسیر انتقال داده مشخص‌تر باشد.</p>
+<h3 id="۲-۵-state-management-17">۲.۵. State Management</h3>
+<p>React امکاناتی برای مدیریت وضعیت رابط کاربری در اختیار توسعه‌دهنده قرار می‌دهد.</p>
+<p>از State می‌توان برای نگهداری مواردی مانند این‌ها استفاده کرد:</p>
+<p>وضعیت ورود کاربر</p>
+<p>تعداد محصولات سبد خرید</p>
+<p>وضعیت باز یا بسته بودن Modal</p>
+<p>اطلاعات فرم</p>
+<p>وضعیت Loading</p>
+<p>نتایج جست‌وجو</p>
+<h3 id="۲-۶-efficient-ui-updates-18">۲.۶. Efficient UI Updates</h3>
+<p>React خروجی جدید UI را با خروجی قبلی مقایسه و تغییرات لازم را مشخص می‌کند.</p>
+<p>هدف آن اعمال تغییرات موردنیاز بدون بازسازی بی‌دلیل تمام DOM است.</p>
+<p>البته این موضوع به معنی سریع‌تر بودن React در تمام سناریوها نیست؛ Performance نهایی به طراحی Componentها، حجم DOM، عملیات محاسباتی و رفتار مرورگر بستگی دارد.</p>
+<h3 id="۲-۷-ecosystem-19">۲.۷. Ecosystem</h3>
+<p>React اکوسیستم گسترده‌ای دارد.</p>
+<p>نمونه‌ها:</p>
+<p>React Router</p>
+<p>TanStack Query</p>
+<p>Redux Toolkit</p>
+<p>Zustand</p>
+<p>React Hook Form</p>
+<p>Testing Library</p>
+<p>Next.js</p>
+<p>این ابزارها قابلیت‌هایی فراتر از هسته React فراهم می‌کنند.</p>
+<h3 id="۲-۸-انعطاف-پذیری-20">۲.۸. انعطاف‌پذیری</h3>
+<p>React توسعه‌دهنده را مجبور به استفاده از یک معماری واحد برای تمام قسمت‌های برنامه نمی‌کند.</p>
+<p>می‌توان بسته به نیاز از ابزارها و روش‌های مختلف استفاده کرد.</p>
+<h3 id="۲-۹-پشتیبانی-از-پلتفرم-های-مختلف-21">۲.۹. پشتیبانی از پلتفرم‌های مختلف</h3>
+<p>React فقط محدود به مرورگر نیست.</p>
+<p>با استفاده از Rendererهای مختلف می‌توان از مدل Component و بخش زیادی از منطق React در محیط‌های دیگر نیز استفاده کرد.</p>
+<p>برای مثال React Native برای ساخت رابط کاربری اپلیکیشن‌های موبایل استفاده می‌شود.</p>
+<p>نکته: React DOM و React Native دو Renderer متفاوت هستند که از زیرساخت React استفاده می‌کنند.</p>
+<p>مزایا و محدودیت‌های React</p><p>مزایا</p>
+<p>محدودیت‌ها و چالش‌ها</p>
+<p>Component-Based</p>
+<p>نیاز به طراحی صحیح Componentها</p>
+<p>قابلیت استفاده مجدد</p>
+<p>احتمال ایجاد Componentهای بیش‌ازحد عمومی</p>
+<p>Declarative UI</p>
+<p>نیاز به درک مدل State و Render</p>
+<p>اکوسیستم گسترده</p>
+<p>انتخاب دشوار کتابخانه‌ها</p>
+<p>انعطاف معماری</p>
+<p>نیاز به تصمیم‌گیری‌های معماری بیشتر</p>
+<p>ابزارهای توسعه مناسب</p>
+<p>نیاز به مدیریت Performance در پروژه‌های بزرگ</p>
+<h3 id="سؤال-مصاحبه-ای-22">سؤال مصاحبه‌ای</h3>
+<h3 id="مهم-ترین-مزیت-react-نسبت-به-دست-کاری-مستقیم-d-23">مهم‌ترین مزیت React نسبت به دست‌کاری مستقیم DOM چیست؟</h3>
+<p>پاسخ:</p>
+<p>React به ما اجازه می‌دهد UI را به‌صورت Declarative و براساس State توصیف کنیم. در نتیجه به‌جای مدیریت دستی تمام تغییرات DOM، تغییرات داده‌ها را مدیریت می‌کنیم و React مسئول هماهنگ‌سازی رابط کاربری می‌شود.</p>
+<h2 id="۳-component-based-architecture-24">۳. Component-Based Architecture</h2>
+<h3 id="۳-۱-component-چیست-25">۳.۱. Component چیست؟</h3>
+<p>Component یک واحد مستقل و قابل‌ترکیب از رابط کاربری است که می‌تواند ساختار، منطق و ظاهر مشخصی داشته باشد.</p>
+<p>Component می‌تواند کوچک باشد؛ مثلاً یک دکمه.</p>
+<p>یا بزرگ‌تر باشد؛ مثلاً یک صفحه کامل Dashboard.</p>
+<p>مفهوم اصلی این است که رابط کاربری را به واحدهایی تقسیم کنیم که:</p>
+<p>مسئولیت مشخص داشته باشند.</p>
+<p>قابل‌استفاده مجدد باشند.</p>
+<p>وابستگی غیرضروری کمی داشته باشند.</p>
+<p>ارتباطشان با سایر بخش‌ها قابل‌کنترل باشد.</p>
+<h3 id="۳-۲-ساختار-سلسله-مراتبی-componentها-26">۳.۲. ساختار سلسله‌مراتبی Componentها</h3>
+<p>React رابط کاربری را به‌صورت یک درخت از Componentها مدیریت می‌کند.</p>
+<p>به این ساختار Component Tree گفته می‌شود.</p>
+<p>فرض کن یک فروشگاه اینترنتی داریم:</p>
+<p>App</p>
+<p>Header</p>
+<p>Main</p>
+<p>Navigation</p>
+<p>ProductList</p>
+<p>ProductCard 1</p>
+<p>ProductCard 2</p>
+<p>ProductCard 3</p>
+<p>نمای مفهومی از سلسله‌مراتب Componentها؛ ساختار واقعی به معماری برنامه وابسته است.</p>
+<p>در این ساختار:</p>
+<p>App والد اصلی است.</p>
+<p>Header و Main فرزندان App هستند.</p>
+<p>ProductList زیرمجموعه Main است.</p>
+<p>ProductCardها زیرمجموعه ProductList هستند.</p>
+<h3 id="۳-۳-parent-و-child-component-27">۳.۳. Parent و Child Component</h3>
+<p>Parent Component: کامپوننتی که Componentهای دیگر را در ساختار خود قرار می‌دهد.</p>
+<p>Child Component: کامپوننتی که درون Component دیگری استفاده می‌شود.</p>
+<p>این رابطه برای انتقال داده و مدیریت ساختار UI اهمیت زیادی دارد.</p>
+<h3 id="۳-۴-single-responsibility-principle-28">۳.۴. Single Responsibility Principle</h3>
+<p>یک Component بهتر است مسئولیت مشخصی داشته باشد.</p>
+<p>مثلاً اگر یک ProductCard هم‌زمان مسئول نمایش محصول، احراز هویت، ارسال سفارش، مدیریت پرداخت و دریافت تمام اطلاعات فروشگاه باشد، بیش‌ازحد پیچیده شده است.</p>
+<p>بهتر است مسئولیت‌ها به Componentها و ماژول‌های مناسب تقسیم شوند.</p>
+<p>البته نباید به این معنا باشد که هر عنصر HTML الزاماً یک Component مستقل داشته باشد.</p>
+<p>تقسیم Component باید براساس نیازهای واقعی طراحی انجام شود.</p>
+<h3 id="۳-۵-reusable-components-29">۳.۵. Reusable Components</h3>
+<p>Component قابل استفاده مجدد Componentی است که بتوان آن را با داده‌ها و تنظیمات مختلف در قسمت‌های متفاوت استفاده کرد.</p>
+<p>مثلاً یک Button Component می‌تواند چند نوع داشته باشد:</p>
+<p>Primary</p>
+<p>Secondary</p>
+<p>Danger</p>
+<p>Disabled</p>
+<p>Loading</p>
+<p>این مدل باعث کاهش تکرار و افزایش یکپارچگی رابط کاربری می‌شود.</p>
+<h3 id="۳-۶-component-coupling-چیست-30">۳.۶. Component Coupling چیست؟</h3>
+<p>Coupling میزان وابستگی Componentها به یکدیگر را نشان می‌دهد.</p>
+<p>High Coupling: Componentها وابستگی زیاد و شدیدی به جزئیات یکدیگر دارند.</p>
+<p>Low Coupling: Componentها تا حد امکان مستقل هستند و از طریق قراردادهای مشخص با هم ارتباط برقرار می‌کنند.</p>
+<p>در معماری مناسب معمولاً تلاش می‌کنیم Coupling غیرضروری را کاهش دهیم.</p>
+<h3 id="۳-۷-cohesion-چیست-31">۳.۷. Cohesion چیست؟</h3>
+<p>Cohesion میزان ارتباط و یکپارچگی مسئولیت‌های داخل یک Component را نشان می‌دهد.</p>
+<p>Component با Cohesion بالا یعنی بخش‌های داخلی آن در راستای یک هدف مشخص کار می‌کنند.</p>
+<p>مثلاً Component مدیریت فیلتر محصولات، اگر فقط مسئول فیلتر و تنظیمات مرتبط باشد، Cohesion مناسب‌تری نسبت به Componentی دارد که مسئولیت‌های کاملاً نامرتبط را نیز انجام می‌دهد.</p>
+<h3 id="۳-۸-تفاوت-component-و-page-32">۳.۸. تفاوت Component و Page</h3>
+<p>Component: واحدی قابل‌ترکیب از UI است.</p>
+<p>Page: معمولاً یک سطح از رابط کاربری است که در یک مسیر یا Route نمایش داده می‌شود.</p>
+<p>Page می‌تواند از چندین Component تشکیل شود.</p>
+<p>مثلاً صفحه محصولات ممکن است شامل:</p>
+<p>SearchBar</p>
+<p>CategoryFilter</p>
+<p>SortMenu</p>
+<p>ProductList</p>
+<p>Pagination</p>
+<p>باشد.</p>
+<h3 id="۳-۹-چه-زمانی-component-بسازیم-33">۳.۹. چه زمانی Component بسازیم؟</h3>
+<p>یکی از سؤالات کاربردی مصاحبه است.</p>
+<p>معمولاً زمانی Component مستقل می‌سازیم که:</p>
+<p>بخشی از UI چند بار استفاده شود.</p>
+<p>منطق یا مسئولیت مستقل داشته باشد.</p>
+<p>پیچیدگی بالایی داشته باشد.</p>
+<p>نیاز به تست مستقل داشته باشد.</p>
+<p>قابلیت استفاده در چند بخش پروژه داشته باشد.</p>
+<p>جداسازی آن خوانایی و نگهداری را بهتر کند.</p>
+<h3 id="سؤال-مصاحبه-ای-34">سؤال مصاحبه‌ای</h3>
+<p>اگر یک Component بیش‌ازحد بزرگ و پیچیده باشد، چه مشکلی ایجاد می‌شود؟</p>
+<p>پاسخ:</p>
+<p>مسئولیت‌های مختلف با هم ترکیب می‌شوند، نگهداری و تست سخت‌تر می‌شود، تغییر یک بخش ممکن است روی بخش‌های نامرتبط اثر بگذارد و Reusability کاهش پیدا می‌کند. راهکار مناسب تقسیم مسئولیت‌ها و استفاده از Composition است.</p>
+<p>منبع: React – Describing the UI.</p>
+<h2 id="بخش-دوم-مدل-declarative-و-jsx-35">بخش دوم: مدل Declarative و JSX</h2>
+<h2 id="۴-مفهوم-declarative-programming-36">۴. مفهوم Declarative Programming</h2>
+<h3 id="۴-۱-declarative-programming-چیست-37">۴.۱. Declarative Programming چیست؟</h3>
+<p>Declarative Programming یا برنامه‌نویسی اعلانی رویکردی است که در آن به‌جای مشخص‌کردن تمام مراحل اجرایی، نتیجه یا وضعیت موردنظر را بیان می‌کنیم.</p>
+<p>برای درک بهتر باید آن را با Imperative Programming مقایسه کنیم.</p>
+<h3 id="۴-۲-imperative-programming-38">۴.۲. Imperative Programming</h3>
+<p>در این رویکرد به برنامه توضیح می‌دهیم:</p>
+<p>چه عملیاتی انجام دهد.</p>
+<p>چه زمانی انجام دهد.</p>
+<p>ترتیب اجرای مراحل چه باشد.</p>
+<p>چگونه به نتیجه برسد.</p>
+<p>مثلاً هنگام تغییر یک عنصر در DOM، توسعه‌دهنده ممکن است مجبور باشد خودش عنصر را پیدا کند، محتوایش را عوض کند و وضعیت‌های مرتبط را به‌روزرسانی کند.</p>
+<h3 id="۴-۳-declarative-programming-39">۴.۳. Declarative Programming</h3>
+<p>در این رویکرد به برنامه می‌گوییم در شرایط مشخص چه نتیجه‌ای باید نمایش داده شود.</p>
+<p>React از همین مدل استفاده می‌کند.</p>
+<p>مثلاً فرض کن وضعیت ورود کاربر تغییر کرده است.</p>
+<p>اگر کاربر وارد شده باشد، رابط کاربری باید Dashboard را نشان دهد.</p>
+<p>اگر وارد نشده باشد، باید فرم ورود را نمایش دهد.</p>
+<p>توسعه‌دهنده وضعیت و UI مربوط به آن را توصیف می‌کند و React هماهنگ‌سازی تغییرات را انجام می‌دهد.</p>
+<h3 id="تفاوت-imperative-و-declarative-در-react-40">تفاوت Imperative و Declarative در React</h3>
+<p>Imperative</p><p>تمرکز روی چگونگی</p>
+<p>عنصر را پیدا کن، محتوایش را تغییر بده، وضعیت نمایش را بررسی کن، عناصر دیگر را نیز هماهنگ کن.</p>
+<p>Declarative</p><p>تمرکز روی نتیجه</p>
+<p>وقتی کاربر وارد شده است، Dashboard نمایش داده شود؛ در غیر این صورت صفحه ورود نمایش داده شود.</p>
+<h3 id="۴-۴-مزایای-declarative-ui-41">۴.۴. مزایای Declarative UI</h3>
+<p>خوانایی بهتر</p>
+<p>جداسازی منطق از عملیات DOM</p>
+<p>کاهش دست‌کاری دستی عناصر</p>
+<p>هماهنگی بهتر State و UI</p>
+<p>نگهداری آسان‌تر</p>
+<p>امکان بهینه‌سازی توسط React</p>
+<p>رفتار قابل‌پیش‌بینی‌تر</p>
+<h3 id="۴-۵-آیا-declarative-یعنی-هیچ-وقت-مستقیما-dom--42">۴.۵. آیا Declarative یعنی هیچ‌وقت مستقیماً DOM را تغییر ندهیم؟</h3>
+<p>خیر.</p>
+<p>در React معمولاً نباید مدیریت اصلی UI را با دست‌کاری مستقیم DOM انجام دهیم.</p>
+<p>اما در بعضی سناریوها دسترسی مستقیم به DOM ضروری است؛ مانند:</p>
+<p>Focus کردن یک Input</p>
+<p>اندازه‌گیری ابعاد عنصر</p>
+<p>کار با کتابخانه‌های گرافیکی</p>
+<p>اتصال به APIهای مرورگر</p>
+<p>مدیریت بعضی رفتارهای سفارشی DOM</p>
+<p>در این شرایط از Ref و APIهای مناسب استفاده می‌کنیم.</p>
+<h3 id="۴-۶-ارتباط-declarative-programming-با-react-r-43">۴.۶. ارتباط Declarative Programming با React Rendering</h3>
+<p>وقتی State تغییر می‌کند، React دوباره Component را Render می‌کند.</p>
+<p>Component بر اساس Props و State جدید، خروجی جدیدی از رابط کاربری توصیف می‌کند.</p>
+<p>React این خروجی را با ساختار قبلی مقایسه می‌کند و تغییرات لازم را اعمال می‌کند.</p>
+<p>بنابراین توسعه‌دهنده بیشتر وضعیت و نتیجه را مشخص می‌کند، نه تمام مراحل دست‌کاری DOM را.</p>
+<h3 id="سؤال-مصاحبه-ای-44">سؤال مصاحبه‌ای</h3>
+<p>چرا React را Declarative می‌دانند؟</p>
+<p>پاسخ:</p>
+<p>چون توسعه‌دهنده مشخص می‌کند UI براساس Props و State چه شکلی باشد و React مسئول محاسبه و اعمال تغییرات موردنیاز برای رسیدن به آن وضعیت است.</p>
+<p>منبع: React – Rules of React.</p>
+<h2 id="۵-jsx-45">۵. JSX</h2>
+<h3 id="۵-۱-jsx-چیست-46">۵.۱. JSX چیست؟</h3>
+<p>JSX مخفف JavaScript XML است.</p>
+<p>JSX یک Syntax Extension برای JavaScript است که اجازه می‌دهد ساختار شبیه HTML را در کنار منطق JavaScript بنویسیم.</p>
+<p>نکته بسیار مهم:</p>
+<p>JSX نه HTML است و نه یک زبان مستقل برای اجرای مستقیم در مرورگر.</p>
+<p>JSX توسط ابزارهای پردازش مانند Babel یا Compilerهای دیگر به ساختار JavaScript قابل اجرا تبدیل می‌شود.</p>
+<h3 id="۵-۲-چرا-jsx-ایجاد-شد-47">۵.۲. چرا JSX ایجاد شد؟</h3>
+<p>در مدل Component-Based لازم است ساختار رابط کاربری و منطق مربوط به آن ارتباط نزدیکی داشته باشند.</p>
+<p>اگر ساختار UI و منطق آن را کاملاً جدا کنیم، در بسیاری از Componentها رفت‌وآمد میان چند فایل و محدوده مختلف می‌تواند کار را پیچیده کند.</p>
+<p>JSX اجازه می‌دهد توصیف UI در کنار منطق مرتبط با آن قرار بگیرد.</p>
+<h3 id="۵-۳-jsx-چگونه-پردازش-می-شود-48">۵.۳. JSX چگونه پردازش می‌شود؟</h3>
+<h3 id="فرآیند-مفهومی-49">فرآیند مفهومی:</h3>
+<p>JSX</p>
+<p>توصیف رابط کاربری</p>
+<p>Compiler / Transform</p>
+<p>JavaScript</p>
+<p>فراخوانی‌های زمان ساخت Element</p>
+<p>React Runtime</p>
+<p>React Elements</p>
+<p>توصیف ساختار UI برای React</p>
+<p>Rendering و Commit</p>
+<p>هماهنگ‌سازی با محیط نمایش</p>
+<p>در معماری مدرن، JSX معمولاً به فراخوانی‌هایی از Runtime مخصوص React تبدیل می‌شود.</p>
+<p>پس JSX مستقیماً HTML تولید نمی‌کند؛ بلکه به React در ایجاد توصیف رابط کاربری کمک می‌کند.</p>
+<h3 id="۵-۴-ویژگی-های-مهم-jsx-50">۵.۴. ویژگی‌های مهم JSX</h3>
+<h2 id="۱-شباهت-به-html-51">۱. شباهت به HTML</h2>
+<h3 id="ساختار-jsx-از-نظر-ظاهری-به-html-نزدیک-است-52">ساختار JSX از نظر ظاهری به HTML نزدیک است.</h3>
+<h2 id="۲-قابلیت-استفاده-از-javascript-53">۲. قابلیت استفاده از JavaScript</h2>
+<p>می‌توان از Expressionهای JavaScript در داخل JSX استفاده کرد.</p>
+<h2 id="۳-قابلیت-ترکیب-componentها-54">۳. قابلیت ترکیب Componentها</h2>
+<p>Componentهای مختلف را می‌توان درون یکدیگر قرار داد.</p>
+<h2 id="۴-قابلیت-دریافت-props-55">۴. قابلیت دریافت Props</h2>
+<p>مقادیر موردنیاز را می‌توان از طریق Attributeهای JSX ارسال کرد.</p>
+<h2 id="۵-پشتیبانی-از-children-56">۵. پشتیبانی از Children</h2>
+<p>می‌توان محتوا و Componentهای داخلی را به‌صورت سلسله‌مراتبی تعریف کرد.</p>
+<h3 id="۵-۵-تفاوت-jsx-و-html-57">۵.۵. تفاوت JSX و HTML</h3>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">HTML</th><th scope="col">JSX</th></tr></thead><tbody><tr><th scope="row">ماهیت</th><td>زبان نشانه‌گذاری</td><td>توسعه نحوی JavaScript</td></tr><tr><th scope="row">پردازش</th><td>توسط مرورگر</td><td>ابتدا Transform و سپس اجرا</td></tr><tr><th scope="row">Attribute کلاس</th><td>class</td><td>className</td></tr><tr><th scope="row">Eventها</th><td>نام‌گذاری استاندارد HTML</td><td>معمولاً CamelCase</td></tr><tr><th scope="row">Expressionهای JavaScript</th><td>مستقیماً در متن HTML نیستند</td><td>در محدوده‌های Expression</td></tr><tr><th scope="row">بستن تگ‌ها</th><td>برخی تگ‌ها اختیاری هستند</td><td>تمام تگ‌ها باید بسته شوند</td></tr></tbody></table>
+<h3 id="ساختار-بازگشتی-58">ساختار بازگشتی</h3>
+<p>محدود به قالب HTML</p>
+<p>Componentها و Elementهای React</p>
+<h3 id="۵-۶-قواعد-مهم-jsx-59">۵.۶. قواعد مهم JSX</h3>
+<p>تگ‌ها باید بسته شوند.</p>
+<p>Componentهای سفارشی با حرف بزرگ شروع می‌شوند.</p>
+<p>Elementهای HTML با نام‌های استاندارد شناسایی می‌شوند.</p>
+<p>برای Class از نام خاص className استفاده می‌شود.</p>
+<p>نام بسیاری از Event Handlerها به‌شکل CamelCase است.</p>
+<p>برای قرار دادن Expressionهای JavaScript از قواعد مخصوص JSX استفاده می‌شود.</p>
+<p>یک خروجی Component باید به‌صورت یک React Node معتبر ارائه شود.</p>
+<p>مقادیر و Props باید مطابق قواعد React منتقل شوند.</p>
+<h3 id="۵-۷-تفاوت-javascript-expression-و-statement-د-60">۵.۷. تفاوت JavaScript Expression و Statement در JSX</h3>
+<p>این مفهوم برای درک JSX اهمیت دارد.</p>
+<p>Expression: عبارتی است که می‌تواند یک مقدار تولید کند.</p>
+<p>مثلاً:</p>
+<p>عملیات ریاضی</p>
+<p>فراخوانی یک تابع</p>
+<p>دسترسی به یک Property</p>
+<p>نتیجه یک شرط سه‌تایی</p>
+<p>Statement: دستور اجرایی است که به‌عنوان یک واحد دستوری استفاده می‌شود.</p>
+<p>برای مثال شرط‌های کامل و بعضی ساختارهای کنترلی در این دسته قرار می‌گیرند.</p>
+<p>در JSX معمولاً Expressionها مستقیماً قابل استفاده هستند؛ اما Statementها نیازمند قرارگیری در ساختار مناسب JavaScript هستند.</p>
+<h3 id="۵-۸-jsx-و-fragment-61">۵.۸. JSX و Fragment</h3>
+<p>JSX اجازه نمی‌دهد چند Element مستقل به‌عنوان خروجی یک Component بدون یک ساختار بازگشتی معتبر برگردانده شوند.</p>
+<p>برای گروه‌بندی آن‌ها می‌توان از Fragment استفاده کرد.</p>
+<h3 id="۵-۹-آیا-jsx-اجباری-است-62">۵.۹. آیا JSX اجباری است؟</h3>
+<p>خیر.</p>
+<p>React می‌تواند بدون JSX نیز مورد استفاده قرار بگیرد.</p>
+<p>روش دیگر ایجاد Element، استفاده از API مربوط به Create Element است.</p>
+<p>اما JSX به دلیل خوانایی، ساختار نزدیک‌تر به UI و نگهداری ساده‌تر، روش رایج‌تری است. </p>
+<p>React</p><p>+1</p>
+<p>سؤال‌های مصاحبه‌ای
+سؤال: آیا JSX توسط مرورگر مستقیماً اجرا می‌شود؟</p>
+<p>خیر. JSX ابتدا توسط ابزارهای Build یا Transform به JavaScript تبدیل می‌شود.</p>
+<p>سؤال: JSX چه ارتباطی با Virtual DOM دارد؟</p>
+<p>JSX توصیف رابط کاربری را فراهم می‌کند که در زمان اجرا به React Element تبدیل می‌شود. React از این Elementها برای ساخت و مدیریت ساختار UI خود استفاده می‌کند.</p>
+<p>سؤال: آیا بدون JSX می‌توان با React کار کرد؟</p>
+<p>بله. می‌توان از APIهایی مانند Create Element برای توصیف Elementها استفاده کرد.</p>
+<h2 id="بخش-سوم-اجزای-اصلی-component-در-react-63">بخش سوم: اجزای اصلی Component در React</h2>
+<h2 id="۶-component-و-element-64">۶. Component و Element</h2>
+<p>این دو مفهوم از مهم‌ترین مفاهیم React هستند و اشتباه‌گرفتن آن‌ها در مصاحبه بسیار رایج است.</p>
+<h3 id="۶-۱-component-چیست-65">۶.۱. Component چیست؟</h3>
+<p>Component یک واحد مستقل از رابط کاربری است که می‌تواند منطق و ساختار مخصوص به خودش را داشته باشد.</p>
+<p>Component در واقع مشخص می‌کند یک بخش از رابط کاربری چگونه باید توصیف شود.</p>
+<p>برای مثال:</p>
+<p>Header Component</p>
+<p>Login Form Component</p>
+<p>Product Card Component</p>
+<p>Sidebar Component</p>
+<p>Modal Component</p>
+<p>Component می‌تواند ورودی دریافت کند، مانند Props، و براساس آن‌ها خروجی متفاوتی تولید کند.</p>
+<h3 id="۶-۲-element-چیست-66">۶.۲. Element چیست؟</h3>
+<p>React Element یک توصیف سبک و مستقل از یک بخش از UI است.</p>
+<p>یعنی Element مشخص می‌کند React قرار است چه چیزی را نمایش دهد.</p>
+<p>برای مثال یک Element می‌تواند توصیف‌کننده موارد زیر باشد:</p>
+<p>یک تگ HTML مانند Button</p>
+<p>یک Component مانند ProductCard</p>
+<p>محتوای متنی</p>
+<p>یک ساختار شامل چند Element</p>
+<p>یک Fragment</p>
+<p>React Element معمولاً یک Object است که اطلاعاتی مانند Type، Props و Key را در خود نگهداری می‌کند.</p>
+<p>نکته مهم:</p>
+<p>ایجاد React Element به معنی اجرای Component یا ایجاد DOM واقعی نیست.</p>
+<p>Element فقط توصیفی از رابط کاربری است که React بعداً آن را پردازش می‌کند.</p>
+<h3 id="۶-۳-تفاوت-component-و-element-67">۶.۳. تفاوت Component و Element</h3>
+<p>فرض کن یک Component به نام ProductCard داشته باشیم.</p>
+<p>این Component یک تعریف یا تابع است که وظیفه توصیف ساختار کارت محصول را بر عهده دارد.</p>
+<p>وقتی React از این Component برای یک محصول مشخص استفاده می‌کند، یک Element متناظر ایجاد می‌شود که می‌تواند Props مربوط به همان محصول را داشته باشد.</p>
+<p>بنابراین:</p>
+<p>Component: تعریف و منطق تولید یک بخش از UI.</p>
+<p>Element: توصیف یک نمونه از UI برای React.</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">Component</th><th scope="col">Element</th></tr></thead><tbody><tr><th scope="row">ماهیت</th><td>تابع یا کلاس واجد شرایط Component بودن</td><td>Object توصیف‌کننده UI</td></tr><tr><th scope="row">وظیفه</th><td>تولید خروجی رابط کاربری</td><td>توصیف نوع و تنظیمات خروجی</td></tr><tr><th scope="row">ورودی</th><td>معمولاً Props</td><td>Type و Props</td></tr><tr><th scope="row">اجرا</th><td>توسط React فراخوانی می‌شود</td><td>خودش اجرا نمی‌شود</td></tr><tr><th scope="row">استفاده مجدد</th><td>می‌تواند چندین بار استفاده شود</td><td>می‌تواند ساخته و رندر شود</td></tr></tbody></table>
+<h3 id="۶-۴-تفاوت-react-element-و-dom-element-68">۶.۴. تفاوت React Element و DOM Element</h3>
+<p>این سه مفهوم را از یکدیگر جدا نگه دار:</p>
+<p>Component: منطق و تعریف یک بخش از UI.</p>
+<p>React Element: توصیف یک بخش از UI در مدل React.</p>
+<p>DOM Element: عنصر واقعی ایجادشده در DOM مرورگر.</p>
+<p>برای مثال، یک Component ممکن است چند React Element تولید کند و React در مرحله Commit آن‌ها را به Nodeهای DOM تبدیل یا با DOM موجود هماهنگ کند.</p>
+<p>رابطه سه مفهوم</p>
+<p>Component</p>
+<p>تعریف و منطق UI</p>
+<p>React Element</p>
+<p>توصیف ساختار موردنظر</p>
+<p>DOM Element</p>
+<p>Node واقعی در مرورگر</p>
+<h3 id="۶-۵-react-node-چیست-69">۶.۵. React Node چیست؟</h3>
+<p>این مفهوم نیز در مصاحبه ممکن است مطرح شود.</p>
+<p>React Node به هر مقداری گفته می‌شود که React بتواند آن را در ساختار رابط کاربری نمایش دهد.</p>
+<p>React Node می‌تواند شامل موارد زیر باشد:</p>
+<p>React Element</p>
+<p>String</p>
+<p>Number</p>
+<p>Portal</p>
+<p>Array از Nodeها</p>
+<p>Fragment</p>
+<p>مقادیر خالی مانند Null و Undefined</p>
+<p>مقادیر Boolean که در خروجی UI چیزی نمایش نمی‌دهند</p>
+<p>بنابراین React Node مفهوم گسترده‌تری نسبت به React Element دارد.</p>
+<h3 id="سؤال-مصاحبه-ای-70">سؤال مصاحبه‌ای</h3>
+<h3 id="تفاوت-component-element-و-node-چیست-71">تفاوت Component، Element و Node چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Component تعریف یا منطق تولید بخشی از رابط کاربری است. Element یک توصیف از UI با Type و Props مشخص است. Node مفهوم گسترده‌تری دارد و هر مقداری را که React بتواند به‌عنوان بخشی از UI پردازش کند، شامل می‌شود.</p>
+<p>منبع: React – createElement.</p>
+<h2 id="۷-functional-components-72">۷. Functional Components</h2>
+<h3 id="۷-۱-functional-component-چیست-73">۷.۱. Functional Component چیست؟</h3>
+<p>Functional Component نوعی Component در React است که به‌صورت یک تابع JavaScript تعریف می‌شود و معمولاً React Node برمی‌گرداند.</p>
+<p>این نوع Component امروزه روش اصلی و رایج توسعه رابط کاربری در React است.</p>
+<p>Functional Component می‌تواند:</p>
+<p>Props دریافت کند.</p>
+<p>Componentهای دیگر را نمایش دهد.</p>
+<p>State داشته باشد.</p>
+<p>از Context استفاده کند.</p>
+<p>از Hooks استفاده کند.</p>
+<p>Eventها را مدیریت کند.</p>
+<p>عملیات مرتبط با چرخه رندرینگ را مدیریت کند.</p>
+<h3 id="۷-۲-تفاوت-functional-component-و-function-معم-74">۷.۲. تفاوت Functional Component و Function معمولی</h3>
+<p>هر تابع JavaScript الزاماً Component React نیست.</p>
+<p>یک Functional Component باید شرایط لازم برای شناسایی به‌عنوان Component را داشته باشد.</p>
+<p>معمولاً:</p>
+<p>نام آن با حرف بزرگ شروع می‌شود.</p>
+<p>خروجی آن یک React Node معتبر است.</p>
+<p>React آن را در قالب یک Component رندر می‌کند.</p>
+<p>در صورت نیاز می‌تواند از Hooks استفاده کند.</p>
+<p>نکته مهم:</p>
+<p>React باید Component را فراخوانی کند؛ توسعه‌دهنده نباید آن را مانند یک تابع معمولی مستقیماً اجرا کند.</p>
+<p>دلیل این موضوع این است که React باید بتواند هویت Component، Hookها، State و ساختار رندر آن را مدیریت کند.</p>
+<h3 id="۷-۳-componentهای-class-و-function-75">۷.۳. Componentهای Class و Function</h3>
+<p>در نسخه‌های قدیمی‌تر React، Class Components کاربرد زیادی داشتند.</p>
+<p>با معرفی Hooks در React 16.8، Functional Components نیز به امکاناتی مانند State و Lifecycle-related behavior دسترسی پیدا کردند.</p>
+<p>امروزه برای توسعه جدید معمولاً Functional Components همراه با Hooks انتخاب رایج‌تری هستند.</p>
+<p>ویژگی</p>
+<p>Functional Component</p>
+<p>Class Component</p>
+<h3 id="ساختار-76">ساختار</h3>
+<p>تابع</p>
+<p>کلاس</p>
+<p>مدیریت State</p>
+<p>Hooks</p>
+<p>State داخلی کلاس</p>
+<p>Lifecycle</p>
+<p>Hooks و Effectها</p>
+<p>Lifecycle Methods</p>
+<p>استفاده از this</p>
+<p>ندارد به شکل this مربوط به Instance کلاس</p>
+<p>دارد</p>
+<h3 id="ساختار-مدرن-توسعه-77">ساختار مدرن توسعه</h3>
+<p>رایج</p>
+<p>بیشتر در کدهای قدیمی</p>
+<p>منطق قابل استفاده مجدد</p>
+<p>Custom Hooks</p>
+<p>HOC و Render Props و الگوهای دیگر</p>
+<h3 id="۷-۴-آیا-functional-component-همیشه-pure-است-78">۷.۴. آیا Functional Component همیشه Pure است؟</h3>
+<p>خیر.</p>
+<p>این یک سوءبرداشت مهم است.</p>
+<p>Functional Component از نظر ساختار یک تابع است؛ اما ممکن است درون خود رفتارهایی داشته باشد که باعث Side Effect یا وابستگی به وضعیت خارجی شوند.</p>
+<p>در React توصیه می‌شود منطق Render تا حد امکان Pure باشد.</p>
+<p>یعنی:</p>
+<p>Props و State مستقیماً تغییر نکنند.</p>
+<p>عملیات جانبی در جریان Render انجام نشوند.</p>
+<p>خروجی با ورودی‌های یکسان قابل‌پیش‌بینی باشد.</p>
+<p>React ممکن است یک Component را چند بار Render کند؛ بنابراین نباید فرض کنیم هر بار اجرای تابع Component الزاماً به معنی یک بار نمایش نهایی یا یک DOM Update است.</p>
+<h3 id="۷-۵-تفاوت-render-شدن-component-و-فراخوانی-تاب-79">۷.۵. تفاوت Render شدن Component و فراخوانی تابع آن</h3>
+<p>Render به فرایندی گفته می‌شود که React برای محاسبه خروجی یک Component انجام می‌دهد.</p>
+<p>ممکن است در این فرآیند تابع Functional Component فراخوانی شود.</p>
+<p>اما هر بار فراخوانی تابع لزوماً به تغییر DOM منجر نمی‌شود.</p>
+<p>برای مثال ممکن است Component دوباره اجرا شود، اما خروجی آن هیچ تفاوتی با خروجی قبلی نداشته باشد.</p>
+<h3 id="سؤال-مصاحبه-ای-80">سؤال مصاحبه‌ای</h3>
+<p>چرا در React نباید Component را مستقیماً مانند تابع معمولی فراخوانی کنیم؟</p>
+<p>پاسخ:</p>
+<p>چون React باید کنترل اجرای Component و مدیریت Hookها و ساختار رندر را در اختیار داشته باشد. فراخوانی مستقیم می‌تواند چرخه مدیریت Component و قواعد Hookها را مختل کند.</p>
+<p>منبع: React – Components and Hooks Must Be Pure.</p>
+<h2 id="۸-props-و-children-81">۸. Props و Children</h2>
+<p>این دو مفهوم پایه ارتباط Componentها در React هستند.</p>
+<h3 id="۸-۱-props-چیست-82">۸.۱. Props چیست؟</h3>
+<p>Props مخفف Properties است.</p>
+<p>Props اطلاعاتی هستند که یک Component از بیرون دریافت می‌کند.</p>
+<p>به زبان ساده:</p>
+<p>Parent Component از طریق Props می‌تواند اطلاعات و قابلیت‌هایی را در اختیار Child Component قرار دهد.</p>
+<p>برای مثال یک ProductCard ممکن است اطلاعات زیر را از Parent دریافت کند:</p>
+<p>نام محصول</p>
+<p>قیمت</p>
+<p>تصویر</p>
+<p>موجودی</p>
+<p>وضعیت تخفیف</p>
+<p>تابع مربوط به خرید محصول</p>
+<p>این اطلاعات در قالب Props به Component منتقل می‌شوند.</p>
+<h3 id="۸-۲-ویژگی-های-props-83">۸.۲. ویژگی‌های Props</h3>
+<h2 id="۱-یک-طرفه-بودن-جریان-داده-84">۱. یک‌طرفه بودن جریان داده</h2>
+<p>در حالت معمول اطلاعات از Parent به Child منتقل می‌شود.</p>
+<h2 id="۲-read-only-بودن-85">۲. Read Only بودن</h2>
+<p>Props نباید مستقیماً توسط Component فرزند تغییر داده شوند.</p>
+<h2 id="۳-امکان-انتقال-انواع-داده-86">۳. امکان انتقال انواع داده</h2>
+<p>Props محدود به String یا Number نیستند.</p>
+<p>می‌توان موارد زیر را منتقل کرد:</p>
+<p>String</p>
+<p>Number</p>
+<p>Boolean</p>
+<p>Object</p>
+<p>Array</p>
+<p>Function</p>
+<p>React Element</p>
+<p>سایر مقادیر قابل انتقال</p>
+<h2 id="۴-امکان-استفاده-مجدد-87">۴. امکان استفاده مجدد</h2>
+<p>یک Component می‌تواند با Props متفاوت در چند قسمت برنامه استفاده شود.</p>
+<h3 id="۸-۳-چرا-props-نباید-تغییر-داده-شوند-88">۸.۳. چرا Props نباید تغییر داده شوند؟</h3>
+<p>چون Props نماینده اطلاعاتی هستند که Parent در اختیار Child قرار داده است.</p>
+<p>اگر Child مستقیماً Props را تغییر دهد:</p>
+<p>مالکیت اطلاعات مبهم می‌شود.</p>
+<p>رفتار Component غیرقابل‌پیش‌بینی می‌شود.</p>
+<p>احتمال ایجاد خطا افزایش می‌یابد.</p>
+<p>ارتباط والد و فرزند پیچیده‌تر می‌شود.</p>
+<p>اگر لازم باشد اطلاعاتی تغییر کند، معمولاً Parent مالک State است و از طریق Callback، امکان اعلام تغییر را در اختیار Child قرار می‌دهد.</p>
+<h3 id="۸-۴-one-way-data-flow-چیست-89">۸.۴. One-Way Data Flow چیست؟</h3>
+<p>یکی از اصول معماری React جریان یک‌طرفه داده است.</p>
+<p>در این مدل، اطلاعات از والد به فرزند منتقل می‌شوند.</p>
+<p>اگر فرزند بخواهد تغییری را به والد اطلاع دهد، از تابعی استفاده می‌کند که Parent در اختیارش قرار داده است.</p>
+<p>این روش باعث می‌شود مسیر انتقال داده مشخص باقی بماند.</p>
+<p>مدل جریان اطلاعات در React</p>
+<p>Parent Component</p>
+<p>مالک اطلاعات و State</p>
+<p>Props</p><p>انتقال اطلاعات</p>
+<p>Callback</p><p>اعلام تغییر</p>
+<p>Child Component</p>
+<p>نمایش اطلاعات و ارسال رویداد به Parent</p>
+<h3 id="۸-۵-children-چیست-90">۸.۵. Children چیست؟</h3>
+<p>Children یکی از Propsهای ویژه React است.</p>
+<p>هر محتوایی که به‌صورت تو در تو داخل یک Component قرار می‌گیرد، معمولاً از طریق Prop مخصوص Children در اختیار آن Component قرار می‌گیرد.</p>
+<p>به زبان ساده، Children محتوای داخلی Component را مشخص می‌کند.</p>
+<p>مثلاً فرض کن یک Card Component داریم.</p>
+<p>ممکن است محتوای داخلی آن شامل موارد مختلفی باشد:</p>
+<p>عنوان</p>
+<p>توضیحات</p>
+<p>تصویر</p>
+<p>دکمه‌ها</p>
+<p>سایر Componentها</p>
+<p>به‌جای آنکه Card مجبور باشد تمام این ساختار را خودش تعریف کند، می‌توانیم محتوای داخلی را از Parent دریافت کنیم.</p>
+<h3 id="۸-۶-children-چه-نوع-مقادیری-می-تواند-داشته-با-91">۸.۶. Children چه نوع مقادیری می‌تواند داشته باشد؟</h3>
+<p>Children محدود به یک Element نیست.</p>
+<p>می‌تواند شامل موارد زیر باشد:</p>
+<p>متن</p>
+<p>Number</p>
+<p>React Element</p>
+<p>چند Element</p>
+<p>Fragment</p>
+<p>آرایه‌ای از Nodeها</p>
+<p>Portal</p>
+<p>مقادیر خالی</p>
+<h3 id="۸-۷-تفاوت-props-و-children-92">۸.۷. تفاوت Props و Children</h3>
+<p>Props</p>
+<p>Children</p>
+<p>اطلاعات و تنظیمات Component</p>
+<p>محتوای داخلی Component</p>
+<p>انتقال داده و قابلیت</p>
+<p>تعیین محتوای تو در تو</p>
+<p>می‌تواند شامل Function باشد</p>
+<p>می‌تواند شامل React Element باشد</p>
+<p>شامل Children نیز می‌شود</p>
+<p>یکی از Propsهای ویژه است</p>
+<p>نکته مهم: Children جدا از Props نیست؛ بلکه Children خودش یکی از Propsهای Component محسوب می‌شود.</p>
+<h3 id="۸-۸-default-props-و-optional-props-93">۸.۸. Default Props و Optional Props</h3>
+<p>ممکن است بعضی Propsها اختیاری باشند.</p>
+<p>در این شرایط Component باید بتواند در نبود مقدار آن‌ها رفتار مناسب داشته باشد.</p>
+<p>برای مثال یک دکمه ممکن است در نبود Variant مشخص، ظاهر پیش‌فرض داشته باشد.</p>
+<p>همچنین باید تفاوت میان این موارد را بدانیم:</p>
+<p>Prop ارسال‌نشده</p>
+<p>مقدار Undefined</p>
+<p>مقدار Null</p>
+<p>مقدار False</p>
+<p>مقدار پیش‌فرض</p>
+<p>این تفاوت‌ها می‌توانند روی رفتار Component اثر بگذارند.</p>
+<h3 id="۸-۹-prop-drilling-چیست-94">۸.۹. Prop Drilling چیست؟</h3>
+<p>Prop Drilling زمانی اتفاق می‌افتد که اطلاعات برای رسیدن به یک Component عمیق، مجبور باشند از چندین Component میانی عبور کنند؛ حتی اگر آن Componentهای میانی مستقیماً به اطلاعات نیاز نداشته باشند.</p>
+<p>مثلاً:</p>
+<p>App اطلاعات کاربر را به Layout می‌دهد.</p>
+<p>Layout آن را به Sidebar می‌دهد.</p>
+<p>Sidebar آن را به ProfileMenu می‌دهد.</p>
+<p>ProfileMenu از اطلاعات استفاده می‌کند.</p>
+<p>مشکل زمانی ایجاد می‌شود که تعداد لایه‌ها و وابستگی‌ها زیاد شود.</p>
+<p>راهکارهای احتمالی:</p>
+<p>استفاده از Composition</p>
+<p>Context API</p>
+<p>State Management Library</p>
+<p>تغییر ساختار Component Tree</p>
+<p>نکته مهم: Prop Drilling همیشه بد نیست. اگر فقط یکی دو لایه باشد، استفاده از Props می‌تواند ساده‌تر و واضح‌تر از اضافه‌کردن Context باشد.</p>
+<p>سؤال‌های مصاحبه‌ای
+سؤال: چرا Props در React Read Only هستند؟</p>
+<p>پاسخ:</p>
+<p>چون Props متعلق به Component والد هستند و فرزند فقط مصرف‌کننده آن‌هاست. این محدودیت باعث می‌شود جریان داده قابل‌پیش‌بینی و مالکیت State مشخص باشد.</p>
+<h3 id="سؤال-تفاوت-props-و-state-چیست-95">سؤال: تفاوت Props و State چیست؟</h3>
+<p>پاسخ:</p>
+<p>Props اطلاعاتی هستند که از بیرون به Component ارسال می‌شوند؛ State اطلاعات داخلی‌ای است که React برای مدیریت وضعیت Component نگهداری می‌کند.</p>
+<p>سؤال: آیا Children همان یک Component فرزند است؟</p>
+<p>خیر. Children می‌تواند شامل چندین Element، متن، آرایه‌ای از Nodeها یا سایر مقادیر قابل رندر باشد.</p>
+<p>منبع: React – Describing the UI.</p>
+<h2 id="۹-component-composition-96">۹. Component Composition</h2>
+<p>این مبحث از مفاهیم مهم معماری React است.</p>
+<h3 id="۹-۱-composition-چیست-97">۹.۱. Composition چیست؟</h3>
+<p>Composition یا ترکیب‌سازی به معنای ساخت Componentهای بزرگ‌تر از طریق کنار هم قراردادن Componentهای کوچک‌تر است.</p>
+<p>React به‌جای تأکید بر وراثت Componentها، استفاده از Composition را برای سازمان‌دهی رابط کاربری بسیار مناسب می‌داند.</p>
+<p>یعنی به‌جای ساخت سلسله‌مراتب پیچیده وراثتی، Componentهای مستقل را در کنار یکدیگر قرار می‌دهیم.</p>
+<h3 id="۹-۲-چرا-composition-اهمیت-دارد-98">۹.۲. چرا Composition اهمیت دارد؟</h3>
+<p>فرض کن در یک سیستم مدیریت سازمانی چندین نوع صفحه داریم:</p>
+<p>صفحه گزارش‌ها</p>
+<p>صفحه تنظیمات</p>
+<p>صفحه کاربران</p>
+<p>صفحه مدیریت محصولات</p>
+<p>همه این صفحات ممکن است ساختار مشترکی داشته باشند:</p>
+<p>Header</p>
+<p>Sidebar</p>
+<p>Content Area</p>
+<p>Footer</p>
+<p>می‌توانیم ساختار مشترک را در یک Layout Component قرار دهیم و محتوای هر صفحه را از طریق Composition به آن منتقل کنیم.</p>
+<h3 id="۹-۳-الگوی-containment-99">۹.۳. الگوی Containment</h3>
+<p>در این روش یک Component نقش Container را دارد و محتوای داخلی خودش را از Parent دریافت می‌کند.</p>
+<p>برای مثال:</p>
+<p>Card</p>
+<p>Modal</p>
+<p>Layout</p>
+<p>Panel</p>
+<p>Dialog</p>
+<p>این Componentها لازم نیست بدانند دقیقاً چه نوع محتوایی درونشان قرار می‌گیرد.</p>
+<p>آن‌ها فقط مسئول چارچوب و رفتار عمومی خود هستند.</p>
+<h3 id="۹-۴-الگوی-specialization-100">۹.۴. الگوی Specialization</h3>
+<p>در این روش یک Component عمومی‌تر برای سناریوی خاصی سفارشی می‌شود.</p>
+<p>مثلاً یک Modal عمومی داریم.</p>
+<p>بعد Componentهای تخصصی‌تری برای موارد زیر ایجاد می‌کنیم:</p>
+<p>Confirmation Modal</p>
+<p>Delete Confirmation</p>
+<p>Success Modal</p>
+<p>Error Modal</p>
+<p>در تمام این موارد، ساختار اصلی Modal می‌تواند مشترک باقی بماند؛ اما محتوای هر حالت متفاوت است.</p>
+<h3 id="۹-۵-composition-و-children-101">۹.۵. Composition و Children</h3>
+<p>Children یکی از اصلی‌ترین ابزارهای Composition است.</p>
+<p>با کمک آن می‌توانیم Componentهای منعطف بسازیم که محتوای داخلی آن‌ها از بیرون تأمین می‌شود.</p>
+<h3 id="۹-۶-composition-در-مقابل-inheritance-102">۹.۶. Composition در مقابل Inheritance</h3>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table reference-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">Composition</th><th scope="col">Inheritance</th></tr></thead><tbody><tr><th scope="row">ترکیب Componentها</th><td>ارث‌بری ساختار و رفتار</td></tr><tr><th scope="row">وابستگی براساس قرارداد</th><td>وابستگی براساس سلسله‌مراتب</td></tr><tr><th scope="row">انعطاف بالا در ترکیب محتوا</th><td>ممکن است ساختار وراثت پیچیده شود</td></tr><tr><th scope="row">الگوی رایج در React</th><td>در ساخت Componentهای جدید معمولاً توصیه اصلی React نیست</td></tr></tbody></table>
+<h3 id="۹-۷-چه-زمانی-composition-مناسب-است-103">۹.۷. چه زمانی Composition مناسب است؟</h3>
+<p>وقتی چند صفحه Layout مشترک دارند.</p>
+<p>وقتی Component دارای محتوای متغیر است.</p>
+<p>وقتی می‌خواهیم Component عمومی و قابل‌استفاده مجدد بسازیم.</p>
+<p>وقتی نیاز به سفارشی‌سازی محتوا داریم.</p>
+<p>وقتی می‌خواهیم وابستگی میان Componentها کمتر شود.</p>
+<h3 id="سؤال-مصاحبه-ای-104">سؤال مصاحبه‌ای</h3>
+<p>چرا React بیشتر Composition را به Inheritance ترجیح می‌دهد؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>چون Composition امکان ترکیب Componentهای مستقل را فراهم می‌کند و معمولاً انعطاف بیشتری در طراحی UI ایجاد می‌کند. در این مدل، به‌جای ساخت زنجیره‌های وراثتی پیچیده، می‌توانیم رفتار و ساختارهای مشترک را با کنار هم قراردادن Componentها مدیریت کنیم.</p>
+<p>منبع: React – Describing the UI.</p>
+<h2 id="بخش-چهارم-نمایش-شرطی-و-ساختارهای-تکرارشونده-105">بخش چهارم: نمایش شرطی و ساختارهای تکرارشونده</h2>
+<h2 id="۱۰-conditional-rendering-106">۱۰. Conditional Rendering</h2>
+<h3 id="۱۰-۱-conditional-rendering-چیست-107">۱۰.۱. Conditional Rendering چیست؟</h3>
+<p>Conditional Rendering به معنای نمایش یا عدم نمایش بخش‌هایی از رابط کاربری براساس شرایط مشخص است.</p>
+<p>در برنامه‌های React وضعیت UI ممکن است براساس شرایط مختلف تغییر کند.</p>
+<p>مثلاً:</p>
+<p>اگر کاربر وارد شده باشد، Dashboard نمایش داده شود.</p>
+<p>اگر وارد نشده باشد، فرم Login نمایش داده شود.</p>
+<p>اگر اطلاعات در حال دریافت باشند، Loading نمایش داده شود.</p>
+<p>اگر اطلاعات موجود نباشند، Empty State نمایش داده شود.</p>
+<p>اگر خطایی اتفاق افتاده باشد، Error Message نمایش داده شود.</p>
+<h3 id="۱۰-۲-روش-های-conditional-rendering-108">۱۰.۲. روش‌های Conditional Rendering</h3>
+<p>React از قابلیت‌های JavaScript برای نمایش شرطی استفاده می‌کند.</p>
+<p>سه الگوی مهم:</p>
+<h2 id="۱-if-else-109">۱. If / Else</h2>
+<p>برای شرایطی که چند مسیر تصمیم‌گیری داریم و می‌خواهیم ساختار واضحی داشته باشیم.</p>
+<h2 id="۲-ternary-operator-110">۲. Ternary Operator</h2>
+<p>برای انتخاب بین دو حالت مشخص.</p>
+<h2 id="۳-logical-and-111">۳. Logical AND</h2>
+<p>برای نمایش یک بخش در صورت درست‌بودن شرط و عدم نمایش آن در غیر این صورت.</p>
+<h3 id="۱۰-۳-conditional-rendering-و-وضعیت-های-ui-112">۱۰.۳. Conditional Rendering و وضعیت‌های UI</h3>
+<p>در یک برنامه واقعی، نمایش اطلاعات معمولاً فقط دو حالت ندارد.</p>
+<p>فرض کن صفحه فهرست محصولات را داریم.</p>
+<p>چهار وضعیت اصلی می‌توانند وجود داشته باشند:</p>
+<p>Loading</p>
+<p>در حال دریافت داده‌ها</p>
+<p>Success</p>
+<p>نمایش محصولات</p>
+<p>Empty</p>
+<p>هیچ محصولی وجود ندارد</p>
+<p>Error</p>
+<p>خطا در دریافت اطلاعات</p>
+<p>یک برنامه‌نویس Mid-Level باید بتواند وضعیت‌های مختلف UI را طراحی کند و از نمایش نامناسب اطلاعات جلوگیری کند.</p>
+<h3 id="۱۰-۴-نکته-مهم-درباره-logical-and-113">۱۰.۴. نکته مهم درباره Logical AND</h3>
+<p>وقتی از عملگر AND برای Conditional Rendering استفاده می‌کنیم، باید به رفتار JavaScript توجه داشته باشیم.</p>
+<p>مقادیر False، Null و Undefined معمولاً به‌صورت محتوا نمایش داده نمی‌شوند.</p>
+<p>اما عدد صفر می‌تواند به‌عنوان محتوا در JSX نمایش داده شود.</p>
+<p>برای مثال اگر تعداد محصولات صفر باشد و نتیجه شرط به عدد صفر تبدیل شود، ممکن است عدد صفر روی صفحه نمایش داده شود.</p>
+<p>این یکی از خطاهای رایج برنامه‌نویسان React است.</p>
+<h3 id="۱۰-۵-تفاوت-حذف-component-و-مخفی-کردن-آن-با-cs-114">۱۰.۵. تفاوت حذف Component و مخفی‌کردن آن با CSS</h3>
+<p>این موضوع بسیار مهم است.</p>
+<p>Conditional Rendering با حذف Component:</p>
+<p>Component از درخت React خارج می‌شود و چرخه عمر آن در آن موقعیت پایان پیدا می‌کند.</p>
+<p>State محلی آن معمولاً حفظ نمی‌شود.</p>
+<p>مخفی‌کردن با CSS:</p>
+<p>Component همچنان در ساختار React باقی می‌ماند، اما از نظر ظاهری نمایش داده نمی‌شود.</p>
+<p>در این حالت State داخلی آن می‌تواند حفظ شود و Effectها و منابع وابسته لزوماً متوقف نمی‌شوند.</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">Conditional Removal</th><th scope="col">CSS Hiding</th></tr></thead><tbody><tr><th scope="row">حضور در React Tree</th><td>حذف می‌شود</td><td>باقی می‌ماند</td></tr><tr><th scope="row">حضور در DOM</th><td>معمولاً حذف می‌شود</td><td>معمولاً باقی می‌ماند</td></tr><tr><th scope="row">حفظ State محلی</th><td>معمولاً خیر</td><td>بله</td></tr><tr><th scope="row">Effectها</th><td>Cleanup اجرا می‌شود</td><td>همچنان ممکن است فعال باشند</td></tr><tr><th scope="row">کاربرد</th><td>حذف واقعی UI</td><td>پنهان‌کردن همراه حفظ وضعیت</td></tr></tbody></table>
+<h3 id="سؤال-مصاحبه-ای-115">سؤال مصاحبه‌ای</h3>
+<h3 id="تفاوت-حذف-component-و-مخفی-کردن-آن-با-css-چیس-116">تفاوت حذف Component و مخفی‌کردن آن با CSS چیست؟</h3>
+<p>پاسخ:</p>
+<p>وقتی Component به‌صورت شرطی حذف می‌شود، از React Tree خارج می‌شود و State و Effectهای آن در آن موقعیت از چرخه خارج می‌شوند. اما در CSS Hiding، Component همچنان Mount است و State آن معمولاً حفظ می‌شود.</p>
+<p>منبع: React – Conditional Rendering.</p>
+<h2 id="۱۱-list-rendering-و-مفهوم-key-117">۱۱. List Rendering و مفهوم Key</h2>
+<h3 id="۱۱-۱-list-rendering-چیست-118">۱۱.۱. List Rendering چیست؟</h3>
+<p>List Rendering به معنای نمایش مجموعه‌ای از داده‌ها در رابط کاربری است.</p>
+<p>در برنامه‌های واقعی تقریباً همیشه با داده‌های تکرارشونده سروکار داریم.</p>
+<p>مثلاً:</p>
+<p>محصولات فروشگاه</p>
+<p>کاربران سیستم</p>
+<p>سفارش‌ها</p>
+<p>پیام‌ها</p>
+<p>دسته‌بندی‌ها</p>
+<p>اعلان‌ها</p>
+<p>آیتم‌های منو</p>
+<p>React امکان تبدیل مجموعه داده‌ها به ساختارهای تکرارشونده UI را فراهم می‌کند.</p>
+<p>معمولاً این کار با متدهایی مانند Map انجام می‌شود.</p>
+<h3 id="۱۱-۲-فرآیند-list-rendering-119">۱۱.۲. فرآیند List Rendering</h3>
+<p>فرض کن Backend فهرستی از ۱۰۰ محصول را به React برمی‌گرداند.</p>
+<p>برای نمایش محصولات:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. اطلاعات دریافت می‌شوند.</li>
+<li>2. داده‌ها در State یا ساختار مدیریت داده مناسب قرار می‌گیرند.</li>
+<li>3. براساس اطلاعات هر محصول، یک Element یا Component تولید می‌شود.</li>
+<li>4. React فهرست عناصر را پردازش می‌کند.</li>
+<li>5. در صورت تغییر داده‌ها، React می‌تواند ساختار جدید را با ساختار قبلی هماهنگ کند.</li>
+</ol>
+<h3 id="۱۱-۳-key-چیست-120">۱۱.۳. Key چیست؟</h3>
+<p>Key یک شناسه ویژه است که به React کمک می‌کند هویت عناصر موجود در یک مجموعه را تشخیص دهد.</p>
+<p>فرض کن ۱۰ محصول در یک لیست داریم.</p>
+<p>هر محصول باید شناسه‌ای داشته باشد تا React بتواند در رندرهای بعدی تشخیص دهد:</p>
+<p>کدام محصول باقی مانده است.</p>
+<p>کدام محصول حذف شده است.</p>
+<p>کدام محصول جدید است.</p>
+<p>کدام محصول جابه‌جا شده است.</p>
+<p>کدام محصول تغییر کرده است.</p>
+<p>Key برای همین منظور استفاده می‌شود.</p>
+<h3 id="۱۱-۴-چرا-react-به-key-نیاز-دارد-121">۱۱.۴. چرا React به Key نیاز دارد؟</h3>
+<p>فرض کن فهرستی از محصولات داریم:</p>
+<p>محصول A</p>
+<p>محصول B</p>
+<p>محصول C</p>
+<p>بعد محصولی جدید در ابتدای لیست اضافه می‌شود.</p>
+<p>اگر React فقط به ترتیب قرارگیری عناصر نگاه کند، ممکن است در تشخیص هویت عناصر قبلی دچار ابهام شود.</p>
+<p>اما اگر هر محصول Key ثابت و منحصربه‌فرد داشته باشد، React می‌تواند هویت آن را در مجموعه تشخیص دهد.</p>
+<p>اهمیت هویت عناصر در List</p>
+<p>لیست قبل از تغییر</p>
+<p>A</p><p>Key: A</p>
+<p>B</p><p>Key: B</p>
+<p>C</p><p>Key: C</p>
+<p>افزودن محصول جدید در ابتدای لیست</p>
+<p>لیست بعد از تغییر</p>
+<p>X</p><p>Key: X</p>
+<p>A</p><p>Key: A</p>
+<p>B</p><p>Key: B</p>
+<p>C</p><p>Key: C</p>
+<p>Keyهای پایدار کمک می‌کنند React هویت محصولات قبلی را حتی پس از تغییر ترتیب تشخیص دهد.</p>
+<h3 id="۱۱-۵-ویژگی-های-key-مناسب-122">۱۱.۵. ویژگی‌های Key مناسب</h3>
+<p>Key مناسب باید:</p>
+<p>میان فرزندان یک مجموعه یکتا باشد.</p>
+<p>در رندرهای مختلف ثابت بماند.</p>
+<p>به هویت واقعی داده مربوط باشد.</p>
+<p>برای عناصر جدید و قدیمی قابل تشخیص باشد.</p>
+<p>در زمان Render به‌صورت تصادفی تولید نشود.</p>
+<p>نکته: Key لازم نیست در تمام برنامه یکتا باشد؛ فقط باید میان فرزندان هم‌سطحی که React با یکدیگر مقایسه می‌کند یکتا باشد.</p>
+<h3 id="۱۱-۶-چرا-استفاده-از-index-به-عنوان-key-خطرناک-123">۱۱.۶. چرا استفاده از Index به‌عنوان Key خطرناک است؟</h3>
+<p>این یکی از پرتکرارترین سؤالات React است.</p>
+<p>فرض کن سه محصول داریم:</p>
+<p>A</p>
+<p>B</p>
+<p>C</p>
+<p>Index آن‌ها به‌ترتیب صفر، یک و دو است.</p>
+<p>حالا محصول اول حذف می‌شود.</p>
+<p>ترتیب جدید:</p>
+<p>B</p>
+<p>C</p>
+<p>Index محصولات جدید:</p>
+<p>B: صفر</p>
+<p>C: یک</p>
+<p>در این حالت Index دیگر نماینده هویت واقعی محصول نیست.</p>
+<p>اگر عناصر Component داخلی State داشته باشند، ممکن است وضعیت قبلی اشتباهاً به عنصر دیگری نسبت داده شود.</p>
+<p>مثلاً:</p>
+<p>مقدار Input محصول اشتباه نمایش داده شود.</p>
+<p>وضعیت انتخاب‌شدن جابه‌جا شود.</p>
+<p>State داخلی کارت محصول به آیتم اشتباه متصل شود.</p>
+<h3 id="۱۱-۷-چه-زمانی-index-به-عنوان-key-قابل-قبول-اس-124">۱۱.۷. چه زمانی Index به‌عنوان Key قابل قبول است؟</h3>
+<p>در شرایط محدود:</p>
+<p>فهرست ثابت باشد.</p>
+<p>ترتیب عناصر تغییر نکند.</p>
+<p>چیزی به ابتدا یا وسط لیست اضافه یا حذف نشود.</p>
+<p>عناصر State محلی حساس نداشته باشند.</p>
+<p>اما در فهرست‌های پویا، شناسه ثابت داده معمولاً انتخاب بهتر و امن‌تری است.</p>
+<h3 id="۱۱-۸-آیا-key-یک-prop-معمولی-است-125">۱۱.۸. آیا Key یک Prop معمولی است؟</h3>
+<p>خیر.</p>
+<p>Key یک Prop ویژه React است.</p>
+<p>React از آن برای تشخیص هویت عناصر استفاده می‌کند.</p>
+<p>Component فرزند نمی‌تواند از طریق Props معمولی به Key دسترسی پیدا کند.</p>
+<p>اگر Component به شناسه محصول نیاز داشته باشد، باید آن شناسه را به‌عنوان Prop جداگانه نیز دریافت کند.</p>
+<h3 id="۱۱-۹-key-و-حفظ-state-126">۱۱.۹. Key و حفظ State</h3>
+<p>این یکی از مفاهیم پیشرفته و مهم React است.</p>
+<p>React State را صرفاً براساس نام Component نگهداری نمی‌کند.</p>
+<p>هویت یک Component به عواملی مانند موارد زیر وابسته است:</p>
+<p>Type</p>
+<p>Position در درخت</p>
+<p>Key</p>
+<p>اگر Key تغییر کند، React می‌تواند آن را به‌عنوان هویت جدیدی در نظر بگیرد و State قبلی را Reset کند.</p>
+<p>به همین دلیل Key علاوه بر List Rendering، می‌تواند برای کنترل Reset شدن State نیز کاربرد داشته باشد.</p>
+<p>سؤال‌های مصاحبه‌ای
+سؤال: چرا React به Key نیاز دارد؟</p>
+<p>پاسخ:</p>
+<p>Key به React کمک می‌کند هویت فرزندان را در رندرهای مختلف تشخیص دهد. به‌کمک آن React می‌تواند تغییرات مربوط به افزودن، حذف و جابه‌جایی عناصر را دقیق‌تر مدیریت کند.</p>
+<p>سؤال: چرا Index انتخاب مناسبی برای Key نیست؟</p>
+<p>پاسخ:</p>
+<p>چون با تغییر ترتیب یا حذف و اضافه‌شدن عناصر، Index ممکن است به داده دیگری اختصاص پیدا کند و باعث شود React هویت Componentها و State داخلی آن‌ها را اشتباه تشخیص دهد.</p>
+<p>سؤال: آیا Key به Component فرزند منتقل می‌شود؟</p>
+<p>خیر. Key یک ویژگی ویژه برای خود React است و به‌عنوان Prop عادی به فرزند منتقل نمی‌شود.</p>
+<p>منبع: React – Rendering Lists.</p>
+<h2 id="بخش-پنجم-ساختارهای-ویژه-react-127">بخش پنجم: ساختارهای ویژه React</h2>
+<h2 id="۱۲-fragment-128">۱۲. Fragment</h2>
+<h3 id="۱۲-۱-fragment-چیست-129">۱۲.۱. Fragment چیست؟</h3>
+<p>Fragment یک قابلیت React برای گروه‌بندی چند Element بدون ایجاد عنصر اضافی در DOM است.</p>
+<p>در React، Component معمولاً باید یک خروجی واحد از نوع React Node ارائه دهد.</p>
+<p>گاهی برای نمایش چند عنصر به یک والد نیاز داریم؛ اما نمی‌خواهیم یک عنصر HTML اضافی به DOM اضافه شود.</p>
+<p>در این شرایط Fragment مناسب است.</p>
+<h3 id="۱۲-۲-چرا-fragment-به-وجود-آمد-130">۱۲.۲. چرا Fragment به وجود آمد؟</h3>
+<p>فرض کن یک Component باید دو عنصر مستقل مانند عنوان و توضیحات را نمایش دهد.</p>
+<p>اگر مجبور باشیم از یک Div صرفاً برای نگهداری آن‌ها استفاده کنیم، یک Node اضافه وارد DOM می‌شود.</p>
+<p>این Node ممکن است باعث مشکلاتی مانند موارد زیر شود:</p>
+<p>تغییر ساختار DOM</p>
+<p>تأثیر روی Layout</p>
+<p>پیچیده‌شدن CSS</p>
+<p>اختلال احتمالی در Semantic HTML</p>
+<p>افزایش غیرضروری تعداد عناصر DOM</p>
+<p>Fragment این مشکل را برطرف می‌کند.</p>
+<h3 id="۱۲-۳-ویژگی-های-fragment-131">۱۲.۳. ویژگی‌های Fragment</h3>
+<p>چند React Node را گروه‌بندی می‌کند.</p>
+<p>عنصر جدیدی به DOM اضافه نمی‌کند.</p>
+<p>روی Layout تأثیر مستقیمی ندارد.</p>
+<p>امکان استفاده از چند Component در یک خروجی را فراهم می‌کند.</p>
+<p>در شرایط مناسب می‌تواند Key دریافت کند.</p>
+<h3 id="۱۲-۴-fragment-و-fragment-shorthand-132">۱۲.۴. Fragment و Fragment Shorthand</h3>
+<p>دو شکل استفاده وجود دارد:</p>
+<p>Fragment کامل: برای زمانی که ویژگی‌هایی مانند Key لازم داریم.</p>
+<p>Fragment کوتاه: برای گروه‌بندی ساده و بدون نیاز به Key.</p>
+<p>نکته مهم: شکل کوتاه Fragment امکان دریافت Key را ندارد.</p>
+<h3 id="۱۲-۵-fragment-در-list-rendering-133">۱۲.۵. Fragment در List Rendering</h3>
+<p>فرض کن هر آیتم از یک لیست باید شامل عنوان و توضیحات باشد، اما نمی‌خواهیم آن‌ها در یک Container اضافی قرار بگیرند.</p>
+<p>در این شرایط می‌توان از Fragment دارای Key استفاده کرد.</p>
+<h3 id="۱۲-۶-fragment-چه-تفاوتی-با-div-دارد-134">۱۲.۶. Fragment چه تفاوتی با Div دارد؟</h3>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">Fragment</th><th scope="col">Div</th></tr></thead><tbody><tr><th scope="row">ایجاد DOM Node جدید</th><td>خیر</td><td>بله</td></tr><tr><th scope="row">گروه‌بندی عناصر</th><td>بله</td><td>بله</td></tr><tr><th scope="row">قابلیت CSS مستقیم</th><td>ندارد</td><td>دارد</td></tr><tr><th scope="row">تأثیر روی Layout</th><td>ندارد</td><td>می‌تواند داشته باشد</td></tr><tr><th scope="row">استفاده در خروجی Component</th><td>بله</td><td>بله</td></tr><tr><th scope="row">دریافت Key</th><td>در نوع کامل</td><td>بله</td></tr></tbody></table>
+<h3 id="سؤال-مصاحبه-ای-135">سؤال مصاحبه‌ای</h3>
+<p>چرا به‌جای Div از Fragment استفاده می‌کنیم؟</p>
+<p>پاسخ:</p>
+<p>وقتی نیاز داریم چند Element را در قالب یک خروجی واحد گروه‌بندی کنیم اما نمی‌خواهیم Node اضافی به DOM اضافه شود، Fragment انتخاب مناسبی است.</p>
+<p>منبع: React – Fragment.</p>
+<h2 id="۱۳-portal-136">۱۳. Portal</h2>
+<h3 id="۱۳-۱-portal-چیست-137">۱۳.۱. Portal چیست؟</h3>
+<p>Portal قابلیتی در React است که اجازه می‌دهد محتوای یک Component را در قسمت دیگری از DOM قرار دهیم، بدون آنکه جایگاه منطقی آن در React Tree تغییر کند.</p>
+<p>به زبان ساده:</p>
+<p>گاهی لازم داریم یک Component از نظر ساختاری فرزند یک Component خاص باشد، اما از نظر DOM در مکان دیگری قرار بگیرد.</p>
+<p>Portal این امکان را فراهم می‌کند.</p>
+<h3 id="۱۳-۲-چرا-portal-به-وجود-آمد-138">۱۳.۲. چرا Portal به وجود آمد؟</h3>
+<p>فرض کن یک Modal داخل یک Component قرار دارد.</p>
+<p>این Component ممکن است داخل چندین Container مختلف باشد.</p>
+<p>بعضی از والدها می‌توانند ویژگی‌هایی داشته باشند که نمایش Modal را دچار مشکل کنند:</p>
+<p>Overflow Hidden</p>
+<p>Transform</p>
+<p>Stacking Context</p>
+<p>محدودیت‌های Position</p>
+<p>مشکلات Z-Index</p>
+<p>در چنین شرایطی Modal ممکن است در محدوده والد خودش محصور شود یا پشت عناصر دیگر قرار بگیرد.</p>
+<p>با Portal می‌توان محتوای Modal را مستقیماً در نقطه دیگری از DOM، مانند انتهای Body، قرار داد.</p>
+<h3 id="۱۳-۳-کاربردهای-portal-139">۱۳.۳. کاربردهای Portal</h3>
+<p>Modal</p>
+<p>Dialog</p>
+<p>Tooltip</p>
+<p>Dropdownهای شناور</p>
+<p>Notification</p>
+<p>Popover</p>
+<p>پنجره‌های شناور</p>
+<p>Mastering createPortal in ReactJS: How to create portals in ReactJS - DEV Community</p>
+<h3 id="۱۳-۴-portal-چگونه-کار-می-کند-140">۱۳.۴. Portal چگونه کار می‌کند؟</h3>
+<p>در فرآیند Portal دو مفهوم مهم داریم:</p>
+<p>React Tree</p>
+<h3 id="ساختار-منطقی-componentها-در-react-141">ساختار منطقی Componentها در React.</h3>
+<p>DOM Tree</p>
+<h3 id="ساختار-واقعی-nodeها-در-مرورگر-142">ساختار واقعی Nodeها در مرورگر.</h3>
+<p>وقتی از Portal استفاده می‌کنیم:</p>
+<p>موقعیت DOM فرزند تغییر می‌کند.</p>
+<p>اما ارتباط منطقی Component با والد React حفظ می‌شود.</p>
+<p>Props و Context همچنان مطابق ساختار React کار می‌کنند.</p>
+<p>رویدادها براساس React Tree منتشر می‌شوند.</p>
+<p>این نکته بسیار مهم است.</p>
+<h3 id="۱۳-۵-event-bubbling-در-portal-143">۱۳.۵. Event Bubbling در Portal</h3>
+<p>یکی از نکات چالشی مصاحبه React است.</p>
+<p>فرض کن Modal را از طریق Portal در انتهای Body قرار داده‌ایم.</p>
+<p>از نظر DOM، Modal دیگر داخل DOM Element والد خود قرار ندارد.</p>
+<p>اما اگر یک Event در داخل Portal رخ دهد، انتشار آن در ساختار React Tree انجام می‌شود، نه صرفاً در ساختار DOM.</p>
+<p>در نتیجه ممکن است Event به Parent Component منطقی برسد؛ حتی اگر آن والد در DOM والد مستقیم Portal نباشد.</p>
+<p>این رفتار یکی از تفاوت‌های مهم Portal با ایجاد مستقل DOM Node است.</p>
+<h3 id="۱۳-۶-تفاوت-portal-و-component-معمولی-144">۱۳.۶. تفاوت Portal و Component معمولی</h3>
+<p>Component معمولی</p>
+<p>Portal</p>
+<p>در محل معمول DOM Tree قرار می‌گیرد</p>
+<p>در DOM Node دیگری قرار می‌گیرد</p>
+<p>جایگاه منطقی و فیزیکی معمولاً هماهنگ است</p>
+<p>جایگاه DOM می‌تواند متفاوت باشد</p>
+<p>Eventها در ساختار React منتشر می‌شوند</p>
+<p>Eventها همچنان براساس React Tree منتشر می‌شوند</p>
+<p>مناسب ساختارهای معمول UI</p>
+<p>مناسب عناصر شناور و Overlay</p>
+<h3 id="۱۳-۷-آیا-portal-یک-root-جدید-ایجاد-می-کند-145">۱۳.۷. آیا Portal یک Root جدید ایجاد می‌کند؟</h3>
+<p>خیر.</p>
+<p>Portal زیرمجموعه همان React Root است و ساختار منطقی آن در همان درخت React باقی می‌ماند.</p>
+<p>سؤال‌های مصاحبه‌ای
+سؤال: چرا برای Modal از Portal استفاده می‌کنیم؟</p>
+<p>پاسخ:</p>
+<p>برای اینکه Modal بتواند خارج از محدودیت‌های Layout و DOM والدهای خود قرار بگیرد. این کار مشکلاتی مانند Overflow و بعضی تعارض‌های Stacking Context را کاهش می‌دهد.</p>
+<p>سؤال: آیا Context در Portal حفظ می‌شود؟</p>
+<p>بله. Portal از نظر منطقی همچنان در React Tree والد خودش قرار دارد و می‌تواند به Context همان درخت دسترسی داشته باشد.</p>
+<p>سؤال: آیا Event Bubbling در Portal مطابق DOM Tree انجام می‌شود؟</p>
+<p>خیر. رویدادهای React Portal براساس React Tree منتشر می‌شوند.</p>
+<p>منبع: React – createPortal.</p>
+<h2 id="۱۴-react-root-146">۱۴. React Root</h2>
+<h3 id="۱۴-۱-root-چیست-147">۱۴.۱. Root چیست؟</h3>
+<p>Root نقطه‌ای است که React از آنجا مدیریت یک درخت Component را در DOM مرورگر آغاز می‌کند.</p>
+<p>به زبان ساده:</p>
+<p>Root محدوده‌ای از DOM را مشخص می‌کند که React مسئولیت مدیریت UI داخل آن را بر عهده می‌گیرد.</p>
+<h3 id="۱۴-۲-react-root-چه-کاربردی-دارد-148">۱۴.۲. React Root چه کاربردی دارد؟</h3>
+<p>برای آغاز یک برنامه React باید مشخص شود رابط کاربری قرار است در کدام قسمت صفحه نمایش داده شود.</p>
+<p>Root این نقطه را مشخص می‌کند.</p>
+<p>React سپس در آن محل درخت Componentها را مدیریت می‌کند.</p>
+<h3 id="۱۴-۳-react-root-چگونه-ایجاد-می-شود-149">۱۴.۳. React Root چگونه ایجاد می‌شود؟</h3>
+<p>در نسخه‌های مدرن React برای ایجاد Root در محیط Client از API مخصوص Create Root استفاده می‌شود.</p>
+<p>این فرآیند به‌صورت مفهومی چنین است:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. یک DOM Node به‌عنوان محل برنامه انتخاب می‌شود.</li>
+<li>2. React به آن DOM Node متصل می‌شود.</li>
+<li>3. یک Root ایجاد می‌شود.</li>
+<li>4. Component اصلی برنامه در Root نمایش داده می‌شود.</li>
+<li>5. React از آن به بعد مدیریت UI داخل محدوده Root را بر عهده می‌گیرد.</li>
+</ol>
+<h3 id="۱۴-۴-root-و-component-tree-150">۱۴.۴. Root و Component Tree</h3>
+<p>Root درخت Componentها را مدیریت می‌کند.</p>
+<p>برای مثال:</p>
+<p>Root</p>
+<p>App</p>
+<p>Layout</p>
+<p>Header</p>
+<p>Main</p>
+<p>Sidebar</p>
+<p>Pages</p>
+<p>Footer</p>
+<p>تمام این Componentها می‌توانند بخشی از درخت تحت مدیریت Root باشند.</p>
+<h3 id="۱۴-۵-آیا-یک-برنامه-react-فقط-یک-root-دارد-151">۱۴.۵. آیا یک برنامه React فقط یک Root دارد؟</h3>
+<p>در برنامه‌ای که به‌صورت کامل با React ساخته شده، معمولاً یک Root برای کل برنامه کافی است.</p>
+<p>اما React اجازه می‌دهد در شرایط خاص چند Root مستقل داشته باشیم.</p>
+<p>مثلاً:</p>
+<p>یک بخش از سایت قدیمی با React مدیریت شود.</p>
+<p>بخش دیگری از همان صفحه نیز یک Root مستقل React داشته باشد.</p>
+<p>مهاجرت تدریجی از سیستم قدیمی انجام شود.</p>
+<p>این موضوع در پروژه‌های ترکیبی و Legacy کاربرد دارد.</p>
+<h3 id="۱۴-۶-تفاوت-createroot-و-hydrateroot-152">۱۴.۶. تفاوت createRoot و hydrateRoot</h3>
+<p>این سؤال در مصاحبه‌های مرتبط با React SSR بسیار مهم است.</p>
+<p>createRoot</p>
+<p>برای ایجاد React Root در محیط Client استفاده می‌شود.</p>
+<p>معمولاً زمانی مناسب است که React باید از ابتدا UI را در یک DOM Node ایجاد و مدیریت کند.</p>
+<p>hydrateRoot</p>
+<p>زمانی استفاده می‌شود که HTML از قبل توسط Server یا در زمان Build تولید شده باشد.</p>
+<p>در این شرایط React به‌جای حذف HTML موجود و ایجاد مجدد آن، ساختار موجود را به سیستم React متصل و تعاملی می‌کند.</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">createRoot</th><th scope="col">hydrateRoot</th></tr></thead><tbody><tr><th scope="row">کاربرد</th><td>رندر سمت Client</td><td>فعال‌سازی HTML از پیش تولیدشده</td></tr><tr><th scope="row">HTML اولیه</th><td>ممکن است خالی یا دارای محتوای غیرReact باشد</td><td>از قبل تولید شده</td></tr><tr><th scope="row">رفتار اصلی</th><td>مدیریت و ایجاد UI</td><td>Hydration و هماهنگ‌سازی</td></tr><tr><th scope="row">ارتباط با SSR</th><td>برای مسیر معمول Client-only</td><td>برای HTML تولیدشده روی Server</td></tr></tbody></table>
+<p>نکته مهم: استفاده نادرست از createRoot روی HTML تولیدشده در Server می‌تواند باعث از دست رفتن محتوای اولیه و Render مجدد غیرضروری شود.</p>
+<h3 id="۱۴-۷-unmount-کردن-root-چیست-153">۱۴.۷. Unmount کردن Root چیست؟</h3>
+<p>Unmount یعنی React مدیریت یک درخت Component را در Root مشخص متوقف کند.</p>
+<p>در این فرآیند:</p>
+<p>Componentها از درخت خارج می‌شوند.</p>
+<p>Stateهای مربوط به آن درخت آزاد می‌شوند.</p>
+<p>Effectها پاک‌سازی می‌شوند.</p>
+<p>اتصال React به آن Root پایان پیدا می‌کند.</p>
+<p>این موضوع به‌خصوص در برنامه‌های ترکیبی اهمیت دارد؛ جایی که ممکن است یک سیستم دیگر، DOM Node مربوط به React را حذف کند.</p>
+<h3 id="سؤال-مصاحبه-ای-154">سؤال مصاحبه‌ای</h3>
+<h3 id="تفاوت-createroot-و-hydrateroot-چیست-155">تفاوت createRoot و hydrateRoot چیست؟</h3>
+<p>پاسخ:</p>
+<p>createRoot برای شروع رندر Client-Side در یک DOM Node استفاده می‌شود؛ اما hydrateRoot برای اتصال React به HTML موجودی است که قبلاً در Server یا Build تولید شده است.</p>
+<p>مستند رسمی: React – createRoot و React DOM Client APIs.</p>
+<h2 id="۱۵-react-dom-156">۱۵. React DOM</h2>
+<h3 id="۱۵-۱-react-dom-چیست-157">۱۵.۱. React DOM چیست؟</h3>
+<p>React DOM یک Renderer برای React است که رابط کاربری را در محیط DOM مرورگر نمایش داده و مدیریت می‌کند.</p>
+<p>برای درک دقیق باید بین React و React DOM تفاوت قائل شوی.</p>
+<p>React</p>
+<p>هسته کتابخانه و سازوکارهایی مانند Componentها، Elementها و مدیریت منطق UI را فراهم می‌کند.</p>
+<p>React DOM</p>
+<p>مسئول ارتباط React با محیط DOM مرورگر و اعمال تغییرات رابط کاربری در آن است.</p>
+<h3 id="۱۵-۲-چرا-react-و-react-dom-جدا-هستند-158">۱۵.۲. چرا React و React DOM جدا هستند؟</h3>
+<p>چون React برای ساخت UI به یک محیط نمایش محدود نیست.</p>
+<p>امکان استفاده از Rendererهای مختلف وجود دارد.</p>
+<p>مثلاً:</p>
+<p>React DOM برای وب</p>
+<p>React Native برای محیط‌های Native موبایل</p>
+<p>Rendererهای سفارشی برای محیط‌های خاص</p>
+<p>در همه این محیط‌ها می‌توان از بسیاری از مفاهیم اصلی React مانند Component و Props استفاده کرد، اما روش نهایی نمایش UI وابسته به Renderer است.</p>
+<p>رابطه React و Rendererها</p>
+<p>React Core</p>
+<p>Component، Element، Hooks و منطق هماهنگ‌سازی</p>
+<p>React DOM</p>
+<p>محیط مرورگر و DOM</p>
+<p>React Native Renderer</p>
+<p>محیط Native موبایل</p>
+<h3 id="۱۵-۳-وظایف-react-dom-159">۱۵.۳. وظایف React DOM</h3>
+<p>ایجاد و مدیریت Root در مرورگر</p>
+<p>تبدیل خروجی React به UI قابل نمایش در DOM</p>
+<p>هماهنگ‌سازی تغییرات با DOM</p>
+<p>مدیریت تعاملات مربوط به محیط وب</p>
+<p>پشتیبانی از Portal</p>
+<p>فراهم‌کردن APIهای مخصوص محیط مرورگر</p>
+<p>همکاری با فرآیند Hydration</p>
+<h3 id="۱۵-۴-react-dom-چه-چیزی-نیست-160">۱۵.۴. React DOM چه چیزی نیست؟</h3>
+<p>React DOM خود React نیست.</p>
+<p>همچنین Virtual DOM، DOM واقعی و React DOM سه مفهوم متفاوت هستند.</p>
+<p>React DOM: Renderer مربوط به محیط وب.</p>
+<p>DOM واقعی: ساختار سند در مرورگر.</p>
+<p>Virtual DOM: اصطلاحی رایج برای توصیف مدل حافظه‌ای و ساختار توصیفی UI در React.</p>
+<h3 id="سؤال-مصاحبه-ای-161">سؤال مصاحبه‌ای</h3>
+<h3 id="تفاوت-react-و-react-dom-چیست-162">تفاوت React و React DOM چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>React هسته مدیریت Componentها و منطق رابط کاربری را فراهم می‌کند؛ React DOM Renderer مخصوص مرورگر است که خروجی React را با DOM هماهنگ و در صفحه نمایش می‌دهد.</p>
+<p>منبع: React DOM APIs.</p>
+<h2 id="بخش-ششم-virtual-dom-و-reconciliation-163">بخش ششم: Virtual DOM و Reconciliation</h2>
+<p>این دو موضوع از مهم‌ترین مباحث مصاحبه React هستند و باید تفاوت آن‌ها را به‌خوبی درک کنی.</p>
+<h2 id="۱۶-virtual-dom-164">۱۶. Virtual DOM</h2>
+<h3 id="۱۶-۱-virtual-dom-چیست-165">۱۶.۱. Virtual DOM چیست؟</h3>
+<p>Virtual DOM اصطلاحی رایج برای توصیف یک بازنمایی درون‌حافظه‌ای از رابط کاربری است که React برای مدیریت و هماهنگ‌سازی تغییرات UI از آن استفاده می‌کند.</p>
+<p>به زبان ساده:</p>
+<p>React قبل از اینکه تغییرات را روی DOM واقعی اعمال کند، ساختار رابط کاربری موردنظر را براساس وضعیت فعلی برنامه محاسبه می‌کند.</p>
+<p>این ساختار به React کمک می‌کند تغییرات رابط کاربری را تشخیص دهد و آن‌ها را مدیریت کند.</p>
+<h3 id="۱۶-۲-چرا-virtual-dom-مطرح-شد-166">۱۶.۲. چرا Virtual DOM مطرح شد؟</h3>
+<p>در توسعه سنتی JavaScript، برنامه‌نویس مسئولیت زیادی برای هماهنگ‌سازی داده‌ها و DOM داشت.</p>
+<p>با پیچیده‌شدن برنامه، مدیریت تغییرات دستی سخت‌تر می‌شد.</p>
+<p>React یک مدل Declarative معرفی کرد که در آن UI براساس State و Props توصیف می‌شود.</p>
+<p>برای هماهنگ‌کردن UI جدید با UI قبلی، React از ساختارهای داخلی و الگوریتم‌های Reconciliation استفاده می‌کند.</p>
+<p>Virtual DOM اصطلاحی است که معمولاً برای توضیح این مدل استفاده می‌شود.</p>
+<h3 id="۱۶-۳-virtual-dom-چگونه-کار-می-کند-167">۱۶.۳. Virtual DOM چگونه کار می‌کند؟</h3>
+<h3 id="فرآیند-مفهومی-را-با-یک-مثال-در-نظر-بگیر-168">فرآیند مفهومی را با یک مثال در نظر بگیر.</h3>
+<p>فرض کن صفحه فروشگاه دارای سه بخش است:</p>
+<p>Header</p>
+<p>ProductList</p>
+<p>ShoppingCart</p>
+<p>در ابتدا اطلاعات سبد خرید شامل دو محصول است.</p>
+<p>بعد کاربر محصول دیگری به سبد خرید اضافه می‌کند.</p>
+<h3 id="فرآیند-کلی-169">فرآیند کلی:</h3>
+<ol class="source-list visual-steps" role="list">
+<li>1. وضعیت سبد خرید تغییر می‌کند.</li>
+<li>2. React رندر جدید را آغاز می‌کند.</li>
+<li>3. Componentهای مرتبط اجرا می‌شوند.</li>
+<li>4. React خروجی جدید رابط کاربری را محاسبه می‌کند.</li>
+<li>5. ساختار جدید با ساختار قبلی مقایسه می‌شود.</li>
+<li>6. تغییرات موردنیاز مشخص می‌شوند.</li>
+<li>7. در مرحله Commit تغییرات DOM اعمال می‌شوند.</li>
+</ol>
+<p>مثلاً اگر فقط تعداد محصولات سبد خرید تغییر کرده باشد، لزومی ندارد Header یا ProductList بدون دلیل از نو در DOM ساخته شوند.</p>
+<p>Medium</p>
+<h3 id="۱۶-۴-آیا-virtual-dom-همان-dom-واقعی-است-170">۱۶.۴. آیا Virtual DOM همان DOM واقعی است؟</h3>
+<p>خیر.</p>
+<p>DOM واقعی ساختاری است که مرورگر برای سند HTML نگهداری می‌کند.</p>
+<p>اما Virtual DOM یک اصطلاح برای مدل توصیفی و حافظه‌ای رابط کاربری React است.</p>
+<p>React از این مدل و ساختارهای داخلی خود برای تعیین تغییرات موردنیاز استفاده می‌کند.</p>
+<h3 id="۱۶-۵-آیا-virtual-dom-همیشه-سریع-تر-از-dom-واق-171">۱۶.۵. آیا Virtual DOM همیشه سریع‌تر از DOM واقعی است؟</h3>
+<p>خیر.</p>
+<p>این یکی از مهم‌ترین باورهای اشتباه در میان برنامه‌نویسان React است.</p>
+<p>Virtual DOM به‌خودی‌خود تضمین نمی‌کند که برنامه همیشه سریع‌تر از روش‌های دیگر باشد.</p>
+<p>حتی محاسبه ساختار جدید و Reconciliation نیز هزینه پردازشی دارد.</p>
+<p>مزیت اصلی React فقط سرعت نیست؛ بلکه مدیریت Declarative و قابل‌پیش‌بینی رابط کاربری است.</p>
+<p>Performance نهایی به عوامل مختلفی بستگی دارد:</p>
+<p>تعداد Componentها</p>
+<p>تعداد Re-renderها</p>
+<p>اندازه DOM</p>
+<p>پیچیدگی ساختار UI</p>
+<p>الگوریتم Reconciliation</p>
+<p>نحوه مدیریت State</p>
+<p>محاسبات داخل Render</p>
+<p>هزینه عملیات مرورگر</p>
+<h3 id="۱۶-۶-آیا-react-در-هر-re-render-کل-dom-را-بازس-172">۱۶.۶. آیا React در هر Re-render کل DOM را بازسازی می‌کند؟</h3>
+<p>خیر.</p>
+<p>این تصور اشتباه است.</p>
+<p>React خروجی جدید Componentها را محاسبه می‌کند و براساس تفاوت‌های شناسایی‌شده، تغییرات لازم را اعمال می‌کند.</p>
+<p>ممکن است یک Component دوباره Render شود، اما هیچ تغییری در DOM واقعی لازم نباشد.</p>
+<h3 id="۱۶-۷-تفاوت-virtual-dom-و-dom-واقعی-173">۱۶.۷. تفاوت Virtual DOM و DOM واقعی</h3>
+<p>ویژگی</p>
+<p>Virtual DOM</p>
+<p>DOM واقعی</p>
+<p>ماهیت</p>
+<p>مدل توصیفی و درون‌حافظه‌ای UI</p>
+<h3 id="ساختار-واقعی-سند-174">ساختار واقعی سند</h3>
+<p>محل</p>
+<p>در سیستم داخلی React</p>
+<p>مرورگر</p>
+<p>مسئولیت</p>
+<p>کمک به مدیریت و هماهنگ‌سازی UI</p>
+<p>نمایش و مدیریت سند</p>
+<p>تغییر</p>
+<p>در محاسبه ساختار UI</p>
+<p>در مرحله Commit</p>
+<p>ارتباط با مرورگر</p>
+<p>غیرمستقیم</p>
+<p>مستقیم</p>
+<p>سؤال‌های مصاحبه‌ای</p>
+<h3 id="سؤال-virtual-dom-چیست-175">سؤال: Virtual DOM چیست؟</h3>
+<p>پاسخ:</p>
+<p>Virtual DOM اصطلاحی برای توصیف بازنمایی حافظه‌ای UI در React است. React از ساختارهای داخلی و فرآیند Reconciliation برای مقایسه خروجی جدید و قبلی و مشخص‌کردن تغییرات لازم در DOM استفاده می‌کند.</p>
+<p>سؤال: آیا Virtual DOM همیشه سریع‌تر از DOM است؟</p>
+<p>خیر. Virtual DOM به‌تنهایی تضمین Performance بهتر نیست. مزیت اصلی آن مدیریت Declarative و هماهنگ تغییرات رابط کاربری است.</p>
+<h2 id="۱۷-reconciliation-176">۱۷. Reconciliation</h2>
+<h3 id="۱۷-۱-reconciliation-چیست-177">۱۷.۱. Reconciliation چیست؟</h3>
+<p>Reconciliation فرآیند مقایسه و هماهنگ‌سازی ساختار جدید رابط کاربری با ساختار قبلی در React است.</p>
+<p>هدف این فرآیند مشخص‌کردن تغییراتی است که باید در نتیجه به‌روزرسانی UI انجام شوند.</p>
+<p>به زبان ساده:</p>
+<p>React باید بفهمد بعد از تغییر State یا Props چه بخش‌هایی از رابط کاربری تغییر کرده‌اند و چه بخش‌هایی می‌توانند بدون تغییر باقی بمانند.</p>
+<p>به این فرآیند Reconciliation گفته می‌شود.</p>
+<h3 id="۱۷-۲-reconciliation-چه-زمانی-اتفاق-می-افتد-178">۱۷.۲. Reconciliation چه زمانی اتفاق می‌افتد؟</h3>
+<p>در شرایط مختلفی ممکن است React رندر جدیدی را آغاز کند.</p>
+<p>مهم‌ترین آن‌ها:</p>
+<p>اولین Render برنامه</p>
+<p>تغییر State یک Component</p>
+<p>دریافت Props جدید</p>
+<p>تغییر Context مورد استفاده</p>
+<p>برخی به‌روزرسانی‌های مرتبط با Root</p>
+<p>پس از آغاز Render، React ساختار خروجی جدید را محاسبه می‌کند و فرآیند Reconciliation را انجام می‌دهد.</p>
+<h3 id="۱۷-۳-مراحل-اصلی-reconciliation-179">۱۷.۳. مراحل اصلی Reconciliation</h3>
+<p>برای درک این مفهوم باید سه مرحله مهم را از هم جدا کنیم:</p>
+<h2 id="۱-trigger-180">۱. Trigger</h2>
+<p>به‌روزرسانی اتفاق می‌افتد و React تصمیم می‌گیرد Render جدیدی را آغاز کند.</p>
+<h2 id="۲-render-181">۲. Render</h2>
+<p>React Componentها را اجرا می‌کند، خروجی جدید را محاسبه می‌کند و تغییرات موردنیاز را مشخص می‌کند.</p>
+<p>این مرحله الزاماً DOM را تغییر نمی‌دهد.</p>
+<h2 id="۳-commit-182">۳. Commit</h2>
+<p>React تغییرات موردنیاز را روی DOM اعمال می‌کند و برخی عملیات مرتبط با Refها و Effectها را مدیریت می‌کند.</p>
+<p>بعد از انجام تغییرات DOM، مرورگر می‌تواند صفحه را Paint کند.</p>
+<h3 id="فرآیند-render-و-commit-در-react-183">فرآیند Render و Commit در React</h3>
+<p>Trigger</p>
+<p>State یا Props تغییر می‌کند</p>
+<p>Render Phase</p>
+<p>محاسبه خروجی جدید و تعیین تغییرات موردنیاز</p>
+<p>Commit Phase</p>
+<p>اعمال تغییرات روی DOM و مدیریت عملیات مرتبط</p>
+<p>Browser Paint</p>
+<p>نمایش به‌روزرسانی‌ها روی صفحه</p>
+<h3 id="۱۷-۴-تفاوت-render-phase-و-commit-phase-184">۱۷.۴. تفاوت Render Phase و Commit Phase</h3>
+<p>این تفاوت بسیار مهم است.</p>
+<p>Render Phase:</p>
+<p>در این مرحله React Componentها را فراخوانی می‌کند و خروجی موردنیاز UI را محاسبه می‌کند.</p>
+<p>ویژگی‌ها:</p>
+<p>ممکن است چند بار اجرا شود.</p>
+<p>ممکن است کار آن متوقف یا از نو آغاز شود.</p>
+<p>در برخی شرایط ممکن است نتیجه محاسبه دور انداخته شود.</p>
+<p>نباید دارای Side Effect غیرقابل‌کنترل باشد.</p>
+<p>Commit Phase:</p>
+<p>در این مرحله تغییرات محاسبه‌شده روی محیط نمایش اعمال می‌شوند.</p>
+<p>ویژگی‌ها:</p>
+<p>تغییرات واقعی DOM در این مرحله اعمال می‌شوند.</p>
+<p>عملیات مربوط به Refها مدیریت می‌شوند.</p>
+<p>برخی Effectهای مربوط به Commit و پس از آن اجرا می‌شوند.</p>
+<p>خود Commit یک مرحله اتمیک در جریان مدیریت UI است و مانند Render قابل توقف و دور انداختن نیست.</p>
+<h3 id="۱۷-۵-آیا-هر-render-به-commit-منجر-می-شود-185">۱۷.۵. آیا هر Render به Commit منجر می‌شود؟</h3>
+<p>خیر.</p>
+<p>ممکن است Component دوباره Render شود، اما خروجی نهایی نسبت به قبل هیچ تفاوتی نداشته باشد.</p>
+<p>در این حالت ممکن است DOM نیازی به به‌روزرسانی نداشته باشد.</p>
+<p>پس باید این سه مفهوم را از هم جدا کنی:</p>
+<p>Re-render: اجرای مجدد فرآیند محاسبه خروجی Component.</p>
+<p>Reconciliation: بررسی و هماهنگ‌سازی ساختار جدید و قبلی.</p>
+<p>DOM Update: اعمال تغییرات لازم در DOM.</p>
+<h3 id="۱۷-۶-react-چگونه-عناصر-قبلی-و-جدید-را-تشخیص-م-186">۱۷.۶. React چگونه عناصر قبلی و جدید را تشخیص می‌دهد؟</h3>
+<p>React برای تطبیق ساختارها به عوامل مهمی مانند این‌ها توجه می‌کند:</p>
+<p>نوع Element یا Component</p>
+<p>موقعیت آن در درخت</p>
+<p>Key</p>
+<h3 id="ساختار-فرزندان-187">ساختار فرزندان</h3>
+<p>برای مثال:</p>
+<p>اگر در یک موقعیت، Component با Type و Key یکسان Render شود، React معمولاً هویت قبلی را حفظ می‌کند.</p>
+<p>اما اگر Type یا Key تغییر کند، ممکن است Component قبلی حذف و Component جدید ساخته شود.</p>
+<h3 id="۱۷-۷-چرا-react-کل-ساختار-را-از-ابتدا-بازسازی--188">۱۷.۷. چرا React کل ساختار را از ابتدا بازسازی نمی‌کند؟</h3>
+<p>چون این کار می‌تواند باعث از دست رفتن وضعیت‌های داخلی و ایجاد عملیات غیرضروری در DOM شود.</p>
+<p>React براساس قواعد تطبیق خودش تلاش می‌کند بخش‌های قابل استفاده مجدد را حفظ و بخش‌های تغییریافته را به‌روزرسانی کند.</p>
+<p>البته نباید تصور کنیم React یک Diff عمومی و کاملاً بهینه برای تمام ساختارهای ممکن انجام می‌دهد. الگوریتم Reconciliation بر اساس قواعد و Heuristicهای مشخص طراحی شده است.</p>
+<h3 id="۱۷-۸-reconciliation-و-key-189">۱۷.۸. Reconciliation و Key</h3>
+<p>Key یکی از ابزارهای مهم Reconciliation است.</p>
+<p>به‌خصوص هنگام:</p>
+<p>اضافه‌شدن عناصر</p>
+<p>حذف عناصر</p>
+<p>تغییر ترتیب عناصر</p>
+<p>تغییر داده‌های یک لیست</p>
+<p>Key کمک می‌کند هویت عناصر به‌درستی تشخیص داده شود.</p>
+<h3 id="۱۷-۹-reconciliation-و-state-preservation-190">۱۷.۹. Reconciliation و State Preservation</h3>
+<p>این بخش بسیار مهم است.</p>
+<p>React State را به یک Component صرفاً براساس نام آن متصل نمی‌کند.</p>
+<p>State به جایگاه Component در Render Tree و هویت آن وابسته است.</p>
+<p>اگر در همان موقعیت Component با Type و Key مناسب باقی بماند، React معمولاً State قبلی را حفظ می‌کند.</p>
+<p>اما اگر Type، Position یا Key به شکلی تغییر کند که هویت قبلی از بین برود، State می‌تواند Reset شود.</p>
+<p>سؤال‌های مصاحبه‌ای</p>
+<h3 id="سؤال-reconciliation-چیست-191">سؤال: Reconciliation چیست؟</h3>
+<p>پاسخ:</p>
+<p>فرآیندی است که React برای تطبیق خروجی جدید و قبلی رابط کاربری انجام می‌دهد تا مشخص کند کدام بخش‌ها باید در UI به‌روزرسانی شوند و کدام بخش‌ها می‌توانند حفظ شوند.</p>
+<h3 id="سؤال-تفاوت-render-و-reconciliation-چیست-192">سؤال: تفاوت Render و Reconciliation چیست؟</h3>
+<p>پاسخ:</p>
+<p>Render فرآیند محاسبه خروجی Componentهاست؛ Reconciliation بخشی از فرآیند هماهنگ‌سازی ساختار جدید و قبلی UI است. این دو مفهوم مرتبط هستند، اما دقیقاً یکسان نیستند.</p>
+<p>سؤال: آیا هر Re-render باعث تغییر DOM می‌شود؟</p>
+<p>خیر. اگر خروجی جدید تفاوتی با خروجی قبلی نداشته باشد، ممکن است هیچ تغییر DOMی لازم نباشد.</p>
+<p>سؤال: چرا Render Phase می‌تواند چند بار اجرا شود؟</p>
+<p>چون React ممکن است برای مدیریت اولویت‌ها، بررسی تغییرات و پردازش به‌روزرسانی‌ها، عملیات Render را مجدداً انجام دهد. به همین دلیل منطق Render باید Pure و قابل‌پیش‌بینی باشد.</p>
+<p>منبع: React – Render and Commit و React – Preserving and Resetting State.</p>
+<h2 id="بخش-هفتم-معماری-داخلی-react-193">بخش هفتم: معماری داخلی React</h2>
+<h2 id="۱۸-fiber-architecture-194">۱۸. Fiber Architecture</h2>
+<p>این آخرین و از پیشرفته‌ترین مباحث فصل است.</p>
+<p>در مصاحبه‌های Mid-Level ممکن است درباره Fiber سؤال کنند؛ اما انتظار نمی‌رود بتوانی تمام جزئیات پیاده‌سازی داخلی React را از حفظ بیان کنی.</p>
+<p>مهم این است که بدانی Fiber چرا به وجود آمد، چه مشکلی را حل می‌کند و چه ارتباطی با Rendering و Reconciliation دارد.</p>
+<h3 id="۱۸-۱-fiber-چیست-195">۱۸.۱. Fiber چیست؟</h3>
+<p>Fiber نام معماری داخلی و سازوکار Reconciliation در React است که از React 16 به بعد معرفی شد.</p>
+<p>این معماری برای بهبود نحوه مدیریت کارهای مربوط به رندرینگ رابط کاربری طراحی شد.</p>
+<p>به زبان ساده:</p>
+<p>Fiber به React کمک می‌کند فرآیند محاسبه رابط کاربری را به واحدهای کاری کوچک‌تر تقسیم کند و تصمیم بگیرد کدام کارها چه زمانی و با چه اولویتی پردازش شوند.</p>
+<h3 id="۱۸-۲-چرا-fiber-به-وجود-آمد-196">۱۸.۲. چرا Fiber به وجود آمد؟</h3>
+<p>در معماری قدیمی‌تر React، Reconciliation مبتنی بر Stack بود.</p>
+<p>در این مدل، هنگام اجرای کارهای رندرینگ، کنترل فرآیند بسیار محدودتر بود.</p>
+<p>برای برنامه‌های پیچیده، ممکن بود عملیات محاسبه رابط کاربری زمان زیادی بگیرد و Main Thread را اشغال کند.</p>
+<p>این مسئله می‌توانست باعث شود:</p>
+<p>تعاملات کاربر با تأخیر مواجه شوند.</p>
+<p>صفحه در زمان محاسبات سنگین کند شود.</p>
+<p>واکنش رابط کاربری به تغییرات مهم به تأخیر بیفتد.</p>
+<p>کنترل دقیق اولویت به‌روزرسانی‌ها دشوارتر شود.</p>
+<p>Fiber برای بهبود این وضعیت طراحی شد.</p>
+<h3 id="۱۸-۳-اهداف-اصلی-fiber-197">۱۸.۳. اهداف اصلی Fiber</h3>
+<p>مهم‌ترین اهداف معماری Fiber عبارت‌اند از:</p>
+<h2 id="۱-incremental-rendering-198">۱. Incremental Rendering</h2>
+<p>یعنی امکان تقسیم کار رندرینگ به واحدهای کوچک‌تر.</p>
+<h2 id="۲-prioritization-199">۲. Prioritization</h2>
+<p>امکان درنظرگرفتن اولویت‌های متفاوت برای به‌روزرسانی‌ها.</p>
+<p>برای مثال، پاسخ‌گویی به تعامل فوری کاربر می‌تواند نسبت به یک محاسبه کم‌اهمیت اولویت بیشتری داشته باشد.</p>
+<h2 id="۳-pause-و-resume-200">۳. Pause و Resume</h2>
+<p>امکان متوقف‌کردن بخشی از کار Render و ادامه آن در فرصت مناسب.</p>
+<h2 id="۴-abort-و-restart-201">۴. Abort و Restart</h2>
+<p>امکان کنارگذاشتن کار Render قبلی و شروع مجدد در شرایط مشخص.</p>
+<h2 id="۵-concurrency-support-202">۵. Concurrency Support</h2>
+<p>فراهم‌کردن پایه معماری برای قابلیت‌های Concurrent در React.</p>
+<p>نکته: Concurrent Rendering به این معنا نیست که یک Component در یک Main Thread به‌صورت واقعی روی چند Thread اجرا می‌شود؛ بلکه به مدل زمان‌بندی و مدیریت کارهای رندرینگ اشاره دارد.</p>
+<h3 id="۱۸-۴-fiber-node-چیست-203">۱۸.۴. Fiber Node چیست؟</h3>
+<p>Fiber Node یک ساختار داخلی در React است که اطلاعات مربوط به یک واحد از درخت رابط کاربری را نگهداری می‌کند.</p>
+<p>به‌صورت مفهومی می‌تواند اطلاعاتی مانند موارد زیر داشته باشد:</p>
+<p>نوع Component</p>
+<p>Props</p>
+<p>State</p>
+<p>اطلاعات مرتبط با Effectها</p>
+<p>ارتباط با والد</p>
+<p>ارتباط با فرزند</p>
+<p>ارتباط با خواهر یا برادر</p>
+<p>اطلاعات اولویت و زمان‌بندی کار</p>
+<p>ارتباط با Fiber متناظر قبلی یا جایگزین آن</p>
+<p>در نتیجه، Fiber فقط یک Element ساده نیست؛ بلکه ساختاری برای مدیریت پردازش و وضعیت داخلی Reconciliation است.</p>
+<h3 id="۱۸-۵-ساختار-ارتباط-fiberها-204">۱۸.۵. ساختار ارتباط Fiberها</h3>
+<p>هر Fiber Node می‌تواند ارتباطاتی با Nodeهای دیگر داشته باشد.</p>
+<p>سه ارتباط مفهومی مهم:</p>
+<p>Child: اشاره به اولین فرزند.</p>
+<p>Sibling: اشاره به فرزند هم‌سطح بعدی.</p>
+<p>Return: اشاره به والد.</p>
+<p>این روابط به React کمک می‌کنند درخت Componentها را مدیریت و پیمایش کند.</p>
+<p>A Closer Look at React Fiber. This article explains why Fiber was… | by imgcook | imgcook | Medium</p>
+<h3 id="۱۸-۶-current-tree-و-work-in-progress-tree-205">۱۸.۶. Current Tree و Work In Progress Tree</h3>
+<p>یکی از مفاهیم مهم معماری Fiber، نگهداری دو ساختار مرتبط است.</p>
+<p>Current Tree</p>
+<p>نماینده درختی است که در حال حاضر نسخه Commit‌شده UI را نمایش می‌دهد.</p>
+<p>Work In Progress Tree</p>
+<p>درختی است که React هنگام محاسبه به‌روزرسانی بعدی آن را می‌سازد و پردازش می‌کند.</p>
+<p>در مدل Double Buffering، React می‌تواند ساختار جدید را در کنار ساختار فعلی آماده کند.</p>
+<p>پس از کامل‌شدن کار و موفقیت در Commit، درخت جدید می‌تواند به ساختار فعلی تبدیل شود.</p>
+<p>این روش به مدیریت به‌روزرسانی‌ها کمک می‌کند.</p>
+<h3 id="۱۸-۷-render-work-و-commit-work-206">۱۸.۷. Render Work و Commit Work</h3>
+<p>Fiber به React کمک می‌کند دو نوع کار را از یکدیگر تفکیک کند:</p>
+<p>Render Work</p>
+<p>محاسبه ساختار جدید UI و تعیین تغییرات.</p>
+<p>این مرحله می‌تواند بر اساس اولویت و زمان‌بندی متوقف، از نو آغاز یا کنار گذاشته شود.</p>
+<p>Commit Work</p>
+<p>اعمال تغییرات محاسبه‌شده در محیط نمایش.</p>
+<p>این مرحله باید به‌شکل کنترل‌شده انجام شود؛ چون قرار است رابط کاربری واقعی به نسخه جدید تغییر کند.</p>
+<p>این تفکیک برای فهم رفتار Concurrent React بسیار مهم است.</p>
+<h3 id="۱۸-۸-fiber-و-scheduling-207">۱۸.۸. Fiber و Scheduling</h3>
+<p>React برای مدیریت Updateها فقط به این توجه نمی‌کند که چه تغییری رخ داده است؛ بلکه اهمیت و اولویت آن تغییر را نیز در نظر می‌گیرد.</p>
+<p>مثلاً:</p>
+<p>تایپ کاربر در Input</p>
+<p>کلیک روی یک دکمه</p>
+<p>بارگذاری یک بخش غیرضروری</p>
+<p>به‌روزرسانی یک نمودار سنگین</p>
+<p>همه این عملیات‌ها ممکن است اهمیت یکسانی نداشته باشند.</p>
+<p>Fiber زیرساختی برای مدیریت این نوع کارها فراهم می‌کند.</p>
+<p>در معماری‌های جدید React، مفهوم Lanes نیز برای دسته‌بندی و اولویت‌بندی به‌روزرسانی‌ها استفاده می‌شود.</p>
+<p>برای مصاحبه Mid-Level، لازم نیست جزئیات داخلی Laneها را حفظ کنی؛ اما باید بدانی React می‌تواند بعضی Updateها را زودتر از بقیه پردازش کند.</p>
+<h3 id="۱۸-۹-آیا-fiber-باعث-multi-threading-می-شود-208">۱۸.۹. آیا Fiber باعث Multi-Threading می‌شود؟</h3>
+<p>خیر.</p>
+<p>این سؤال بسیار مهمی است.</p>
+<p>Fiber به معنی اجرای هم‌زمان یک Component روی چند Thread نیست.</p>
+<p>این معماری به React اجازه می‌دهد کارهای Rendering را قابل‌مدیریت‌تر و اولویت‌بندی‌شده‌تر پردازش کند.</p>
+<p>اجرای معمول Componentها در Main Thread مرورگر همچنان تحت قواعد اجرای JavaScript قرار دارد.</p>
+<h3 id="۱۸-۱۰-fiber-و-concurrent-rendering-209">۱۸.۱۰. Fiber و Concurrent Rendering</h3>
+<p>Concurrent Rendering یکی از قابلیت‌های مهم معماری مدرن React است.</p>
+<p>این مدل باعث می‌شود React بتواند کارهای Render را متناسب با اولویت مدیریت کند.</p>
+<p>برای مثال فرض کن کاربر در یک صفحه فروشگاه در حال تایپ داخل کادر جست‌وجو است.</p>
+<p>هم‌زمان باید یک فهرست بزرگ از محصولات نیز فیلتر شود.</p>
+<p>اگر این محاسبه سنگین اولویت بیش‌ازحد بالایی داشته باشد، ممکن است تایپ کاربر کند شود.</p>
+<p>React با امکانات مربوط به اولویت‌بندی و Transition می‌تواند تلاش کند تعاملات فوری را پاسخ‌گو نگه دارد و به‌روزرسانی‌های سنگین‌تر را با اولویت پایین‌تری پردازش کند.</p>
+<p>البته Fiber به‌تنهایی تضمین‌کننده Performance مناسب نیست. طراحی درست Componentها و مدیریت محاسبات نیز همچنان ضروری است.</p>
+<h3 id="۱۸-۱۱-fiber-چه-تفاوتی-با-virtual-dom-دارد-210">۱۸.۱۱. Fiber چه تفاوتی با Virtual DOM دارد؟</h3>
+<p>این تفاوت را حتماً برای مصاحبه به خاطر بسپار.</p>
+<p>Virtual DOM:</p>
+<p>یک اصطلاح مفهومی برای توصیف بازنمایی درون‌حافظه‌ای UI است.</p>
+<p>Fiber:</p>
+<p>ساختار و معماری داخلی React برای مدیریت واحدهای کاری، Reconciliation و زمان‌بندی رندرینگ است.</p>
+<p>به زبان ساده:</p>
+<p>Virtual DOM بیشتر به مدل توصیف UI اشاره دارد؛ Fiber به سازوکار داخلی پردازش و مدیریت آن.</p>
+<p>جدول مقایسه</p><p>ویژگی</p>
+<p>Virtual DOM</p>
+<p>Fiber</p>
+<p>ماهیت</p>
+<p>مفهوم بازنمایی UI</p>
+<p>معماری داخلی React</p>
+<p>هدف</p>
+<p>توصیف ساختار رابط کاربری</p>
+<p>مدیریت پردازش و به‌روزرسانی</p>
+<p>تمرکز</p>
+<h3 id="ساختار-و-تغییرات-ui-211">ساختار و تغییرات UI</h3>
+<p>Work، Scheduling و Reconciliation</p>
+<p>واحد اصلی</p>
+<p>توصیف Elementها</p>
+<p>Fiber Node</p>
+<p>کاربرد</p>
+<p>توضیح مفهومی Render</p>
+<p>مدیریت داخلی React</p>
+<h3 id="۱۸-۱۲-تفاوت-stack-reconciler-و-fiber-reconcil-212">۱۸.۱۲. تفاوت Stack Reconciler و Fiber Reconciler</h3>
+<p>Stack Reconciler</p>
+<p>Fiber Reconciler</p>
+<p>معماری قدیمی‌تر React</p>
+<p>معماری معرفی‌شده از React 16</p>
+<p>پردازش Stack-Based</p>
+<p>پردازش مبتنی بر Fiber</p>
+<p>انعطاف کمتر در مدیریت کار رندر</p>
+<p>امکان مدیریت تدریجی‌تر و اولویت‌بندی</p>
+<p>مناسب مدل قدیمی رندر</p>
+<p>پایه قابلیت‌های جدیدتر رندرینگ</p>
+<p>سؤال‌های مصاحبه‌ای</p>
+<h3 id="سؤال-۱-react-fiber-چیست-213">سؤال ۱: React Fiber چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Fiber معماری داخلی React برای مدیریت Reconciliation و به‌روزرسانی‌های رابط کاربری است. این معماری کار رندرینگ را به واحدهای کوچک‌تر تقسیم می‌کند و امکان مدیریت بهتر اولویت‌ها، توقف و ازسرگیری کارهای Render و پشتیبانی از Concurrent Features را فراهم می‌کند.</p>
+<p>سؤال ۲: چرا Fiber به وجود آمد؟</p>
+<p>پاسخ:</p>
+<p>در معماری قدیمی‌تر، مدیریت کارهای سنگین Rendering انعطاف کمتری داشت. Fiber برای مدیریت تدریجی‌تر کارها و اولویت‌بندی به‌روزرسانی‌ها معرفی شد تا React بتواند تجربه کاربری بهتری در رابط‌های پیچیده ایجاد کند.</p>
+<p>سؤال ۳: آیا Fiber به معنی Multi-Threading است؟</p>
+<p>خیر. Fiber ساختار داخلی مدیریت و زمان‌بندی رندرینگ است؛ نه سازوکاری برای اجرای موازی Componentها روی چند Thread.</p>
+<h3 id="سؤال-۴-تفاوت-render-و-commit-در-fiber-چیست-214">سؤال ۴: تفاوت Render و Commit در Fiber چیست؟</h3>
+<p>Render مربوط به محاسبه و آماده‌سازی تغییرات است و می‌تواند متوقف یا از نو آغاز شود؛ Commit تغییرات آماده‌شده را روی محیط نمایش اعمال می‌کند و نباید مانند Render به‌صورت دلخواه کنار گذاشته شود.</p>
+<p>سؤال ۵: Current و Work In Progress Tree چه هستند؟</p>
+<p>Current Tree نسخه Commit‌شده فعلی رابط کاربری است؛ Work In Progress Tree ساختاری است که React برای محاسبه به‌روزرسانی بعدی آماده می‌کند.</p>
+<p>منابع: React Codebase Overview – Fiber Reconciler و React – Render and Commit.</p>
+<h2 id="بخش-هشتم-سؤالات-جامع-مصاحبه-از-فصل-پنجم-215">بخش هشتم: سؤالات جامع مصاحبه از فصل پنجم</h2>
+<p>در این قسمت، سؤالاتی را انتخاب کرده‌ام که احتمال مطرح‌شدن آن‌ها در مصاحبه‌های React وجود دارد. پاسخ‌ها را طوری تنظیم کرده‌ام که بتوانی در جلسه مصاحبه به زبان خودت توضیح بدهی.</p>
+<ol class="source-list" role="list">
+<li>۱۹. سؤالات پایه و مفهومی</li>
+</ol>
+<h2 id="۱-react-چیست-و-چرا-از-آن-استفاده-می-کنیم-216">۱. React چیست و چرا از آن استفاده می‌کنیم؟</h2>
+<p>React کتابخانه‌ای برای ساخت رابط کاربری است که با استفاده از Componentها و مدل Declarative، مدیریت رابط‌های کاربری پویا و پیچیده را ساده‌تر می‌کند.</p>
+<h2 id="۲-تفاوت-react-و-react-dom-چیست-217">۲. تفاوت React و React DOM چیست؟</h2>
+<p>React هسته کتابخانه و مسئول مدیریت Componentها و منطق UI است؛ React DOM مسئول نمایش و هماهنگ‌سازی UI با DOM مرورگر است.</p>
+<h2 id="۳-component-چیست-218">۳. Component چیست؟</h2>
+<p>یک واحد مستقل و قابل‌ترکیب از رابط کاربری که مسئولیت مشخصی دارد و می‌تواند Props و منطق مربوط به خودش را داشته باشد.</p>
+<h2 id="۴-تفاوت-component-و-element-چیست-219">۴. تفاوت Component و Element چیست؟</h2>
+<p>Component تعریف و منطق تولید رابط کاربری است؛ Element توصیف یک بخش از UI برای React است.</p>
+<h2 id="۵-تفاوت-react-element-و-dom-element-چیست-220">۵. تفاوت React Element و DOM Element چیست؟</h2>
+<p>React Element یک توصیف در حافظه React است؛ DOM Element یک Node واقعی در مرورگر است.</p>
+<h2 id="۶-چرا-react-را-declarative-می-دانند-221">۶. چرا React را Declarative می‌دانند؟</h2>
+<p>چون توسعه‌دهنده مشخص می‌کند UI براساس State و Props چه چیزی را نمایش دهد و React مسئول هماهنگ‌سازی تغییرات است.</p>
+<h2 id="۷-jsx-چیست-222">۷. JSX چیست؟</h2>
+<p>یک Syntax Extension برای JavaScript است که اجازه می‌دهد ساختار شبیه HTML را در کنار منطق JavaScript بنویسیم. JSX قبل از اجرا به JavaScript تبدیل می‌شود.</p>
+<h2 id="۸-آیا-jsx-همان-html-است-223">۸. آیا JSX همان HTML است؟</h2>
+<p>خیر. JSX فقط از نظر ظاهری به HTML شباهت دارد و قواعد و قابلیت‌های مخصوص React را دارد.</p>
+<h2 id="۹-functional-component-چیست-224">۹. Functional Component چیست؟</h2>
+<p>تابعی است که React آن را به‌عنوان Component رندر می‌کند و معمولاً یک React Node برمی‌گرداند.</p>
+<h2 id="۱۰-آیا-functional-component-باید-pure-باشد-225">۱۰. آیا Functional Component باید Pure باشد؟</h2>
+<p>منطق Render آن باید تا حد امکان Pure و قابل‌پیش‌بینی باشد؛ اما Component می‌تواند در Event Handlerها و Effectهای مناسب Side Effect داشته باشد.</p>
+<ol class="source-list" role="list">
+<li>۲۰. سؤالات Props و Composition</li>
+</ol>
+<h2 id="۱۱-تفاوت-props-و-state-چیست-226">۱۱. تفاوت Props و State چیست؟</h2>
+<p>Props اطلاعات ورودی از بیرون Component هستند؛ State وضعیت داخلی مدیریت‌شده توسط React است.</p>
+<h2 id="۱۲-چرا-props-تغییرناپذیر-هستند-227">۱۲. چرا Props تغییرناپذیر هستند؟</h2>
+<p>چون مالک اطلاعات معمولاً Parent است و تغییر مستقیم آن‌ها در Child باعث از بین رفتن شفافیت جریان داده می‌شود.</p>
+<h2 id="۱۳-children-چیست-228">۱۳. Children چیست؟</h2>
+<p>یک Prop ویژه برای انتقال محتوای داخلی Component است که می‌تواند شامل Elementها، متن، آرایه و سایر React Nodeها باشد.</p>
+<h2 id="۱۴-prop-drilling-چیست-229">۱۴. Prop Drilling چیست؟</h2>
+<p>انتقال Props از چندین Component میانی برای رساندن داده به یک Component عمیق‌تر.</p>
+<h2 id="۱۵-component-composition-چیست-230">۱۵. Component Composition چیست؟</h2>
+<p>ساخت ساختارهای بزرگ‌تر از طریق ترکیب Componentهای کوچک‌تر.</p>
+<h2 id="۱۶-چرا-react-composition-را-به-inheritance-تر-231">۱۶. چرا React Composition را به Inheritance ترجیح می‌دهد؟</h2>
+<p>چون Composition انعطاف بیشتری دارد و وابستگی به سلسله‌مراتب وراثتی پیچیده را کاهش می‌دهد.</p>
+<ol class="source-list" role="list">
+<li>۲۱. سؤالات Rendering و List</li>
+</ol>
+<h2 id="۱۷-conditional-rendering-چیست-232">۱۷. Conditional Rendering چیست؟</h2>
+<p>نمایش یا عدم نمایش Componentها براساس شرایط و وضعیت برنامه.</p>
+<h2 id="۱۸-تفاوت-حذف-component-و-مخفی-کردن-آن-با-css--233">۱۸. تفاوت حذف Component و مخفی‌کردن آن با CSS چیست؟</h2>
+<p>در حذف، Component از React Tree خارج می‌شود؛ در مخفی‌سازی CSS، Component همچنان وجود دارد و State آن معمولاً حفظ می‌شود.</p>
+<h2 id="۱۹-key-چیست-234">۱۹. Key چیست؟</h2>
+<p>شناسه‌ای است که React برای تشخیص هویت عناصر هم‌سطح در لیست‌ها و مدیریت تغییرات آن‌ها استفاده می‌کند.</p>
+<h2 id="۲۰-چرا-index-را-نباید-همیشه-به-عنوان-key-استف-235">۲۰. چرا Index را نباید همیشه به‌عنوان Key استفاده کرد؟</h2>
+<p>چون تغییر ترتیب، حذف یا اضافه‌شدن عناصر می‌تواند هویت آن‌ها را به‌اشتباه جابه‌جا کند.</p>
+<h2 id="۲۱-آیا-key-به-component-فرزند-منتقل-می-شود-236">۲۱. آیا Key به Component فرزند منتقل می‌شود؟</h2>
+<p>خیر. Key یک ویژگی ویژه React است و باید برای مصرف در Component، شناسه موردنیاز را جداگانه به‌عنوان Prop ارسال کرد.</p>
+<h2 id="۲۲-آیا-تغییر-key-می-تواند-state-را-reset-کند-237">۲۲. آیا تغییر Key می‌تواند State را Reset کند؟</h2>
+<p>بله. تغییر Key می‌تواند باعث شود React Component را یک هویت جدید در نظر بگیرد و State قبلی آن را کنار بگذارد.</p>
+<ol class="source-list" role="list">
+<li>۲۲. سؤالات Fragment و Portal و Root</li>
+</ol>
+<h2 id="۲۳-fragment-چیست-238">۲۳. Fragment چیست؟</h2>
+<p>قابلیتی برای گروه‌بندی چند React Node بدون ایجاد DOM Element اضافی.</p>
+<h2 id="۲۴-تفاوت-fragment-و-div-چیست-239">۲۴. تفاوت Fragment و Div چیست؟</h2>
+<p>Fragment در DOM عنصر جدیدی ایجاد نمی‌کند، اما Div یک Node واقعی در DOM می‌سازد.</p>
+<h2 id="۲۵-portal-چیست-240">۲۵. Portal چیست؟</h2>
+<p>قابلیتی برای رندرکردن محتوای یک Component در DOM Node دیگری، بدون تغییر جایگاه منطقی آن در React Tree.</p>
+<h2 id="۲۶-چرا-از-portal-برای-modal-استفاده-می-کنیم-241">۲۶. چرا از Portal برای Modal استفاده می‌کنیم؟</h2>
+<p>برای جلوگیری از محدودیت‌های برخی والدها مانند Overflow و مشکلات لایه‌بندی و قرارگیری Modal.</p>
+<h2 id="۲۷-آیا-context-داخل-portal-قابل-دسترسی-است-242">۲۷. آیا Context داخل Portal قابل‌دسترسی است؟</h2>
+<p>بله. Portal همچنان از نظر منطقی زیرمجموعه همان React Tree است.</p>
+<h2 id="۲۸-event-bubbling-در-portal-چگونه-است-243">۲۸. Event Bubbling در Portal چگونه است؟</h2>
+<p>رویدادهای React براساس React Tree منتشر می‌شوند، نه صرفاً ساختار DOM.</p>
+<h2 id="۲۹-react-root-چیست-244">۲۹. React Root چیست؟</h2>
+<p>نقطه‌ای است که React از آنجا مدیریت یک درخت Component را در DOM آغاز می‌کند.</p>
+<h2 id="۳۰-تفاوت-createroot-و-hydrateroot-چیست-245">۳۰. تفاوت createRoot و hydrateRoot چیست؟</h2>
+<p>createRoot برای رندر Client-Side و hydrateRoot برای اتصال React به HTML از قبل تولیدشده استفاده می‌شود.</p>
+<ol class="source-list" role="list">
+<li>۲۳. سؤالات Virtual DOM و Fiber</li>
+</ol>
+<h2 id="۳۱-virtual-dom-چیست-246">۳۱. Virtual DOM چیست؟</h2>
+<p>یک اصطلاح مفهومی برای بازنمایی درون‌حافظه‌ای UI است که React از آن برای مدیریت تغییرات رابط کاربری استفاده می‌کند.</p>
+<h2 id="۳۲-آیا-virtual-dom-همیشه-سریع-تر-از-dom-است-247">۳۲. آیا Virtual DOM همیشه سریع‌تر از DOM است؟</h2>
+<p>خیر. Virtual DOM تضمین‌کننده Performance بیشتر نیست. هدف اصلی React مدیریت Declarative و هماهنگ تغییرات UI است.</p>
+<h2 id="۳۳-reconciliation-چیست-248">۳۳. Reconciliation چیست؟</h2>
+<p>فرآیند تطبیق ساختار جدید و قبلی UI برای تشخیص تغییرات موردنیاز.</p>
+<h2 id="۳۴-تفاوت-render-و-commit-چیست-249">۳۴. تفاوت Render و Commit چیست؟</h2>
+<p>Render مرحله محاسبه خروجی جدید است؛ Commit مرحله اعمال تغییرات محاسبه‌شده روی DOM است.</p>
+<h2 id="۳۵-آیا-هر-re-render-باعث-dom-update-می-شود-250">۳۵. آیا هر Re-render باعث DOM Update می‌شود؟</h2>
+<p>خیر. ممکن است Component دوباره Render شود ولی هیچ تغییری در DOM لازم نباشد.</p>
+<h2 id="۳۶-چرا-react-از-key-استفاده-می-کند-251">۳۶. چرا React از Key استفاده می‌کند؟</h2>
+<p>برای تشخیص هویت عناصر در رندرهای مختلف و مدیریت صحیح تغییرات و حفظ State.</p>
+<h2 id="۳۷-fiber-چیست-252">۳۷. Fiber چیست؟</h2>
+<p>معماری داخلی React برای مدیریت Reconciliation، تقسیم کارهای رندرینگ و اولویت‌بندی به‌روزرسانی‌ها.</p>
+<h2 id="۳۸-چرا-fiber-معرفی-شد-253">۳۸. چرا Fiber معرفی شد؟</h2>
+<p>برای فراهم‌کردن مدیریت تدریجی‌تر و منعطف‌تر کارهای Rendering و بهبود پاسخ‌گویی UI.</p>
+<h2 id="۳۹-آیا-fiber-به-معنی-multi-threading-است-254">۳۹. آیا Fiber به معنی Multi-Threading است؟</h2>
+<p>خیر. Fiber سازوکار داخلی مدیریت و زمان‌بندی رندرینگ است، نه اجرای موازی Componentها روی چند Thread.</p>
+<h2 id="۴۰-تفاوت-virtual-dom-و-fiber-چیست-255">۴۰. تفاوت Virtual DOM و Fiber چیست؟</h2>
+<p>Virtual DOM اصطلاح مربوط به بازنمایی UI است؛ Fiber معماری داخلی پردازش و مدیریت رندرینگ در React است.</p>
+<h2 id="بخش-نهم-سؤالات-سناریومحور-مخصوص-مصاحبه-mid-le-256">بخش نهم: سؤالات سناریومحور مخصوص مصاحبه Mid-Level</h2>
+<p>این بخش از نظر من از سؤالات تعریفی مهم‌تر است؛ چون نشان می‌دهد آیا می‌توانی دانش خود را در پروژه واقعی استفاده کنی یا خیر.</p>
+<p>سناریو ۱: چرا با تغییر State یک Component، Componentهای دیگر نیز Render می‌شوند؟
+باید بررسی کنی:</p>
+<p>تغییر State در چه سطحی انجام شده است؟</p>
+<h3 id="ساختار-component-tree-چگونه-است-257">ساختار Component Tree چگونه است؟</h3>
+<p>آیا Parent دوباره Render شده است؟</p>
+<p>آیا Props فرزند تغییر کرده‌اند؟</p>
+<p>آیا Context مورد استفاده تغییر کرده است؟</p>
+<p>آیا Memoization واقعاً موردنیاز است؟</p>
+<p>نکته مهم: Re-render شدن یک Component فرزند الزاماً به معنای تغییر DOM آن نیست.</p>
+<p>سناریو ۲: یک لیست از محصولات داریم. با حذف محصول اول، اطلاعات Input محصول دوم در کارت محصول اول دیده می‌شود. علت چیست؟
+یکی از علت‌های محتمل استفاده از Index به‌عنوان Key است.</p>
+<p>در این شرایط React ممکن است State داخلی Componentها را براساس موقعیت قبلی حفظ کند، درحالی‌که داده‌ها تغییر کرده‌اند.</p>
+<p>راهکار، استفاده از Key پایدار و مرتبط با هویت واقعی هر محصول است.</p>
+<p>سناریو ۳: یک Modal داخل کارت محصول قرار دارد و پشت بعضی عناصر نمایش داده می‌شود. چه راهکاری پیشنهاد می‌کنی؟
+ابتدا Stacking Context، Overflow و Position والدها را بررسی می‌کنم.</p>
+<p>در صورت نیاز Modal را با Portal در DOM Node مناسب، معمولاً در سطح بالاتری از ساختار DOM، قرار می‌دهم.</p>
+<p>سناریو ۴: چرا در یک Component با تغییر Props، اطلاعات فرم از بین می‌رود؟
+باید بررسی کنم:</p>
+<p>آیا Component دوباره Mount شده است؟</p>
+<p>آیا Key آن تغییر کرده است؟</p>
+<p>آیا Type Component تغییر کرده است؟</p>
+<p>آیا State در سطح نامناسبی قرار دارد؟</p>
+<p>آیا Parent باعث Reset شدن Component شده است؟</p>
+<p>ممکن است مشکل از Reconciliation و تغییر هویت Component باشد.</p>
+<p>سناریو ۵: چرا یک Component باوجود اینکه هیچ تغییری در DOM ایجاد نمی‌کند، بارها اجرا می‌شود؟
+باید علل Re-render را بررسی کنم.</p>
+<p>ممکن است:</p>
+<p>Parent دوباره Render شود.</p>
+<p>Context تغییر کرده باشد.</p>
+<p>State داخلی تغییر کند.</p>
+<p>Props جدید دریافت شده باشد.</p>
+<p>همچنین باید توجه کنم که Render و DOM Update دو مفهوم متفاوت‌اند.</p>
+<p>سناریو ۶: یک Component را در دو بخش برنامه استفاده می‌کنی، اما می‌خواهی وضعیت داخلی هرکدام مستقل باشد. چه می‌کنی؟
+هر نمونه Component در موقعیت مستقل خودش در درخت React State جداگانه‌ای خواهد داشت.</p>
+<p>بنابراین می‌توان بدون ایجاد State مشترک، دو نمونه مستقل از همان Component داشت.</p>
+<p>سناریو ۷: می‌خواهی یک Layout بسازی که Header و Sidebar مشترک باشند ولی محتوای صفحات متفاوت باشد. چه الگویی مناسب است؟
+Component Composition و الگوی Layout.</p>
+<p>به این شکل ساختار مشترک مستقل می‌ماند و محتوای متغیر از بیرون به آن منتقل می‌شود.</p>
+<p>سناریو ۸: یک React App در کنار یک سیستم قدیمی JavaScript اجرا می‌شود. چه راهکاری برای مدیریت بخش React وجود دارد؟
+می‌توان از Root مستقل React برای بخش‌های موردنظر استفاده کرد. هنگام حذف DOM مربوط به React نیز باید Root به‌درستی Unmount شود تا منابع و Effectها پاک‌سازی شوند.</p>
+<h2 id="بخش-دهم-نقشه-ارتباط-مفاهیم-فصل-پنجم-258">بخش دهم: نقشه ارتباط مفاهیم فصل پنجم</h2>
+<p>برای اینکه تمام مباحث را به شکل یکپارچه درک کنی، ارتباط آن‌ها را این‌گونه در نظر بگیر:</p>
+<p>React</p>
+<p>کتابخانه ساخت رابط کاربری</p>
+<p>Component</p>
+<h3 id="ساختار-و-منطق-ui-259">ساختار و منطق UI</h3>
+<p>JSX</p>
+<p>توصیف UI</p>
+<p>React Elements و Component Tree</p>
+<h3 id="ساختار-توصیفی-رابط-کاربری-260">ساختار توصیفی رابط کاربری</h3>
+<p>Fiber و Reconciliation</p>
+<p>مدیریت و هماهنگ‌سازی تغییرات</p>
+<p>React DOM و Commit</p>
+<p>اعمال تغییرات روی DOM مرورگر</p>
+<p>Browser Rendering</p>
+<p>Paint و نمایش رابط کاربری</p>
+<p>بخش یازدهم: چک‌لیست تسلط بر فصل پنجم
+این چک‌لیست را برای مرور قبل از مصاحبه نگه دار.</p>
+<p>ارزیابی میزان تسلط</p>
+<p>0 / 47</p>
+<h2 id="1-شناخت-react-261">1. شناخت React</h2>
+<p>تعریف React و مشکلاتی که حل می‌کند</p>
+<h3 id="تفاوت-library-و-framework-262">تفاوت Library و Framework</h3>
+<p>ویژگی‌ها و مزایای React</p>
+<p>Component-Based Architecture</p>
+<p>Component Tree</p>
+<p>Parent و Child Component</p>
+<p>Single Responsibility</p>
+<p>Coupling و Cohesion</p>
+<p>Declarative و Imperative Programming</p>
+<h2 id="2-jsx-و-component-263">2. JSX و Component</h2>
+<p>مفهوم JSX</p>
+<p>نحوه تبدیل JSX به JavaScript</p>
+<h3 id="تفاوت-jsx-و-html-264">تفاوت JSX و HTML</h3>
+<h3 id="تفاوت-component-و-element-و-node-265">تفاوت Component و Element و Node</h3>
+<h3 id="تفاوت-react-element-و-dom-element-266">تفاوت React Element و DOM Element</h3>
+<p>Functional و Class Components</p>
+<p>Props</p>
+<p>Children</p>
+<p>One-Way Data Flow</p>
+<p>Prop Drilling</p>
+<p>Component Composition</p>
+<p>Containment و Specialization</p>
+<h2 id="3-render-و-نمایش-ui-267">3. Render و نمایش UI</h2>
+<p>Conditional Rendering</p>
+<p>وضعیت‌های Loading و Success و Error و Empty</p>
+<h3 id="تفاوت-حذف-component-و-css-hiding-268">تفاوت حذف Component و CSS Hiding</h3>
+<p>List Rendering</p>
+<p>Key و اهمیت آن</p>
+<p>اشتباهات استفاده از Index به‌عنوان Key</p>
+<p>Key و حفظ یا Reset کردن State</p>
+<p>Fragment و کاربرد آن</p>
+<p>Portal و کاربرد آن</p>
+<p>Event Bubbling در Portal</p>
+<h2 id="4-react-dom-و-معماری-داخلی-269">4. React DOM و معماری داخلی</h2>
+<p>React Root</p>
+<p>createRoot و hydrateRoot</p>
+<p>Unmount کردن Root</p>
+<p>React DOM و React Core</p>
+<p>Virtual DOM</p>
+<h3 id="تفاوت-virtual-dom-و-dom-واقعی-270">تفاوت Virtual DOM و DOM واقعی</h3>
+<p>Reconciliation</p>
+<p>Render و Commit Phase</p>
+<h3 id="تفاوت-render-و-dom-update-271">تفاوت Render و DOM Update</h3>
+<p>State Preservation</p>
+<p>Fiber Architecture</p>
+<p>Current و Work In Progress Tree</p>
+<p>Fiber Node و ارتباطات آن</p>
+<p>Scheduling و Priority</p>
+<h3 id="تفاوت-fiber-و-virtual-dom-272">تفاوت Fiber و Virtual DOM</h3>
+<p>Concurrent Rendering و مفهوم آن</p>
+<h2 id="منابع-رسمی-برای-مطالعه-بیشتر-273">منابع رسمی برای مطالعه بیشتر</h2>
+<p>مبحث</p>
+<p>مستندات</p>
+<p>مبانی و Componentها</p>
+<p>React – Quick Start</p>
+<p>JSX</p>
+<p>Writing Markup with JSX</p>
+<p>Component و Props</p>
+<p>Describing the UI</p>
+<p>Conditional Rendering</p>
+<p>Conditional Rendering</p>
+<p>List و Key</p>
+<p>Rendering Lists</p>
+<p>Fragment</p>
+<p>React Fragment</p>
+<p>Portal</p>
+<p>React createPortal</p>
+<p>Root</p>
+<p>React createRoot</p>
+<p>Render و Commit</p>
+<p>Render and Commit</p>
+<p>Fiber</p>
+<p>React Codebase Overview</p>
+<p>اولویت مطالعه برای مصاحبه Mid-Level</p><p>همه مباحث این فصل اهمیت یکسانی ندارند. پیشنهاد می‌کنم این ترتیب را رعایت کنی:</p>
+<p>اولویت بسیار بالا</p><p>باید کاملاً مسلط باشی</p>
+<p>Component-Based Architecture</p>
+<p>Declarative Programming</p>
+<p>JSX</p>
+<p>Component و Element</p>
+<p>Props و Children</p>
+<p>Component Composition</p>
+<p>List Rendering و Key</p>
+<p>Reconciliation</p>
+<p>اولویت بالا</p><p>باید بتوانی در مصاحبه توضیح بدهی</p>
+<h2 id="۹-functional-components-274">۹. Functional Components</h2>
+<p>Conditional Rendering</p>
+<p>Fragment</p>
+<p>Portal</p>
+<p>React Root و React DOM</p>
+<p>Virtual DOM</p>
+<p>Render و Commit</p>
+<p>اولویت تکمیلی و پیشرفته</p><p>برای درک عمیق معماری React</p>
+<h2 id="۱۶-fiber-architecture-275">۱۶. Fiber Architecture</h2>
+<p>Current و Work In Progress Tree</p>
+<p>Scheduling و Priority</p>
+<p>Concurrent Rendering</p>
+<h2 id="جمع-بندی-مهم-برای-مصاحبه-های-تو-276">جمع‌بندی مهم برای مصاحبه‌های تو:</h2>
+<p>اگر مصاحبه‌کننده از تو بپرسد «React چطور یک تغییر State را به تغییر واقعی صفحه تبدیل می‌کند؟»، باید بتوانی یک زنجیره منطقی و دقیق توضیح بدهی:</p>
+<p>تغییر State، آغاز Render، اجرای Component، تولید خروجی جدید، Reconciliation، آماده‌سازی تغییرات، Commit روی DOM و در نهایت Paint توسط مرورگر.</p>
+<p>اگر این فرآیند را عمیق درک کرده باشی، بسیاری از سؤالات مربوط به رندرینگ، Key، Virtual DOM، Fiber و Performance برایت قابل‌فهم‌تر خواهند شد.</p>
+<p>نکته آخر: Fiber را در سطح میدلول در حد معماری و اهداف آن بشناس؛ اما روی Props، Component Composition، Key، Reconciliation و تفاوت Render و Commit تسلط بسیار عمیق‌تری داشته باش. این مباحث در کار روزمره React و مصاحبه‌های فنی کاربرد مستقیم‌تری دارند.</p></article>
+<details class="page-outline sticky rounded-2xl border" id="pageOutline" open="">
+<summary>در این صفحه</summary>
+<nav aria-label="پرش به سرفصل‌های این فصل"><ol class="heading-list" id="headingToc"></ol></nav>
+</details>
+</div>
+<section class="chapter-test-cta" aria-labelledby="chapterTestTitle">
+  <div class="chapter-test-copy">
+    <span class="chapter-test-kicker">MR · KNOWLEDGE CHECK</span>
+    <h2 id="chapterTestTitle">آمادگی خودت را در این فصل بسنج</h2>
+    <p>به پرسش‌های مرتبط با همین فصل پاسخ بده و بعد از فکر کردن، پاسخ تشریحی هر سؤال را بررسی کن.</p>
+  </div>
+  <a class="chapter-test-button" href="questions.html?chapter=5" aria-label="شروع آزمون فصل 5: معماری و مفاهیم اصلی React">
+    <span class="chapter-test-button-icon" aria-hidden="true">✓</span>
+    <span><strong>آزمون و تست این فصل</strong><small>مشاهده سؤال‌های مرتبط با فصل ۵</small></span>
+    <span class="chapter-test-arrow" aria-hidden="true">←</span>
+  </a>
+</section>
+
+<nav aria-label="ناوبری فصل‌ها" class="reader-footer-nav">
+<a aria-label="فصل قبلی" class="footer-card next flex items-center" href="index.html#toc" id="prevChapterFooter">
+<span aria-hidden="true" class="footer-arrow">→</span>
+<span class="footer-meta"><span class="footer-kicker">فصل قبلی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+</a>
+<a class="footer-card home-card flex items-center" href="index.html#toc" id="homeChapterFooter"><span aria-hidden="true">⌂</span><span class="footer-name">فهرست</span></a>
+<a aria-label="فصل بعدی" class="footer-card prev flex items-center" href="index.html#toc" id="nextChapterFooter">
+<span class="footer-meta"><span class="footer-kicker">فصل بعدی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+<span aria-hidden="true" class="footer-arrow">←</span>
+</a>
+</nav>
+</div>
+</main>
+<dialog aria-labelledby="globalSearchTitle" class="global-search-dialog" id="globalSearchDialog">
+<div class="global-search-panel" dir="rtl">
+<div class="global-search-heading">
+<div><span class="search-eyebrow">MR · جست‌وجوی هوشمند جزوه</span><h2 id="globalSearchTitle">دنبال چه موضوعی می‌گردی؟</h2></div>
+<button aria-label="بستن جست‌وجو" class="tool-btn search-close" data-search-close="" type="button">✕</button>
+</div>
+<label class="global-search-field">
+<span class="sr-only">عبارت جست‌وجو</span>
+<span aria-hidden="true">⌕</span>
+<input autocomplete="off" id="globalSearchInput" placeholder="نام فصل، سرفصل، مفهوم یا سؤال را بنویس…" type="search"/>
+<kbd>ESC</kbd>
+</label>
+<div class="global-search-meta"><span aria-live="polite" id="globalSearchCount">جست‌وجو در فصل‌ها، سرفصل‌ها و بانک سؤال</span><span class="search-shortcut-hint">Ctrl / ⌘ + K</span></div>
+<div aria-label="نتایج جست‌وجو" class="global-search-results" id="globalSearchResults" role="listbox"></div>
+<div class="global-search-empty" id="globalSearchEmpty">برای شروع، نام یک مفهوم یا بخشی از عنوان را وارد کن.</div>
+</div>
+</dialog></body>
+</html>

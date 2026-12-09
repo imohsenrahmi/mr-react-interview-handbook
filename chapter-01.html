@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#faf8f3" name="theme-color"/>
+<meta content="جزوه فارسی آمادگی مصاحبه React در قالب کتاب‌خوان دیجیتال." name="description"/>
+<title>مبانی وب و Frontend</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="preload"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.tailwindcss.com"></script>
+<script defer="True" src="assets/js/search-index.js"></script><script defer="" src="assets/js/main.js"></script>
+<script defer="" src="assets/js/reader-enhancements.js"></script><script defer="True" src="assets/js/search.js"></script>
+</head>
+<body data-chapter-id="1" data-page="chapter">
+<a class="skip-link" href="#mainContent">رفتن به محتوای اصلی</a>
+<div aria-label="پیشرفت مطالعه" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="reading-progress fixed top-0 inset-x-0 h-[3px]" id="readingProgressBar" role="progressbar"><span id="progressFill"></span></div>
+<header class="reader-topbar" role="banner">
+  <div class="topbar-brand-group">
+    <button aria-controls="readerSidebar" aria-expanded="true" aria-label="باز کردن فهرست فصل‌ها" class="tool-btn topbar-menu-toggle" id="menuToggle" type="button">
+      <span aria-hidden="true" class="tool-icon">☰</span><span class="tool-label">فهرست</span>
+    </button>
+    <a aria-label="MR — صفحه اصلی کتاب‌خوان React" class="topbar-brand" href="index.html">
+      <span aria-hidden="true" class="brand-mark">MR</span>
+      <span class="brand-name"><strong>MR</strong><small>React E-Reader</small></span>
+    </a>
+  </div>
+  <div class="topbar-context">
+    <span class="topbar-eyebrow">MR · READING SPACE</span>
+    <span class="topbar-title" id="currentChapterTitle">کتابخانه مطالعه</span>
+  </div>
+  <nav aria-label="ابزارهای مطالعه" class="topbar-tools">
+    <button aria-controls="globalSearchDialog" aria-haspopup="dialog" aria-label="جست‌وجوی سراسری فصل‌ها و سرفصل‌ها" class="tool-btn search-trigger" id="globalSearchToggle" type="button"><span aria-hidden="true" class="tool-icon">⌕</span><span class="tool-label">جست‌وجو</span></button>
+    <a aria-label="بانک مستقل سؤالات مصاحبه" class="tool-btn questions-nav-link" href="questions.html"><span aria-hidden="true" class="tool-icon">؟</span><span class="tool-label">بانک سؤال</span></a>
+    <div aria-label="تنظیم اندازه متن" class="toolbar-group font-tools">
+      <button aria-label="کوچک‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontDecrease" title="کوچک‌تر کردن قلم" type="button">A−</button>
+      <button aria-label="بزرگ‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontIncrease" title="بزرگ‌تر کردن قلم" type="button">A+</button>
+    </div>
+    <button aria-label="فعال‌کردن پوسته تاریک" aria-pressed="false" class="tool-btn theme-toggle" id="themeToggle" title="تغییر پوسته" type="button"><span aria-hidden="true" class="tool-icon" data-theme-icon="">☾</span></button>
+    <a aria-label="بازگشت به صفحه اصلی" class="tool-btn topbar-home-link" href="index.html"><span aria-hidden="true" class="tool-icon">⌂</span><span class="tool-label">خانه</span></a>
+    <div aria-label="جابجایی میان فصل‌ها" class="chapter-top-nav">
+      <a aria-label="فصل قبلی" class="tool-btn" href="index.html#toc" id="prevChapterTop"><span aria-hidden="true">→</span></a>
+      <a aria-label="فصل بعدی" class="tool-btn" href="index.html#toc" id="nextChapterTop"><span aria-hidden="true">←</span></a>
+    </div>
+  </nav>
+</header>
+<button aria-label="بستن فهرست فصل‌ها" class="drawer-backdrop" id="drawerBackdrop" type="button"></button>
+<aside aria-hidden="false" aria-label="فهرست فصل‌ها" class="reader-sidebar fixed right-0 z-50" id="readerSidebar">
+<div class="sidebar-heading">
+<div><h2>فهرست فصل‌ها</h2><div class="sidebar-subtitle" id="progressLabel">۲۰ فصل</div></div>
+<button aria-label="بستن فهرست" class="tool-btn sidebar-close" id="sidebarClose" type="button">✕</button>
+</div>
+<nav aria-label="ناوبری فصل‌ها"><ol class="toc-list" id="sidebarToc"></ol></nav>
+</aside>
+<main class="reader-main min-h-screen" id="mainContent" role="main">
+<div class="reader-shell mx-auto w-full">
+<div class="reader-layout grid items-start">
+<article aria-labelledby="chapterHeading" class="reader-article w-full" id="chapterArticle"><h1 class="chapter-title" id="chapterHeading">فصل اول: مبانی وب و Frontend</h1>
+<p>آمادگی مصاحبه React | سطح هدف: Mid-Level | آموزش مفهومی بدون کدنویسی</p>
+<p>این فصل یکی از مهم‌ترین فصل‌های مصاحبه‌های Frontend است. دلیلش این است که مصاحبه‌کننده فقط نمی‌خواهد بداند با React کار کرده‌ای؛ می‌خواهد مطمئن شود درک می‌کنی برنامه‌ای که ساخته‌ای چگونه در مرورگر اجرا می‌شود، چطور با سرور ارتباط برقرار می‌کند و اطلاعات چگونه از یک نقطه به نقطه دیگر منتقل می‌شوند.</p>
+<p>برای درک بهتر، ابتدا یک تصویر کلی از معماری یک برنامه وب داشته باشیم.</p>
+<h2 id="۱-تصویر-کلی-از-معماری-یک-برنامه-وب-1">۱. تصویر کلی از معماری یک برنامه وب</h2>
+<p>فرض کن کاربر وارد یک فروشگاه اینترنتی می‌شود، محصولات را مشاهده می‌کند، محصولی را به سبد خرید اضافه می‌کند و در نهایت سفارش خود را ثبت می‌کند.</p>
+<p>در این فرآیند معمولاً چند بخش با یکدیگر همکاری می‌کنند:</p>
+<figure aria-label="مسیر ارتباط Client، Server و Database" class="architecture-flow visual-architecture" role="group"><div class="architecture-node" role="group"><span aria-hidden="true" class="architecture-node-index"></span><strong class="architecture-node-title">Client / Frontend</strong><p class="architecture-node-description">مرورگر کاربر، رابط کاربری و منطق سمت کاربر</p></div><div aria-hidden="true" class="architecture-edge"><span aria-hidden="true" class="architecture-edge-arrow"></span><span class="architecture-edge-label">HTTP Request / HTTP Response</span></div><div class="architecture-node" role="group"><span aria-hidden="true" class="architecture-node-index"></span><strong class="architecture-node-title">Server / Backend</strong><p class="architecture-node-description">منطق کسب‌وکار، احراز هویت، پردازش درخواست‌ها و قوانین سیستم</p></div><div aria-hidden="true" class="architecture-edge"><span aria-hidden="true" class="architecture-edge-arrow"></span><span class="architecture-edge-label">Database Queries / Results</span></div><div class="architecture-node" role="group"><span aria-hidden="true" class="architecture-node-index"></span><strong class="architecture-node-title">Database</strong><p class="architecture-node-description">ذخیره کاربران، محصولات، سفارش‌ها و اطلاعات</p></div></figure>
+<p>در یک معماری متداول:</p>
+<div class="architecture-roles" role="list"><div class="architecture-role" role="listitem"><strong>Frontend:</strong><span> مسئول نمایش اطلاعات و تعامل با کاربر است.</span></div><div class="architecture-role" role="listitem"><strong>Backend:</strong><span> مسئول پردازش منطق اصلی سیستم و اجرای قوانین کسب‌وکار است.</span></div><div class="architecture-role" role="listitem"><strong>Database:</strong><span> مسئول نگهداری و بازیابی اطلاعات است.</span></div><div class="architecture-role" role="listitem"><strong>Network:</strong><span> بستر ارتباطی میان این بخش‌هاست.</span></div></div>
+<p>نکته مهم: این جداسازی یک مدل معماری رایج است، نه یک قانون اجباری. ممکن است بخشی از منطق یا پردازش در لایه‌های دیگری قرار بگیرد.</p>
+<p>مثلاً وقتی کاربر روی دکمه ثبت سفارش کلیک می‌کند، React می‌تواند اطلاعات سفارش را جمع‌آوری کند و درخواست را به Backend بفرستد. Backend اعتبار سفارش، قیمت، موجودی و مجوز کاربر را بررسی می‌کند و در صورت تأیید، اطلاعات را در پایگاه داده ذخیره می‌کند.</p>
+<p>Frontend به‌تنهایی نباید مرجع نهایی اعتبار قیمت، موجودی یا سطح دسترسی باشد؛ چون اطلاعات سمت کاربر قابل دست‌کاری هستند.</p>
+<h2 id="۲-معماری-client-و-server-2">۲. معماری Client و Server</h2>
+<h3 id="۲-۱-client-چیست-3">۲.۱. Client چیست؟</h3>
+<p>Client یا کلاینت بخشی از سیستم است که از یک سرویس درخواست دریافت می‌کند یا برای دریافت خدمات با یک Server ارتباط برقرار می‌کند.</p>
+<p>در برنامه‌های وب، Client معمولاً مرورگر کاربر است؛ مانند Chrome، Firefox، Safari یا Edge.</p>
+<p>اما یک نکته مهم وجود دارد: Client الزاماً مرورگر نیست. یک اپلیکیشن موبایل، نرم‌افزار دسکتاپ یا حتی یک سرور دیگر نیز می‌تواند نقش Client را داشته باشد.</p>
+<h3 id="وظایف-اصلی-client-4">وظایف اصلی Client</h3>
+<ol class="source-list visual-steps" role="list">
+<li>1. نمایش رابط کاربری به کاربر.</li>
+<li>2. دریافت اطلاعات و ورودی‌های کاربر.</li>
+<li>3. مدیریت تعاملات کاربر با برنامه.</li>
+<li>4. اعتبارسنجی اولیه اطلاعات برای بهبود تجربه کاربری.</li>
+<li>5. ارسال درخواست به سرور.</li>
+<li>6. دریافت و نمایش پاسخ سرور.</li>
+<li>7. مدیریت وضعیت رابط کاربری، مانند Loading، Error و Success.</li>
+<li>8. مدیریت بخشی از اطلاعات موقت موردنیاز رابط کاربری.</li>
+</ol>
+<p>ارتباط React با Client
+React یک کتابخانه برای ساخت رابط کاربری است که در محیط Client می‌تواند مسئولیت‌هایی مانند موارد زیر را برعهده بگیرد:</p>
+<p>ساخت و مدیریت Componentها</p>
+<p>نمایش داده‌ها</p>
+<p>مدیریت State</p>
+<p>مدیریت تعاملات کاربر</p>
+<p>واکنش به تغییر داده‌ها</p>
+<p>هماهنگ‌کردن وضعیت برنامه با رابط کاربری</p>
+<p>بنابراین React به‌خودی‌خود Backend نیست و جایگزین پایگاه داده یا سرور نمی‌شود.</p>
+<h3 id="۲-۲-server-چیست-5">۲.۲. Server چیست؟</h3>
+<p>Server سیستمی است که به درخواست‌های Client پاسخ می‌دهد و خدمات موردنیاز را ارائه می‌کند.</p>
+<p>در یک برنامه وب، Backend معمولاً روی Server اجرا می‌شود.</p>
+<p>Server ممکن است مسئولیت‌های زیر را داشته باشد:</p>
+<p>دریافت درخواست‌های HTTP</p>
+<p>احراز هویت کاربران</p>
+<p>بررسی مجوز دسترسی</p>
+<p>اجرای منطق کسب‌وکار</p>
+<p>اعتبارسنجی اطلاعات در سمت سرور</p>
+<p>ارتباط با Database</p>
+<p>پردازش و ذخیره اطلاعات</p>
+<p>ارسال پاسخ مناسب به Client</p>
+<h3 id="۲-۳-تفاوت-client-و-server-6">۲.۳. تفاوت Client و Server</h3>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">موضوع</th><th scope="col">Client</th><th scope="col">Server</th></tr></thead><tbody><tr><th scope="row">محل اجرا</th><td>معمولاً مرورگر</td><td>محیط سرور</td></tr><tr><th scope="row">مسئولیت اصلی</th><td>رابط کاربری</td><td>منطق و پردازش</td></tr><tr><th scope="row">تعامل با کاربر</th><td>مستقیم</td><td>معمولاً غیرمستقیم</td></tr><tr><th scope="row">نگهداری اطلاعات</th><td>موقت و محلی</td><td>اطلاعات و داده‌های اصلی</td></tr><tr><th scope="row">امنیت</th><td>محیط غیرقابل‌اعتماد</td><td>محل اجرای کنترل‌های حساس</td></tr><tr><th scope="row">مثال</th><td>React App</td><td>Node.js Backend</td></tr></tbody></table>
+<h3 id="۲-۴-انواع-معماری-client-server-7">۲.۴. انواع معماری Client-Server</h3>
+<p>معماری دو لایه (Two-Tier):</p>
+<p>Client مستقیماً با سرویس یا پایگاه داده ارتباط برقرار می‌کند. این مدل در برنامه‌های امروزی وب عمومی، با توجه به مسائل امنیتی و نگهداری، معمولاً الگوی مناسبی برای اتصال مستقیم مرورگر به Database نیست.</p>
+<p>معماری سه لایه (Three-Tier):</p>
+<p>شامل سه لایه است:</p>
+<p>Presentation Layer: رابط کاربری</p>
+<p>Application Layer: منطق برنامه</p>
+<p>Data Layer: مدیریت داده‌ها</p>
+<p>این معماری یکی از مدل‌های رایج در برنامه‌های تجاری و سازمانی است.</p>
+<p>معماری چندلایه (N-Tier):</p>
+<p>سیستم به لایه‌های بیشتری تقسیم می‌شود تا مسئولیت‌ها از یکدیگر جدا شوند؛ مثلاً لایه احراز هویت، سرویس‌ها، دسترسی به داده و پردازش کسب‌وکار.</p>
+<h3 id="نکته-مهم-مصاحبه-ای-8">نکته مهم مصاحبه‌ای</h3>
+<p>سؤال: آیا React می‌تواند مستقیماً با Database ارتباط برقرار کند؟</p>
+<p>پاسخ مناسب:</p>
+<p>در معماری استاندارد وب، مرورگر نباید مستقیماً با Database ارتباط داشته باشد. React در سمت Client معمولاً از طریق API با Backend ارتباط برقرار می‌کند و Backend مسئول ارتباط با Database است. این کار علاوه بر جداسازی مسئولیت‌ها، از افشای اطلاعات اتصال، اعتبارسنجی‌های حساس و کنترل‌های امنیتی جلوگیری می‌کند.</p>
+<h2 id="۳-نحوه-کارکرد-مرورگر-browser-architecture-9">۳. نحوه کارکرد مرورگر (Browser Architecture)</h2>
+<p>این موضوع از مواردی است که در مصاحبه‌های سطح میدلول می‌تواند به شکل عمیق مطرح شود.</p>
+<p>مرورگر صرفاً نرم‌افزاری برای نمایش صفحات وب نیست؛ بلکه یک محیط پیچیده برای دریافت منابع، پردازش آن‌ها، اجرای JavaScript، ساخت رابط کاربری و مدیریت تعاملات است.</p>
+<h3 id="۳-۱-اجزای-اصلی-مرورگر-10">۳.۱. اجزای اصلی مرورگر</h3>
+<p>《Life of a Pixel》——浏览器渲染流程概要-腾讯云开发者社区-腾讯云
+مرورگرهای مدرن معمولاً از چند بخش و Process مختلف تشکیل شده‌اند. معماری دقیق آن‌ها به مرورگر و نسخه آن بستگی دارد؛ اما اجزای مفهومی مهم عبارت‌اند از:</p>
+<h2 id="۱-browser-process-11">۱. Browser Process</h2>
+<h3 id="فرآیند-اصلی-مدیریت-مرورگر-است-12">فرآیند اصلی مدیریت مرورگر است.</h3>
+<p>مسئولیت‌های آن می‌تواند شامل مدیریت پنجره‌ها، تب‌ها، نوار آدرس، تنظیمات و هماهنگی میان Processهای دیگر باشد.</p>
+<h2 id="۲-renderer-process-13">۲. Renderer Process</h2>
+<p>این بخش مسئول پردازش محتوای یک صفحه وب و تبدیل HTML، CSS و JavaScript به محتوای قابل نمایش است.</p>
+<p>در بسیاری از مرورگرها هر تب یا سایت می‌تواند Process جداگانه‌ای داشته باشد؛ البته این موضوع به معماری و سیاست‌های مرورگر بستگی دارد.</p>
+<h2 id="۳-network-process-14">۳. Network Process</h2>
+<p>مسئول مدیریت ارتباطات شبکه‌ای مانند دریافت منابع، درخواست‌های HTTP و دریافت پاسخ‌هاست.</p>
+<h2 id="۴-gpu-process-15">۴. GPU Process</h2>
+<p>برای پردازش و شتاب‌دهی برخی عملیات گرافیکی از GPU استفاده می‌شود؛ مثلاً در بخش‌هایی از ترکیب لایه‌های تصویری و نمایش محتوا.</p>
+<h2 id="۵-storage-16">۵. Storage</h2>
+<p>مرورگر امکاناتی برای نگهداری اطلاعات محلی دارد؛ مانند:</p>
+<p>Cookies</p>
+<p>LocalStorage</p>
+<p>SessionStorage</p>
+<p>IndexedDB</p>
+<p>Cache Storage</p>
+<p>نکته: این‌ها لزوماً یک Process مستقل به نام Storage نیستند؛ بلکه انواع قابلیت‌ها و سازوکارهای ذخیره‌سازی مرورگرند.</p>
+<h3 id="۳-۲-وقتی-یک-آدرس-را-در-مرورگر-وارد-می-کنیم-چه-17">۳.۲. وقتی یک آدرس را در مرورگر وارد می‌کنیم چه اتفاقی می‌افتد؟</h3>
+<p>فرض کن آدرس یک وب‌سایت را در مرورگر وارد می‌کنی.</p>
+<h3 id="فرآیند-کلی-به-این-ترتیب-است-18">فرآیند کلی به این ترتیب است:</h3>
+<figure aria-label="مراحل فرایند" class="process-flow browser-load-flow" role="group"><div class="process-flow-track"><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><strong class="process-flow-title">ورود آدرس (URL)</strong><div class="process-flow-description"><p>مرورگر آدرس را دریافت و تجزیه می‌کند.</p></div></div><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><strong class="process-flow-title">تشخیص مقصد و DNS Resolution</strong><div class="process-flow-description"><p>مرورگر و سیستم‌عامل تلاش می‌کنند IP مربوط به Domain را پیدا کنند.</p></div></div><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><strong class="process-flow-title">ایجاد ارتباط شبکه‌ای</strong><div class="process-flow-description"><p>بسته به پروتکل، ارتباط TCP یا QUIC و سپس سازوکار امنیتی مربوطه برقرار می‌شود.</p></div></div><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><strong class="process-flow-title">ارسال درخواست HTTP</strong><div class="process-flow-description"><p>مرورگر درخواست منابع موردنیاز را ارسال می‌کند.</p></div></div><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><strong class="process-flow-title">دریافت پاسخ سرور</strong><div class="process-flow-description"><p>پاسخ شامل Status، Header و در صورت وجود Body است.</p></div></div><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><strong class="process-flow-title">پردازش HTML</strong><div class="process-flow-description"><p>مرورگر HTML را پردازش می‌کند و DOM می‌سازد.</p></div></div><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><strong class="process-flow-title">پردازش CSS</strong><div class="process-flow-description"><p>مرورگر ساختار CSS را پردازش می‌کند و CSSOM می‌سازد.</p></div></div><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><strong class="process-flow-title">ساخت Render Tree</strong><div class="process-flow-description"><p>اطلاعات ساختار و سبک‌ها برای نمایش صفحه ترکیب می‌شوند.</p></div></div><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><strong class="process-flow-title">Layout و Paint و Composite</strong><div class="process-flow-description"><p>مرورگر موقعیت، ابعاد، ظاهر و ترکیب لایه‌ها را برای نمایش آماده می‌کند.</p></div></div><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><strong class="process-flow-title">اجرای JavaScript و تعاملات</strong><div class="process-flow-description"><p>JavaScript اجرا می‌شود و ممکن است با تغییر DOM یا CSS باعث به‌روزرسانی صفحه شود.</p></div></div></div></figure>
+<p>این مراحل یک مدل آموزشی کلی هستند. در عمل بعضی مراحل هم‌پوشانی دارند؛ مرورگر منابع را هم‌زمان دریافت می‌کند، تدریجی رندر می‌کند و ترتیب دقیق همه مراحل همیشه ثابت نیست.</p>
+<h3 id="۳-۳-html-چگونه-به-dom-تبدیل-می-شود-19">۳.۳. HTML چگونه به DOM تبدیل می‌شود؟</h3>
+<p>DOM مخفف Document Object Model است.</p>
+<p>هنگامی که مرورگر HTML را دریافت می‌کند، آن را به ساختاری درختی از اشیا تبدیل می‌کند.</p>
+<p>این درخت شامل عناصر، ویژگی‌ها و متن‌های موجود در سند است.</p>
+<p>به این ساختار، DOM Tree گفته می‌شود.</p>
+<h3 id="۳-۴-css-چگونه-پردازش-می-شود-20">۳.۴. CSS چگونه پردازش می‌شود؟</h3>
+<p>مرورگر فایل‌ها و قوانین CSS را پردازش می‌کند و ساختاری به نام CSSOM تشکیل می‌دهد.</p>
+<p>CSSOM مخفف CSS Object Model است.</p>
+<p>این ساختار اطلاعات مربوط به استایل عناصر را در اختیار موتور رندر قرار می‌دهد.</p>
+<h3 id="۳-۵-render-tree-چیست-21">۳.۵. Render Tree چیست؟</h3>
+<p>Render Tree از ترکیب اطلاعات ساختاری DOM و اطلاعات ظاهری CSSOM ساخته می‌شود.</p>
+<p>هدف آن مشخص‌کردن بخش‌هایی از صفحه است که باید رندر شوند.</p>
+<p>نکته مهم: تمام Nodeهای موجود در DOM الزاماً در Render Tree حضور ندارند. برای مثال عناصر دارای display: none در ساختار قابل نمایش حضور ندارند.</p>
+<h3 id="۳-۶-مراحل-اصلی-rendering-22">۳.۶. مراحل اصلی Rendering</h3>
+<p>چهار مفهوم زیر را حتماً برای مصاحبه یاد بگیر:</p>
+<section aria-label="مراحل اصلی Rendering" class="rendering-pipeline"><div class="rendering-stage"><h2 class="rendering-stage-title" id="۱-style-calculation-23">۱. Style Calculation</h2><p>مرورگر قوانین CSS را محاسبه می‌کند تا سبک نهایی عناصر مشخص شود.</p></div><div class="rendering-stage"><h2 class="rendering-stage-title" id="۲-layout-24">۲. Layout</h2><p>در این مرحله موقعیت و ابعاد عناصر مشخص می‌شود.</p><p>مثلاً عرض و ارتفاع یک عنصر، موقعیت آن در صفحه و ارتباطش با عناصر دیگر تعیین می‌شود.</p></div><div class="rendering-stage"><h2 class="rendering-stage-title" id="۳-paint-25">۳. Paint</h2><p>در این مرحله مرورگر مشخص می‌کند عناصر با چه رنگ، پس‌زمینه، متن، حاشیه و جلوه‌هایی رسم شوند.</p></div><div class="rendering-stage"><h2 class="rendering-stage-title" id="۴-composite-26">۴. Composite</h2><p>لایه‌های مختلف صفحه با یکدیگر ترکیب می‌شوند تا تصویر نهایی برای نمایش آماده شود.</p></div></section>
+<h3 id="reflow-و-repaint-چیست-27">Reflow و Repaint چیست؟</h3>
+<p>Reflow:</p>
+<p>وقتی تغییری در ساختار یا اندازه عناصر رخ دهد و محاسبات Layout دوباره لازم شود، به آن Reflow گفته می‌شود.</p>
+<p>Repaint:</p>
+<p>وقتی ظاهر بصری عنصری تغییر کند، بدون اینکه الزاماً هندسه و موقعیت آن تغییر کرده باشد، مرورگر ممکن است مجدداً آن را Paint کند.</p>
+<p>مثلاً تغییر رنگ پس‌زمینه معمولاً Repaint ایجاد می‌کند؛ اما تغییر عرض می‌تواند Layout را هم درگیر کند.</p>
+<p>چرا این موضوع برای برنامه‌نویس React مهم است؟
+چون بهینه‌سازی Frontend فقط مربوط به کاهش تعداد Componentها یا استفاده از useMemo نیست.</p>
+<p>ساختار DOM، پیچیدگی CSS، نحوه تغییر ویژگی‌های عناصر و تعداد محاسبات Layout نیز می‌توانند روی Performance تأثیر بگذارند.</p>
+<h3 id="سؤال-مصاحبه-ای-تفاوت-reflow-و-repaint-چیست-28">سؤال مصاحبه‌ای: تفاوت Reflow و Repaint چیست؟</h3>
+<p>پاسخ: Reflow به محاسبه مجدد هندسه و موقعیت عناصر مربوط است، در حالی که Repaint به رسم مجدد ظاهر بصری مربوط می‌شود. معمولاً Reflow می‌تواند هزینه بیشتری داشته باشد؛ چون ممکن است بر محاسبات عناصر دیگر نیز تأثیر بگذارد.</p>
+<h2 id="۴-dns-و-مفهوم-domain-29">۴. DNS و مفهوم Domain</h2>
+<h3 id="۴-۱-domain-چیست-30">۴.۱. Domain چیست؟</h3>
+<p>Domain یا نام دامنه، آدرس قابل‌خواندن و قابل‌حفظ‌کردن یک وب‌سایت است.</p>
+<p>مثلاً:</p>
+<p>google.com</p>
+<p>amazon.com</p>
+<p>example.com</p>
+<p>کامپیوترها برای برقراری ارتباط در شبکه از IP Address استفاده می‌کنند؛ اما حفظ‌کردن آدرس IP برای کاربران دشوار است. به همین دلیل از Domain استفاده می‌کنیم.</p>
+<p>برای مثال، به‌جای اینکه کاربر یک آدرس عددی را حفظ کند، نام دامنه را وارد می‌کند و DNS آن را به آدرس IP مربوطه تبدیل می‌کند.</p>
+<h3 id="ساختار-domain-31">ساختار Domain</h3>
+<p>فرض کن این آدرس را داریم:</p>
+<p>https://shop.example.com/products</p>
+<h3 id="اجزای-آن-عبارت-اند-از-32">اجزای آن عبارت‌اند از:</h3>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table reference-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">بخش</th><th scope="col">مفهوم</th></tr></thead><tbody><tr><th scope="row">https</th><td>پروتکل ارتباطی</td></tr><tr><th scope="row">shop</th><td>زیردامنه یا Subdomain</td></tr><tr><th scope="row">example</th><td>نام اصلی دامنه</td></tr><tr><th scope="row">com</th><td>پسوند دامنه یا TLD</td></tr><tr><th scope="row">/products</th><td>مسیر منبع در وب‌سایت</td></tr></tbody></table>
+<p>نکته: پسوندهایی مانند com، org، net و ir انواع مختلف TLD هستند.</p>
+<h3 id="تفاوت-domain-و-url-33">تفاوت Domain و URL</h3>
+<p>این دو مفهوم را نباید با یکدیگر اشتباه گرفت.</p>
+<p>Domain: نام دامنه‌ای است که یک محدوده یا مقصد اینترنتی را مشخص می‌کند.</p>
+<p>URL: آدرس کامل یک منبع در اینترنت است.</p>
+<p>URL می‌تواند شامل این موارد باشد:</p>
+<p>Protocol</p>
+<p>Domain</p>
+<p>Port</p>
+<p>Path</p>
+<p>Query Parameters</p>
+<p>Fragment</p>
+<p>مثلاً در یک URL کامل، می‌توانیم هم آدرس سرور، هم مسیر محصول و هم شناسه دسته‌بندی را داشته باشیم.</p>
+<h3 id="۴-۲-dns-چیست-34">۴.۲. DNS چیست؟</h3>
+<p>DNS مخفف Domain Name System است.</p>
+<p>DNS یک سیستم توزیع‌شده برای تبدیل نام دامنه به اطلاعات موردنیاز برای برقراری ارتباط شبکه‌ای، به‌خصوص آدرس IP، است.</p>
+<p>به زبان ساده:</p>
+<p>DNS مانند دفترچه تلفن اینترنت عمل می‌کند.</p>
+<p>کاربر نام وب‌سایت را وارد می‌کند؛ DNS کمک می‌کند سیستم بداند برای برقراری ارتباط باید به چه آدرسی مراجعه کند.</p>
+<p>What is a DNS Resolver? | Recursive DNS Explained</p>
+<h3 id="۴-۳-فرآیند-dns-resolution-چگونه-انجام-می-شود-35">۴.۳. فرآیند DNS Resolution چگونه انجام می‌شود؟</h3>
+<p>فرض کن می‌خواهی وارد یک وب‌سایت شوی.</p>
+<h3 id="فرآیند-معمول-به-شکل-زیر-است-36">فرآیند معمول به شکل زیر است:</h3>
+<figure aria-label="مراحل DNS Resolution" class="process-flow dns-resolution-flow" role="group"><div class="process-flow-track"><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><strong class="process-flow-title">مرحله اول: بررسی Cache</strong><div class="process-flow-description"><p>قبل از ارسال درخواست جدید DNS، سیستم ممکن است اطلاعات IP را در Cache مرورگر یا سیستم‌عامل داشته باشد.</p><p>اگر اطلاعات معتبر موجود باشد، امکان دارد از همان استفاده شود.</p></div></div><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><strong class="process-flow-title">مرحله دوم: Recursive Resolver</strong><div class="process-flow-description"><p>اگر اطلاعات در Cache موجود نباشد، درخواست به DNS Resolver ارسال می‌شود.</p><p>این Resolver معمولاً توسط شرکت ارائه‌دهنده اینترنت یا یک سرویس DNS عمومی ارائه می‌شود.</p></div></div><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><strong class="process-flow-title">مرحله سوم: Root DNS Server</strong><div class="process-flow-description"><p>در صورت نیاز، Resolver از Root Server می‌پرسد که اطلاعات مربوط به پسوند دامنه موردنظر را از کجا پیدا کند.</p></div></div><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><strong class="process-flow-title">مرحله چهارم: TLD DNS Server</strong><div class="process-flow-description"><p>برای مثال، در دامنه‌ای با پسوند com، سرورهای TLD اطلاعات Name Serverهای مرتبط با دامنه را معرفی می‌کنند.</p></div></div><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><strong class="process-flow-title">مرحله پنجم: Authoritative DNS Server</strong><div class="process-flow-description"><p>این سرور منبع معتبر اطلاعات DNS دامنه است و می‌تواند رکورد مربوط به IP را ارائه دهد.</p></div></div><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><strong class="process-flow-title">مرحله ششم: دریافت IP</strong><div class="process-flow-description"><p>اطلاعات به Resolver بازگردانده می‌شود و در اختیار سیستم درخواست‌کننده قرار می‌گیرد. معمولاً این اطلاعات برای مدت مشخصی Cache می‌شوند.</p></div></div></div></figure>
+<p>نکته: این مسیر، یک نمونه آموزشی از DNS Resolution است. در عمل، Cache می‌تواند باعث شود تمام این مراحل در هر درخواست تکرار نشوند.</p>
+<h3 id="۴-۴-انواع-مهم-dns-record-37">۴.۴. انواع مهم DNS Record</h3>
+<p>DNS فقط برای تبدیل دامنه به IP استفاده نمی‌شود؛ انواع مختلفی از رکوردها دارد.</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table reference-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">Record</th><th scope="col">کاربرد</th></tr></thead><tbody><tr><th scope="row">A</th><td>اتصال دامنه به IPv4</td></tr><tr><th scope="row">AAAA</th><td>اتصال دامنه به IPv6</td></tr><tr><th scope="row">CNAME</th><td>معرفی نام مستعار برای یک دامنه دیگر</td></tr><tr><th scope="row">MX</th><td>مشخص‌کردن سرور دریافت ایمیل</td></tr><tr><th scope="row">NS</th><td>معرفی Name Serverهای دامنه</td></tr><tr><th scope="row">TXT</th><td>نگهداری اطلاعات متنی، مانند برخی تنظیمات تأیید دامنه</td></tr><tr><th scope="row">PTR</th><td>Reverse DNS یا تبدیل IP به نام</td></tr><tr><th scope="row">SRV</th><td>معرفی سرویس‌های شبکه و مشخصات اتصال آن‌ها</td></tr></tbody></table>
+<h3 id="۴-۵-ttl-در-dns-چیست-38">۴.۵. TTL در DNS چیست؟</h3>
+<p>TTL مخفف Time To Live است.</p>
+<p>TTL مشخص می‌کند اطلاعات یک DNS Record تا چه مدت می‌تواند در Cache نگهداری شود.</p>
+<p>مثلاً اگر TTL یک رکورد ۳۶۰۰ ثانیه باشد، Cache می‌تواند آن اطلاعات را تا یک ساعت معتبر در نظر بگیرد.</p>
+<p>اهمیت TTL در این است که تغییرات DNS الزاماً بلافاصله در همه نقاط اینترنت قابل مشاهده نیستند.</p>
+<p>سؤال‌های مصاحبه‌ای DNS
+سؤال: DNS چه کاری انجام می‌دهد؟</p>
+<p>پاسخ: DNS نام دامنه را به اطلاعات شبکه‌ای موردنیاز برای دسترسی به مقصد، معمولاً آدرس IP، تبدیل می‌کند. با این سیستم کاربر نیازی به حفظ‌کردن IP وب‌سایت‌ها ندارد.</p>
+<h3 id="سؤال-تفاوت-domain-و-ip-چیست-39">سؤال: تفاوت Domain و IP چیست؟</h3>
+<p>پاسخ: Domain نام قابل‌خواندن برای انسان است؛ IP آدرس شبکه‌ای مقصد برای برقراری ارتباط است.</p>
+<p>سؤال: DNS Cache چه فایده‌ای دارد؟</p>
+<p>پاسخ: باعث کاهش درخواست‌های تکراری DNS و کاهش زمان موردنیاز برای پیدا کردن آدرس مقصد می‌شود.</p>
+<p>سؤال: اگر DNS مشکل داشته باشد چه اتفاقی می‌افتد؟</p>
+<p>پاسخ: ممکن است مرورگر نتواند نام دامنه را به مقصد شبکه‌ای تبدیل کند؛ حتی در شرایطی که سرور اصلی وب‌سایت سالم و در دسترس باشد.</p>
+<h2 id="۵-http-و-https-40">۵. HTTP و HTTPS</h2>
+<p>این قسمت برای برنامه‌نویس React بسیار مهم است؛ چون بخش بزرگی از کار روزمره Frontend شامل ارتباط با Backend از طریق HTTP است.</p>
+<h3 id="۵-۱-http-چیست-41">۵.۱. HTTP چیست؟</h3>
+<p>HTTP مخفف Hypertext Transfer Protocol است.</p>
+<p>HTTP یک پروتکل در لایه Application است که برای تبادل اطلاعات بین Client و Server استفاده می‌شود.</p>
+<p>با HTTP می‌توان انواع اطلاعات را منتقل کرد:</p>
+<p>HTML</p>
+<p>CSS</p>
+<p>JavaScript</p>
+<p>Image</p>
+<p>Video</p>
+<p>JSON</p>
+<p>فایل‌های مختلف</p>
+<p>اطلاعات مربوط به API</p>
+<p>HTTP محدود به دریافت صفحه وب نیست؛ بلکه پایه ارتباط بسیاری از APIها نیز محسوب می‌شود. </p>
+<p>MDN</p><p>+1</p>
+<h3 id="۵-۲-http-چگونه-کار-می-کند-42">۵.۲. HTTP چگونه کار می‌کند؟</h3>
+<p>HTTP بر اساس مدل Request و Response کار می‌کند.</p>
+<p>یعنی Client درخواستی ارسال می‌کند و Server در پاسخ، نتیجه درخواست را برمی‌گرداند.</p>
+<p>Client</p>
+<p>مرورگر یا برنامه React</p>
+<p>Request</p><p>درخواست HTTP</p>
+<p>Server</p>
+<p>دریافت، پردازش و اجرای درخواست</p>
+<p>Response</p><p>پاسخ HTTP</p>
+<p>Client</p>
+<p>دریافت و پردازش نتیجه و به‌روزرسانی رابط کاربری</p>
+<h3 id="۵-۳-اجزای-http-request-43">۵.۳. اجزای HTTP Request</h3>
+<p>یک درخواست HTTP معمولاً از بخش‌های زیر تشکیل شده است:</p>
+<h2 id="۱-request-method-44">۱. Request Method</h2>
+<p>مشخص می‌کند Client چه عملیاتی از Server می‌خواهد.</p>
+<h2 id="۲-url-یا-path-45">۲. URL یا Path</h2>
+<p>مقصد یا منبعی را که قرار است درخواست به آن ارسال شود مشخص می‌کند.</p>
+<h2 id="۳-headers-46">۳. Headers</h2>
+<p>اطلاعات تکمیلی درباره درخواست را منتقل می‌کنند.</p>
+<h2 id="۴-body-47">۴. Body</h2>
+<p>داده‌هایی را که Client برای Server ارسال می‌کند در بر می‌گیرد. البته همه درخواست‌ها Body ندارند.</p>
+<h2 id="۵-query-parameters-48">۵. Query Parameters</h2>
+<p>اطلاعاتی را در URL منتقل می‌کنند که معمولاً برای فیلتر، جست‌وجو، صفحه‌بندی و موارد مشابه استفاده می‌شوند.</p>
+<h3 id="۵-۴-http-methods-49">۵.۴. HTTP Methods</h3>
+<p>متدها مشخص می‌کنند Client چه نوع عملیاتی را درخواست کرده است.</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table reference-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">Method</th><th scope="col">کاربرد</th></tr></thead><tbody><tr><th scope="row">GET</th><td>دریافت اطلاعات</td></tr><tr><th scope="row">POST</th><td>ایجاد منبع یا ارسال اطلاعات برای پردازش</td></tr><tr><th scope="row">PUT</th><td>جایگزینی کامل یک منبع</td></tr><tr><th scope="row">PATCH</th><td>اعمال تغییرات جزئی روی منبع</td></tr><tr><th scope="row">DELETE</th><td>حذف منبع</td></tr><tr><th scope="row">HEAD</th><td>دریافت Headerها بدون محتوای Response</td></tr><tr><th scope="row">OPTIONS</th><td>بررسی عملیات و قابلیت‌های ارتباطی قابل‌استفاده</td></tr></tbody></table>
+<h3 id="تفاوت-put-و-patch-50">تفاوت PUT و PATCH</h3>
+<p>این سؤال در مصاحبه بسیار پرتکرار است.</p>
+<p>PUT: معمولاً برای جایگزینی کامل یک منبع استفاده می‌شود.</p>
+<p>PATCH: برای اعمال تغییرات جزئی روی منبع به کار می‌رود.</p>
+<p>مثلاً فرض کن یک پروفایل کاربری شامل نام، شماره تماس، ایمیل و آدرس است.</p>
+<p>اگر قصد داشته باشیم تمام اطلاعات پروفایل را با اطلاعات جدید جایگزین کنیم، PUT مناسب‌تر است.</p>
+<p>اگر فقط شماره تماس را تغییر بدهیم، PATCH انتخاب متداول‌تری است.</p>
+<p>البته رفتار دقیق این متدها به قرارداد API بستگی دارد.</p>
+<h3 id="۵-۵-http-headers-چیست-51">۵.۵. HTTP Headers چیست؟</h3>
+<p>Headerها اطلاعاتی درباره درخواست یا پاسخ منتقل می‌کنند.</p>
+<p>نمونه Headerهای مهم:</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table reference-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">Header</th><th scope="col">کاربرد</th></tr></thead><tbody><tr><th scope="row">Content-Type</th><td>نوع محتوای ارسال‌شده</td></tr><tr><th scope="row">Accept</th><td>نوع محتوای قابل‌قبول</td></tr><tr><th scope="row">Authorization</th><td>اطلاعات احراز هویت</td></tr><tr><th scope="row">Cache-Control</th><td>سیاست ذخیره‌سازی در Cache</td></tr><tr><th scope="row">Cookie</th><td>ارسال Cookieهای مرتبط</td></tr><tr><th scope="row">Set-Cookie</th><td>تنظیم Cookie توسط Server</td></tr><tr><th scope="row">Origin</th><td>مبدأ درخواست</td></tr><tr><th scope="row">User-Agent</th><td>اطلاعات مربوط به Client</td></tr></tbody></table>
+<h3 id="content-type-چیست-52">Content-Type چیست؟</h3>
+<p>این Header مشخص می‌کند Body پیام از چه نوع محتوایی تشکیل شده است.</p>
+<p>برای مثال، اگر Backend یک JSON برگرداند، معمولاً Content-Type آن از نوع application/json خواهد بود.</p>
+<h3 id="authorization-چیست-53">Authorization چیست؟</h3>
+<p>این Header می‌تواند اطلاعات لازم برای احراز هویت درخواست را منتقل کند.</p>
+<p>در بسیاری از APIها، توکن دسترسی در این Header ارسال می‌شود.</p>
+<h3 id="۵-۶-http-status-codes-54">۵.۶. HTTP Status Codes</h3>
+<p>یکی از موضوعات بسیار مهم برای مصاحبه.</p>
+<p>Status Code مشخص می‌کند نتیجه پردازش یک درخواست چه بوده است.</p>
+<p>کدها در پنج گروه اصلی قرار می‌گیرند:</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table reference-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">گروه</th><th scope="col">مفهوم</th></tr></thead><tbody><tr><th scope="row">1xx</th><td>اطلاعاتی</td></tr><tr><th scope="row">2xx</th><td>موفقیت</td></tr><tr><th scope="row">3xx</th><td>تغییر مسیر</td></tr><tr><th scope="row">4xx</th><td>خطای مرتبط با درخواست Client</td></tr><tr><th scope="row">5xx</th><td>خطای Server</td></tr></tbody></table>
+<p>کدهای مهم</p><table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table reference-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">Status</th><th scope="col">مفهوم</th></tr></thead><tbody><tr><th scope="row">200</th><td>OK</td></tr><tr><th scope="row">201</th><td>Created</td></tr><tr><th scope="row">202</th><td>Accepted</td></tr><tr><th scope="row">204</th><td>No Content</td></tr><tr><th scope="row">301</th><td>Moved Permanently</td></tr><tr><th scope="row">302</th><td>Found</td></tr><tr><th scope="row">304</th><td>Not Modified</td></tr><tr><th scope="row">400</th><td>Bad Request</td></tr><tr><th scope="row">401</th><td>Unauthorized</td></tr><tr><th scope="row">403</th><td>Forbidden</td></tr><tr><th scope="row">404</th><td>Not Found</td></tr><tr><th scope="row">405</th><td>Method Not Allowed</td></tr><tr><th scope="row">409</th><td>Conflict</td></tr><tr><th scope="row">422</th><td>Unprocessable Content</td></tr><tr><th scope="row">429</th><td>Too Many Requests</td></tr><tr><th scope="row">500</th><td>Internal Server Error</td></tr><tr><th scope="row">502</th><td>Bad Gateway</td></tr><tr><th scope="row">503</th><td>Service Unavailable</td></tr><tr><th scope="row">504</th><td>Gateway Timeout</td></tr></tbody></table>
+<h3 id="تفاوت-401-و-403-55">تفاوت 401 و 403</h3>
+<p>این مورد از سؤالات پرتکرار مصاحبه است.</p>
+<p>401 Unauthorized:</p>
+<p>درخواست فاقد اطلاعات احراز هویت معتبر است یا احراز هویت انجام نشده است.</p>
+<p>403 Forbidden:</p>
+<p>سرور درخواست را دریافت کرده، اما اجازه انجام عملیات موردنظر را نمی‌دهد.</p>
+<p>مثلاً کاربری وارد سیستم شده است، اما مجوز دسترسی به پنل مدیریت را ندارد.</p>
+<p>در چنین شرایطی پاسخ 403 منطقی است.</p>
+<h3 id="تفاوت-404-و-500-56">تفاوت 404 و 500</h3>
+<p>404 یعنی منبع موردنظر پیدا نشده است.</p>
+<p>500 یعنی در سمت سرور هنگام پردازش درخواست یک خطای داخلی رخ داده است.</p>
+<p>نکته بسیار مهم
+هر پاسخ HTTP که از نظر شبکه با موفقیت دریافت شود، لزوماً به معنای موفقیت عملیات تجاری نیست.</p>
+<p>برای مثال ممکن است Server پاسخ HTTP 200 برگرداند، اما در بدنه پاسخ اعلام کند عملیات موردنظر از نظر قوانین کسب‌وکار رد شده است.</p>
+<p>همچنین در Fetch API، دریافت پاسخ 404 یا 500 به‌خودی‌خود الزاماً باعث Reject شدن Promise نمی‌شود؛ برنامه باید وضعیت پاسخ را بررسی کند. </p>
+<p>MDN</p><p>+1</p>
+<h3 id="۵-۷-http-stateless-است-یعنی-چه-57">۵.۷. HTTP Stateless است؛ یعنی چه؟</h3>
+<p>یکی از ویژگی‌های اصلی HTTP این است که به‌صورت ذاتی Stateless است.</p>
+<p>یعنی هر درخواست به‌صورت مستقل پردازش می‌شود و خود پروتکل به‌طور پیش‌فرض حافظه‌ای از درخواست قبلی برای حفظ وضعیت کاربر ندارد.</p>
+<p>مثلاً اگر کاربر درخواست مشاهده محصولات را ارسال کند، سپس درخواست دیگری برای مشاهده سفارش‌ها بفرستد، HTTP ذاتاً نمی‌داند این دو درخواست متعلق به یک کاربر هستند.</p>
+<p>برای مدیریت این موضوع از روش‌هایی مانند موارد زیر استفاده می‌شود:</p>
+<p>Cookies</p>
+<p>Session</p>
+<p>Authentication Token</p>
+<p>JWT</p>
+<p>Session ID</p>
+<p>این سازوکارها کمک می‌کنند وضعیت و هویت کاربر بین درخواست‌های مختلف حفظ یا تشخیص داده شود.</p>
+<h3 id="۵-۸-http-versions-58">۵.۸. HTTP Versions</h3>
+<p>برای مصاحبه سطح میدلول، تفاوت نسخه‌های اصلی HTTP را هم باید بدانی.</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table reference-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">نسخه</th><th scope="col">ویژگی</th></tr></thead><tbody><tr><th scope="row">HTTP/1.1</th><td>ارتباط مبتنی بر متدولوژی سنتی درخواست و پاسخ، با امکان استفاده مجدد از Connection</td></tr><tr><th scope="row">HTTP/2</th><td>انتقال مبتنی بر فریم، Multiplexing و فشرده‌سازی Headerها</td></tr><tr><th scope="row">HTTP/3</th><td>استفاده از QUIC به‌جای TCP در لایه انتقال</td></tr></tbody></table>
+<h3 id="multiplexing-چیست-59">Multiplexing چیست؟</h3>
+<p>در HTTP/2 امکان ارسال و دریافت چندین Stream مستقل روی یک Connection وجود دارد.</p>
+<p>در نتیجه لازم نیست برای هر درخواست یک Connection جداگانه ایجاد شود.</p>
+<p>این ویژگی می‌تواند به بهبود کارایی ارتباط کمک کند.</p>
+<p>HTTP/3 از پروتکل QUIC استفاده می‌کند که بر بستر UDP ساخته شده و امکاناتی مانند برقراری سریع‌تر اتصال و کاهش برخی مشکلات ارتباطی را ارائه می‌دهد.</p>
+<h3 id="۵-۹-https-چیست-60">۵.۹. HTTPS چیست؟</h3>
+<p>HTTPS مخفف Hypertext Transfer Protocol Secure است.</p>
+<p>HTTPS همان HTTP است که از TLS برای ایجاد ارتباط امن استفاده می‌کند.</p>
+<p>یعنی اطلاعات میان Client و Server در مسیر انتقال محافظت می‌شوند.</p>
+<p>سه هدف امنیتی اصلی TLS عبارت‌اند از:</p>
+<h2 id="۱-confidentiality-یا-محرمانگی-61">۱. Confidentiality یا محرمانگی</h2>
+<p>اطلاعات در مسیر انتقال رمزنگاری می‌شوند تا افراد غیرمجاز نتوانند به‌آسانی محتوای آن‌ها را بخوانند.</p>
+<h2 id="۲-integrity-یا-یکپارچگی-62">۲. Integrity یا یکپارچگی</h2>
+<p>از دست‌کاری نامحسوس داده‌ها در مسیر ارتباط جلوگیری یا آن را قابل‌شناسایی می‌کند.</p>
+<h2 id="۳-authentication-یا-احراز-هویت-63">۳. Authentication یا احراز هویت</h2>
+<p>گواهی دیجیتال به مرورگر کمک می‌کند هویت سرور را بررسی کند.</p>
+<p>HTTP vs HTTPS: Secure Data Transmission | Sahn Lam posted on the topic | LinkedIn</p>
+<h3 id="۵-۱۰-فرآیند-کلی-برقراری-https-64">۵.۱۰. فرآیند کلی برقراری HTTPS</h3>
+<p>فرض کن کاربر وارد یک وب‌سایت HTTPS می‌شود.</p>
+<p>به‌صورت خلاصه:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. Client می‌خواهد یک ارتباط امن با Server برقرار کند.</li>
+<li>2. فرآیند TLS Handshake آغاز می‌شود.</li>
+<li>3. Server گواهی دیجیتال خود را ارائه می‌کند.</li>
+<li>4. Client اعتبار گواهی را بررسی می‌کند.</li>
+<li>5. دو طرف با استفاده از سازوکارهای رمزنگاری، اطلاعات لازم برای برقراری ارتباط امن را هماهنگ می‌کنند.</li>
+<li>6. ارتباط رمزنگاری‌شده برقرار می‌شود.</li>
+<li>7. درخواست‌ها و پاسخ‌های HTTP از طریق این ارتباط امن منتقل می‌شوند.</li>
+</ol>
+<p>نکته: جزئیات Handshake در TLS 1.2 و TLS 1.3 متفاوت است؛ توضیحات بالا یک تصویر کلی است.</p>
+<h3 id="۵-۱۱-تفاوت-http-و-https-65">۵.۱۱. تفاوت HTTP و HTTPS</h3>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">HTTP</th><th scope="col">HTTPS</th></tr></thead><tbody><tr><th scope="row">رمزنگاری انتقال</th><td>ندارد</td><td>دارد</td></tr><tr><th scope="row">محرمانگی انتقال</th><td>تضمین نمی‌شود</td><td>فراهم می‌شود</td></tr><tr><th scope="row">بررسی هویت سرور</th><td>ندارد</td><td>با گواهی TLS</td></tr><tr><th scope="row">محافظت در برابر دست‌کاری در مسیر</th><td>ندارد</td><td>دارد</td></tr><tr><th scope="row">پیش‌فرض پورت</th><td>80</td><td>443</td></tr></tbody></table>
+<h3 id="سؤال-مصاحبه-ای-آیا-https-به-معنای-امن-بودن-کا-66">سؤال مصاحبه‌ای: آیا HTTPS به‌معنای امن‌بودن کامل یک وب‌سایت است؟</h3>
+<p>پاسخ حرفه‌ای:</p>
+<p>خیر. HTTPS امنیت ارتباط بین Client و Server را در مسیر انتقال فراهم می‌کند؛ اما تضمین نمی‌کند خود برنامه آسیب‌پذیر نباشد. مشکلاتی مانند XSS، کنترل دسترسی ضعیف، SQL Injection در Backend یا ذخیره‌سازی ناامن اطلاعات همچنان می‌توانند وجود داشته باشند.</p>
+<h2 id="۶-مفهوم-dom-و-bom-67">۶. مفهوم DOM و BOM</h2>
+<p>این دو مفهوم از پایه‌های درک عملکرد مرورگر و JavaScript هستند.</p>
+<h3 id="۶-۱-dom-چیست-68">۶.۱. DOM چیست؟</h3>
+<p>DOM مخفف Document Object Model است.</p>
+<p>DOM یک مدل شیءگرا از سند HTML است که مرورگر آن را در حافظه ایجاد می‌کند.</p>
+<p>به زبان ساده، مرورگر HTML را به یک ساختار درختی تبدیل می‌کند تا برنامه‌ها بتوانند به عناصر و محتوای صفحه دسترسی داشته باشند و آن‌ها را تغییر دهند.</p>
+<p>DOM یک API مستقل از زبان برنامه‌نویسی است؛ یعنی ذاتاً مختص JavaScript نیست، هرچند در برنامه‌نویسی وب بیشتر با JavaScript استفاده می‌شود. </p>
+<p>MDN</p>
+<h3 id="۶-۲-ساختار-dom-tree-69">۶.۲. ساختار DOM Tree</h3>
+<p>DOM معمولاً به شکل درختی سازمان‌دهی می‌شود.</p>
+<p>مفاهیم مهم آن:</p>
+<p>Document: نماینده سند</p>
+<p>Element: عنصر HTML</p>
+<p>Node: واحدهای مختلف ساختار درخت</p>
+<p>Text Node: محتوای متنی</p>
+<p>Attribute: ویژگی عنصر</p>
+<p>Parent: والد</p>
+<p>Child: فرزند</p>
+<p>Sibling: خواهر یا برادر در یک سطح</p>
+<p>Wendi's Web - HTML: Document Object Model
+برای مثال، اگر یک صفحه دارای Header، Main، Section و Footer باشد، ساختار DOM روابط بین این عناصر را مشخص می‌کند.</p>
+<h3 id="۶-۳-وظایف-dom-70">۶.۳. وظایف DOM</h3>
+<p>DOM امکانات متعددی در اختیار برنامه قرار می‌دهد:</p>
+<p>دسترسی به عناصر</p>
+<p>تغییر محتوای صفحه</p>
+<p>تغییر Attributeها</p>
+<p>تغییر ساختار عناصر</p>
+<p>مدیریت Eventها</p>
+<p>حذف یا افزودن Element</p>
+<p>کار با فرم‌ها</p>
+<p>دریافت اطلاعات مربوط به عناصر</p>
+<h3 id="۶-۴-event-در-dom-چیست-71">۶.۴. Event در DOM چیست؟</h3>
+<p>Event به اتفاقی گفته می‌شود که در مرورگر یا در یک عنصر رخ می‌دهد و می‌تواند باعث اجرای یک رفتار شود.</p>
+<p>نمونه‌ها:</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table reference-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">Event</th><th scope="col">مفهوم</th></tr></thead><tbody><tr><th scope="row">click</th><td>کلیک</td></tr><tr><th scope="row">submit</th><td>ارسال فرم</td></tr><tr><th scope="row">change</th><td>تغییر مقدار</td></tr><tr><th scope="row">input</th><td>تغییر ورودی</td></tr><tr><th scope="row">keydown</th><td>فشردن کلید</td></tr><tr><th scope="row">mouseover</th><td>قرار گرفتن ماوس روی عنصر</td></tr><tr><th scope="row">scroll</th><td>اسکرول صفحه</td></tr><tr><th scope="row">load</th><td>بارگذاری منبع یا سند</td></tr></tbody></table>
+<h3 id="event-bubbling-چیست-72">Event Bubbling چیست؟</h3>
+<p>Event Bubbling یعنی انتشار یک رویداد از عنصر هدف به سمت والدهای آن در درخت DOM.</p>
+<p>مثلاً فرض کن کاربر روی یک دکمه داخل یک کارت کلیک کند.</p>
+<p>رویداد ابتدا به دکمه مربوط است و می‌تواند سپس در مسیر صعودی به عناصر والد منتقل شود.</p>
+<h3 id="event-capturing-چیست-73">Event Capturing چیست؟</h3>
+<p>این فرآیند در جهت عکس Bubbling اتفاق می‌افتد.</p>
+<p>یعنی رویداد از سطح بالاتر درخت به سمت عنصر هدف حرکت می‌کند.</p>
+<h3 id="event-delegation-چیست-74">Event Delegation چیست؟</h3>
+<p>Event Delegation یک الگوی مدیریت رویداد است که در آن به‌جای اختصاص Handler به تک‌تک عناصر، رویداد روی یک عنصر والد مدیریت می‌شود.</p>
+<p>مزایا:</p>
+<p>کاهش تعداد Handlerها</p>
+<p>مدیریت آسان عناصر پویا</p>
+<p>بهبود ساختار مدیریت رویدادها</p>
+<p>این موضوع در مصاحبه JavaScript و React نیز مطرح می‌شود.</p>
+<h3 id="۶-۵-bom-چیست-75">۶.۵. BOM چیست؟</h3>
+<p>BOM مخفف Browser Object Model است.</p>
+<p>BOM به مجموعه‌ای از قابلیت‌ها و اشیایی گفته می‌شود که مرورگر در اختیار JavaScript قرار می‌دهد تا بتواند با محیط مرورگر تعامل داشته باشد.</p>
+<p>برخلاف DOM که مشخصاً روی سند کار می‌کند، BOM به محیط پیرامون صفحه و قابلیت‌های مرورگر مربوط است.</p>
+<p>نکته: BOM یک استاندارد مستقل و یکپارچه با مرزهای دقیق مانند DOM نیست؛ این اصطلاح بیشتر به‌عنوان یک مفهوم آموزشی استفاده می‌شود.</p>
+<p>مهم‌ترین بخش BOM، شیء Window است.</p>
+<h3 id="۶-۶-window-چیست-76">۶.۶. Window چیست؟</h3>
+<p>Window نماینده محیط پنجره مرورگر است.</p>
+<p>بسیاری از APIهای مربوط به مرورگر از طریق Window یا اشیای قابل‌دسترسی از آن در اختیار برنامه قرار می‌گیرند.</p>
+<p>نمونه امکانات:</p>
+<h2 id="۱-location-77">۱. Location</h2>
+<p>برای دسترسی به اطلاعات URL فعلی و مدیریت Navigation.</p>
+<h2 id="۲-history-78">۲. History</h2>
+<p>برای کار با تاریخچه پیمایش مرورگر.</p>
+<h2 id="۳-navigator-79">۳. Navigator</h2>
+<p>برای دریافت اطلاعات و دسترسی به برخی قابلیت‌های محیط مرورگر.</p>
+<h2 id="۴-screen-80">۴. Screen</h2>
+<p>برای دریافت اطلاعات مربوط به نمایشگر کاربر.</p>
+<h2 id="۵-localstorage-81">۵. LocalStorage</h2>
+<p>برای ذخیره اطلاعات متنی در فضای ذخیره‌سازی مرورگر.</p>
+<h2 id="۶-sessionstorage-82">۶. SessionStorage</h2>
+<p>برای نگهداری داده‌های مخصوص یک Session صفحه.</p>
+<h2 id="۷-timers-83">۷. Timers</h2>
+<p>برای زمان‌بندی اجرای عملیات.</p>
+<h2 id="۸-fetch-84">۸. Fetch</h2>
+<p>برای آغاز درخواست‌های شبکه‌ای.</p>
+<h3 id="۶-۷-تفاوت-dom-و-bom-85">۶.۷. تفاوت DOM و BOM</h3>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">DOM</th><th scope="col">BOM</th></tr></thead><tbody><tr><th scope="row">مفهوم</th><td>مدل سند صفحه</td><td>قابلیت‌های محیط مرورگر</td></tr><tr><th scope="row">هدف</th><td>کار با محتوای صفحه</td><td>تعامل با مرورگر</td></tr><tr><th scope="row">بخش مهم</th><td>Document</td><td>Window</td></tr><tr><th scope="row">کاربرد</th><td>تغییر عناصر و Eventها</td><td>تاریخچه، URL، ذخیره‌سازی و سایر APIها</td></tr><tr><th scope="row">مثال</th><td>دسترسی به ساختار عناصر</td><td>تغییر مسیر صفحه</td></tr></tbody></table>
+<h3 id="سؤال-مصاحبه-ای-تفاوت-dom-و-bom-چیست-86">سؤال مصاحبه‌ای: تفاوت DOM و BOM چیست؟</h3>
+<p>پاسخ مناسب:</p>
+<p>DOM ساختار سند HTML را به شکل یک مدل شیءگرا ارائه می‌دهد تا JavaScript بتواند با محتوای صفحه تعامل داشته باشد. در مقابل، BOM مجموعه قابلیت‌های مرورگر برای تعامل با محیط آن است؛ مانند Window، Location، History و Navigator.</p>
+<p>سؤال: آیا DOM بخشی از JavaScript است؟
+پاسخ:</p>
+<p>خیر. DOM یک استاندارد و API وب برای دسترسی به سند است. JavaScript زبان برنامه‌نویسی‌ای است که می‌تواند از این API در مرورگر استفاده کند.</p>
+<h2 id="۷-تفاوت-dom-و-virtual-dom-87">۷. تفاوت DOM و Virtual DOM</h2>
+<p>این بخش برای یک برنامه‌نویس React اهمیت ویژه‌ای دارد.</p>
+<h3 id="۷-۱-dom-واقعی-چیست-88">۷.۱. DOM واقعی چیست؟</h3>
+<p>DOM واقعی همان ساختار سند است که مرورگر در حافظه نگهداری می‌کند و از طریق DOM API قابل‌دسترسی است.</p>
+<p>این ساختار شامل Nodeها، Elementها و روابط میان آن‌هاست.</p>
+<p>وقتی محتوای یک صفحه تغییر می‌کند، ممکن است DOM نیز تغییر کند.</p>
+<h3 id="۷-۲-virtual-dom-چیست-89">۷.۲. Virtual DOM چیست؟</h3>
+<p>Virtual DOM اصطلاحی است که برای توصیف یک بازنمایی سبک‌تر و حافظه‌ای از رابط کاربری استفاده می‌شود.</p>
+<p>در مدل متداول React، رابط کاربری از روی Props و State توصیف می‌شود و React از این توصیف برای تعیین تغییرات موردنیاز استفاده می‌کند.</p>
+<p>این بازنمایی بخشی از فرایند هماهنگ‌سازی React با DOM واقعی است.</p>
+<p>برای درک مفهومی:</p>
+<p>DOM واقعی: ساختاری که مرورگر برای سند نگهداری می‌کند.</p>
+<p>بازنمایی React: توصیف رابط کاربری در حافظه React.</p>
+<p>Reconciliation: فرایند مقایسه و هماهنگ‌سازی تغییرات رابط کاربری.</p>
+<p>Commit: اعمال تغییرات موردنیاز در محیط مقصد، مانند DOM مرورگر.</p>
+<h3 id="۷-۳-react-چگونه-تغییرات-را-مدیریت-می-کند-90">۷.۳. React چگونه تغییرات را مدیریت می‌کند؟</h3>
+<p>فرض کن یک صفحه فروشگاه داری که ۱۰۰ محصول نمایش می‌دهد.</p>
+<p>کاربر فقط تعداد یک محصول را تغییر می‌دهد.</p>
+<p>در مدل کلی React:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. وضعیت مربوط به محصول تغییر می‌کند.</li>
+<li>2. React بخش‌های مرتبط با تغییر State را مجدداً Render می‌کند.</li>
+<li>3. React خروجی جدید را با خروجی قبلی مقایسه و Reconciliation انجام می‌دهد.</li>
+<li>4. تغییرات موردنیاز مشخص می‌شوند.</li>
+<li>5. React در مرحله Commit تغییرات لازم را در DOM اعمال می‌کند.</li>
+</ol>
+<p>نکته: این به معنای آن نیست که React همیشه کل DOM را از نو ایجاد می‌کند. هدف آن مدیریت و اعمال تغییرات لازم است.</p>
+<p>Medium</p>
+<h3 id="۷-۴-reconciliation-چیست-91">۷.۴. Reconciliation چیست؟</h3>
+<p>Reconciliation فرایندی است که React برای تعیین تفاوت میان خروجی قبلی و جدید رابط کاربری استفاده می‌کند.</p>
+<p>React تلاش می‌کند متناسب با تغییرات ایجادشده، ساختار رابط کاربری را به‌روزرسانی کند.</p>
+<p>در این فرآیند مفاهیمی مانند موارد زیر نقش دارند:</p>
+<p>Component Type</p>
+<p>Element Type</p>
+<p>Key</p>
+<p>Component Identity</p>
+<p>Fiber</p>
+<h3 id="نقش-key-در-reconciliation-چیست-92">نقش Key در Reconciliation چیست؟</h3>
+<p>Key به React کمک می‌کند هویت عناصر داخل لیست را تشخیص دهد.</p>
+<p>مثلاً اگر لیستی از محصولات داشته باشیم و یک محصول به ابتدای لیست اضافه شود، Key مناسب کمک می‌کند React عناصر قبلی را با هویت درست تشخیص دهد.</p>
+<p>بدون Key مناسب، امکان دارد React در تشخیص هویت عناصر دچار مشکل شود و State یا وضعیت داخلی عناصر به شکل نامناسبی حفظ یا جابه‌جا شود.</p>
+<h3 id="۷-۵-آیا-virtual-dom-همیشه-سریع-تر-از-dom-است-93">۷.۵. آیا Virtual DOM همیشه سریع‌تر از DOM است؟</h3>
+<p>خیر. این یکی از تصورات اشتباه رایج میان برنامه‌نویسان React است.</p>
+<p>Virtual DOM به‌خودی‌خود تضمین نمی‌کند که برنامه از همه روش‌های دیگر سریع‌تر باشد.</p>
+<p>مزیت اصلی React ایجاد یک مدل Declarative و مدیریت هماهنگ تغییرات UI است.</p>
+<p>سرعت نهایی به عوامل متعددی بستگی دارد:</p>
+<p>پیچیدگی Componentها</p>
+<p>حجم DOM</p>
+<p>تعداد تغییرات</p>
+<p>الگوریتم رندرینگ</p>
+<h3 id="ساختار-state-94">ساختار State</h3>
+<p>نحوه مدیریت Eventها</p>
+<p>هزینه Layout و Paint مرورگر</p>
+<h3 id="تفاوت-dom-و-virtual-dom-95">تفاوت DOM و Virtual DOM</h3>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">DOM واقعی</th><th scope="col">Virtual DOM</th></tr></thead><tbody><tr><th scope="row">محل نگهداری</th><td>محیط مرورگر</td><td>مدل حافظه‌ای React</td></tr><tr><th scope="row">هدف</th><td>نمایش و مدیریت سند</td><td>توصیف و هماهنگ‌سازی UI</td></tr></tbody></table>
+<h3 id="ساختار-96">ساختار</h3>
+<p>درختی</p>
+<p>بازنمایی درختی UI</p>
+<p>تغییرات</p>
+<p>از طریق APIهای DOM</p>
+<p>بر اساس تغییر Props و State</p>
+<p>ارتباط با مرورگر</p>
+<p>مستقیم</p>
+<p>از طریق فرآیند React</p>
+<p>کاربرد</p>
+<h3 id="ساختار-واقعی-صفحه-97">ساختار واقعی صفحه</h3>
+<p>مدیریت Declarative رابط کاربری</p>
+<h3 id="سؤالات-مصاحبه-ای-98">سؤالات مصاحبه‌ای</h3>
+<p>سؤال: آیا React کل DOM را در هر رندر تغییر می‌دهد؟</p>
+<p>خیر. React خروجی رابط کاربری را محاسبه می‌کند و با Reconciliation تغییرات موردنیاز را تعیین می‌کند. سپس فقط تغییرات لازم را در مرحله Commit اعمال می‌کند.</p>
+<p>سؤال: آیا Virtual DOM یک قابلیت داخلی مرورگر است؟</p>
+<p>خیر. Virtual DOM یک مفهوم مربوط به کتابخانه‌ها و Frameworkهای رابط کاربری مانند React است و بخشی از API استاندارد مرورگر محسوب نمی‌شود.</p>
+<h3 id="سؤال-تفاوت-re-render-و-dom-update-چیست-99">سؤال: تفاوت Re-render و DOM Update چیست؟</h3>
+<p>Re-render به فرآیند اجرای مجدد منطق رندر Component و محاسبه خروجی آن مربوط است. DOM Update به اعمال تغییرات در ساختار واقعی DOM مربوط می‌شود. هر Re-render الزاماً به تغییر DOM منجر نمی‌شود.</p>
+<h2 id="۸-spa-و-mpa-100">۸. SPA و MPA</h2>
+<p>دو مدل مهم در معماری وب که در مصاحبه‌های Frontend زیاد مطرح می‌شوند.</p>
+<h3 id="۸-۱-spa-چیست-101">۸.۱. SPA چیست؟</h3>
+<p>SPA مخفف Single Page Application است.</p>
+<p>در SPA، برنامه معمولاً با یک سند HTML اصلی شروع می‌شود و جابه‌جایی بین صفحات یا Routeهای مختلف بدون دریافت مجدد یک سند HTML کامل انجام می‌شود.</p>
+<p>در این معماری، JavaScript مسئول مدیریت بسیاری از تغییرات رابط کاربری و Navigation است.</p>
+<p>مثال‌هایی از کاربردهای SPA:</p>
+<p>پنل‌های مدیریتی</p>
+<p>داشبوردها</p>
+<p>سیستم‌های مدیریت سازمانی</p>
+<p>نرم‌افزارهای تحت وب</p>
+<p>پنل‌های CRM</p>
+<p>برنامه‌های مدیریت پروژه</p>
+<h3 id="۸-۲-spa-چگونه-کار-می-کند-102">۸.۲. SPA چگونه کار می‌کند؟</h3>
+<p>فرض کن یک برنامه مدیریت پروژه داریم.</p>
+<p>کاربر ابتدا وارد صفحه Dashboard می‌شود.</p>
+<p>سپس از طریق منو وارد صفحه Tasks می‌شود.</p>
+<p>بعد از مشاهده وظایف به صفحه Profile می‌رود.</p>
+<p>در مدل رایج SPA:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. سند اصلی بارگذاری می‌شود.</li>
+<li>2. JavaScript برنامه اجرا می‌شود.</li>
+<li>3. Router مسیر فعلی را تشخیص می‌دهد.</li>
+<li>4. Component مناسب نمایش داده می‌شود.</li>
+<li>5. هنگام Navigation، محتوای بخش مربوطه تغییر می‌کند.</li>
+<li>6. اطلاعات موردنیاز می‌تواند از طریق API دریافت شود.</li>
+</ol>
+<p>در این فرآیند معمولاً کل صفحه از ابتدا بارگذاری نمی‌شود.</p>
+<h3 id="۸-۳-مزایای-spa-103">۸.۳. مزایای SPA</h3>
+<h2 id="۱-تجربه-کاربری-روان-تر-104">۱. تجربه کاربری روان‌تر</h2>
+<p>کاربر هنگام جابه‌جایی میان صفحات معمولاً انتظار دریافت سند HTML جدید را ندارد.</p>
+<h2 id="۲-امکان-ساخت-رابط-های-پیچیده-105">۲. امکان ساخت رابط‌های پیچیده</h2>
+<p>مدیریت State، فرم‌های پویا، داشبوردها و تعاملات پیچیده آسان‌تر می‌شود.</p>
+<h2 id="۳-جداسازی-بهتر-frontend-و-backend-106">۳. جداسازی بهتر Frontend و Backend</h2>
+<p>Frontend می‌تواند از طریق API با Backend ارتباط برقرار کند و مستقل‌تر توسعه یابد.</p>
+<h2 id="۴-حفظ-بخشی-از-وضعیت-برنامه-107">۴. حفظ بخشی از وضعیت برنامه</h2>
+<p>در هنگام Navigation می‌توان بخش‌هایی از وضعیت کاربر را حفظ کرد.</p>
+<h3 id="۸-۴-معایب-spa-108">۸.۴. معایب SPA</h3>
+<h2 id="۱-هزینه-بارگذاری-اولیه-109">۱. هزینه بارگذاری اولیه</h2>
+<p>ممکن است کاربر ابتدا مجبور باشد بخشی از JavaScript موردنیاز برنامه را دریافت و اجرا کند.</p>
+<h2 id="۲-وابستگی-به-javascript-110">۲. وابستگی به JavaScript</h2>
+<p>در یک SPA کاملاً Client-Side، بخش اصلی رابط کاربری به اجرای JavaScript وابسته است.</p>
+<h2 id="۳-مدیریت-seo-111">۳. مدیریت SEO</h2>
+<p>در صورت استفاده از CSR خالص، موتورهای جست‌وجو ممکن است برای دریافت و پردازش محتوای صفحه به محدودیت‌ها یا تأخیرهایی برخورد کنند.</p>
+<h2 id="۴-مدیریت-routing-112">۴. مدیریت Routing</h2>
+<p>تاریخچه مرورگر، URL، Refresh، Deep Linking و Protected Routes باید به‌درستی مدیریت شوند.</p>
+<h2 id="۵-مدیریت-پیچیدگی-state-113">۵. مدیریت پیچیدگی State</h2>
+<p>با بزرگ‌شدن برنامه، مدیریت وضعیت، درخواست‌ها و تعاملات می‌تواند پیچیده شود.</p>
+<h3 id="۸-۵-mpa-چیست-114">۸.۵. MPA چیست؟</h3>
+<p>MPA مخفف Multi Page Application است.</p>
+<p>در MPA هر صفحه معمولاً یک سند مستقل محسوب می‌شود و هنگام رفتن از یک صفحه به صفحه دیگر، مرورگر سند HTML جدید دریافت می‌کند.</p>
+<p>مثلاً یک وب‌سایت فروشگاهی سنتی را در نظر بگیر:</p>
+<p>صفحه اصلی</p>
+<p>صفحه دسته‌بندی</p>
+<p>صفحه محصول</p>
+<p>صفحه درباره ما</p>
+<p>صفحه تماس با ما</p>
+<p>در مدل سنتی MPA، درخواست هر صفحه به سرور ارسال می‌شود و سرور سند HTML مربوط به آن صفحه را برمی‌گرداند.</p>
+<h3 id="۸-۶-مزایای-mpa-115">۸.۶. مزایای MPA</h3>
+<p>تقسیم صفحات به اسناد مستقل</p>
+<p>امکان دریافت HTML آماده برای هر مسیر</p>
+<p>مناسب‌بودن برای وب‌سایت‌های محتوایی</p>
+<p>امکان بارگذاری مستقل صفحات</p>
+<p>مناسب‌بودن برای معماری‌های سنتی Server-Rendered</p>
+<h3 id="۸-۷-معایب-mpa-116">۸.۷. معایب MPA</h3>
+<p>Navigation معمولاً با بارگذاری مجدد سند همراه است.</p>
+<p>حفظ وضعیت رابط کاربری بین صفحات نیازمند مدیریت جداگانه است.</p>
+<p>انتقال اطلاعات میان صفحات می‌تواند پیچیده‌تر باشد.</p>
+<p>ساخت تعاملات بسیار پویا ممکن است به JavaScript بیشتری نیاز داشته باشد.</p>
+<h3 id="۸-۸-مقایسه-spa-و-mpa-117">۸.۸. مقایسه SPA و MPA</h3>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">موضوع</th><th scope="col">SPA</th><th scope="col">MPA</th></tr></thead><tbody><tr><th scope="row">سند HTML</th><td>معمولاً یک سند اصلی</td><td>معمولاً چند سند</td></tr><tr><th scope="row">Navigation</th><td>غالباً بدون Reload کامل</td><td>معمولاً با بارگذاری سند جدید</td></tr><tr><th scope="row">مدیریت UI</th><td>عمدتاً سمت Client</td><td>می‌تواند سمت Server باشد</td></tr><tr><th scope="row">Routing</th><td>معمولاً Client-Side</td><td>معمولاً Server-Side</td></tr><tr><th scope="row">تجربه تعاملی</th><td>مناسب برنامه‌های تعاملی</td><td>مناسب وب‌سایت‌های چندصفحه‌ای</td></tr><tr><th scope="row">بارگذاری اولیه</th><td>ممکن است سنگین باشد</td><td>بسته به صفحات و معماری</td></tr><tr><th scope="row">SEO</th><td>وابسته به راهبرد Rendering</td><td>می‌تواند مستقیم‌تر باشد</td></tr></tbody></table>
+<p>نکته بسیار مهم مصاحبه‌ای
+SPA لزوماً به معنی CSR نیست.</p>
+<p>همچنین MPA لزوماً به معنی SSR نیست.</p>
+<p>این‌ها دو دسته‌بندی متفاوت هستند:</p>
+<p>SPA و MPA به نحوه سازمان‌دهی صفحات و Navigation مربوط می‌شوند.</p>
+<p>CSR و SSR و SSG به زمان و محل تولید HTML مربوط می‌شوند.</p>
+<p>یک برنامه می‌تواند SPA باشد و HTML اولیه خود را با SSR تولید کند.</p>
+<p>این تمایز بسیار مهم است و دانستن آن نشان‌دهنده درک معماری وب در سطح میدلول است. </p>
+<p>MDN</p><p>+2</p>
+<h2 id="۹-csr-و-ssr-و-ssg-118">۹. CSR و SSR و SSG</h2>
+<p>یکی از مهم‌ترین قسمت‌های مصاحبه React و به‌خصوص پروژه‌های مدرن مبتنی بر React.</p>
+<p>این مفاهیم مشخص می‌کنند HTML یک صفحه کجا و چه زمانی تولید می‌شود.</p>
+<h3 id="۹-۱-csr-چیست-119">۹.۱. CSR چیست؟</h3>
+<p>CSR مخفف Client-Side Rendering است.</p>
+<p>در CSR، HTML اصلی و محتوای رابط کاربری با کمک JavaScript در مرورگر کاربر تولید می‌شوند.</p>
+<h3 id="فرآیند-csr-120">فرآیند CSR</h3>
+<p>فرض کن یک برنامه React با روش Client-Side Rendering ساخته‌ای.</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. مرورگر درخواست صفحه را ارسال می‌کند.</li>
+<li>2. سرور یک HTML اولیه نسبتاً ساده برمی‌گرداند.</li>
+<li>3. فایل‌های JavaScript دریافت می‌شوند.</li>
+<li>4. مرورگر JavaScript را اجرا می‌کند.</li>
+<li>5. React Componentها را رندر می‌کند.</li>
+<li>6. محتوای رابط کاربری در صفحه نمایش داده می‌شود.</li>
+<li>7. اطلاعات موردنیاز از API دریافت و UI به‌روزرسانی می‌شود.</li>
+</ol>
+<p>Client-Side Rendering: Giải thích cơ chế hoạt động của CSR | 200Lab Blog</p>
+<h3 id="مزایای-csr-121">مزایای CSR</h3>
+<p>مناسب برنامه‌های تعاملی</p>
+<p>جابه‌جایی روان بین Routeها</p>
+<p>امکان مدیریت گسترده UI در مرورگر</p>
+<p>کاهش نیاز به تولید HTML کامل در Server برای هر درخواست</p>
+<p>جداسازی رابط کاربری از منطق Backend</p>
+<h3 id="معایب-csr-122">معایب CSR</h3>
+<p>ممکن است بارگذاری اولیه طولانی‌تر باشد.</p>
+<p>اجرای JavaScript برای نمایش محتوای اصلی ضروری است.</p>
+<p>در دستگاه‌های ضعیف ممکن است هزینه اجرای JavaScript بالا باشد.</p>
+<p>SEO نیازمند توجه ویژه است.</p>
+<p>مدیریت Loading و Data Fetching اهمیت بیشتری پیدا می‌کند.</p>
+<p>مثال کاربردی
+پنل مدیریت کارمندان یک شرکت را فرض کن.</p>
+<p>بخش عمده کاربران بعد از ورود، با داشبورد و فرم‌ها و جدول‌های تعاملی سروکار دارند.</p>
+<p>در چنین شرایطی CSR می‌تواند انتخاب خوبی باشد.</p>
+<h3 id="۹-۲-ssr-چیست-123">۹.۲. SSR چیست؟</h3>
+<p>SSR مخفف Server-Side Rendering است.</p>
+<p>در SSR، HTML محتوای صفحه در سمت Server تولید می‌شود و سپس به مرورگر ارسال می‌شود.</p>
+<h3 id="فرآیند-ssr-124">فرآیند SSR</h3>
+<ol class="source-list visual-steps" role="list">
+<li>1. کاربر درخواست یک صفحه را ارسال می‌کند.</li>
+<li>2. Server درخواست را دریافت می‌کند.</li>
+<li>3. اطلاعات موردنیاز را جمع‌آوری می‌کند.</li>
+<li>4. HTML مربوط به صفحه را تولید می‌کند.</li>
+<li>5. HTML به مرورگر ارسال می‌شود.</li>
+<li>6. مرورگر می‌تواند محتوا را نمایش دهد.</li>
+<li>7. فایل JavaScript نیز دریافت و اجرا می‌شود.</li>
+<li>8. در برنامه‌های React، فرآیند Hydration برای فعال‌شدن تعاملات Client انجام می‌شود.</li>
+</ol>
+<p>Comparing 3 Ways Websites Render onto Browser | Victoria Lo</p>
+<h3 id="مزایای-ssr-125">مزایای SSR</h3>
+<h2 id="۱-نمایش-سریع-تر-محتوای-اولیه-در-بسیاری-از-شرا-126">۱. نمایش سریع‌تر محتوای اولیه در بسیاری از شرایط</h2>
+<p>چون سرور HTML آماده ارسال می‌کند، مرورگر برای نمایش محتوای اولیه الزاماً منتظر اجرای کامل JavaScript نیست.</p>
+<h2 id="۲-seo-مناسب-تر-127">۲. SEO مناسب‌تر</h2>
+<p>محتوای صفحه در HTML اولیه موجود است و خزنده‌ها می‌توانند آن را دریافت کنند.</p>
+<h2 id="۳-مناسب-صفحات-داینامیک-128">۳. مناسب صفحات داینامیک</h2>
+<p>سرور می‌تواند محتوای متناسب با درخواست کاربر را تولید کند.</p>
+<h2 id="۴-کاهش-بخشی-از-هزینه-پردازش-اولیه-در-مرورگر-129">۴. کاهش بخشی از هزینه پردازش اولیه در مرورگر</h2>
+<p>بخشی از آماده‌سازی HTML روی Server انجام می‌شود.</p>
+<h3 id="معایب-ssr-130">معایب SSR</h3>
+<p>پیچیدگی بیشتر در معماری</p>
+<p>افزایش هزینه پردازش Server</p>
+<p>نیاز به مدیریت مسائل مربوط به اجرای کد در محیط Server و Browser</p>
+<p>احتمال افزایش TTFB در صورت پردازش سنگین Server</p>
+<p>نیاز به مدیریت صحیح Hydration</p>
+<p>مثال کاربردی
+فروشگاهی را در نظر بگیر که صفحه هر محصول باید در نتایج موتورهای جست‌وجو قابل مشاهده باشد.</p>
+<p>صفحه محصول شامل نام، قیمت، مشخصات و توضیحات است.</p>
+<p>SSR می‌تواند HTML آماده این اطلاعات را در پاسخ اولیه ارائه دهد.</p>
+<h3 id="۹-۳-hydration-چیست-131">۹.۳. Hydration چیست؟</h3>
+<p>Hydration یکی از مفاهیم بسیار مهم در React SSR است.</p>
+<p>وقتی سرور HTML یک صفحه را تولید می‌کند، مرورگر می‌تواند آن را نمایش دهد؛ اما این HTML به‌تنهایی الزاماً تمام تعاملات برنامه را فعال نکرده است.</p>
+<p>برای اینکه React بتواند با HTML موجود در مرورگر هماهنگ شود و رفتارهای تعاملی را فعال کند، از Hydration استفاده می‌شود.</p>
+<p>در این مرحله React:</p>
+<h3 id="ساختار-html-موجود-را-بررسی-می-کند-132">ساختار HTML موجود را بررسی می‌کند.</h3>
+<p>خروجی اولیه React را با ساختار موجود هماهنگ می‌کند.</p>
+<p>Event Handlerها و منطق تعاملی را فعال می‌کند.</p>
+<p>کنترل رابط کاربری را به برنامه Client می‌دهد.</p>
+<h3 id="تفاوت-ssr-و-hydration-133">تفاوت SSR و Hydration</h3>
+<p>SSR فرآیند تولید HTML در Server است.</p>
+<p>Hydration فرآیند فعال‌سازی و اتصال رفتار تعاملی React به HTML موجود در مرورگر است.</p>
+<h3 id="hydration-mismatch-چیست-134">Hydration Mismatch چیست؟</h3>
+<p>وقتی HTML تولیدشده در Server با خروجی موردانتظار React در Client هماهنگ نباشد، ممکن است Hydration Mismatch اتفاق بیفتد.</p>
+<p>دلایل رایج:</p>
+<h3 id="تفاوت-داده-های-server-و-client-135">تفاوت داده‌های Server و Client</h3>
+<p>استفاده از مقدار تصادفی در رندر اولیه</p>
+<p>وابستگی رندر اولیه به زمان</p>
+<p>استفاده نادرست از اطلاعات محیط مرورگر</p>
+<h3 id="تفاوت-محتوای-اولیه-دو-محیط-136">تفاوت محتوای اولیه دو محیط</h3>
+<p>مثلاً Server یک ساعت را با زمان خودش تولید کرده و Client در همان لحظه زمان متفاوتی محاسبه کرده است.</p>
+<p>در نتیجه ساختار اولیه دو طرف با هم تطابق ندارد.</p>
+<h3 id="۹-۴-ssg-چیست-137">۹.۴. SSG چیست؟</h3>
+<p>SSG مخفف Static Site Generation است.</p>
+<p>در SSG، صفحات HTML هنگام Build پروژه تولید می‌شوند؛ نه هنگام هر درخواست کاربر.</p>
+<p>یعنی در زمان آماده‌سازی و انتشار پروژه، صفحات ساخته شده و به‌صورت فایل‌های استاتیک در اختیار Hosting یا CDN قرار می‌گیرند.</p>
+<p>Rendering 101: The Foundation of Modern Frontend Architecture - DEV Community</p>
+<h3 id="فرآیند-ssg-138">فرآیند SSG</h3>
+<ol class="source-list visual-steps" role="list">
+<li>1. توسعه‌دهنده پروژه را Build می‌کند.</li>
+<li>2. سیستم Build اطلاعات موردنیاز صفحات را جمع‌آوری می‌کند.</li>
+<li>3. HTML هر صفحه تولید می‌شود.</li>
+<li>4. فایل‌ها در Hosting یا CDN قرار می‌گیرند.</li>
+<li>5. کاربر درخواست یک صفحه را می‌دهد.</li>
+<li>6. فایل HTML آماده به کاربر تحویل داده می‌شود.</li>
+</ol>
+<h3 id="مزایای-ssg-139">مزایای SSG</h3>
+<p>سرعت مناسب تحویل محتوای اولیه</p>
+<p>کاهش پردازش Server هنگام درخواست</p>
+<p>قابلیت Cache آسان‌تر</p>
+<p>هزینه میزبانی نسبتاً پایین</p>
+<p>مناسب محتوای نسبتاً ثابت</p>
+<p>سطح حمله کمتر در مقایسه با Backendهای پویای پیچیده برای برخی سایت‌ها</p>
+<h3 id="معایب-ssg-140">معایب SSG</h3>
+<p>محتوای تولیدشده ممکن است قدیمی شود.</p>
+<p>برای هر تغییر محتوا ممکن است نیاز به Build مجدد باشد.</p>
+<p>تولید تعداد بسیار زیاد صفحات در Build Time می‌تواند زمان‌بر باشد.</p>
+<p>برای داده‌های کاملاً شخصی و لحظه‌ای مناسب نیست، مگر اینکه بخش‌های پویا جداگانه مدیریت شوند.</p>
+<p>مثال کاربردی
+وب‌سایت رزومه شخصی، وبلاگ، مستندات فنی یا سایت معرفی خدمات را در نظر بگیر.</p>
+<p>بخش زیادی از محتوای آن‌ها دائماً تغییر نمی‌کند.</p>
+<p>در چنین شرایطی SSG انتخاب مناسبی است.</p>
+<h3 id="۹-۵-تفاوت-csr-و-ssr-و-ssg-141">۹.۵. تفاوت CSR و SSR و SSG</h3>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">CSR</th><th scope="col">SSR</th><th scope="col">SSG</th></tr></thead><tbody><tr><th scope="row">تولید HTML</th><td>مرورگر</td><td>سرور هنگام درخواست</td><td>زمان Build</td></tr><tr><th scope="row">زمان تولید محتوا</th><td>در مرورگر</td><td>زمان Request</td><td>زمان Build</td></tr><tr><th scope="row">محتوای اولیه</th><td>ممکن است ناقص باشد</td><td>معمولاً آماده است</td><td>آماده است</td></tr><tr><th scope="row">وابستگی نمایش اولیه به JS</th><td>معمولاً زیاد</td><td>کمتر</td><td>کمتر</td></tr><tr><th scope="row">محتوای داینامیک</th><td>مناسب</td><td>بسیار مناسب</td><td>نیازمند راهکار تکمیلی</td></tr><tr><th scope="row">پردازش هنگام Request</th><td>کمتر برای HTML</td><td>بیشتر</td><td>بسیار کم</td></tr><tr><th scope="row">SEO</th><td>نیازمند راهکار مناسب</td><td>مناسب</td><td>مناسب</td></tr><tr><th scope="row">مثال</th><td>داشبورد</td><td>صفحه محصول شخصی‌سازی‌شده</td><td>وبلاگ</td></tr></tbody></table>
+<h3 id="۹-۶-چه-زمانی-از-هرکدام-استفاده-کنیم-142">۹.۶. چه زمانی از هرکدام استفاده کنیم؟</h3>
+<p>سناریو</p>
+<p>روش پیشنهادی</p>
+<p>پنل مدیریتی خصوصی</p>
+<p>CSR می‌تواند مناسب باشد</p>
+<p>صفحه محصول فروشگاه</p>
+<p>SSR یا SSG، بسته به پویایی اطلاعات</p>
+<p>وبلاگ</p>
+<p>SSG</p>
+<p>وب‌سایت رزومه</p>
+<p>SSG</p>
+<p>داشبورد مالی لحظه‌ای</p>
+<p>CSR یا ترکیبی</p>
+<p>صفحه عمومی اخبار</p>
+<p>SSR یا SSG با روش به‌روزرسانی مناسب</p>
+<p>پنل کاربران</p>
+<p>CSR یا معماری ترکیبی</p>
+<p>نکته مهم: این‌ها توصیه‌های عمومی هستند، نه قوانین قطعی. انتخاب روش به نیازهای SEO، تازگی اطلاعات، نوع تعامل، زیرساخت و هزینه بستگی دارد.</p>
+<h3 id="۹-۷-مفهوم-hybrid-rendering-143">۹.۷. مفهوم Hybrid Rendering</h3>
+<p>در برنامه‌های مدرن الزامی نیست که همه صفحات فقط از یک روش استفاده کنند.</p>
+<p>ممکن است یک برنامه از چند روش به‌صورت ترکیبی استفاده کند.</p>
+<p>برای مثال، یک فروشگاه اینترنتی می‌تواند:</p>
+<p>صفحه اصلی را با SSG تولید کند.</p>
+<p>صفحات محصول را با SSR تولید کند.</p>
+<p>پنل کاربری را با CSR اجرا کند.</p>
+<p>این مدل Hybrid Rendering نام دارد.</p>
+<p>این رویکرد در معماری برنامه‌های مدرن مبتنی بر React بسیار مهم است. </p>
+<p>MDN</p><p>+3</p>
+<h2 id="۱۰-مفهوم-api-و-نحوه-ارتباط-frontend-و-backend-144">۱۰. مفهوم API و نحوه ارتباط Frontend و Backend</h2>
+<p>این آخرین بخش فصل اول است و یکی از کاربردی‌ترین مباحث برای مصاحبه شغلی React به شمار می‌رود.</p>
+<h3 id="۱۰-۱-api-چیست-145">۱۰.۱. API چیست؟</h3>
+<p>API مخفف Application Programming Interface است.</p>
+<p>API مجموعه‌ای از قراردادها و رابط‌هاست که به دو نرم‌افزار اجازه می‌دهد با یکدیگر ارتباط برقرار کنند.</p>
+<p>به زبان ساده:</p>
+<p>API مانند یک واسطه استاندارد است که مشخص می‌کند یک نرم‌افزار چگونه می‌تواند از قابلیت‌ها یا اطلاعات نرم‌افزار دیگر استفاده کند.</p>
+<p>API محدود به وب نیست؛ در سیستم‌عامل‌ها، کتابخانه‌ها، نرم‌افزارهای دسکتاپ و سرویس‌های مختلف نیز وجود دارد.</p>
+<p>اما در توسعه Frontend، وقتی می‌گوییم API، معمولاً منظورمان Web API یا Backend API است.</p>
+<h3 id="۱۰-۲-api-در-معماری-react-چه-نقشی-دارد-146">۱۰.۲. API در معماری React چه نقشی دارد؟</h3>
+<p>فرض کن یک فروشگاه اینترنتی با React ساخته‌ای.</p>
+<p>React مسئول نمایش صفحه محصولات است.</p>
+<p>اما اطلاعات محصولات در Backend یا Database نگهداری می‌شود.</p>
+<p>React برای دریافت این اطلاعات به یک رابط ارتباطی نیاز دارد.</p>
+<p>این رابط همان API است.</p>
+<p>React / Frontend</p>
+<p>نمایش محصولات و دریافت تعامل کاربر</p>
+<p>HTTP Request</p><p>API / Backend</p>
+<p>دریافت، اعتبارسنجی و پردازش درخواست</p>
+<p>دریافت و ذخیره اطلاعات</p>
+<p>Database</p>
+<p>ذخیره اطلاعات محصولات و سفارش‌ها</p>
+<h3 id="۱۰-۳-فرآیند-ارتباط-react-با-backend-147">۱۰.۳. فرآیند ارتباط React با Backend</h3>
+<p>فرض کن کاربر وارد صفحه محصولات می‌شود.</p>
+<p>چه اتفاقی رخ می‌دهد؟</p>
+<p>مرحله ۱: ارسال درخواست</p>
+<p>React برای دریافت محصولات، یک درخواست به API ارسال می‌کند.</p>
+<p>مرحله ۲: دریافت درخواست توسط Backend</p>
+<p>Backend درخواست را دریافت و مسیر مربوطه را تشخیص می‌دهد.</p>
+<p>مرحله ۳: اعتبارسنجی</p>
+<p>Backend اطلاعات درخواست، دسترسی کاربر و پارامترهای موردنیاز را بررسی می‌کند.</p>
+<p>مرحله ۴: ارتباط با Database</p>
+<p>در صورت نیاز Backend اطلاعات محصولات را از Database دریافت می‌کند.</p>
+<p>مرحله ۵: پردازش اطلاعات</p>
+<p>Backend اطلاعات را پردازش و ساختار پاسخ را آماده می‌کند.</p>
+<p>مرحله ۶: ارسال Response</p>
+<p>پاسخ HTTP به React برگردانده می‌شود.</p>
+<p>مرحله ۷: پردازش پاسخ توسط Frontend</p>
+<p>React پاسخ را دریافت می‌کند و بر اساس وضعیت درخواست، رابط کاربری را به‌روزرسانی می‌کند.</p>
+<h3 id="۱۰-۴-api-endpoint-چیست-148">۱۰.۴. API Endpoint چیست؟</h3>
+<p>Endpoint آدرس مشخصی است که برای دسترسی به یک قابلیت یا منبع API استفاده می‌شود.</p>
+<p>برای مثال، یک Backend فروشگاهی ممکن است Endpointهای زیر را داشته باشد:</p>
+<p>Endpoint مفهومی</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table reference-table" data-enhanced-table="true" dir="rtl" role="table"><caption>کاربرد</caption><tbody><tr><th scope="row">/products</th><td>دریافت فهرست محصولات</td></tr><tr><th scope="row">/products/:id</th><td>دریافت مشخصات یک محصول</td></tr><tr><th scope="row">/users</th><td>مدیریت کاربران</td></tr><tr><th scope="row">/orders</th><td>مدیریت سفارش‌ها</td></tr><tr><th scope="row">/auth/login</th><td>ورود کاربر</td></tr><tr><th scope="row">/categories</th><td>دریافت دسته‌بندی‌ها</td></tr></tbody></table>
+<p>نکته: Endpoint تنها یک مسیر نیست؛ رفتار آن معمولاً به HTTP Method، Headerها، پارامترها و قرارداد API نیز وابسته است.</p>
+<h3 id="۱۰-۵-rest-api-چیست-149">۱۰.۵. REST API چیست؟</h3>
+<p>REST مخفف Representational State Transfer است.</p>
+<p>REST یک سبک معماری برای طراحی سیستم‌های توزیع‌شده، به‌خصوص Web APIهاست.</p>
+<p>در REST منابع اهمیت دارند و هر Resource معمولاً از طریق URI قابل‌شناسایی است.</p>
+<p>اصول و ویژگی‌های مهم REST عبارت‌اند از:</p>
+<h2 id="۱-client-server-separation-150">۱. Client-Server Separation</h2>
+<p>Client و Server مسئولیت‌های مستقل دارند.</p>
+<h2 id="۲-statelessness-151">۲. Statelessness</h2>
+<p>هر درخواست باید اطلاعات لازم برای پردازش خودش را داشته باشد.</p>
+<h2 id="۳-uniform-interface-152">۳. Uniform Interface</h2>
+<p>ارتباط از طریق یک رابط استاندارد و قراردادهای مشخص انجام می‌شود.</p>
+<h2 id="۴-cacheability-153">۴. Cacheability</h2>
+<p>پاسخ‌ها می‌توانند در شرایط مشخص Cache شوند.</p>
+<h2 id="۵-layered-system-154">۵. Layered System</h2>
+<p>معماری می‌تواند از لایه‌های واسط مانند Proxy و Gateway استفاده کند.</p>
+<h2 id="۶-code-on-demand-155">۶. Code on Demand</h2>
+<p>این ویژگی اختیاری است و اجازه می‌دهد در صورت نیاز کد اجرایی از سرور به Client منتقل شود.</p>
+<h3 id="۱۰-۶-تفاوت-rest-و-api-156">۱۰.۶. تفاوت REST و API</h3>
+<p>این دو مفهوم مترادف نیستند.</p>
+<p>API مفهوم عمومی رابط ارتباطی میان نرم‌افزارهاست.</p>
+<p>REST یکی از سبک‌های معماری برای طراحی Web API است.</p>
+<p>انواع دیگر ارتباط و طراحی API نیز وجود دارند:</p>
+<p>REST</p>
+<p>GraphQL</p>
+<p>SOAP</p>
+<p>gRPC</p>
+<p>WebSocket API</p>
+<h3 id="۱۰-۷-json-چیست-157">۱۰.۷. JSON چیست؟</h3>
+<p>JSON مخفف JavaScript Object Notation است.</p>
+<p>JSON یک قالب متنی برای تبادل اطلاعات میان سیستم‌هاست.</p>
+<p>دلیل محبوبیت آن در توسعه وب:</p>
+<h3 id="ساختار-ساده-158">ساختار ساده</h3>
+<p>خوانایی مناسب</p>
+<p>حجم نسبتاً کم</p>
+<p>پشتیبانی گسترده</p>
+<p>قابلیت پردازش در زبان‌های مختلف</p>
+<p>در پروژه‌های React، معمولاً Backend اطلاعات را در قالب JSON ارسال می‌کند و Frontend آن را دریافت و پردازش می‌کند.</p>
+<p>نکته: JSON خود API نیست؛ بلکه یکی از قالب‌های متداول انتقال داده است.</p>
+<h3 id="۱۰-۸-authentication-و-authorization-در-ارتباط-159">۱۰.۸. Authentication و Authorization در ارتباط Frontend و Backend</h3>
+<p>این دو مفهوم را حتماً از یکدیگر تفکیک کن.</p>
+<p>Authentication: احراز هویت</p>
+<p>یعنی سیستم بررسی کند کاربر چه کسی است.</p>
+<p>مثلاً کاربر با نام کاربری و رمز عبور وارد سیستم می‌شود.</p>
+<p>Authorization: مجوز دسترسی</p>
+<p>یعنی پس از مشخص‌شدن هویت کاربر، بررسی شود اجازه انجام چه عملیاتی را دارد.</p>
+<p>مثلاً یک کاربر عادی می‌تواند محصولات را مشاهده کند؛ اما اجازه حذف محصول را ندارد.</p>
+<p>چرخه کلی Authentication</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. کاربر اطلاعات ورود را ارسال می‌کند.</li>
+<li>2. Backend اطلاعات را اعتبارسنجی می‌کند.</li>
+<li>3. در صورت موفقیت، اطلاعات یا مکانیزم احراز هویت صادر می‌شود.</li>
+<li>4. Client درخواست‌های بعدی را با اطلاعات احراز هویت مناسب ارسال می‌کند.</li>
+<li>5. Backend هویت و مجوز دسترسی را بررسی می‌کند.</li>
+<li>6. نتیجه عملیات را برمی‌گرداند.</li>
+</ol>
+<p>نکته امنیتی مهم: اینکه در React یک دکمه مدیریت را از کاربر مخفی کنی، به معنی محافظت از عملیات نیست. کنترل نهایی مجوزها باید در Backend انجام شود.</p>
+<h3 id="۱۰-۹-cors-چیست-160">۱۰.۹. CORS چیست؟</h3>
+<p>CORS مخفف Cross-Origin Resource Sharing است.</p>
+<p>CORS سازوکاری مبتنی بر HTTP Headers است که مشخص می‌کند مرورگر اجازه دارد پاسخ درخواست‌های Cross-Origin را در اختیار JavaScript صفحه قرار دهد یا نه.</p>
+<h3 id="origin-چیست-161">Origin چیست؟</h3>
+<p>Origin از سه بخش تشکیل می‌شود:</p>
+<p>Scheme یا Protocol</p>
+<p>Host</p>
+<p>Port</p>
+<p>برای مثال:</p>
+<p>https://example.com:443</p>
+<p>سه آدرس زیر Origin یکسان ندارند:</p>
+<p>http://example.com</p>
+<p>https://example.com</p>
+<p>https://api.example.com</p>
+<p>زیرا در آن‌ها Protocol یا Host متفاوت است.</p>
+<p>حتی تفاوت Port نیز باعث تفاوت Origin می‌شود.</p>
+<p>چرا CORS اتفاق می‌افتد؟
+فرض کن برنامه React روی یک دامنه اجرا می‌شود و Backend روی دامنه دیگری قرار دارد.</p>
+<p>مرورگر برای محافظت از اطلاعات کاربران، سیاست Same-Origin Policy را اعمال می‌کند.</p>
+<p>در نتیجه Backend باید در صورت مجازبودن ارتباط، Headerهای مناسب CORS را ارسال کند.</p>
+<h3 id="preflight-request-چیست-162">Preflight Request چیست؟</h3>
+<p>برای برخی درخواست‌های Cross-Origin، مرورگر پیش از درخواست اصلی، یک درخواست OPTIONS ارسال می‌کند.</p>
+<p>این درخواست به Server اجازه می‌دهد بررسی کند آیا Method و Headerهای موردنظر از طرف آن Origin مجاز هستند یا خیر.</p>
+<p>این فرآیند Preflight نام دارد.</p>
+<p>Day 14: Conquering CORS (Cross-Origin Resource Sharing) in Frontend System Design
+سؤال بسیار پرتکرار: آیا CORS مشکل Backend است یا Frontend؟
+پاسخ:</p>
+<p>CORS یک سیاست امنیتی است که توسط مرورگر اجرا می‌شود و Backend باید Headerهای مناسب را برای اعلام مجازبودن Originها ارائه کند. توسعه‌دهنده Frontend می‌تواند مشکل را تشخیص دهد، اما معمولاً راه‌حل اصلی باید در تنظیمات Server یا معماری ارتباط قرار بگیرد.</p>
+<p>نکته: CORS یک مکانیزم احراز هویت نیست و نباید به‌عنوان جایگزین کنترل دسترسی Backend در نظر گرفته شود. </p>
+<p>MDN</p><p>+1</p>
+<h3 id="۱۰-۱۰-چرا-api-ممکن-است-خطا-برگرداند-163">۱۰.۱۰. چرا API ممکن است خطا برگرداند؟</h3>
+<p>در یک برنامه واقعی ممکن است درخواست API با مشکلات مختلف روبه‌رو شود:</p>
+<p>نوع خطا</p>
+<p>توضیح</p>
+<p>Network Error</p>
+<p>مشکل در ارتباط شبکه</p>
+<p>Timeout</p>
+<p>پاسخ در زمان مناسب دریافت نشده</p>
+<p>400</p>
+<p>درخواست نامعتبر</p>
+<p>401</p>
+<p>احراز هویت نامعتبر یا انجام‌نشده</p>
+<p>403</p>
+<p>عدم مجوز دسترسی</p>
+<p>404</p>
+<p>منبع پیدا نشده</p>
+<p>429</p>
+<p>تعداد درخواست‌ها بیش از حد مجاز</p>
+<p>500</p>
+<p>خطای داخلی Backend</p>
+<p>503</p>
+<p>سرویس موقتاً در دسترس نیست</p>
+<p>از دید برنامه‌نویس React، مدیریت صحیح این خطاها اهمیت زیادی دارد.</p>
+<p>مثلاً UI نباید در زمان خطای API همچنان Loading باقی بماند.</p>
+<p>باید برای وضعیت‌های مختلف راهکار مشخص داشته باشیم:</p>
+<p>Loading State</p>
+<p>Success State</p>
+<p>Empty State</p>
+<p>Error State</p>
+<p>Retry Mechanism</p>
+<h3 id="۱۰-۱۱-آیا-frontend-باید-به-اطلاعات-backend-اع-164">۱۰.۱۱. آیا Frontend باید به اطلاعات Backend اعتماد کند؟</h3>
+<p>خیر.</p>
+<p>Frontend یک محیط تحت کنترل کاربر است. کاربر می‌تواند درخواست‌ها را از DevTools مشاهده یا حتی تغییر دهد.</p>
+<p>بنابراین Backend باید مستقلاً موارد زیر را بررسی کند:</p>
+<p>معتبر بودن اطلاعات ورودی</p>
+<p>موجودی محصول</p>
+<p>قیمت نهایی</p>
+<p>مجوز دسترسی</p>
+<p>مالکیت اطلاعات</p>
+<p>محدودیت‌های تجاری</p>
+<p>صحت عملیات</p>
+<p>مثلاً اگر کاربر قیمت یک محصول را در مرورگر از ۱۰ میلیون به ۱ میلیون تغییر بدهد، Backend نباید قیمت ارسالی از Client را به‌عنوان مرجع نهایی قبول کند.</p>
+<p>قیمت واقعی باید از منبع معتبر سمت سرور تعیین شود.</p>
+<h2 id="۱۱-سؤالات-مهم-مصاحبه-از-فصل-اول-165">۱۱. سؤالات مهم مصاحبه از فصل اول</h2>
+<p>در این قسمت سؤالاتی را آورده‌ام که ممکن است یک مصاحبه‌کننده برای سنجش درک معماری وب از تو بپرسد. پاسخ‌ها را طوری نوشته‌ام که بتوانی در جلسه مصاحبه با زبان خودت بیان کنی.</p>
+<p>سؤالات پایه و مفهومی</p>
+<h2 id="۱-وقتی-یک-url-را-در-مرورگر-وارد-می-کنیم-از-اب-166">۱. وقتی یک URL را در مرورگر وارد می‌کنیم، از ابتدا تا نمایش صفحه چه اتفاقی می‌افتد؟</h2>
+<p>پاسخ پیشنهادی:</p>
+<p>ابتدا مرورگر URL را پردازش می‌کند و در صورت نیاز از طریق DNS آدرس IP مقصد را پیدا می‌کند. سپس ارتباط شبکه‌ای برقرار می‌شود و درخواست HTTP ارسال می‌شود. سرور پاسخ را برمی‌گرداند و مرورگر منابعی مانند HTML، CSS و JavaScript را دریافت می‌کند. سپس HTML به DOM و CSS به CSSOM تبدیل می‌شود و مرورگر با استفاده از این اطلاعات مراحل Style Calculation، Layout، Paint و Composite را انجام می‌دهد تا صفحه نمایش داده شود.</p>
+<h2 id="۲-تفاوت-frontend-و-backend-چیست-167">۲. تفاوت Frontend و Backend چیست؟</h2>
+<p>Frontend بخش قابل تعامل با کاربر است و مسئول نمایش اطلاعات و مدیریت تعاملات است. Backend منطق اصلی سیستم، پردازش درخواست‌ها، احراز هویت، کنترل دسترسی و ارتباط با Database را مدیریت می‌کند.</p>
+<h2 id="۳-چرا-نباید-react-مستقیما-به-database-متصل-شو-168">۳. چرا نباید React مستقیماً به Database متصل شود؟</h2>
+<p>چون اطلاعات اتصال پایگاه داده و دسترسی‌های حساس نباید در اختیار مرورگر قرار بگیرند. همچنین Backend باید مرجع اعتبارسنجی و کنترل امنیتی اطلاعات باشد.</p>
+<h2 id="۴-تفاوت-http-و-https-چیست-169">۴. تفاوت HTTP و HTTPS چیست؟</h2>
+<p>HTTPS از TLS برای رمزنگاری ارتباط، محافظت از یکپارچگی داده‌ها و احراز هویت سرور استفاده می‌کند؛ HTTP به‌تنهایی این حفاظت‌ها را فراهم نمی‌کند.</p>
+<h2 id="۵-چرا-http-را-stateless-می-نامند-170">۵. چرا HTTP را Stateless می‌نامند؟</h2>
+<p>چون پروتکل HTTP به‌صورت ذاتی اطلاعات درخواست‌های قبلی را برای درخواست بعدی نگهداری نمی‌کند. برای حفظ وضعیت کاربر از Session، Cookie و Token استفاده می‌شود.</p>
+<h2 id="۶-تفاوت-dns-و-hosting-چیست-171">۶. تفاوت DNS و Hosting چیست؟</h2>
+<p>DNS به پیدا کردن اطلاعات شبکه‌ای مقصد یک دامنه کمک می‌کند؛ Hosting محیطی است که منابع وب‌سایت یا برنامه روی آن نگهداری و ارائه می‌شوند.</p>
+<h2 id="۷-dom-چیست-و-چه-تفاوتی-با-html-دارد-172">۷. DOM چیست و چه تفاوتی با HTML دارد؟</h2>
+<p>HTML زبان نشانه‌گذاری برای توصیف ساختار سند است؛ DOM مدل شیءگرای ایجادشده از سند HTML در حافظه مرورگر است که برنامه‌ها می‌توانند از طریق آن سند را بخوانند و تغییر دهند.</p>
+<h2 id="۸-آیا-هر-تغییر-در-react-باعث-تغییر-dom-می-شود-173">۸. آیا هر تغییر در React باعث تغییر DOM می‌شود؟</h2>
+<p>خیر. ممکن است Component دوباره Render شود، اما خروجی جدید از نظر ساختار DOM تفاوتی با خروجی قبلی نداشته باشد. در این حالت لزوماً نیازی به تغییر DOM نیست.</p>
+<p>سؤالات معماری</p>
+<h2 id="۹-تفاوت-spa-و-mpa-چیست-174">۹. تفاوت SPA و MPA چیست؟</h2>
+<p>SPA معمولاً از یک سند اصلی استفاده می‌کند و Navigation بین صفحات بدون بارگذاری مجدد سند انجام می‌شود. MPA معمولاً برای هر صفحه سند جداگانه دریافت می‌کند.</p>
+<h2 id="۱۰-آیا-spa-همیشه-csr-است-175">۱۰. آیا SPA همیشه CSR است؟</h2>
+<p>خیر. SPA می‌تواند HTML اولیه را با SSR تولید کند و سپس Navigationهای بعدی را به شکل Client-Side مدیریت کند.</p>
+<h2 id="۱۱-تفاوت-csr-و-ssr-چیست-176">۱۱. تفاوت CSR و SSR چیست؟</h2>
+<p>در CSR، محتوای اصلی رابط کاربری عمدتاً در مرورگر و با اجرای JavaScript تولید می‌شود. در SSR، سرور HTML صفحه را هنگام دریافت درخواست تولید می‌کند و به مرورگر می‌فرستد.</p>
+<h2 id="۱۲-تفاوت-ssr-و-ssg-چیست-177">۱۲. تفاوت SSR و SSG چیست؟</h2>
+<p>در SSR، HTML معمولاً هنگام درخواست کاربر تولید می‌شود؛ اما در SSG، HTML در زمان Build از قبل تولید شده و آماده ارائه است.</p>
+<h2 id="۱۳-hydration-چیست-178">۱۳. Hydration چیست؟</h2>
+<p>فرآیندی در React که طی آن React با HTML تولیدشده در سرور هماهنگ می‌شود و رفتارهای تعاملی را در مرورگر فعال می‌کند.</p>
+<h2 id="۱۴-چرا-ssr-لزوما-همیشه-سریع-تر-از-csr-نیست-179">۱۴. چرا SSR لزوماً همیشه سریع‌تر از CSR نیست؟</h2>
+<p>چون SSR هزینه پردازش سمت سرور دارد و ممکن است TTFB افزایش پیدا کند. همچنین پس از دریافت HTML ممکن است مرورگر همچنان منتظر JavaScript و Hydration باشد تا تعاملات فعال شوند. سرعت واقعی به شرایط پروژه و معیار موردنظر بستگی دارد.</p>
+<h2 id="۱۵-cors-چیست-و-چرا-اتفاق-می-افتد-180">۱۵. CORS چیست و چرا اتفاق می‌افتد؟</h2>
+<p>CORS مکانیزمی امنیتی در مرورگر برای کنترل دسترسی به پاسخ درخواست‌های Cross-Origin است. سرور باید Originهای مجاز را مشخص کند.</p>
+<p>سؤالات سناریومحور
+این سؤالات برای سنجش بلوغ فنی یک برنامه‌نویس میدلول بسیار مهم هستند.</p>
+<h2 id="۱۶-فرض-کن-api-در-postman-به-درستی-کار-می-کند--181">۱۶. فرض کن API در Postman به‌درستی کار می‌کند، اما در React خطای CORS دریافت می‌کنی. چرا؟</h2>
+<p>Postman مانند مرورگر محدودیت Same-Origin Policy را اعمال نمی‌کند. اما مرورگر دسترسی JavaScript به پاسخ‌های Cross-Origin را بر اساس سیاست CORS کنترل می‌کند. بنابراین ممکن است API در Postman موفق باشد ولی مرورگر پاسخ آن را در اختیار برنامه قرار ندهد.</p>
+<ol class="source-list" role="list">
+<li>۱۷. فرض کن اطلاعات صفحه در Database وجود دارد، اما کاربر در مرورگر چیزی مشاهده نمی‌کند. چه مواردی را بررسی می‌کنی؟</li>
+</ol>
+<p>ابتدا وضعیت درخواست API را در Network بررسی می‌کنم. سپس Response، ساختار داده دریافتی، وضعیت State، خطاهای JavaScript و شرایط رندر Component را بررسی می‌کنم. در نهایت CSS و مشکلات احتمالی نمایش محتوا را بررسی خواهم کرد.</p>
+<h2 id="۱۸-چرا-گاهی-صفحه-در-بارگذاری-اولیه-سفید-است-و-182">۱۸. چرا گاهی صفحه در بارگذاری اولیه سفید است ولی بعد از چند لحظه نمایش داده می‌شود؟</h2>
+<p>ممکن است برنامه از CSR استفاده کند و مرورگر ابتدا HTML کم‌محتوایی دریافت کرده باشد. سپس باید JavaScript دریافت و اجرا شود و React رابط کاربری را تولید کند. مشکلات شبکه، Bundle بزرگ یا خطای اجرای JavaScript می‌توانند این تأخیر را بیشتر کنند.</p>
+<h2 id="۱۹-اگر-اطلاعات-یک-صفحه-مرتب-تغییر-کند-ssg-انت-183">۱۹. اگر اطلاعات یک صفحه مرتب تغییر کند، SSG انتخاب مناسبی است؟</h2>
+<p>بستگی به میزان تغییرات دارد. اگر اطلاعات لحظه‌ای باشند، SSR یا دریافت داده به‌صورت Client-Side مناسب‌تر است. اگر اطلاعات فقط گاهی تغییر کنند، SSG همراه با بازتولید یا به‌روزرسانی دوره‌ای نیز می‌تواند انتخاب خوبی باشد.</p>
+<h2 id="۲۰-اگر-یک-پروژه-هم-صفحات-عمومی-و-هم-پنل-مدیری-184">۲۰. اگر یک پروژه هم صفحات عمومی و هم پنل مدیریتی داشته باشد، چه معماری‌ای پیشنهاد می‌کنی؟</h2>
+<p>ابتدا نیازهای هر بخش را جداگانه بررسی می‌کنم. صفحات عمومی که SEO اهمیت دارد می‌توانند از SSR یا SSG استفاده کنند. پنل مدیریتی که تعاملات و State زیادی دارد می‌تواند CSR باشد. در صورت نیاز می‌توان این روش‌ها را در یک معماری ترکیبی استفاده کرد.</p>
+<h2 id="۱۲-جمع-بندی-فصل-اول-چه-چیزهایی-را-باید-کاملا--185">۱۲. جمع‌بندی فصل اول؛ چه چیزهایی را باید کاملاً بلد باشی؟</h2>
+<p>برای مصاحبه Mid-Level لازم نیست تمام جزئیات پیاده‌سازی DNS یا موتور مرورگر را در حد متخصص شبکه بدانی؛ اما باید مفاهیم و ارتباط آن‌ها را به‌درستی توضیح بدهی.</p>
+<p>چک‌لیست تسلط بر فصل اول
+مواردی که بر آن‌ها تسلط داری علامت بزن.</p>
+<p>0/20</p>
+<h3 id="تفاوت-client-و-server-و-مسئولیت-هرکدام-186">تفاوت Client و Server و مسئولیت هرکدام</h3>
+<p>چرخه کامل ورود URL تا نمایش صفحه</p>
+<p>نحوه عملکرد DNS و DNS Records</p>
+<h3 id="تفاوت-domain-و-url-و-ip-187">تفاوت Domain و URL و IP</h3>
+<h3 id="ساختار-http-request-و-response-188">ساختار HTTP Request و Response</h3>
+<p>HTTP Methods و Status Codes</p>
+<p>مفهوم Stateless در HTTP</p>
+<h3 id="تفاوت-http-و-https-و-نقش-tls-189">تفاوت HTTP و HTTPS و نقش TLS</h3>
+<p>DOM و CSSOM و Render Tree</p>
+<p>Layout، Paint، Reflow و Repaint</p>
+<h3 id="تفاوت-dom-و-virtual-dom-190">تفاوت DOM و Virtual DOM</h3>
+<p>Reconciliation و نقش Key</p>
+<h3 id="تفاوت-spa-و-mpa-191">تفاوت SPA و MPA</h3>
+<h3 id="تفاوت-csr-و-ssr-و-ssg-192">تفاوت CSR و SSR و SSG</h3>
+<p>مفهوم Hydration و Hydration Mismatch</p>
+<p>API و REST و Endpoint و JSON</p>
+<p>Authentication و Authorization</p>
+<p>CORS و Preflight Request</p>
+<p>نحوه ارتباط React با Backend</p>
+<p>مدیریت خطا و وضعیت درخواست در Frontend</p><p>منابع مطالعاتی معتبر</p><p>برای عمیق‌تر شدن مطالب این فصل، این منابع مرجع را پیشنهاد می‌کنم:</p>
+<p>MDN – How the Web Works؛ چرخه کلی عملکرد وب و DNS.</p>
+<p>MDN – How Browsers Work؛ معماری رندرینگ مرورگر.</p>
+<p>MDN – HTTP Overview؛ ساختار HTTP.</p>
+<p>MDN – DOM؛ مدل سند.</p>
+<p>MDN – Introduction to Client-Side Frameworks؛ معماری Rendering.</p>
+<p>MDN – CORS؛ ارتباط بین Originهای مختلف.</p>
+<p>MDN – Same-Origin Policy؛ سیاست امنیتی مرورگر.</p>
+<h2 id="پیشنهاد-من-برای-نحوه-مطالعه-این-فصل-193">پیشنهاد من برای نحوه مطالعه این فصل</h2>
+<p>یک نکته مهم را در نظر داشته باش: در مصاحبه، حفظ‌کردن تعریف‌ها به‌تنهایی امتیاز زیادی به تو نمی‌دهد.</p>
+<p>مثلاً اگر بگویی SSR یعنی تولید HTML در سرور، پاسخ درستی داده‌ای؛ اما یک مصاحبه‌کننده میدلول ممکن است بپرسد:</p>
+<blockquote>«پس چرا با وجود اینکه HTML در سرور تولید شده، باز هم باید JavaScript در مرورگر اجرا شود؟»</blockquote>
+<p>اینجاست که باید Hydration، تعاملات Client و تفاوت HTML اولیه با رابط کاربری تعاملی را درک کرده باشی.</p>
+<p>بنابراین معیار تسلط تو بر هر مبحث این است که بتوانی:</p>
+<p>آن را تعریف کنی.</p>
+<p>نحوه عملکردش را توضیح بدهی.</p>
+<h3 id="تفاوتش-با-مفاهیم-مشابه-را-بیان-کنی-194">تفاوتش با مفاهیم مشابه را بیان کنی.</h3>
+<p>کاربرد و محدودیتش را در پروژه واقعی توضیح بدهی.</p>
+<p>برای یک سناریوی واقعی انتخاب فنی مناسبی داشته باشی.</p>
+<p>هدف ما این است که در پایان مطالعه، بتوانی در مصاحبه نه‌فقط به سؤال پاسخ بدهی، بلکه درباره تصمیمات فنی یک پروژه React نیز استدلال کنی.</p></article>
+<details class="page-outline sticky rounded-2xl border" id="pageOutline" open="">
+<summary>در این صفحه</summary>
+<nav aria-label="پرش به سرفصل‌های این فصل"><ol class="heading-list" id="headingToc"></ol></nav>
+</details>
+</div>
+<section class="chapter-test-cta" aria-labelledby="chapterTestTitle">
+  <div class="chapter-test-copy">
+    <span class="chapter-test-kicker">MR · KNOWLEDGE CHECK</span>
+    <h2 id="chapterTestTitle">آمادگی خودت را در این فصل بسنج</h2>
+    <p>به پرسش‌های مرتبط با همین فصل پاسخ بده و بعد از فکر کردن، پاسخ تشریحی هر سؤال را بررسی کن.</p>
+  </div>
+  <a class="chapter-test-button" href="questions.html?chapter=1" aria-label="شروع آزمون فصل 1: مبانی وب و Frontend">
+    <span class="chapter-test-button-icon" aria-hidden="true">✓</span>
+    <span><strong>آزمون و تست این فصل</strong><small>مشاهده سؤال‌های مرتبط با فصل ۱</small></span>
+    <span class="chapter-test-arrow" aria-hidden="true">←</span>
+  </a>
+</section>
+
+<nav aria-label="ناوبری فصل‌ها" class="reader-footer-nav">
+<a aria-label="فصل قبلی" class="footer-card next flex items-center" href="index.html#toc" id="prevChapterFooter">
+<span aria-hidden="true" class="footer-arrow">→</span>
+<span class="footer-meta"><span class="footer-kicker">فصل قبلی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+</a>
+<a class="footer-card home-card flex items-center" href="index.html#toc" id="homeChapterFooter"><span aria-hidden="true">⌂</span><span class="footer-name">فهرست</span></a>
+<a aria-label="فصل بعدی" class="footer-card prev flex items-center" href="index.html#toc" id="nextChapterFooter">
+<span class="footer-meta"><span class="footer-kicker">فصل بعدی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+<span aria-hidden="true" class="footer-arrow">←</span>
+</a>
+</nav>
+</div>
+</main>
+<dialog aria-labelledby="globalSearchTitle" class="global-search-dialog" id="globalSearchDialog">
+<div class="global-search-panel" dir="rtl">
+<div class="global-search-heading">
+<div><span class="search-eyebrow">MR · جست‌وجوی هوشمند جزوه</span><h2 id="globalSearchTitle">دنبال چه موضوعی می‌گردی؟</h2></div>
+<button aria-label="بستن جست‌وجو" class="tool-btn search-close" data-search-close="" type="button">✕</button>
+</div>
+<label class="global-search-field">
+<span class="sr-only">عبارت جست‌وجو</span>
+<span aria-hidden="true">⌕</span>
+<input autocomplete="off" id="globalSearchInput" placeholder="نام فصل، سرفصل، مفهوم یا سؤال را بنویس…" type="search"/>
+<kbd>ESC</kbd>
+</label>
+<div class="global-search-meta"><span aria-live="polite" id="globalSearchCount">جست‌وجو در فصل‌ها، سرفصل‌ها و بانک سؤال</span><span class="search-shortcut-hint">Ctrl / ⌘ + K</span></div>
+<div aria-label="نتایج جست‌وجو" class="global-search-results" id="globalSearchResults" role="listbox"></div>
+<div class="global-search-empty" id="globalSearchEmpty">برای شروع، نام یک مفهوم یا بخشی از عنوان را وارد کن.</div>
+</div>
+</dialog></body>
+</html>

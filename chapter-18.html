@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#faf8f3" name="theme-color"/>
+<meta content="جزوه فارسی آمادگی مصاحبه React در قالب کتاب‌خوان دیجیتال." name="description"/>
+<title>امنیت و Accessibility</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="preload"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.tailwindcss.com"></script>
+<script defer="True" src="assets/js/search-index.js"></script><script defer="" src="assets/js/main.js"></script>
+<script defer="" src="assets/js/reader-enhancements.js"></script><script defer="True" src="assets/js/search.js"></script>
+</head>
+<body data-chapter-id="18" data-page="chapter">
+<a class="skip-link" href="#mainContent">رفتن به محتوای اصلی</a>
+<div aria-label="پیشرفت مطالعه" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="reading-progress fixed top-0 inset-x-0 h-[3px]" id="readingProgressBar" role="progressbar"><span id="progressFill"></span></div>
+<header class="reader-topbar" role="banner">
+  <div class="topbar-brand-group">
+    <button aria-controls="readerSidebar" aria-expanded="true" aria-label="باز کردن فهرست فصل‌ها" class="tool-btn topbar-menu-toggle" id="menuToggle" type="button">
+      <span aria-hidden="true" class="tool-icon">☰</span><span class="tool-label">فهرست</span>
+    </button>
+    <a aria-label="MR — صفحه اصلی کتاب‌خوان React" class="topbar-brand" href="index.html">
+      <span aria-hidden="true" class="brand-mark">MR</span>
+      <span class="brand-name"><strong>MR</strong><small>React E-Reader</small></span>
+    </a>
+  </div>
+  <div class="topbar-context">
+    <span class="topbar-eyebrow">MR · READING SPACE</span>
+    <span class="topbar-title" id="currentChapterTitle">کتابخانه مطالعه</span>
+  </div>
+  <nav aria-label="ابزارهای مطالعه" class="topbar-tools">
+    <button aria-controls="globalSearchDialog" aria-haspopup="dialog" aria-label="جست‌وجوی سراسری فصل‌ها و سرفصل‌ها" class="tool-btn search-trigger" id="globalSearchToggle" type="button"><span aria-hidden="true" class="tool-icon">⌕</span><span class="tool-label">جست‌وجو</span></button>
+    <a aria-label="بانک مستقل سؤالات مصاحبه" class="tool-btn questions-nav-link" href="questions.html"><span aria-hidden="true" class="tool-icon">؟</span><span class="tool-label">بانک سؤال</span></a>
+    <div aria-label="تنظیم اندازه متن" class="toolbar-group font-tools">
+      <button aria-label="کوچک‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontDecrease" title="کوچک‌تر کردن قلم" type="button">A−</button>
+      <button aria-label="بزرگ‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontIncrease" title="بزرگ‌تر کردن قلم" type="button">A+</button>
+    </div>
+    <button aria-label="فعال‌کردن پوسته تاریک" aria-pressed="false" class="tool-btn theme-toggle" id="themeToggle" title="تغییر پوسته" type="button"><span aria-hidden="true" class="tool-icon" data-theme-icon="">☾</span></button>
+    <a aria-label="بازگشت به صفحه اصلی" class="tool-btn topbar-home-link" href="index.html"><span aria-hidden="true" class="tool-icon">⌂</span><span class="tool-label">خانه</span></a>
+    <div aria-label="جابجایی میان فصل‌ها" class="chapter-top-nav">
+      <a aria-label="فصل قبلی" class="tool-btn" href="index.html#toc" id="prevChapterTop"><span aria-hidden="true">→</span></a>
+      <a aria-label="فصل بعدی" class="tool-btn" href="index.html#toc" id="nextChapterTop"><span aria-hidden="true">←</span></a>
+    </div>
+  </nav>
+</header>
+<button aria-label="بستن فهرست فصل‌ها" class="drawer-backdrop" id="drawerBackdrop" type="button"></button>
+<aside aria-hidden="false" aria-label="فهرست فصل‌ها" class="reader-sidebar fixed right-0 z-50" id="readerSidebar">
+<div class="sidebar-heading">
+<div><h2>فهرست فصل‌ها</h2><div class="sidebar-subtitle" id="progressLabel">۲۰ فصل</div></div>
+<button aria-label="بستن فهرست" class="tool-btn sidebar-close" id="sidebarClose" type="button">✕</button>
+</div>
+<nav aria-label="ناوبری فصل‌ها"><ol class="toc-list" id="sidebarToc"></ol></nav>
+</aside>
+<main class="reader-main min-h-screen" id="mainContent" role="main">
+<div class="reader-shell mx-auto w-full">
+<div class="reader-layout grid items-start">
+<article aria-labelledby="chapterHeading" class="reader-article w-full" id="chapterArticle"><h1 class="chapter-title" id="chapterHeading">فصل ۱۸: امنیت و Accessibility</h1>
+<p>این فصل دو مسئولیت مهم توسعه‌دهنده Frontend را بررسی می‌کند:</p>
+<p>Security یا امنیت: محافظت از کاربران، اطلاعات، نشست‌ها و ارتباطات برنامه در برابر دسترسی و رفتار مخرب.</p>
+<p>Accessibility یا دسترس‌پذیری: طراحی و توسعه رابطی که افراد با توانایی‌ها، شرایط و روش‌های تعامل متفاوت بتوانند از آن استفاده کنند.</p>
+<p>در پروژه React، این دو موضوع صرفاً ویژگی‌های جانبی نیستند. امنیت نامناسب می‌تواند به سرقت حساب کاربری یا افشای اطلاعات منجر شود و دسترس‌پذیری ضعیف می‌تواند استفاده از محصول را برای بخشی از کاربران غیرممکن کند.</p>
+<p>برای مثال، در یک فروشگاه اینترنتی باید هم از اطلاعات ورود و سفارش کاربر محافظت کنیم و هم اطمینان داشته باشیم که فرم خرید، انتخاب روش ارسال و ثبت سفارش با صفحه‌کلید و Screen Reader قابل استفاده هستند.</p>
+<h2 id="نقشه-مفهومی-فصل-1">نقشه مفهومی فصل</h2>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">حوزه</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>موضوعات</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">امنیت وب</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>XSS، CSRF، SQL Injection</td>
+</tr>
+<tr>
+<th scope="row">احراز هویت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Secure Authentication و Token Storage</td>
+</tr>
+<tr>
+<th scope="row">انتقال امن اطلاعات</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>HTTPS و Secure API Communication</td>
+</tr>
+<tr>
+<th scope="row">سیاست‌های امنیتی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>CSP</td>
+</tr>
+<tr>
+<th scope="row">اعتبارسنجی و نمایش داده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Input Validation و Output Sanitization</td>
+</tr>
+<tr>
+<th scope="row">دسترس‌پذیری</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Web Accessibility و WCAG</td>
+</tr>
+<tr>
+<th scope="row">معنای عناصر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Semantic HTML و ARIA</td>
+</tr>
+<tr>
+<th scope="row">تعامل</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Keyboard Navigation و Focus Management</td>
+</tr>
+<tr>
+<th scope="row">فناوری‌های کمکی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Screen Readers</td>
+</tr>
+</tbody></table>
+<h2 id="بخش-اول-امنیت-در-frontend-2">بخش اول: امنیت در Frontend</h2>
+<h2 id="۱-مفهوم-web-security-3">۱. مفهوم Web Security</h2>
+<h3 id="۱-۱-امنیت-وب-چیست-4">۱.۱. امنیت وب چیست؟</h3>
+<p>Web Security مجموعه‌ای از اصول، استانداردها و تکنیک‌هاست که برای محافظت از برنامه‌های تحت وب، اطلاعات کاربران و ارتباطات میان اجزای سیستم به کار می‌رود.</p>
+<p>در یک برنامه تحت وب، چند لایه امنیتی با یکدیگر همکاری می‌کنند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- مرورگر و محیط اجرای Frontend</li>
+<li>- ارتباطات شبکه</li>
+<li>- Backend و APIها</li>
+<li>- سیستم احراز هویت و مدیریت نشست</li>
+<li>- پایگاه داده</li>
+<li>- زیرساخت و سرور</li>
+<li>- سرویس‌های خارجی</li>
+</ul>
+<p>Frontend بخشی از این معماری است؛ اما مسئولیت تمام امنیت سیستم را بر عهده ندارد.</p>
+<h3 id="۱-۲-مرز-مسئولیت-frontend-و-backend-5">۱.۲. مرز مسئولیت Frontend و Backend</h3>
+<p>یکی از مهم‌ترین اصول امنیت این است که هر چیزی که از مرورگر ارسال می‌شود، بالقوه قابل‌دست‌کاری است.</p>
+<p>کاربر یا مهاجم می‌تواند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- JavaScript برنامه را تغییر دهد.</li>
+<li>- درخواست‌های HTTP را مستقیماً ارسال کند.</li>
+<li>- مقادیر فرم‌ها را تغییر دهد.</li>
+<li>- محدودیت‌های رابط کاربری را دور بزند.</li>
+<li>- State برنامه را دست‌کاری کند.</li>
+<li>- اطلاعات ذخیره‌شده در مرورگر را تغییر دهد.</li>
+<li>- درخواست‌های API را خارج از رابط کاربری اجرا کند.</li>
+</ul>
+<p>بنابراین هیچ تصمیم امنیتی مهمی نباید فقط بر اساس وضعیت Frontend گرفته شود.</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">مسئولیت</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Frontend</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Backend</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">نمایش فرم و پیام اعتبارسنجی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>منبع نهایی اعتبارسنجی</td>
+</tr>
+<tr>
+<th scope="row">مخفی‌کردن دکمه غیرمجاز</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>برای تجربه کاربری</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کنترل واقعی دسترسی</td>
+</tr>
+<tr>
+<th scope="row">نگهداری وضعیت ورود در UI</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>اعتبارسنجی نشست یا Token</td>
+</tr>
+<tr>
+<th scope="row">کنترل دسترسی API</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+</tr>
+<tr>
+<th scope="row">جلوگیری قطعی از SQL Injection</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+</tr>
+<tr>
+<th scope="row">جلوگیری از CSRF</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>می‌تواند در ارسال Token یا Header مشارکت کند</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>باید کنترل و اعتبارسنجی کند</td>
+</tr>
+<tr>
+<th scope="row">مدیریت نشست امن</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بخشی از تعامل مرورگر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مسئول اصلی صدور، انقضا و ابطال</td>
+</tr>
+<tr>
+<th scope="row">نمایش امن داده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>باید داده‌ها و قراردادهای خروجی را نیز ایمن مدیریت کند</td>
+</tr>
+</tbody></table>
+<p>نکته کلیدی مصاحبه: مخفی کردن یک دکمه در React یک اقدام امنیتی نیست؛ فقط رابط کاربری را متناسب با دسترسی کاربر تنظیم می‌کند. Backend باید مجوز هر عملیات را مستقلاً بررسی کند.</p>
+<h2 id="۲-xss-cross-site-scripting-6">۲. XSS — Cross-Site Scripting</h2>
+<h3 id="۲-۱-xss-چیست-7">۲.۱. XSS چیست؟</h3>
+<p>XSS نوعی آسیب‌پذیری امنیتی است که در آن مهاجم باعث می‌شود محتوای مخرب در صفحه وب اجرا شود؛ معمولاً با سوءاستفاده از داده‌هایی که برنامه بدون کنترل مناسب وارد صفحه کرده است.</p>
+<p>به زبان ساده، برنامه داده‌ای را که باید به‌عنوان متن نمایش داده شود، به شکلی وارد مرورگر می‌کند که مرورگر آن را به‌عنوان HTML یا JavaScript قابل‌اجرا تفسیر می‌کند.</p>
+<p>هدف مهاجم ممکن است موارد زیر باشد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- اجرای عملیات با دسترسی کاربر</li>
+<li>- دسترسی به اطلاعاتی که JavaScript به آن‌ها دسترسی دارد</li>
+<li>- تغییر محتوای صفحه</li>
+<li>- نمایش فرم یا محتوای جعلی</li>
+<li>- ارسال درخواست‌های ناخواسته از طرف کاربر</li>
+<li>- سرقت اطلاعات حساس قابل‌دسترسی در محیط مرورگر</li>
+</ul>
+<p>نکته مهم: XSS لزوماً به معنی سرقت Cookie نیست. حتی وقتی Cookie دارای HttpOnly باشد، کد مخرب اجراشده در همان صفحه ممکن است همچنان بتواند از طرف کاربر درخواست ارسال کند یا به اطلاعات قابل‌دسترسی در صفحه دسترسی پیدا کند. OWASP Cheat Sheet Series+1</p>
+<h3 id="۲-۲-انواع-xss-8">۲.۲. انواع XSS</h3><figure aria-label="سه نوع شناخته‌شده XSS" class="concept-cards-figure xss-types" role="group"><div class="concept-visual-intro"><p>سه نوع شناخته‌شده XSS عبارت‌اند از Stored، Reflected و DOM-based.</p></div><div class="concept-cards-grid"><div class="concept-card visual-principle-card"><p class="visual-card-label">الف) Stored XSS</p><p>Stored XSS زمانی رخ می‌دهد که محتوای مخرب در سیستم ذخیره شود و بعداً به کاربران دیگر نمایش داده شود.</p><p>مثال در فروشگاه:</p><p>فرض کن کاربران می‌توانند برای محصولات نظر ثبت کنند.</p><p>مهاجم محتوای مخربی را به‌عنوان نظر ارسال می‌کند. اگر برنامه آن محتوا را بدون محافظت مناسب ذخیره و نمایش دهد، ممکن است هنگام مشاهده نظر توسط کاربران دیگر، کد مخرب اجرا شود.</p><p>ویژگی مهم Stored XSS این است که محتوای مخرب معمولاً در یک محل پایدار مانند پایگاه داده، سیستم نظرات یا محتوای مدیریت‌شده ذخیره می‌شود.</p></div><div class="concept-card visual-principle-card"><p class="visual-card-label">ب) Reflected XSS</p><p>Reflected XSS زمانی اتفاق می‌افتد که ورودی مخرب در یک درخواست ارسال شود و برنامه آن را بدون محافظت مناسب در پاسخ برگرداند.</p><p>مثلاً صفحه جست‌وجو عبارت جست‌وجوشده را در عنوان یا پیام نتیجه نمایش می‌دهد.</p><p>اگر برنامه آن ورودی را به شکل ناامن وارد HTML کند، امکان اجرای محتوای مخرب وجود دارد.</p><p>در این نوع حمله، ورودی معمولاً در همان پاسخ درخواست منعکس می‌شود و لزوماً در پایگاه داده ذخیره نمی‌شود.</p></div><div class="concept-card visual-principle-card"><p class="visual-card-label">ج) DOM-based XSS</p><p>در DOM-based XSS، مشکل در منطق JavaScript سمت مرورگر اتفاق می‌افتد.</p><p>برنامه ممکن است اطلاعاتی را از منابعی مانند URL، Query Parameter یا Fragment دریافت کند و آن را از طریق یک DOM Sink ناامن وارد صفحه کند.</p><p>در این حالت ممکن است Backend هیچ محتوای مخربی تولید نکرده باشد، اما JavaScript خود برنامه داده غیرقابل‌اعتماد را به‌صورت ناامن پردازش کند.</p><p>این نوع حمله برای توسعه‌دهندگان Frontend اهمیت زیادی دارد؛ چون مستقیماً با نحوه دست‌کاری DOM در JavaScript و React ارتباط دارد. OWASP Cheat Sheet Series+1</p></div></div></figure>
+<h3 id="۲-۳-react-چگونه-از-xss-جلوگیری-می-کند-9">۲.۳. React چگونه از XSS جلوگیری می‌کند؟</h3>
+<p>React در نمایش معمولی متن داخل JSX، داده را به‌صورت متن نمایش می‌دهد و آن را به‌عنوان HTML اجرایی تفسیر نمی‌کند.</p>
+<p>این رفتار یک لایه محافظتی مهم در برابر بسیاری از سناریوهای XSS است.</p>
+<p>بااین‌حال، نباید تصور کنیم که استفاده از React به‌تنهایی برنامه را در برابر XSS ایمن می‌کند.</p>
+<p>بخش‌هایی که نیازمند توجه ویژه‌اند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- استفاده از dangerouslySetInnerHTML</li>
+<li>- دست‌کاری مستقیم DOM</li>
+<li>- استفاده از کتابخانه‌های خارجی که HTML تولید می‌کنند</li>
+<li>- نمایش HTML ذخیره‌شده در Backend</li>
+<li>- استفاده از URLهای کنترل‌نشده</li>
+<li>- استفاده از APIهای دارای رفتار اجرایی مانند eval</li>
+<li>- استفاده از Templateهای ناامن</li>
+</ul>
+<p>OWASP نیز مشخصاً درباره استفاده ناامن از dangerouslySetInnerHTML در React هشدار می‌دهد. OWASP Cheat Sheet Series</p>
+<h3 id="۲-۴-راهکارهای-جلوگیری-از-xss-10">۲.۴. راهکارهای جلوگیری از XSS</h3>
+<h2 id="۱-output-encoding-11">۱. Output Encoding</h2>
+<p>Output Encoding یعنی تبدیل داده به شکلی که در محل نمایش، به‌عنوان داده تفسیر شود نه کد.</p>
+<p>برای مثال، کاراکترهای خاص HTML باید متناسب با Context نمایش کنترل شوند.</p>
+<p>نکته مهم این است که نوع Encoding باید با محل استفاده داده هماهنگ باشد. Encoding مناسب متن HTML لزوماً برای JavaScript، CSS یا URL مناسب نیست.</p>
+<h2 id="۲-html-sanitization-12">۲. HTML Sanitization</h2>
+<p>اگر برنامه به کاربر اجازه دهد محتوای HTML وارد کند، مثلاً برای توضیحات محصول یا مقاله، تنها تبدیل HTML به متن ممکن است نیاز محصول را برطرف نکند.</p>
+<p>در این شرایط باید HTML ورودی با یک Sanitizer معتبر پاک‌سازی شود تا عناصر و ویژگی‌های خطرناک حذف یا محدود شوند.</p>
+<p>یکی از کتابخانه‌های شناخته‌شده در این زمینه DOMPurify است.</p>
+<p>نکته مهم: Sanitization باید هنگام ورود محتوا و در مرزهای مناسب سیستم طراحی شود و بعد از پاک‌سازی نباید دوباره با عملیات ناامن تغییر کند. به‌روزرسانی کتابخانه Sanitizer نیز اهمیت دارد. OWASP Cheat Sheet Series</p>
+<h2 id="۳-پرهیز-از-dom-sinkهای-خطرناک-13">۳. پرهیز از DOM Sinkهای خطرناک</h2>
+<p>نباید داده غیرقابل‌اعتماد را بدون کنترل وارد محل‌هایی کنیم که مرورگر آن را به‌عنوان HTML یا کد تفسیر می‌کند.</p>
+<h2 id="۴-اعتبارسنجی-urlها-14">۴. اعتبارسنجی URLها</h2>
+<p>اگر کاربر بتواند لینک یا URL ثبت کند، باید پروتکل و مقصد آن بررسی شوند.</p>
+<p>برای مثال، صرفاً معتبر بودن ظاهری یک رشته به معنی امن بودن آن برای قرار گرفتن در href یا src نیست.</p>
+<h2 id="۵-استفاده-از-content-security-policy-15">۵. استفاده از Content Security Policy</h2>
+<p>CSP می‌تواند اجرای برخی Scriptهای غیرمجاز را محدود کند و لایه دفاعی بیشتری در برابر XSS فراهم کند.</p>
+<h2 id="۶-محدود-کردن-دسترسی-cookie-16">۶. محدود کردن دسترسی Cookie</h2>
+<p>ویژگی‌هایی مانند HttpOnly می‌توانند دسترسی JavaScript به Cookie نشست را محدود کنند؛ ولی از وقوع خود XSS جلوگیری نمی‌کنند.</p>
+<h3 id="۲-۵-مقایسه-انواع-xss-17">۲.۵. مقایسه انواع XSS</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">نوع</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>محل اصلی مسئله</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>نمونه کاربردی</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Stored</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>داده ذخیره‌شده و نمایش بعدی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نظر محصول</td>
+</tr>
+<tr>
+<th scope="row">Reflected</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ورودی درخواست و پاسخ همان درخواست</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>صفحه نتایج جست‌وجو</td>
+</tr>
+<tr>
+<th scope="row">DOM-based</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>منطق JavaScript در مرورگر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پردازش ناامن URL</td>
+</tr>
+</tbody></table>
+<p>نکته مصاحبه: React در نمایش عادی متن، Escape خودکار انجام می‌دهد؛ اما استفاده از HTML خام، دست‌کاری مستقیم DOM و URLهای کنترل‌نشده همچنان می‌توانند XSS ایجاد کنند.</p>
+<h2 id="۳-csrf-cross-site-request-forgery-18">۳. CSRF — Cross-Site Request Forgery</h2>
+<h3 id="۳-۱-csrf-چیست-19">۳.۱. CSRF چیست؟</h3>
+<p>CSRF نوعی حمله است که در آن مهاجم کاربر را وادار می‌کند در حالی که کاربر به یک سایت وارد شده است، عملیاتی ناخواسته روی همان سایت انجام دهد.</p>
+<p>فرض کن کاربر در فروشگاه وارد حساب خود شده و مرورگر Cookie نشست او را نگهداری می‌کند.</p>
+<p>مهاجم ممکن است کاربر را به صفحه‌ای دیگر هدایت کند که باعث ارسال یک درخواست ناخواسته به سایت فروشگاه شود.</p>
+<p>اگر مرورگر Cookie احراز هویت را به‌صورت خودکار همراه آن درخواست ارسال کند و Backend کنترل CSRF مناسبی نداشته باشد، درخواست ممکن است با اعتبار نشست کاربر پذیرفته شود.</p>
+<h3 id="۳-۲-مثال-واقعی-20">۳.۲. مثال واقعی</h3>
+<p>فرض کن کاربر به پنل حساب خود وارد شده است.</p>
+<p>در صفحه دیگری که مهاجم کنترل می‌کند، عملیاتی برای ارسال یک درخواست تغییر اطلاعات حساب طراحی شده است.</p>
+<p>کاربر بدون قصد واقعی، آن صفحه را باز می‌کند.</p>
+<p>اگر شرایط حمله فراهم باشد، مرورگر ممکن است درخواست را همراه Cookie معتبر ارسال کند.</p>
+<p>در نتیجه سرور تصور می‌کند درخواست از طرف همان کاربر احراز هویت‌شده ارسال شده است.</p>
+<h3 id="۳-۳-چرا-csrf-اتفاق-می-افتد-21">۳.۳. چرا CSRF اتفاق می‌افتد؟</h3>
+<p>علت اصلی در بسیاری از سناریوهای CSRF این است که مرورگر بعضی اطلاعات احراز هویت مانند Cookie را به‌صورت خودکار به درخواست‌های مناسب ارسال می‌کند.</p>
+<p>اما سرور باید تشخیص دهد که درخواست واقعاً در چارچوب تعامل معتبر کاربر با برنامه ایجاد شده است یا خیر.</p>
+<h3 id="۳-۴-روش-های-جلوگیری-از-csrf-22">۳.۴. روش‌های جلوگیری از CSRF</h3>
+<p>الف) CSRF Token
+یکی از روش‌های اصلی دفاع، CSRF Token است.</p>
+<p>سرور یک Token معتبر تولید می‌کند و انتظار دارد درخواست‌های تغییر وضعیت دارای Token موردانتظار باشند.</p>
+<p>مهاجم در یک سایت خارجی نباید بتواند Token معتبر و موردانتظار برنامه را به‌درستی به دست آورد.</p>
+<p>این روش به‌ویژه برای سیستم‌های مبتنی بر Cookie Session اهمیت دارد. OWASP Cheat Sheet Series+1</p>
+<p>ب) SameSite Cookie
+ویژگی SameSite کنترل می‌کند Cookie در چه شرایطی همراه درخواست‌های Cross-Site ارسال شود.</p>
+<p>سه مقدار شناخته‌شده:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">مقدار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>رفتار کلی</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Strict</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محدودترین حالت؛ Cookie در درخواست‌های Cross-Site ارسال نمی‌شود.</td>
+</tr>
+<tr>
+<th scope="row">Lax</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ارسال در برخی Navigationهای سطح بالا و درخواست‌های مجاز انجام می‌شود، ولی بسیاری از درخواست‌های Cross-Site را محدود می‌کند.</td>
+</tr>
+<tr>
+<th scope="row">None</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اجازه ارسال در درخواست‌های Cross-Site را می‌دهد و نیازمند Secure است.</td>
+</tr>
+</tbody></table>
+<p>SameSite یک دفاع مهم در برابر CSRF است، اما در همه معماری‌ها به‌تنهایی کافی نیست. MDN+1</p>
+<p>ج) بررسی Origin و Referer
+Backend می‌تواند در درخواست‌های حساس، مبدأ درخواست را با مبدأ موردانتظار مقایسه کند.</p>
+<p>این بررسی می‌تواند بخشی از دفاع چندلایه در برابر CSRF باشد.
+د) استفاده از روش HTTP مناسب
+عملیات تغییردهنده داده نباید با متدهای امنی مانند GET انجام شوند.</p>
+<p>GET باید برای دریافت اطلاعات و عملیات بدون تغییر وضعیت استفاده شود.</p>
+<p>تغییر اطلاعات، حذف داده یا ثبت عملیات باید از روش مناسب و با کنترل‌های امنیتی لازم انجام شود.</p>
+<h3 id="۳-۵-تفاوت-xss-و-csrf-23">۳.۵. تفاوت XSS و CSRF</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>XSS</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>CSRF</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اجرای کد مخرب در Context سایت</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>وادار کردن کاربر به ارسال درخواست ناخواسته</td>
+</tr>
+<tr>
+<th scope="row">محل اصلی آسیب‌پذیری</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پردازش و نمایش ناامن محتوا</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کنترل نامناسب درخواست‌های دارای اعتبار نشست</td>
+</tr>
+<tr>
+<th scope="row">تأثیر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اجرای کد در صفحه و دسترسی به منابع مجاز آن</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>انجام عملیات به اعتبار کاربر</td>
+</tr>
+<tr>
+<th scope="row">دفاع مهم</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Output Encoding، Sanitization و CSP</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>CSRF Token، SameSite و بررسی Origin</td>
+</tr>
+<tr>
+<th scope="row">نقش HttpOnly</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کاهش دسترسی مستقیم JavaScript به Cookie</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>به‌تنهایی مانع CSRF نیست</td>
+</tr>
+</tbody></table>
+<p>نکته مهم: XSS می‌تواند بسیاری از دفاع‌های CSRF را بی‌اثر کند؛ چون کد مخرب اجراشده در مبدأ معتبر ممکن است بتواند از محیط همان سایت تعامل کند. بنابراین این دو آسیب‌پذیری باید جداگانه مدیریت شوند. OWASP Cheat Sheet Series+1</p>
+<h2 id="۴-sql-injection-و-ارتباط-آن-با-frontend-24">۴. SQL Injection و ارتباط آن با Frontend</h2>
+<h3 id="۴-۱-sql-injection-چیست-25">۴.۱. SQL Injection چیست؟</h3>
+<p>SQL Injection نوعی آسیب‌پذیری است که در آن داده ورودی کاربر به شکلی ناامن وارد دستور SQL می‌شود و باعث تغییر ساختار یا رفتار Query می‌شود.</p>
+<p>در نتیجه ممکن است مهاجم بتواند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- اطلاعات غیرمجاز را بخواند.</li>
+<li>- اطلاعات را تغییر دهد.</li>
+<li>- داده‌ها را حذف کند.</li>
+<li>- کنترل‌های دسترسی مبتنی بر Query را دور بزند.</li>
+<li>- در شرایط خاص به بخش‌های حساس پایگاه داده دسترسی پیدا کند.</li>
+</ul>
+<h3 id="۴-۲-sql-injection-در-کدام-لایه-رخ-می-دهد-26">۴.۲. SQL Injection در کدام لایه رخ می‌دهد؟</h3>
+<p>SQL Injection عمدتاً در لایه Backend و تعامل با پایگاه داده رخ می‌دهد، نه مستقیماً در React.</p>
+<p>Frontend معمولاً اطلاعات را از کاربر دریافت می‌کند و به Backend می‌فرستد.</p>
+<p>Backend مسئول است که داده ورودی را به شکل امن پردازش کند و اجازه ندهد داده کاربر، ساختار دستورات SQL را تغییر دهد.</p>
+<h3 id="۴-۳-ارتباط-frontend-با-sql-injection-چیست-27">۴.۳. ارتباط Frontend با SQL Injection چیست؟</h3>
+<p>Frontend در جلوگیری از SQL Injection نقش کمکی دارد، اما دفاع اصلی نیست.</p>
+<p>مثلاً در صفحه جست‌وجوی محصولات:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- کاربر یک عبارت جست‌وجو وارد می‌کند.</li>
+<li>- Frontend ممکن است طول ورودی را محدود کند.</li>
+<li>- داده را از نظر قالب بررسی کند.</li>
+<li>- درخواست را به API ارسال کند.</li>
+</ul>
+<p>اما مهاجم می‌تواند مستقیماً API را فراخوانی کند و اعتبارسنجی Frontend را دور بزند.</p>
+<p>بنابراین Backend باید ورودی را مستقل از Frontend اعتبارسنجی کند.</p>
+<h3 id="۴-۴-راهکار-اصلی-جلوگیری-از-sql-injection-28">۴.۴. راهکار اصلی جلوگیری از SQL Injection</h3>
+<p>راهکار اصلی استفاده از Parameterized Queries یا Prepared Statements است.</p>
+<p>در این روش ساختار Query از مقادیر داده جدا نگه داشته می‌شود.</p>
+<p>در نتیجه مقدار ورودی کاربر به‌عنوان داده تفسیر می‌شود، نه بخشی از دستور SQL.</p>
+<p>برای بخش‌هایی مانند نام جدول، نام ستون یا جهت مرتب‌سازی که معمولاً قابل پارامتری‌سازی نیستند، باید از Allowlist مقادیر مجاز استفاده شود.</p>
+<p>OWASP استفاده از Queryهای پارامتری را دفاع اصلی معرفی می‌کند و اتکا به Escape دستی ورودی را توصیه نمی‌کند. OWASP Cheat Sheet Series</p>
+<h3 id="۴-۵-frontend-چه-کارهایی-می-تواند-انجام-دهد-29">۴.۵. Frontend چه کارهایی می‌تواند انجام دهد؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- محدود کردن نوع و قالب داده ورودی</li>
+<li>- جلوگیری از ارسال داده‌های نامعتبر از نظر کسب‌وکار</li>
+<li>- محدود کردن طول ورودی</li>
+<li>- نمایش پیام‌های خطای مناسب</li>
+<li>- ارسال داده از طریق قرارداد مشخص API</li>
+<li>- اجتناب از قرار دادن ورودی کاربر در کدهای SQL یا Queryهای ساخته‌شده سمت Client</li>
+</ul>
+<p>اما حتی اگر تمام این کنترل‌ها در Frontend انجام شوند، Backend باید همچنان مستقل و کامل از داده‌های دریافتی محافظت کند.</p>
+<p>نکته مصاحبه: SQL Injection مشکل اصلی لایه‌ای است که SQL را تولید و اجرا می‌کند. اعتبارسنجی React تنها برای تجربه کاربر و کاهش ورودی نامعتبر است و جایگزین Query پارامتری در Backend نیست.</p>
+<h2 id="۵-secure-authentication-30">۵. Secure Authentication</h2>
+<h3 id="۵-۱-authentication-چیست-31">۵.۱. Authentication چیست؟</h3>
+<p>Authentication یا احراز هویت، فرآیندی است که سیستم از طریق آن هویت کاربر یا یک موجودیت را بررسی می‌کند.</p>
+<p>مثلاً در ورود به فروشگاه، کاربر اطلاعات ورود خود را ارائه می‌کند و سیستم بررسی می‌کند آیا این اطلاعات به یک حساب معتبر تعلق دارند یا خیر.</p>
+<h3 id="۵-۲-تفاوت-authentication-و-authorization-32">۵.۲. تفاوت Authentication و Authorization</h3>
+<p>این دو مفهوم بسیار مهم هستند و نباید با یکدیگر اشتباه گرفته شوند.</p>
+<p>Authentication: چه کسی هستی؟</p>
+<p>Authorization: چه مجوزهایی داری؟</p>
+<p>مثلاً:</p>
+<ul class="source-list" role="list">
+<li>- کاربر با موفقیت وارد حساب شده است: Authentication موفق.</li>
+<li>- کاربر اجازه مشاهده گزارش مالی را ندارد: Authorization ناموفق.</li>
+</ul>
+<p>پس احراز هویت موفق، به معنی مجاز بودن کاربر برای تمام عملیات نیست.</p>
+<h3 id="۵-۳-secure-authentication-در-یک-برنامه-وب-33">۵.۳. Secure Authentication در یک برنامه وب</h3>
+<p>احراز هویت امن تنها به بررسی نام کاربری و رمز عبور محدود نمی‌شود.</p>
+<p>بخش‌های مهم آن عبارت‌اند از:</p>
+<h2 id="۱-انتقال-امن-اطلاعات-ورود-34">۱. انتقال امن اطلاعات ورود</h2>
+<p>رمز عبور و اطلاعات احراز هویت باید فقط از طریق ارتباط رمزنگاری‌شده منتقل شوند.</p>
+<h2 id="۲-نگهداری-امن-رمز-عبور-35">۲. نگهداری امن رمز عبور</h2>
+<p>رمز عبور نباید به‌صورت متن ساده در پایگاه داده ذخیره شود.</p>
+<p>Backend باید از الگوریتم‌های تخصصی Password Hashing مانند Argon2id یا الگوریتم‌های مناسب دیگر استفاده کند.</p>
+<p>Hashing رمز عبور با Encryption عمومی یکسان نیست.</p>
+<h2 id="۳-جلوگیری-از-حملات-حدس-رمز-عبور-36">۳. جلوگیری از حملات حدس رمز عبور</h2>
+<p>سیستم باید در برابر تلاش‌های خودکار و پرتکرار محافظت داشته باشد.</p>
+<p>نمونه کنترل‌ها:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Login Throttling</li>
+<li>- Rate Limiting</li>
+<li>- مدیریت تلاش‌های ناموفق</li>
+<li>- تشخیص رفتار مشکوک</li>
+<li>- MFA در شرایط مناسب</li>
+</ul>
+<h2 id="۴-multi-factor-authentication-37">۴. Multi-Factor Authentication</h2>
+<p>MFA یعنی علاوه بر عامل اصلی احراز هویت، یک عامل مستقل دیگر نیز بررسی شود.</p>
+<p>برای مثال، رمز عبور به‌همراه یک عامل تأیید دیگر.</p>
+<p>MFA برای حساب‌های حساس و عملیات پرریسک اهمیت زیادی دارد.</p>
+<p>OWASP استفاده از MFA را یکی از مؤثرترین کنترل‌ها در برابر بسیاری از حملات مبتنی بر رمز عبور معرفی می‌کند. OWASP Cheat Sheet Series</p>
+<h2 id="۵-مدیریت-نشست-38">۵. مدیریت نشست</h2>
+<p>بعد از ورود کاربر، سیستم باید بتواند نشست او را مدیریت کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- زمان اعتبار نشست</li>
+<li>- انقضای نشست</li>
+<li>- تمدید نشست</li>
+<li>- ابطال نشست</li>
+<li>- خروج از حساب</li>
+<li>- مدیریت نشست‌های مشکوک</li>
+<li>- چرخش شناسه نشست یا Token در شرایط لازم</li>
+</ul>
+<h2 id="۶-re-authentication-39">۶. Re-authentication</h2>
+<p>در بعضی عملیات حساس، بهتر است هویت کاربر دوباره تأیید شود.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تغییر رمز عبور</li>
+<li>- تغییر اطلاعات پرداخت</li>
+<li>- افزودن دستگاه جدید</li>
+<li>- تغییر اطلاعات مهم حساب</li>
+<li>- عملیات مالی با ریسک بالا</li>
+</ul>
+<h3 id="۵-۴-authentication-در-react-40">۵.۴. Authentication در React</h3>
+<p>React می‌تواند وضعیت ورود کاربر را در رابط کاربری مدیریت کند.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نمایش صفحه ورود</li>
+<li>- نمایش اطلاعات حساب</li>
+<li>- نمایش یا مخفی کردن قسمت‌های مرتبط با نقش کاربر</li>
+<li>- هدایت کاربر به صفحات مجاز از نظر UI</li>
+<li>- ارسال درخواست‌های احراز هویت</li>
+<li>- مدیریت Loading و Error</li>
+</ul>
+<p>اما تأیید نهایی هویت و مجوز دسترسی باید در Backend انجام شود.</p>
+<p>حتی اگر کاربر از طریق DevTools وضعیت ورود Frontend را تغییر دهد، نباید بتواند به اطلاعات یا عملیات غیرمجاز Backend دسترسی پیدا کند.</p>
+<h3 id="۵-۵-جلوگیری-از-user-enumeration-41">۵.۵. جلوگیری از User Enumeration</h3>
+<p>User Enumeration یعنی مهاجم از تفاوت پاسخ‌های برنامه بفهمد یک حساب کاربری وجود دارد یا خیر.</p>
+<p>مثلاً اگر صفحه ورود برای حساب ناموجود پیام متفاوتی نسبت به رمز عبور اشتباه نمایش دهد، مهاجم می‌تواند فهرست حساب‌های معتبر را استخراج کند.</p>
+<p>در فرآیند ورود و بازیابی رمز عبور، پیام‌ها باید تا حد مناسبی عمومی و غیرقابل‌استفاده برای شناسایی حساب باشند.</p>
+<p>OWASP این موضوع را در راهنمای Authentication توصیه می‌کند. OWASP Cheat Sheet Series</p>
+<h3 id="۵-۶-secure-authentication-در-معماری-فروشگاه-42">۵.۶. Secure Authentication در معماری فروشگاه</h3>
+<p>برای یک فروشگاه دارای کاربران عادی، فروشندگان عمده و مدیران، احراز هویت باید از Authorization جدا باشد.</p>
+<p>ممکن است سه کاربر همگی وارد سیستم شده باشند، اما مجوزهای آن‌ها متفاوت باشد.</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">کاربر</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>احراز هویت</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مجوز نمونه</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">مشتری</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>موفق</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مشاهده سفارش‌های خودش</td>
+</tr>
+<tr>
+<th scope="row">فروشنده عمده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>موفق</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مشاهده سفارش‌ها و قیمت‌های مجاز خودش</td>
+</tr>
+<tr>
+<th scope="row">مدیر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>موفق</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت محصولات و سفارش‌ها</td>
+</tr>
+<tr>
+<th scope="row">مدیر مالی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>موفق</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دسترسی به گزارش‌های مالی مجاز</td>
+</tr>
+</tbody></table>
+<p>Backend باید در هر Endpoint مجوز لازم را بررسی کند و به نقش یا وضعیت نمایشی React اعتماد نکند.</p>
+<h2 id="۶-token-storage-43">۶. Token Storage</h2>
+<h3 id="۶-۱-token-چیست-44">۶.۱. Token چیست؟</h3>
+<p>Token یک مقدار دیجیتال است که برای نمایش یا اثبات بخشی از وضعیت احراز هویت یا مجوز دسترسی استفاده می‌شود.</p>
+<p>در بسیاری از سیستم‌های وب، پس از ورود کاربر، سرور یک Access Token یا شناسه نشست صادر می‌کند.</p>
+<p>مرورگر از آن برای درخواست‌های بعدی استفاده می‌کند.</p>
+<p>انواع رایج:</p>
+<p>Access Token: برای دسترسی به منابع محافظت‌شده استفاده می‌شود و معمولاً عمر محدود دارد.</p>
+<p>Refresh Token: برای دریافت Access Token جدید استفاده می‌شود و به دلیل قدرت بیشتر، حفاظت دقیق‌تری لازم دارد.</p>
+<p>Session ID: شناسه‌ای تصادفی است که Backend آن را به اطلاعات نشست سمت سرور مرتبط می‌کند.</p>
+<p>توجه داشته باش که Session ID و JWT از نظر معماری یکسان نیستند.</p>
+<h3 id="۶-۲-token-را-کجا-ذخیره-کنیم-45">۶.۲. Token را کجا ذخیره کنیم؟</h3>
+<p>محل ذخیره Token یکی از تصمیم‌های مهم امنیتی در Frontend است.</p>
+<p>گزینه‌های رایج:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Local Storage</li>
+<li>- Session Storage</li>
+<li>- Cookie</li>
+<li>- حافظه موقت برنامه</li>
+<li>- معماری Backend-for-Frontend یا BFF</li>
+</ul>
+<p>هر روش مزایا و محدودیت‌های خودش را دارد.</p>
+<h3 id="۶-۳-local-storage-46">۶.۳. Local Storage</h3>
+<p>Local Storage اطلاعات را در مرورگر و در محدوده Origin ذخیره می‌کند.</p>
+<p>مزایا:</p>
+<ul class="source-list" role="list">
+<li>- دسترسی ساده از JavaScript</li>
+<li>- باقی ماندن داده پس از بسته شدن تب و مرورگر</li>
+<li>- مناسب برای تنظیمات غیرحساس و داده‌های ماندگار Client</li>
+</ul>
+<p>محدودیت امنیتی مهم:</p>
+<p>هر JavaScript اجراشده در Origin می‌تواند به داده‌های Local Storage دسترسی داشته باشد.</p>
+<p>بنابراین اگر برنامه دچار XSS شود، امکان استخراج Token ذخیره‌شده وجود دارد.</p>
+<p>OWASP ذخیره Session ID، JWT، Refresh Token و اطلاعات احراز هویت در Web Storage را توصیه نمی‌کند. OWASP Cheat Sheet Series+1</p>
+<h3 id="۶-۴-session-storage-47">۶.۴. Session Storage</h3>
+<p>Session Storage نیز از طریق JavaScript قابل‌دسترسی است.</p>
+<p>تفاوت آن با Local Storage بیشتر در طول عمر و محدوده نگهداری داده است؛ به‌طور معمول به همان تب وابسته است.</p>
+<p>اما از نظر خطر XSS، همچنان باید آن را یک فضای قابل‌دسترسی برای JavaScript در نظر گرفت.</p>
+<p>بنابراین موقتی بودن Session Storage به معنی امن بودن آن برای نگهداری Tokenهای حساس نیست.</p>
+<h3 id="۶-۵-cookie-48">۶.۵. Cookie</h3>
+<p>Cookieها توسط مرورگر مدیریت می‌شوند و می‌توانند همراه درخواست‌های HTTP به سرور ارسال شوند.</p>
+<p>برای Session Cookieها، ویژگی‌های امنیتی زیر اهمیت دارند:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">ویژگی</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مفهوم</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">HttpOnly</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دسترسی مستقیم JavaScript به Cookie را مسدود می‌کند.</td>
+</tr>
+<tr>
+<th scope="row">Secure</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Cookie فقط روی ارتباط امن HTTPS ارسال می‌شود.</td>
+</tr>
+<tr>
+<th scope="row">SameSite</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ارسال Cookie در درخواست‌های Cross-Site را محدود می‌کند.</td>
+</tr>
+<tr>
+<th scope="row">Max-Age / Expires</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>زمان انقضای Cookie را مشخص می‌کند.</td>
+</tr>
+<tr>
+<th scope="row">Path</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محدوده مسیر ارسال Cookie را تعیین می‌کند.</td>
+</tr>
+<tr>
+<th scope="row">Domain</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محدوده دامنه‌ای ارسال Cookie را کنترل می‌کند.</td>
+</tr>
+</tbody></table>
+<p>Cookie دارای HttpOnly می‌تواند در برابر سرقت مستقیم Token از طریق JavaScript محافظت ایجاد کند، اما به‌تنهایی XSS را از بین نمی‌برد.</p>
+<p>همچنین چون مرورگر Cookie را خودکار همراه بعضی درخواست‌ها ارسال می‌کند، خطر CSRF باید در طراحی لحاظ شود. MDN+2</p>
+<h3 id="۶-۶-مقایسه-روش-های-token-storage-49">۶.۶. مقایسه روش‌های Token Storage</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">روش</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>دسترسی JavaScript</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>ماندگاری</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>ملاحظه امنیتی</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Local Storage</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً پایدار</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>در برابر استخراج از طریق XSS آسیب‌پذیر</td>
+</tr>
+<tr>
+<th scope="row">Session Storage</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً تا پایان Session تب</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>همچنان در دسترس JavaScript</td>
+</tr>
+<tr>
+<th scope="row">HttpOnly Cookie</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ندارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>وابسته به تنظیم Cookie</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کاهش سرقت مستقیم Token توسط JavaScript؛ نیازمند دفاع CSRF</td>
+</tr>
+<tr>
+<th scope="row">حافظه موقت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تا زمانی که برنامه در حافظه است</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ماندگاری کمتر؛ همچنان در برابر XSS مصون نیست</td>
+</tr>
+<tr>
+<th scope="row">BFF</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً Token حساس در Backend نگهداری می‌شود</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>وابسته به نشست</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کاهش قرار گرفتن Tokenهای اصلی در اختیار Browser</td>
+</tr>
+</tbody></table>
+<h3 id="۶-۷-الگوی-پیشنهادی-چیست-50">۶.۷. الگوی پیشنهادی چیست؟</h3>
+<p>برای بسیاری از برنامه‌های وب مبتنی بر Session، استفاده از Cookieهای امن با ویژگی‌های مناسب، انتخاب رایجی است.</p>
+<p>برای معماری‌های مبتنی بر OAuth و برنامه‌های پیچیده‌تر، BFF می‌تواند گزینه مناسبی باشد؛ در این مدل Backend واسط، مدیریت Tokenهای حساس را بر عهده دارد.</p>
+<p>انتخاب نهایی به معماری، نوع Client، سیاست احراز هویت و نیازهای Cross-Origin وابسته است.</p>
+<p>نکته بسیار مهم: هیچ Token حساسی را صرفاً به این دلیل که JWT است یا رمزگذاری شده به‌نظر می‌رسد، امن فرض نکن. محل نگهداری و نحوه دسترسی به آن اهمیت زیادی دارند.</p>
+<h2 id="۷-https-51">۷. HTTPS</h2>
+<h3 id="۷-۱-https-چیست-52">۷.۱. HTTPS چیست؟</h3>
+<p>HTTPS نسخه امن HTTP است که با استفاده از TLS، ارتباط میان مرورگر و سرور را رمزنگاری و محافظت می‌کند.</p>
+<p>سه ویژگی مهم آن:</p>
+<p>Confidentiality — محرمانگی: دیگران در مسیر ارتباط نباید بتوانند به‌سادگی محتوای منتقل‌شده را بخوانند.</p>
+<p>Integrity — یکپارچگی: تغییر غیرمجاز داده در مسیر ارتباط باید قابل‌شناسایی باشد.</p>
+<p>Authentication — احراز هویت سرور: مرورگر بتواند اعتبار هویت سرور را از طریق سازوکار گواهی دیجیتال بررسی کند.</p>
+<h3 id="۷-۲-چرا-https-در-frontend-اهمیت-دارد-53">۷.۲. چرا HTTPS در Frontend اهمیت دارد؟</h3>
+<p>در یک فروشگاه اینترنتی، اطلاعات زیر میان مرورگر و Backend جابه‌جا می‌شوند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نام کاربری و رمز عبور</li>
+<li>- اطلاعات حساب</li>
+<li>- اطلاعات سفارش</li>
+<li>- اطلاعات تماس</li>
+<li>- Tokenها و Cookieهای نشست</li>
+<li>- داده‌های درخواست و پاسخ API</li>
+</ul>
+<p>در صورت نبود ارتباط امن، خطر شنود یا دست‌کاری ارتباط افزایش پیدا می‌کند.</p>
+<p>OWASP توصیه می‌کند سرویس‌های REST امن فقط از HTTPS استفاده کنند تا اعتبارنامه‌ها و داده‌های حساس در مسیر انتقال محافظت شوند. OWASP Cheat Sheet Series</p>
+<h3 id="۷-۳-https-چه-چیزی-را-تضمین-نمی-کند-54">۷.۳. HTTPS چه چیزی را تضمین نمی‌کند؟</h3>
+<p>HTTPS به‌تنهایی تضمین نمی‌کند که:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- برنامه در برابر XSS ایمن است.</li>
+<li>- Backend در برابر SQL Injection مقاوم است.</li>
+<li>- کاربر مجوز عملیات را دارد.</li>
+<li>- Session Hijacking غیرممکن است.</li>
+<li>- خود سرور فاقد آسیب‌پذیری است.</li>
+</ul>
+<p>HTTPS ارتباط را محافظت می‌کند، نه تمام منطق و رفتار برنامه را.</p>
+<h3 id="۷-۴-hsts-چیست-55">۷.۴. HSTS چیست؟</h3>
+<p>HSTS مخفف HTTP Strict Transport Security است.</p>
+<p>این Header به مرورگر اعلام می‌کند که از این پس برای دامنه موردنظر فقط از HTTPS استفاده کند.</p>
+<p>در نتیجه مرورگر تلاش‌های بعدی برای دسترسی از طریق HTTP را به HTTPS ارتقا می‌دهد و در شرایط مشخص اجازه عبور از خطای گواهی امن را نمی‌دهد.</p>
+<p>HSTS یکی از لایه‌های مهم جلوگیری از Downgrade به ارتباط ناامن است. MDN+1</p>
+<h3 id="۷-۵-mixed-content-56">۷.۵. Mixed Content</h3>
+<p>Mixed Content زمانی اتفاق می‌افتد که یک صفحه HTTPS بعضی منابع را از طریق HTTP بارگذاری کند.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تصویر از HTTP</li>
+<li>- Script از HTTP</li>
+<li>- CSS از HTTP</li>
+<li>- درخواست API از HTTP</li>
+</ul>
+<p>این منابع می‌توانند امنیت ارتباط صفحه را تضعیف کنند.</p>
+<p>بنابراین باید تمام منابع و Endpointهای موردنیاز در محیط Production از ارتباط امن استفاده کنند.</p>
+<h2 id="۸-content-security-policy-csp-57">۸. Content Security Policy — CSP</h2>
+<h3 id="۸-۱-csp-چیست-58">۸.۱. CSP چیست؟</h3>
+<p>Content Security Policy یک سیاست امنیتی است که به مرورگر اعلام می‌کند چه منابعی اجازه بارگذاری یا اجرا در صفحه را دارند.</p>
+<p>این سیاست معمولاً از طریق HTTP Response Header از طرف سرور ارسال می‌شود.</p>
+<p>برای مثال، CSP می‌تواند مشخص کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Scriptها از چه منابعی مجاز به بارگذاری هستند.</li>
+<li>- Styleها از کجا دریافت شوند.</li>
+<li>- تصاویر از چه دامنه‌هایی بارگذاری شوند.</li>
+<li>- درخواست‌های اتصال به چه مبدأهایی مجاز باشند.</li>
+<li>- محتوای Embedded از چه منابعی دریافت شود.</li>
+<li>- اجرای برخی Scriptهای Inline مجاز باشد یا نباشد.</li>
+</ul>
+<h3 id="۸-۲-چرا-csp-مهم-است-59">۸.۲. چرا CSP مهم است؟</h3>
+<p>فرض کن در صفحه فروشگاه، مهاجم موفق شده باشد یک Script غیرمجاز را وارد HTML کند.</p>
+<p>CSP مناسب می‌تواند مانع اجرای Scriptهایی شود که با سیاست امنیتی تعریف‌شده مطابقت ندارند.</p>
+<p>بنابراین CSP یک لایه دفاعی اضافی در برابر XSS و بعضی حملات مرتبط با تزریق محتوا فراهم می‌کند.</p>
+<p>اما باید توجه داشت که CSP جایگزین Output Encoding و Sanitization نیست. OWASP تأکید می‌کند CSP باید به‌عنوان دفاع تکمیلی در کنار کنترل‌های اصلی XSS استفاده شود. MDN+1</p>
+<h3 id="۸-۳-directiveهای-مهم-csp-60">۸.۳. Directiveهای مهم CSP</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">Directive</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مسئولیت</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">default-src</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>سیاست پیش‌فرض منابع</td>
+</tr>
+<tr>
+<th scope="row">script-src</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>منابع مجاز JavaScript</td>
+</tr>
+<tr>
+<th scope="row">style-src</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>منابع مجاز CSS</td>
+</tr>
+<tr>
+<th scope="row">img-src</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>منابع مجاز تصاویر</td>
+</tr>
+<tr>
+<th scope="row">font-src</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>منابع مجاز فونت</td>
+</tr>
+<tr>
+<th scope="row">connect-src</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مقصدهای مجاز Fetch، XHR و WebSocket</td>
+</tr>
+<tr>
+<th scope="row">object-src</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کنترل محتوای Embedded مانند Object</td>
+</tr>
+<tr>
+<th scope="row">frame-src</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>منابع مجاز داخل Frame</td>
+</tr>
+<tr>
+<th scope="row">frame-ancestors</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کنترل اینکه چه سایت‌هایی اجازه قراردادن صفحه در Frame را دارند</td>
+</tr>
+<tr>
+<th scope="row">base-uri</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محدود کردن منابع مجاز برای Base URL</td>
+</tr>
+<tr>
+<th scope="row">form-action</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محدود کردن مقصد ارسال فرم‌ها</td>
+</tr>
+</tbody></table>
+<h3 id="۸-۴-nonce-و-hash-در-csp-61">۸.۴. Nonce و Hash در CSP</h3>
+<p>برای کنترل اجرای Scriptهای مجاز می‌توان از Nonce یا Hash استفاده کرد.</p>
+<p>Nonce: مقدار تصادفی و منحصربه‌فردی که برای یک پاسخ تولید می‌شود و به Scriptهای مجاز اختصاص پیدا می‌کند.</p>
+<p>Hash: مقدار رمزنگاری‌شده‌ای که از محتوای Script مشخص به دست می‌آید و برای تأیید مجاز بودن آن استفاده می‌شود.</p>
+<p>در CSP سخت‌گیرانه، این دو روش می‌توانند امکان اجرای Scriptهای مورداعتماد را فراهم کنند، بدون اینکه همه Scriptهای Inline آزاد باشند. MDN+1</p>
+<h3 id="۸-۵-report-only-mode-62">۸.۵. Report-Only Mode</h3>
+<p>هنگام طراحی CSP ممکن است یک سیاست محدودکننده باعث مسدود شدن منابع مشروع برنامه شود.</p>
+<p>برای کاهش ریسک، می‌توان ابتدا سیاست را در حالت Report-Only فعال کرد.</p>
+<p>در این حالت:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- سیاست اجرا یا Enforce نمی‌شود.</li>
+<li>- نقض قوانین گزارش می‌شود.</li>
+<li>- تیم می‌تواند منابع موردنیاز را شناسایی کند.</li>
+<li>- پس از بررسی، سیاست را به حالت اجرایی منتقل کند.</li>
+</ul>
+<p>این روش در Rollout سیاست‌های امنیتی مفید است. MDN</p>
+<h3 id="۸-۶-csp-و-react-63">۸.۶. CSP و React</h3>
+<p>در پروژه React باید منابع موردنیاز برنامه مشخص شوند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- فایل‌های JavaScript</li>
+<li>- Styleها</li>
+<li>- تصاویر</li>
+<li>- فونت‌ها</li>
+<li>- APIها</li>
+<li>- سرویس‌های ثالث</li>
+<li>- ابزارهای تحلیل و مانیتورینگ</li>
+</ul>
+<p>اگر سیاست CSP بیش‌ازحد محدود باشد، ممکن است بعضی قابلیت‌های برنامه از کار بیفتند.</p>
+<p>اگر بیش‌ازحد باز باشد، اثر دفاعی آن کاهش پیدا می‌کند.</p>
+<p>بنابراین CSP باید بر اساس منابع واقعی و ضروری برنامه طراحی و در محیط‌های مختلف آزمایش شود.</p>
+<h2 id="۹-input-validation-64">۹. Input Validation</h2>
+<h3 id="۹-۱-input-validation-چیست-65">۹.۱. Input Validation چیست؟</h3>
+<p>Input Validation یعنی بررسی اینکه داده ورودی با قالب، نوع، محدوده و قواعد موردانتظار سیستم مطابقت دارد یا خیر.</p>
+<p>هر داده‌ای که وارد برنامه می‌شود باید متناسب با کاربرد آن بررسی شود.</p>
+<p>منابع داده فقط فرم‌های کاربر نیستند؛ ممکن است داده از موارد زیر نیز دریافت شود:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- URL و Query Parameters</li>
+<li>- APIهای خارجی</li>
+<li>- فایل‌های آپلودشده</li>
+<li>- Local Storage</li>
+<li>- اطلاعات موجود در پایگاه داده</li>
+<li>- پاسخ سرویس‌های داخلی</li>
+<li>- داده‌های واردشده توسط مدیر سیستم</li>
+</ul>
+<h3 id="۹-۲-انواع-اعتبارسنجی-66">۹.۲. انواع اعتبارسنجی</h3>
+<p>الف) Type Validation
+بررسی اینکه نوع داده صحیح است.</p>
+<p>مثلاً فیلد تعداد محصول باید مقدار عددی معتبر داشته باشد.
+ب) Format Validation
+بررسی ساختار داده.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- فرمت ایمیل</li>
+<li>- شماره تلفن</li>
+<li>- تاریخ</li>
+<li>- کد رهگیری</li>
+<li>- شناسه ملی یا کدهای دارای قالب مشخص</li>
+</ul>
+<p>ج) Range Validation
+بررسی محدوده مجاز.</p>
+<p>مثلاً تعداد سفارش نباید کمتر از یک باشد یا درصد تخفیف نباید خارج از محدوده تعریف‌شده قرار گیرد.
+د) Length Validation
+بررسی طول داده.</p>
+<p>مثلاً عنوان محصول یا توضیحات سفارش نباید بی‌حدوحصر طول داشته باشند.
+هـ) Business Rule Validation
+بررسی قوانین کسب‌وکار.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- سفارش فقط برای محصول موجود ثبت شود.</li>
+<li>- تعداد سفارش از موجودی قابل‌فروش بیشتر نباشد.</li>
+<li>- کاربر فقط بتواند درخواست تعمیر مربوط به خودش را مدیریت کند.</li>
+<li>- فروشنده عمده فقط قیمت‌های مجاز خود را مشاهده کند.</li>
+</ul>
+<h3 id="۹-۳-client-side-validation-67">۹.۳. Client-Side Validation</h3>
+<p>اعتبارسنجی در Frontend برای بازخورد سریع و تجربه بهتر کاربر انجام می‌شود.</p>
+<p>مزایا:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نمایش فوری خطا</li>
+<li>- کاهش ارسال داده نامعتبر</li>
+<li>- راهنمایی کاربر هنگام تکمیل فرم</li>
+<li>- کاهش درخواست‌های بیهوده</li>
+<li>- بهبود تجربه استفاده از فرم</li>
+</ul>
+<p>برای مثال، کاربر می‌تواند پیش از ارسال فرم متوجه شود ایمیل واردشده قالب مناسبی ندارد.</p>
+<h3 id="۹-۴-server-side-validation-68">۹.۴. Server-Side Validation</h3>
+<p>اعتبارسنجی سمت سرور مسئولیت اصلی امنیت و صحت داده است.</p>
+<p>حتی اگر Frontend همه کنترل‌ها را اجرا کرده باشد، Backend باید دوباره داده را بررسی کند.</p>
+<p>چرا؟</p>
+<p>چون مهاجم می‌تواند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- درخواست را مستقیماً بسازد.</li>
+<li>- JavaScript صفحه را تغییر دهد.</li>
+<li>- محدودیت‌های فرم را دور بزند.</li>
+<li>- داده را خارج از UI ارسال کند.</li>
+</ul>
+<p>OWASP صریحاً توصیه می‌کند اعتبارسنجی سمت سرور حتی زمانی که بررسی سمت Client انجام شده است، تکرار شود. OWASP Cheat Sheet Series</p>
+<h3 id="۹-۵-allowlist-و-denylist-69">۹.۵. Allowlist و Denylist</h3>
+<p>Allowlist Validation</p>
+<p>فقط مقادیر یا الگوهای مجاز را می‌پذیرد.</p>
+<p>مثلاً برای وضعیت سفارش فقط مقادیر تعریف‌شده سیستم پذیرفته می‌شوند.</p>
+<p>Denylist Validation</p>
+<p>فهرستی از مقادیر یا الگوهای ممنوع دارد و تلاش می‌کند آن‌ها را رد کند.</p>
+<p>Allowlist معمولاً برای اعتبارسنجی داده‌های ساختاریافته قابل‌اعتمادتر است؛ چون پیش‌بینی تمام شکل‌های ورودی مخرب با Denylist دشوار است.</p>
+<h3 id="۹-۶-validation-با-sanitization-چه-تفاوتی-دارد-70">۹.۶. Validation با Sanitization چه تفاوتی دارد؟</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Validation</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Sanitization</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بررسی مجاز بودن داده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پاک‌سازی و حذف ساختارهای خطرناک</td>
+</tr>
+<tr>
+<th scope="row">نتیجه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>قبول یا رد داده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تولید نسخه پاک‌سازی‌شده</td>
+</tr>
+<tr>
+<th scope="row">مثال</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معتبر بودن شماره تلفن</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>حذف HTML خطرناک از محتوای مجاز</td>
+</tr>
+<tr>
+<th scope="row">جایگاه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ورودی و مرزهای اعتماد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بسته به Context پردازش و نمایش</td>
+</tr>
+</tbody></table>
+<p>نکته مهم: Validation و Sanitization جایگزین یکدیگر نیستند.</p>
+<p>برای مثال، یک رشته می‌تواند از نظر طول و نوع معتبر باشد، اما هنگام قرار گرفتن در HTML نیازمند Output Encoding یا Sanitization باشد.</p>
+<h3 id="۹-۷-ورودی-های-پیچیده-71">۹.۷. ورودی‌های پیچیده</h3>
+<p>برای ورودی‌های پیچیده باید علاوه بر قالب کلی، تمام اعضا و محدودیت‌ها بررسی شوند.</p>
+<p>برای مثال در یک فرم ثبت محصول:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- عنوان</li>
+<li>- قیمت</li>
+<li>- تعداد</li>
+<li>- وضعیت موجودی</li>
+<li>- تصاویر</li>
+<li>- دسته‌بندی</li>
+<li>- ویژگی‌های محصول</li>
+</ul>
+<p>نباید صرفاً به معتبر بودن ساختار کلی داده اکتفا کنیم؛ بلکه مقادیر تودرتو، اندازه آرایه‌ها و محدوده هر مقدار نیز باید بررسی شوند.</p>
+<h2 id="۱۰-output-sanitization-72">۱۰. Output Sanitization</h2>
+<h3 id="۱۰-۱-output-sanitization-چیست-73">۱۰.۱. Output Sanitization چیست؟</h3>
+<p>Output Sanitization به پاک‌سازی داده قبل از استفاده در Context مشخصی گفته می‌شود تا ساختارهای خطرناک و غیرمجاز در آن باقی نمانند.</p>
+<p>این موضوع به‌ویژه زمانی اهمیت دارد که کاربران اجازه وارد کردن محتوای HTML داشته باشند.</p>
+<p>مثلاً در فروشگاه ممکن است مدیر برای توضیحات محصول از محتوای غنی شامل:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- عنوان</li>
+<li>- لینک</li>
+<li>- فهرست</li>
+<li>- تصویر</li>
+<li>- متن قالب‌بندی‌شده</li>
+</ul>
+<p>استفاده کند.</p>
+<p>اگر این HTML بدون بررسی در صفحه نمایش داده شود، ممکن است خطر XSS ایجاد کند.</p>
+<h3 id="۱۰-۲-encoding-با-sanitization-متفاوت-است-74">۱۰.۲. Encoding با Sanitization متفاوت است</h3>
+<p>این دو مفهوم معمولاً با یکدیگر اشتباه گرفته می‌شوند.</p>
+<p>Encoding داده را برای نمایش امن در یک Context تبدیل می‌کند تا به‌عنوان کد تفسیر نشود.</p>
+<p>Sanitization ساختارهای ناامن را از داده حذف یا محدود می‌کند، درحالی‌که بخش‌های مجاز را نگه می‌دارد.</p>
+<p>مثلاً اگر کاربر یک نظر ساده ثبت کند، نمایش آن به شکل متن معمولاً مناسب‌تر از پذیرش HTML است.</p>
+<p>اما اگر کاربر باید متن دارای قالب‌بندی وارد کند، Sanitization با سیاست مشخص می‌تواند لازم باشد.</p>
+<h3 id="۱۰-۳-context-sensitive-output-handling-75">۱۰.۳. Context-Sensitive Output Handling</h3>
+<p>امنیت نمایش داده به محلی بستگی دارد که داده در آن قرار می‌گیرد.</p>
+<p>یک مقدار ممکن است در متن معمولی بی‌خطر باشد، اما استفاده از همان مقدار در:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- HTML Attribute</li>
+<li>- URL</li>
+<li>- JavaScript Context</li>
+<li>- CSS</li>
+<li>- HTML خام</li>
+</ul>
+<p>نیازمند کنترل‌های متفاوت باشد.</p>
+<p>به همین دلیل استفاده از یک Escape عمومی برای تمام Contextها روش قابل‌اعتمادی نیست.</p>
+<p>OWASP بر Output Encoding متناسب با Context و استفاده از Sanitization معتبر برای HTML قابل‌ویرایش تأکید می‌کند. OWASP Cheat Sheet Series</p>
+<h3 id="۱۰-۴-sanitization-در-react-76">۱۰.۴. Sanitization در React</h3>
+<p>در React، نمایش متن معمولی معمولاً از Escape خودکار بهره می‌برد.</p>
+<p>اما وقتی برنامه مجبور است HTML خام را نمایش دهد، باید یک فرآیند Sanitization معتبر پیش از نمایش وجود داشته باشد.</p>
+<p>کتابخانه‌ای مانند DOMPurify می‌تواند HTML را بر اساس سیاست تعریف‌شده پاک‌سازی کند.</p>
+<p>این کتابخانه باید به‌روز نگه داشته شود و نباید پس از Sanitization داده را به شکل ناامن تغییر دهیم. OWASP Cheat Sheet Series+1</p>
+<h3 id="۱۰-۵-اشتباهات-رایج-77">۱۰.۵. اشتباهات رایج</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- اعتماد به اینکه داده از Backend آمده است.</li>
+<li>- فرض اینکه تمام داده‌های موجود در Database امن هستند.</li>
+<li>- استفاده از HTML خام بدون Sanitization</li>
+<li>- استفاده از یک Encoding برای همه Contextها</li>
+<li>- حذف چند کاراکتر خاص و تصور اینکه XSS حل شده است.</li>
+<li>- تغییر داده بعد از Sanitization به‌نحوی که دوباره ناامن شود.</li>
+<li>- استفاده از نسخه قدیمی کتابخانه Sanitizer.</li>
+</ul>
+<h2 id="۱۱-secure-api-communication-78">۱۱. Secure API Communication</h2>
+<h3 id="۱۱-۱-ارتباط-امن-با-api-چیست-79">۱۱.۱. ارتباط امن با API چیست؟</h3>
+<p>ارتباط امن با API یعنی تمام تبادل اطلاعات بین Frontend و Backend تحت کنترل‌های امنیتی مناسب انجام شود.</p>
+<p>این موضوع فقط به HTTPS محدود نیست؛ بلکه شامل احراز هویت، مجوز دسترسی، اعتبارسنجی، مدیریت خطا و محافظت از داده‌ها نیز می‌شود.</p>
+<h3 id="۱۱-۲-اصول-ارتباط-امن-80">۱۱.۲. اصول ارتباط امن</h3>
+<h2 id="۱-استفاده-از-https-81">۱. استفاده از HTTPS</h2>
+<p>تمام Endpointهای حساس باید از HTTPS استفاده کنند.</p>
+<h2 id="۲-عدم-اعتماد-به-اطلاعات-client-82">۲. عدم اعتماد به اطلاعات Client</h2>
+<p>Backend نباید صرفاً به اطلاعاتی که React ارسال می‌کند اعتماد کند.</p>
+<p>مثلاً اگر درخواست شامل شناسه نقش کاربر یا مبلغ سفارش باشد، Backend باید آن را از منبع معتبر و منطق سمت سرور بررسی کند.</p>
+<h2 id="۳-authentication-و-authorization-در-backend-83">۳. Authentication و Authorization در Backend</h2>
+<p>هر API محافظت‌شده باید احراز هویت و مجوز دسترسی مناسب داشته باشد.</p>
+<p>حتی اگر مسیر از طریق React Router محافظت شده باشد، API باید مستقل از آن بررسی شود.</p>
+<h2 id="۴-محدود-کردن-cors-84">۴. محدود کردن CORS</h2>
+<p>CORS باید فقط Originهای مجاز را بپذیرد.</p>
+<p>باز کردن بی‌دلیل دسترسی Cross-Origin می‌تواند سطح حمله را افزایش دهد.</p>
+<h2 id="۵-مدیریت-امن-token-و-cookie-85">۵. مدیریت امن Token و Cookie</h2>
+<p>اطلاعات احراز هویت باید مطابق معماری امن سیستم ارسال و نگهداری شوند.</p>
+<h2 id="۶-کنترل-خطا-86">۶. کنترل خطا</h2>
+<p>پاسخ API نباید جزئیات حساس داخلی مانند Stack Trace، Queryهای پایگاه داده یا اطلاعات محرمانه را افشا کند.</p>
+<h2 id="۷-rate-limiting-87">۷. Rate Limiting</h2>
+<p>Endpointهای حساس باید در برابر درخواست‌های پرتکرار و حملات خودکار محافظت شوند.</p>
+<h2 id="۸-کنترل-عملیات-حساس-88">۸. کنترل عملیات حساس</h2>
+<p>عملیات مالی و تغییرات مهم حساب باید اعتبارسنجی و کنترل مجوز دقیق‌تری داشته باشند.</p>
+<p>OWASP در راهنمای REST Security بر استفاده از HTTPS و کنترل دسترسی در هر Endpoint تأکید می‌کند. OWASP Cheat Sheet Series</p>
+<h3 id="۱۱-۳-مثال-فروشگاه-اینترنتی-89">۱۱.۳. مثال فروشگاه اینترنتی</h3>
+<p>فرض کن کاربر درخواست مشاهده سفارش شماره ۸۰۰ را ارسال می‌کند.</p>
+<p>Frontend می‌تواند بررسی کند کاربر وارد حساب شده است و صفحه سفارش را نمایش دهد.</p>
+<p>اما Backend باید بررسی کند سفارش شماره ۸۰۰ واقعاً متعلق به همان کاربر است یا دسترسی مجاز دیگری برای او تعریف شده است.</p>
+<p>اگر Backend فقط به دریافت شناسه سفارش اعتماد کند، مهاجم ممکن است با تغییر شناسه، اطلاعات کاربران دیگر را مشاهده کند.</p>
+<p>این دسته از مشکلات به نقص کنترل دسترسی در سطح منابع مربوط می‌شود.</p>
+<h3 id="۱۱-۴-checklist-ارتباط-امن-api-90">۱۱.۴. Checklist ارتباط امن API</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- تمام Endpointهای حساس HTTPS دارند.</li>
+<li>- تمام درخواست‌ها در Backend احراز هویت می‌شوند.</li>
+<li>- مجوز دسترسی در هر عملیات بررسی می‌شود.</li>
+<li>- داده‌های ورودی مستقل از Frontend اعتبارسنجی می‌شوند.</li>
+<li>- اطلاعات حساس در پاسخ خطا افشا نمی‌شوند.</li>
+<li>- CORS محدود و هدفمند تنظیم شده است.</li>
+<li>- Tokenها به شکل امن مدیریت می‌شوند.</li>
+<li>- عملیات حساس Rate Limit و کنترل مناسب دارند.</li>
+<li>- اطلاعات محرمانه در Logها ثبت نمی‌شوند.</li>
+</ul>
+<h2 id="بخش-دوم-accessibility-یا-دسترس-پذیری-وب-91">بخش دوم: Accessibility یا دسترس‌پذیری وب</h2>
+<h2 id="۱۲-web-accessibility-92">۱۲. Web Accessibility</h2>
+<h3 id="۱۲-۱-accessibility-چیست-93">۱۲.۱. Accessibility چیست؟</h3>
+<p>Web Accessibility یا دسترس‌پذیری وب یعنی طراحی و توسعه وب‌سایت و برنامه‌های تحت وب به‌گونه‌ای که افراد با توانایی‌ها و شرایط متفاوت بتوانند محتوا را درک کنند، با رابط تعامل داشته باشند و به قابلیت‌های سیستم دسترسی پیدا کنند.</p>
+<p>دسترس‌پذیری فقط برای افراد نابینا یا کم‌بینا نیست.</p>
+<p>گروه‌های مختلفی می‌توانند از طراحی Accessible بهره‌مند شوند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- افراد نابینا یا کم‌بینا</li>
+<li>- افراد ناشنوا یا کم‌شنوا</li>
+<li>- افراد دارای محدودیت حرکتی</li>
+<li>- افراد دارای محدودیت شناختی یا یادگیری</li>
+<li>- افرادی که به‌صورت موقت دچار آسیب یا محدودیت شده‌اند</li>
+<li>- افرادی که در محیط پرنور، پر سروصدا یا دارای شرایط دشوار از وب استفاده می‌کنند</li>
+<li>- کاربرانی که به‌جای Mouse از صفحه‌کلید یا فناوری‌های کمکی استفاده می‌کنند</li>
+</ul>
+<p>برای مثال، کسی که دستش آسیب دیده و نمی‌تواند از Mouse استفاده کند، ممکن است برای کار با سایت به صفحه‌کلید متکی باشد.</p>
+<h3 id="۱۲-۲-چرا-accessibility-مهم-است-94">۱۲.۲. چرا Accessibility مهم است؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- دسترسی تعداد بیشتری از افراد به محصول</li>
+<li>- بهبود تجربه استفاده</li>
+<li>- افزایش قابلیت استفاده در دستگاه‌ها و شرایط مختلف</li>
+<li>- بهبود ساختار معنایی صفحات</li>
+<li>- کاهش موانع تعامل</li>
+<li>- ارتقای کیفیت فرم‌ها و Navigation</li>
+<li>- کمک به سازگاری با فناوری‌های کمکی</li>
+<li>- پشتیبانی از الزامات استانداردی و قانونی در بازارهای مختلف</li>
+</ul>
+<h3 id="۱۲-۳-wcag-چیست-95">۱۲.۳. WCAG چیست؟</h3><figure aria-label="چهار اصل WCAG — POUR" class="concept-cards-figure wcag-principles" role="group"><div class="concept-visual-intro"><p>WCAG مخفف Web Content Accessibility Guidelines است.</p><p>این استاندارد توسط W3C برای تعریف معیارهای دسترس‌پذیری محتوای وب تدوین شده است.</p><p>نسخه WCAG 2.2 در ۱۲ دسامبر ۲۰۲۴ به‌عنوان توصیه رسمی W3C منتشر شده است. W3C</p><p>WCAG بر چهار اصل اصلی بنا شده است که با عبارت POUR شناخته می‌شوند.</p><p>چهار اصل WCAG — POUR</p></div><div class="concept-cards-grid"><div class="concept-card wcag-principle-card wcag-p"><p class="wcag-letter">P</p><p>Perceivable — قابل درک حسی</p><p>محتوا باید به شکلی در دسترس باشد که کاربران بتوانند آن را با حواس و ابزارهای متناسب درک کنند.</p><p>مثال: متن جایگزین تصویر، زیرنویس و کنتراست مناسب.</p></div><div class="concept-card wcag-principle-card wcag-o"><p class="wcag-letter">O</p><p>Operable — قابل استفاده</p><p>کاربران باید بتوانند با رابط تعامل کنند و کنترل‌های آن را به کار ببرند.</p><p>مثال: کار با صفحه‌کلید و قابل مشاهده بودن Focus.</p></div><div class="concept-card wcag-principle-card wcag-u"><p class="wcag-letter">U</p><p>Understandable — قابل فهم</p><p>محتوا و رفتار رابط باید قابل‌فهم و تا حد امکان قابل‌پیش‌بینی باشد.</p><p>مثال: Label واضح، پیام خطای قابل‌فهم و Navigation ثابت.</p></div><div class="concept-card wcag-principle-card wcag-r"><p class="wcag-letter">R</p><p>Robust — سازگار و مقاوم</p><p>محتوا باید با مرورگرها و فناوری‌های کمکی سازگاری مناسبی داشته باشد.</p><p>مثال: HTML معتبر و معنای درست عناصر برای Screen Reader.</p><p>W3C+1</p></div></div></figure>
+<h3 id="۱۲-۴-سطح-های-انطباق-wcag-96">۱۲.۴. سطح‌های انطباق WCAG</h3>
+<p>WCAG سه سطح انطباق دارد:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">سطح</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مفهوم</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">A</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>حداقل معیارهای پایه</td>
+</tr>
+<tr>
+<th scope="row">AA</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معیارهای گسترده‌تر و رایج برای انطباق</td>
+</tr>
+<tr>
+<th scope="row">AAA</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معیارهای سخت‌گیرانه‌تر و پیشرفته‌تر</td>
+</tr>
+</tbody></table>
+<p>بسیاری از پروژه‌ها و سیاست‌های دسترس‌پذیری، انطباق با سطح AA را هدف می‌گیرند؛ اما سطح موردنیاز باید با توجه به بازار، مقررات و الزامات محصول تعیین شود.</p>
+<h3 id="۱۲-۵-چند-معیار-مهم-wcag-97">۱۲.۵. چند معیار مهم WCAG</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- عملکردهای اصلی باید با صفحه‌کلید قابل‌استفاده باشند.</li>
+<li>- ترتیب حرکت Focus باید منطقی باشد.</li>
+<li>- Focus هنگام استفاده از Keyboard باید قابل‌مشاهده باشد.</li>
+<li>- متن جایگزین مناسب برای تصاویر اطلاعاتی وجود داشته باشد.</li>
+<li>- کنترل‌های فرم باید Label قابل‌دسترسی داشته باشند.</li>
+<li>- خطاهای فرم باید قابل‌تشخیص و قابل‌فهم باشند.</li>
+<li>- محتوا باید در اندازه‌های مختلف نمایش و بزرگ‌نمایی قابل‌استفاده باقی بماند.</li>
+<li>- رنگ نباید تنها ابزار انتقال مفهوم باشد.</li>
+</ul>
+<p>در نسخه WCAG 2.2 معیارهایی مانند Focus Not Obscured و Target Size Minimum نیز اضافه شده‌اند. برای معیار Target Size Minimum در سطح AA، اندازه هدف تعاملی معمولاً حداقل ۲۴ در ۲۴ پیکسل CSS است، با استثناهای مشخص‌شده در استاندارد. W3C+1</p>
+<h2 id="۱۳-semantic-html-98">۱۳. Semantic HTML</h2>
+<h3 id="۱۳-۱-semantic-html-چیست-99">۱۳.۱. Semantic HTML چیست؟</h3>
+<p>Semantic HTML یعنی استفاده از عناصر HTML بر اساس معنا و مسئولیت واقعی آن‌ها.</p>
+<p>به‌جای اینکه تمام بخش‌های صفحه را با عناصر عمومی بسازیم، باید از عناصر متناسب با نقش و محتوای هر قسمت استفاده کنیم.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Header برای بخش سربرگ</li>
+<li>- Nav برای ناوبری</li>
+<li>- Main برای محتوای اصلی</li>
+<li>- Article برای محتوای مستقل</li>
+<li>- Section برای بخش موضوعی</li>
+<li>- Aside برای محتوای جانبی</li>
+<li>- Footer برای بخش پایانی</li>
+<li>- Button برای عملیات</li>
+<li>- A برای لینک و Navigation</li>
+</ul>
+<h3 id="۱۳-۲-چرا-semantic-html-مهم-است-100">۱۳.۲. چرا Semantic HTML مهم است؟</h3>
+<p>مرورگر و فناوری‌های کمکی می‌توانند معنای عناصر Semantic را بهتر تشخیص دهند.</p>
+<p>این ویژگی به کاربران Screen Reader کمک می‌کند ساختار صفحه را درک کنند و بخش‌های موردنیاز را پیدا کنند.</p>
+<p>همچنین استفاده از Semantic HTML معمولاً رفتارهای بومی مناسب را فراهم می‌کند.</p>
+<p>برای مثال، یک Button واقعی معمولاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- با Keyboard قابل‌دسترسی است.</li>
+<li>- با Enter و Space فعال می‌شود.</li>
+<li>- نقش دکمه را به فناوری کمکی اعلام می‌کند.</li>
+<li>- رفتار Focus استاندارد دارد.</li>
+</ul>
+<p>اما یک عنصر عمومی که فقط از نظر ظاهری شبیه دکمه است، این قابلیت‌ها را خودکار دریافت نمی‌کند.</p>
+<h3 id="۱۳-۳-semantic-html-در-فرم-ها-101">۱۳.۳. Semantic HTML در فرم‌ها</h3>
+<p>برای فرم‌ها باید عناصر مناسب انتخاب شوند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Label برای عنوان و شناساندن ورودی</li>
+<li>- Input برای دریافت داده</li>
+<li>- Select برای انتخاب از گزینه‌ها</li>
+<li>- Textarea برای متن چندخطی</li>
+<li>- Button برای عملیات</li>
+<li>- Fieldset برای گروه‌بندی ورودی‌های مرتبط</li>
+<li>- Legend برای معرفی گروه ورودی‌ها</li>
+</ul>
+<p>بهتر است هر کنترل فرم Label مشخص و قابل‌دسترسی داشته باشد.</p>
+<p>W3C توصیه می‌کند Labelهای فرم به‌درستی به کنترل مربوط متصل شوند تا فناوری‌های کمکی بتوانند هدف هر ورودی را اعلام کنند. W3C</p>
+<h3 id="۱۳-۴-semantic-html-و-headingها-102">۱۳.۴. Semantic HTML و Headingها</h3>
+<p>Headingها ساختار سلسله‌مراتبی محتوا را مشخص می‌کنند.</p>
+<p>مثلاً یک صفحه محصولات ممکن است عنوان اصلی، عنوان بخش فیلترها و عنوان فهرست نتایج داشته باشد.</p>
+<p>ترتیب منطقی Headingها به کاربران Screen Reader کمک می‌کند ساختار اطلاعات را سریع‌تر درک کنند.</p>
+<p>تغییر سطح Heading فقط برای بزرگ یا کوچک کردن ظاهری متن، روش مناسبی نیست.</p>
+<p>برای طراحی ظاهری باید CSS به کار رود و Heading براساس ساختار معنایی انتخاب شود.</p>
+<h3 id="۱۳-۵-link-در-برابر-button-103">۱۳.۵. Link در برابر Button</h3>
+<p>این تفاوت در طراحی Accessible بسیار مهم است:</p>
+<p>Link: برای رفتن به یک مقصد یا صفحه دیگر استفاده می‌شود.</p>
+<p>Button: برای انجام یک عملیات در همان Context استفاده می‌شود.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- باز کردن صفحه جزئیات سفارش: Link</li>
+<li>- حذف سفارش از لیست: Button</li>
+<li>- رفتن به صفحه پرداخت: Link یا Navigation متناسب با جریان</li>
+<li>- باز کردن Modal: Button</li>
+</ul>
+<p>استفاده نادرست از Link و Button ممکن است رفتار و انتظار کاربر را مختل کند.</p>
+<h3 id="۱۳-۶-semantic-html-در-react-104">۱۳.۶. Semantic HTML در React</h3>
+<p>در React نیز همان اصول HTML برقرارند.</p>
+<p>استفاده از Componentها به این معنا نیست که باید معنای عناصر HTML را نادیده بگیریم.</p>
+<p>برای مثال، یک Component سفارشی Button باید همچنان رفتار و معنای مناسب Button واقعی را حفظ کند.</p>
+<h3 id="۱۳-۷-اشتباهات-رایج-105">۱۳.۷. اشتباهات رایج</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- استفاده از Div به‌جای Button برای عملیات</li>
+<li>- استفاده از عناصر غیرتعاملی به‌عنوان Link</li>
+<li>- استفاده از Heading فقط برای ظاهر</li>
+<li>- فرم بدون Label</li>
+<li>- استفاده از عناصر Semantic با معنای اشتباه</li>
+<li>- قراردادن کنترل تعاملی تو‌در‌تو به شکلی نامعتبر</li>
+<li>- حذف Outline مربوط به Keyboard Focus بدون جایگزین</li>
+</ul>
+<p>ساختار معنایی صحیح صفحه، یکی از پایه‌های اصلی دسترس‌پذیری است. W3C+1</p>
+<h2 id="۱۴-aria-106">۱۴. ARIA</h2>
+<h3 id="۱۴-۱-aria-چیست-107">۱۴.۱. ARIA چیست؟</h3>
+<p>ARIA مخفف Accessible Rich Internet Applications است.</p>
+<p>این استاندارد مجموعه‌ای از نقش‌ها، وضعیت‌ها و ویژگی‌ها را فراهم می‌کند که به فناوری‌های کمکی کمک می‌کنند معنای عناصر و رفتار کنترل‌های پیچیده رابط را بهتر درک کنند.</p>
+<p>ARIA به‌ویژه برای Widgetهای تعاملی سفارشی و رابط‌های پیچیده کاربرد دارد.</p>
+<h3 id="۱۴-۲-چرا-aria-به-وجود-آمده-است-108">۱۴.۲. چرا ARIA به وجود آمده است؟</h3>
+<p>HTML معنای بسیاری از عناصر استاندارد را فراهم می‌کند.</p>
+<p>اما بعضی رابط‌های مدرن دارای کنترل‌هایی هستند که از عناصر استاندارد HTML به‌تنهایی قابل‌بیان نیستند یا برای انتقال وضعیت و ارتباطات به معنای بیشتری نیاز دارند.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Tab Interface</li>
+<li>- Tree View</li>
+<li>- Dialog</li>
+<li>- Accordion</li>
+<li>- Custom Combobox</li>
+<li>- Live Region</li>
+<li>- وضعیت یک کنترل Toggle</li>
+</ul>
+<p>ARIA می‌تواند اطلاعات تکمیلی را در اختیار Screen Reader و سایر فناوری‌های کمکی قرار دهد.</p>
+<h3 id="۱۴-۳-سه-دسته-اصلی-aria-109">۱۴.۳. سه دسته اصلی ARIA</h3>
+<p>الف) Roles
+Role نقش یا نوع یک عنصر را معرفی می‌کند.</p>
+<p>نمونه‌ها:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- button</li>
+<li>- dialog</li>
+<li>- navigation</li>
+<li>- tab</li>
+<li>- tablist</li>
+<li>- tabpanel</li>
+<li>- alert</li>
+<li>- status</li>
+</ul>
+<p>ب) States
+State وضعیت فعلی یک عنصر را نشان می‌دهد.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- باز یا بسته بودن</li>
+<li>- انتخاب‌شده بودن</li>
+<li>- انتخاب نشدن</li>
+<li>- غیرفعال بودن</li>
+<li>- انتخاب چندگانه</li>
+<li>- وضعیت Expanded یا Collapsed</li>
+</ul>
+<p>ج) Properties
+Property ویژگی‌های معنایی و ارتباطی عنصر را مشخص می‌کند.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نام قابل‌دسترسی</li>
+<li>- توضیح قابل‌دسترسی</li>
+<li>- کنترل‌شده بودن یک بخش توسط بخش دیگر</li>
+<li>- ارتباط با خطای فرم</li>
+<li>- ارتباط یک Dialog با عنوان آن</li>
+</ul>
+<h3 id="۱۴-۴-نمونه-attributeهای-پرکاربرد-aria-110">۱۴.۴. نمونه Attributeهای پرکاربرد ARIA</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">Attribute</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>کاربرد</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">aria-label</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعیین نام قابل‌دسترسی</td>
+</tr>
+<tr>
+<th scope="row">aria-labelledby</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معرفی نام از طریق عنصر دیگر</td>
+</tr>
+<tr>
+<th scope="row">aria-describedby</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اتصال توضیحات به عنصر</td>
+</tr>
+<tr>
+<th scope="row">aria-hidden</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مخفی کردن بخشی از درخت Accessibility</td>
+</tr>
+<tr>
+<th scope="row">aria-expanded</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش وضعیت باز یا بسته</td>
+</tr>
+<tr>
+<th scope="row">aria-controls</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معرفی بخشی که توسط عنصر کنترل می‌شود</td>
+</tr>
+<tr>
+<th scope="row">aria-live</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اعلام تغییرات پویا به فناوری کمکی</td>
+</tr>
+<tr>
+<th scope="row">aria-invalid</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مشخص کردن نامعتبر بودن ورودی</td>
+</tr>
+<tr>
+<th scope="row">aria-required</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اعلام اجباری بودن ورودی</td>
+</tr>
+<tr>
+<th scope="row">aria-pressed</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اعلام وضعیت Toggle Button</td>
+</tr>
+<tr>
+<th scope="row">aria-selected</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اعلام وضعیت انتخاب</td>
+</tr>
+</tbody></table>
+<h3 id="۱۴-۵-مهم-ترین-اصل-aria-111">۱۴.۵. مهم‌ترین اصل ARIA</h3>
+<p>یک اصل بسیار مهم در راهنمای W3C این است:</p>
+<p>No ARIA is better than Bad ARIA.</p>
+<p>یعنی ARIA اشتباه ممکن است اطلاعات نادرستی به فناوری‌های کمکی بدهد و تجربه کاربر را بدتر کند.</p>
+<p>همچنین ARIA به‌خودی‌خود رفتار تعاملی ایجاد نمی‌کند.</p>
+<p>مثلاً اگر یک عنصر عمومی را دارای Role دکمه معرفی کنیم، مرورگر به‌صورت خودکار تمام رفتارهای Keyboard موردانتظار یک Button را برای آن ایجاد نمی‌کند.</p>
+<p>توسعه‌دهنده باید رفتار موردنیاز را نیز پیاده‌سازی کند.</p>
+<p>برای همین، اولویت معمولاً با عنصر Semantic بومی HTML است و ARIA زمانی اضافه می‌شود که نیاز معنایی یا تعاملی خاصی وجود داشته باشد. W3C+1</p>
+<h3 id="۱۴-۶-aria-در-فرم-ها-112">۱۴.۶. ARIA در فرم‌ها</h3>
+<p>فرض کن کاربر در فرم ثبت‌نام یک ایمیل نامعتبر وارد کرده است.</p>
+<p>برای دسترس‌پذیری باید:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ورودی Label داشته باشد.</li>
+<li>- وضعیت نامعتبر به فناوری کمکی اعلام شود.</li>
+<li>- پیام خطا قابل‌دسترسی باشد.</li>
+<li>- ارتباط میان ورودی و توضیح خطا برقرار باشد.</li>
+<li>- فقط از رنگ قرمز برای انتقال خطا استفاده نشود.</li>
+</ul>
+<p>به این ترتیب کاربرانی که از Screen Reader استفاده می‌کنند نیز متوجه مشکل می‌شوند.</p>
+<h3 id="۱۴-۷-aria-live-region-113">۱۴.۷. ARIA Live Region</h3>
+<p>بعضی تغییرات UI بدون Navigation اتفاق می‌افتند.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- سفارش با موفقیت ثبت می‌شود.</li>
+<li>- تعداد سبد خرید تغییر می‌کند.</li>
+<li>- نتایج جست‌وجو به‌روزرسانی می‌شوند.</li>
+<li>- خطای جدید نمایش داده می‌شود.</li>
+</ul>
+<p>ممکن است Screen Reader متوجه تغییر محتوای بصری نشود.</p>
+<p>ARIA Live Region می‌تواند به فناوری کمکی اعلام کند که محتوای یک ناحیه به‌روز شده است.</p>
+<p>دو رفتار مهم:</p>
+<p>Polite: پیام در زمان مناسب و بدون قطع کردن فوری اعلان جاری خوانده می‌شود.</p>
+<p>Assertive: برای پیام‌های فوری‌تر استفاده می‌شود و می‌تواند اعلان جاری را قطع کند.</p>
+<p>استفاده بیش‌ازحد از حالت Assertive باعث ایجاد تجربه آزاردهنده می‌شود.</p>
+<h3 id="۱۴-۸-چه-زمانی-aria-استفاده-کنیم-114">۱۴.۸. چه زمانی ARIA استفاده کنیم؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- وقتی عنصر سفارشی معنای بومی مناسبی ندارد.</li>
+<li>- برای مشخص کردن وضعیت پویا</li>
+<li>- برای معرفی ارتباط بین عناصر</li>
+<li>- برای کنترل‌های پیچیده</li>
+<li>- برای معرفی ناحیه‌های زنده</li>
+<li>- برای پشتیبانی از Widgetهای تعاملی با Pattern مشخص</li>
+</ul>
+<h2 id="۱۵-keyboard-navigation-115">۱۵. Keyboard Navigation</h2>
+<h3 id="۱۵-۱-keyboard-navigation-چیست-116">۱۵.۱. Keyboard Navigation چیست؟</h3>
+<p>Keyboard Navigation یعنی کاربر بتواند بدون استفاده از Mouse، با صفحه‌کلید در صفحه حرکت کند و قابلیت‌های اصلی برنامه را اجرا کند.</p>
+<p>این موضوع برای افرادی که محدودیت حرکتی دارند یا از صفحه‌کلید، Switch Device یا ابزارهای ورودی جایگزین استفاده می‌کنند اهمیت زیادی دارد.</p>
+<p>همچنین بسیاری از کاربران حرفه‌ای برای سرعت بیشتر از صفحه‌کلید استفاده می‌کنند.</p>
+<h3 id="۱۵-۲-کلیدهای-مهم-در-navigation-117">۱۵.۲. کلیدهای مهم در Navigation</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">کلید</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>رفتار رایج</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Tab</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>انتقال Focus به کنترل بعدی</td>
+</tr>
+<tr>
+<th scope="row">Shift + Tab</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>انتقال Focus به کنترل قبلی</td>
+</tr>
+<tr>
+<th scope="row">Enter</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>فعال‌کردن Link و بسیاری از کنترل‌ها</td>
+</tr>
+<tr>
+<th scope="row">Space</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>فعال‌کردن Button و برخی کنترل‌ها</td>
+</tr>
+<tr>
+<th scope="row">Escape</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بستن بعضی Dialogها و منوها</td>
+</tr>
+<tr>
+<th scope="row">Arrow Keys</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>حرکت در کنترل‌های ترکیبی مانند بعضی Tabها و Listboxها</td>
+</tr>
+<tr>
+<th scope="row">Home</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>رفتن به ابتدای یک مجموعه در Widgetهای پشتیبانی‌کننده</td>
+</tr>
+<tr>
+<th scope="row">End</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>رفتن به انتهای یک مجموعه در Widgetهای پشتیبانی‌کننده</td>
+</tr>
+</tbody></table>
+<p>رفتار کلیدها باید با الگوی استاندارد Widget هماهنگ باشد؛ نباید برای تمام کنترل‌ها یک رفتار یکسان و دلخواه طراحی کنیم.</p>
+<h3 id="۱۵-۳-tab-order-118">۱۵.۳. Tab Order</h3>
+<p>Tab Order ترتیب حرکت Focus میان عناصر قابل‌تعامل صفحه است.</p>
+<p>این ترتیب باید با ساختار و معنای محتوا هماهنگ باشد.</p>
+<p>برای مثال در صفحه ثبت سفارش، ترتیب منطقی ممکن است چنین باشد:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. عنوان صفحه و Navigation</li>
+<li>2. اطلاعات گیرنده</li>
+<li>3. آدرس تحویل</li>
+<li>4. روش ارسال</li>
+<li>5. روش پرداخت</li>
+</ol>
+<h2 id="6-تأیید-سفارش-119">6. تأیید سفارش</h2>
+<p>اگر Focus به‌صورت نامنظم بین بخش‌ها حرکت کند، کاربر نمی‌تواند موقعیت خود را به‌درستی درک کند.</p>
+<p>WCAG معیار مشخصی برای حفظ ترتیب معنادار Focus دارد. W3C+1</p>
+<h3 id="۱۵-۴-focus-visible-120">۱۵.۴. Focus Visible</h3>
+<p>وقتی کاربر با Keyboard حرکت می‌کند، باید مشخص باشد در حال حاضر کدام عنصر Focus شده است.</p>
+<p>این نشانه معمولاً با Outline، Border یا یک حالت بصری مشخص نمایش داده می‌شود.</p>
+<p>حذف کامل نشانگر Focus بدون جایگزین مناسب، Accessibility را تضعیف می‌کند.</p>
+<p>در WCAG 2.2، قابل‌مشاهده بودن Focus برای کنترل‌های قابل‌استفاده با صفحه‌کلید یکی از معیارهای سطح AA است. W3C+1</p>
+<h3 id="۱۵-۵-keyboard-trap-121">۱۵.۵. Keyboard Trap</h3>
+<p>Keyboard Trap زمانی رخ می‌دهد که کاربر Focus را وارد یک بخش کند، اما نتواند با صفحه‌کلید از آن خارج شود.</p>
+<p>برای مثال، در یک Dialog نامناسب، کاربر وارد Modal می‌شود ولی راه خروج با صفحه‌کلید را پیدا نمی‌کند.</p>
+<p>در طراحی Dialog باید:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Focus به محل مناسب منتقل شود.</li>
+<li>- حرکت Focus قابل‌پیش‌بینی باشد.</li>
+<li>- در Modal، حرکت Tab در محدوده Dialog مدیریت شود.</li>
+<li>- راه خروج از Dialog مشخص باشد.</li>
+<li>- کاربر بتواند در زمان مناسب به صفحه قبلی بازگردد.</li>
+</ul>
+<p>WCAG معیار No Keyboard Trap را برای جلوگیری از گرفتار شدن کاربر در یک بخش تعریف کرده است. W3C+1</p>
+<h3 id="۱۵-۶-keyboard-navigation-در-کنترل-های-سفارشی-122">۱۵.۶. Keyboard Navigation در کنترل‌های سفارشی</h3>
+<p>اگر یک منوی سفارشی، Tab List یا Tree View طراحی می‌کنیم، باید رفتار Keyboard آن را نیز طراحی کنیم.</p>
+<p>صرفاً قابل‌کلیک بودن با Mouse کافی نیست.</p>
+<p>برای مثال، یک Tab Interface معمولاً نیازمند تعریف رفتارهای مشخص برای Arrow Keys، Enter و Space و مدیریت Focus و Selection است.</p>
+<p>راهنمای WAI-ARIA Authoring Practices برای Patternهای مختلف، رفتارهای موردانتظار Keyboard را توضیح می‌دهد. W3C</p>
+<h3 id="۱۵-۷-تست-عملی-keyboard-navigation-123">۱۵.۷. تست عملی Keyboard Navigation</h3>
+<p>برای تست ابتدایی یک صفحه:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Mouse را کنار بگذار.</li>
+<li>- از بالای صفحه با Tab حرکت کن.</li>
+<li>- تمام عناصر قابل‌تعامل را بررسی کن.</li>
+<li>- با Shift + Tab به عقب برگرد.</li>
+<li>- Linkها را با Enter فعال کن.</li>
+<li>- Buttonها را با Enter و Space آزمایش کن.</li>
+<li>- منو و Dialog را با صفحه‌کلید باز و بسته کن.</li>
+<li>- بررسی کن Focus در تمام مراحل قابل‌مشاهده باشد.</li>
+<li>- مطمئن شو Focus وارد بخش مخفی یا غیرفعال نمی‌شود.</li>
+</ul>
+<h2 id="۱۶-screen-readers-124">۱۶. Screen Readers</h2>
+<h3 id="۱۶-۱-screen-reader-چیست-125">۱۶.۱. Screen Reader چیست؟</h3>
+<p>Screen Reader یا صفحه‌خوان، نوعی فناوری کمکی است که محتوای صفحه را به شکل گفتار یا خروجی قابل‌دسترس دیگری منتقل می‌کند.</p>
+<p>کاربران نابینا و برخی افراد کم‌بینا از Screen Reader برای درک محتوای صفحات و تعامل با عناصر استفاده می‌کنند.</p>
+<p>نمونه‌های شناخته‌شده:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- NVDA در Windows</li>
+<li>- JAWS در Windows</li>
+<li>- VoiceOver در macOS و iOS</li>
+<li>- TalkBack در Android</li>
+</ul>
+<p>هرکدام از این ابزارها ویژگی‌ها و رفتارهای خاص خود را دارند.</p>
+<h3 id="۱۶-۲-screen-reader-چگونه-صفحه-را-درک-می-کند-126">۱۶.۲. Screen Reader چگونه صفحه را درک می‌کند؟</h3>
+<p>Screen Reader صرفاً متن قابل‌مشاهده را نمی‌خواند.</p>
+<p>مرورگر معمولاً اطلاعات معنایی عناصر را در Accessibility Tree در اختیار فناوری کمکی قرار می‌دهد.</p>
+<p>این اطلاعات می‌تواند شامل موارد زیر باشد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نام قابل‌دسترسی</li>
+<li>- نقش عنصر</li>
+<li>- مقدار</li>
+<li>- وضعیت</li>
+<li>- روابط میان عناصر</li>
+<li>- وضعیت Focus</li>
+<li>- بعضی اطلاعات ساختاری صفحه</li>
+</ul>
+<p>مثلاً یک دکمه ممکن است چنین اطلاعاتی داشته باشد:</p>
+<ul class="source-list" role="list">
+<li>- Name: ثبت سفارش</li>
+<li>- Role: Button</li>
+<li>- State: Enabled</li>
+</ul>
+<p>این اطلاعات به کاربر کمک می‌کند بداند با چه عنصری روبه‌رو است و چه کاری می‌تواند انجام دهد.</p>
+<h3 id="۱۶-۳-accessible-name-چیست-127">۱۶.۳. Accessible Name چیست؟</h3>
+<p>Accessible Name نامی است که فناوری کمکی برای معرفی یک عنصر از آن استفاده می‌کند.</p>
+<p>برای مثال یک Icon Button ممکن است از نظر بصری فقط یک آیکون سبد خرید داشته باشد.</p>
+<p>اما کاربر Screen Reader باید بفهمد این دکمه چه کاری انجام می‌دهد.</p>
+<p>پس باید نام قابل‌دسترسی مناسب داشته باشد؛ مثلاً «مشاهده سبد خرید».</p>
+<p>اگر نام مناسبی نداشته باشد، ممکن است Screen Reader فقط آن را به‌صورت یک Button بدون عنوان قابل‌فهم اعلام کند.</p>
+<h3 id="۱۶-۴-alt-text-128">۱۶.۴. Alt Text</h3>
+<p>Alt Text متن جایگزین تصویر است.</p>
+<p>برای تصاویر اطلاعاتی باید توضیحی ارائه شود که اطلاعات مهم تصویر را منتقل کند.</p>
+<p>مثلاً تصویر محصول می‌تواند با نام و ویژگی مهم آن معرفی شود.</p>
+<p>اما تصاویر تزئینی که اطلاعات جدیدی ارائه نمی‌کنند، معمولاً باید با Alt خالی مشخص شوند تا Screen Reader محتوای غیرضروری را برای کاربر نخواند.</p>
+<p>W3C توضیح می‌دهد که Alt خالی برای تصاویر کاملاً تزئینی مناسب است و حذف کامل Attribute جایگزین، ممکن است باعث اعلام نام فایل تصویر توسط بعضی Screen Readerها شود. W3C</p>
+<h3 id="۱۶-۵-headings-و-landmarks-129">۱۶.۵. Headings و Landmarks</h3>
+<p>کاربر Screen Reader باید بتواند ساختار صفحه را سریع درک کند.</p>
+<p>دو مفهوم مهم:</p>
+<p>Headings: ساختار و سلسله‌مراتب محتوای صفحه را مشخص می‌کنند.</p>
+<p>Landmarks: ناحیه‌های اصلی مانند Navigation، Main، Header و Footer را معرفی می‌کنند.</p>
+<p>این ساختار کمک می‌کند کاربر بدون خواندن تمام محتوا، به بخش موردنظر خود منتقل شود.</p>
+<p>W3C تأکید می‌کند ساختار معنادار صفحه برای Navigation کاربران Screen Reader و Keyboard مفید است. W3C</p>
+<h3 id="۱۶-۶-screen-reader-و-فرم-ها-130">۱۶.۶. Screen Reader و فرم‌ها</h3>
+<p>فرم یکی از نقاط مهم Accessibility است.</p>
+<p>برای هر کنترل باید اطلاعات لازم در دسترس باشد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نام فیلد</li>
+<li>- هدف فیلد</li>
+<li>- اجباری یا اختیاری بودن</li>
+<li>- توضیحات تکمیلی</li>
+<li>- وضعیت معتبر یا نامعتبر</li>
+<li>- پیام خطا</li>
+</ul>
+<p>برای مثال، کاربر Screen Reader باید بداند فیلد موردنظر «شماره موبایل» است، الزامی است و در صورت وارد کردن مقدار نامعتبر چه مشکلی وجود دارد.</p>
+<h3 id="۱۶-۷-screen-reader-و-تغییرات-پویا-131">۱۶.۷. Screen Reader و تغییرات پویا</h3>
+<p>فرض کن کاربر روی دکمه افزودن به سبد خرید کلیک می‌کند.</p>
+<p>تعداد سبد خرید در Header افزایش پیدا می‌کند؛ اما ممکن است کاربر Screen Reader متوجه این تغییر نشود.</p>
+<p>برای انتقال این نوع پیام‌ها می‌توان از Live Region مناسب استفاده کرد.</p>
+<p>همچنین باید اعلان‌ها به‌اندازه کافی دقیق و غیرمزاحم باشند.</p>
+<h3 id="۱۶-۸-تست-با-screen-reader-132">۱۶.۸. تست با Screen Reader</h3>
+<p>صرفاً بررسی HTML و Attributeها کافی نیست.</p>
+<p>باید در عمل، صفحه را با Screen Reader آزمایش کنیم و بررسی کنیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نام عناصر به‌درستی خوانده می‌شود.</li>
+<li>- ترتیب خواندن منطقی است.</li>
+<li>- عنوان‌ها ساختار صفحه را مشخص می‌کنند.</li>
+<li>- فرم‌ها قابل‌فهم هستند.</li>
+<li>- پیام‌های خطا اعلام می‌شوند.</li>
+<li>- Dialogها به‌درستی معرفی و کنترل می‌شوند.</li>
+<li>- تغییرات مهم رابط به کاربر اطلاع داده می‌شوند.</li>
+</ul>
+<h2 id="۱۷-focus-management-133">۱۷. Focus Management</h2>
+<h3 id="۱۷-۱-focus-چیست-134">۱۷.۱. Focus چیست؟</h3>
+<p>Focus مشخص می‌کند در حال حاضر کدام عنصر رابط کاربری برای دریافت تعامل صفحه‌کلید فعال است.</p>
+<p>برای مثال، وقتی کاربر با Tab از یک فیلد به فیلد بعدی می‌رود، Focus جابه‌جا می‌شود.</p>
+<p>مدیریت Focus اهمیت زیادی دارد؛ چون کاربر باید بداند در کجای برنامه قرار دارد و بعد از هر عملیات چه اتفاقی افتاده است.</p>
+<h3 id="۱۷-۲-focus-management-چیست-135">۱۷.۲. Focus Management چیست؟</h3>
+<p>Focus Management یعنی کنترل آگاهانه محل Focus در شرایطی که تغییرات رابط کاربری یا جریان برنامه به جابه‌جایی آن نیاز دارند.</p>
+<p>این موضوع در موارد زیر اهمیت دارد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Modalها</li>
+<li>- Dialogها</li>
+<li>- منوها</li>
+<li>- فرم‌ها</li>
+<li>- صفحات SPA</li>
+<li>- تغییر Route</li>
+<li>- نمایش خطا</li>
+<li>- حذف عناصر</li>
+<li>- باز و بسته شدن بخش‌های پویا</li>
+<li>- ثبت موفق عملیات</li>
+</ul>
+<h3 id="۱۷-۳-مدیریت-focus-در-modal-136">۱۷.۳. مدیریت Focus در Modal</h3>
+<p>فرض کن کاربر روی دکمه «ویرایش محصول» کلیک می‌کند و Modal باز می‌شود.</p>
+<p>رفتار مناسب:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. Modal باز شود.</li>
+<li>2. Focus به محل مناسب داخل Modal منتقل شود؛ معمولاً عنوان قابل‌Focus یا اولین کنترل مناسب.</li>
+<li>3. کاربر نتواند با Tab به محتوای پشت Modal برود، اگر Dialog واقعاً Modal است.</li>
+<li>4. کاربر بتواند با صفحه‌کلید از Dialog خارج شود.</li>
+<li>5. هنگام بسته شدن Dialog، Focus به کنترل منطقی قبلی یا مقصد مناسب دیگری بازگردد.</li>
+</ol>
+<p>این رفتار به کاربر کمک می‌کند رابطه میان Dialog و عملیاتی که آن را باز کرده است، حفظ شود.</p>
+<p>راهنمای WAI-ARIA برای Dialogهای Modal نیز روی انتقال Focus، محدود کردن حرکت آن در Dialog و بازگرداندن Focus پس از بسته شدن تأکید دارد. W3C+1</p>
+<h3 id="۱۷-۴-مدیریت-focus-در-spa-و-react-router-137">۱۷.۴. مدیریت Focus در SPA و React Router</h3>
+<p>در برنامه‌های SPA، Navigation ممکن است بدون بارگذاری مجدد سند انجام شود.</p>
+<p>به همین دلیل نباید تصور کنیم مرورگر به‌صورت خودکار تمام نیازهای Focus و اعلام تغییر صفحه را مدیریت می‌کند.</p>
+<p>مثلاً کاربر وارد صفحه سفارش‌ها می‌شود.</p>
+<p>بعد از تغییر Route ممکن است Focus همچنان روی Link قبلی باقی بماند.</p>
+<p>در نتیجه کاربر Screen Reader متوجه تغییر صفحه نشود.</p>
+<p>برای مدیریت مناسب Navigation می‌توان:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Focus را پس از Navigation به عنوان اصلی یا محدوده Main منتقل کرد.</li>
+<li>- عنوان صفحه را به‌روزرسانی کرد.</li>
+<li>- تغییر صفحه را برای فناوری کمکی قابل‌تشخیص کرد.</li>
+<li>- از انتقال‌های غیرضروری Focus جلوگیری کرد.</li>
+<li>- رفتار Back و Forward را نیز بررسی کرد.</li>
+</ul>
+<h3 id="۱۷-۵-focus-بعد-از-نمایش-خطای-فرم-138">۱۷.۵. Focus بعد از نمایش خطای فرم</h3>
+<p>فرض کن کاربر فرم طولانی ثبت سفارش را ارسال می‌کند و سه خطا وجود دارد.</p>
+<p>در چنین حالتی بهتر است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- پیام خطای کلی در محل مناسب معرفی شود.</li>
+<li>- کاربر بتواند به فیلدهای نامعتبر منتقل شود.</li>
+<li>- ارتباط پیام خطا با فیلد مشخص باشد.</li>
+<li>- ترتیب اصلاح خطاها منطقی باشد.</li>
+<li>- پس از اصلاح، Focus بی‌دلیل از محل کاربر خارج نشود.</li>
+</ul>
+<h3 id="۱۷-۶-focus-بعد-از-حذف-عنصر-139">۱۷.۶. Focus بعد از حذف عنصر</h3>
+<p>فرض کن کاربر یک محصول را از جدول سفارش‌ها حذف می‌کند.</p>
+<p>پس از حذف، دکمه‌ای که Focus روی آن قرار داشت از DOM حذف می‌شود.</p>
+<p>اگر مقصد بعدی Focus مشخص نباشد، ممکن است کاربر موقعیت خود را در جدول گم کند.</p>
+<p>بهتر است Focus به عنصر منطقی بعدی منتقل شود؛ مثلاً دکمه حذف ردیف بعدی یا عنوان ناحیه به‌روزشده.</p>
+<h3 id="۱۷-۷-مدیریت-focus-و-react-140">۱۷.۷. مدیریت Focus و React</h3>
+<p>React امکان مدیریت Reference به عناصر DOM را فراهم می‌کند.</p>
+<p>برای Focus Management می‌توان از مفهوم Ref استفاده کرد تا پس از یک تغییر مشخص، Focus به عنصر هدف منتقل شود.</p>
+<p>اما باید از انتقال مکرر و بی‌دلیل Focus جلوگیری کرد؛ چون ممکن است تجربه کاربر را مختل کند.</p>
+<h3 id="۱۷-۸-تفاوت-focus-و-selection-141">۱۷.۸. تفاوت Focus و Selection</h3>
+<p>Focus و Selection یک مفهوم نیستند.</p>
+<p>Focus: محل فعلی تعامل صفحه‌کلید.</p>
+<p>Selection: وضعیت انتخاب شدن یک آیتم در یک مجموعه.</p>
+<p>مثلاً در یک Tab List ممکن است یک Tab انتخاب شده باشد، اما Focus با حرکت Arrow Keys روی Tab دیگری قرار بگیرد.</p>
+<p>تفکیک این دو مفهوم برای طراحی Widgetهای پیچیده ضروری است. W3C</p>
+<h2 id="۱۸-accessibility-در-یک-پروژه-واقعی-react-142">۱۸. Accessibility در یک پروژه واقعی React</h2>
+<p>برای اینکه موضوعات این فصل عملی‌تر شوند، یک پنل فروشگاهی را در نظر بگیر.</p>
+<h3 id="۱۸-۱-صفحه-ورود-143">۱۸.۱. صفحه ورود</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">موضوع</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>نیاز دسترس‌پذیری</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">ایمیل</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Label مشخص</td>
+</tr>
+<tr>
+<th scope="row">رمز عبور</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Label و امکان استفاده از Password Manager</td>
+</tr>
+<tr>
+<th scope="row">پیام خطا</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>قابل‌تشخیص توسط Screen Reader</td>
+</tr>
+<tr>
+<th scope="row">دکمه ورود</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Button واقعی با نام واضح</td>
+</tr>
+<tr>
+<th scope="row">وضعیت Loading</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اعلام مناسب تغییر وضعیت</td>
+</tr>
+<tr>
+<th scope="row">Focus</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>قرارگیری منطقی پس از خطا و موفقیت</td>
+</tr>
+</tbody></table>
+<h3 id="۱۸-۲-صفحه-محصولات-144">۱۸.۲. صفحه محصولات</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">موضوع</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>نیاز دسترس‌پذیری</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">تصویر محصول</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Alt مناسب بر اساس هدف تصویر</td>
+</tr>
+<tr>
+<th scope="row">کارت محصول</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ساختار معنایی مناسب</td>
+</tr>
+<tr>
+<th scope="row">مشاهده محصول</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Link با نام قابل‌فهم</td>
+</tr>
+<tr>
+<th scope="row">افزودن به سبد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Button واقعی</td>
+</tr>
+<tr>
+<th scope="row">تعداد محصولات</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اعلام وضعیت به فناوری کمکی</td>
+</tr>
+<tr>
+<th scope="row">فیلترها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Label و Keyboard Navigation</td>
+</tr>
+<tr>
+<th scope="row">مرتب‌سازی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کنترل قابل‌دسترسی</td>
+</tr>
+</tbody></table>
+<h3 id="۱۸-۳-صفحه-پرداخت-145">۱۸.۳. صفحه پرداخت</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">موضوع</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>نیاز دسترس‌پذیری</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">اطلاعات گیرنده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Label و راهنمای واضح</td>
+</tr>
+<tr>
+<th scope="row">انتخاب آدرس</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کنترل قابل‌استفاده با Keyboard</td>
+</tr>
+<tr>
+<th scope="row">روش ارسال</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Radio Group با ساختار مناسب</td>
+</tr>
+<tr>
+<th scope="row">روش پرداخت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>وضعیت انتخاب‌شده قابل‌تشخیص</td>
+</tr>
+<tr>
+<th scope="row">خطاها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مشخص و متصل به فیلد</td>
+</tr>
+<tr>
+<th scope="row">تأیید سفارش</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دکمه با نام و عملکرد روشن</td>
+</tr>
+<tr>
+<th scope="row">پیام موفقیت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اعلام تغییر وضعیت</td>
+</tr>
+</tbody></table>
+<h3 id="۱۸-۴-پنل-مدیریت-146">۱۸.۴. پنل مدیریت</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">موضوع</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>نیاز دسترس‌پذیری</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Sidebar</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ساختار Navigation</td>
+</tr>
+<tr>
+<th scope="row">جدول سفارش‌ها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Headerهای معنایی</td>
+</tr>
+<tr>
+<th scope="row">عملیات حذف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نام قابل‌فهم و تأیید مناسب</td>
+</tr>
+<tr>
+<th scope="row">Modal</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Focus Management</td>
+</tr>
+<tr>
+<th scope="row">نمودار</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>توضیح متنی یا خلاصه داده</td>
+</tr>
+<tr>
+<th scope="row">تغییر وضعیت سفارش</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اعلام وضعیت جدید</td>
+</tr>
+<tr>
+<th scope="row">دسترسی صفحه‌کلید</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>عملکرد تمام عملیات</td>
+</tr>
+</tbody></table>
+<h2 id="۱۹-نکات-تکمیلی-accessibility-در-طراحی-رابط-کا-147">۱۹. نکات تکمیلی Accessibility در طراحی رابط کاربری</h2>
+<p>Accessibility فقط به Semantic HTML و Keyboard Navigation محدود نمی‌شود. طراحی بصری، خوانایی، پیام‌های فرم و رفتار رابط نیز نقش مهمی دارند.</p>
+<h3 id="۱۹-۱-color-contrast-148">۱۹.۱. Color Contrast</h3>
+<p>Color Contrast یا نسبت کنتراست، تفاوت روشنایی میان دو رنگ را اندازه‌گیری می‌کند.</p>
+<p>اگر متن و پس‌زمینه کنتراست کافی نداشته باشند، خواندن محتوا برای افراد کم‌بینا یا کاربران در شرایط نوری نامناسب دشوار می‌شود.</p>
+<p>در WCAG 2.2 سطح AA:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">نوع محتوا</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>حداقل نسبت کنتراست</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">متن معمولی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>4.5:1</td>
+</tr>
+<tr>
+<th scope="row">متن بزرگ</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>3:1</td>
+</tr>
+<tr>
+<th scope="row">اجزای مهم رابط و اطلاعات گرافیکی موردنیاز</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>3:1 در شرایط تعریف‌شده استاندارد</td>
+</tr>
+</tbody></table>
+<p>در سطح AAA، برای متن معمولی نسبت 7:1 و برای متن بزرگ 4.5:1 مطرح است. W3C</p>
+<h3 id="۱۹-۲-فقط-از-رنگ-برای-انتقال-مفهوم-استفاده-نکن-149">۱۹.۲. فقط از رنگ برای انتقال مفهوم استفاده نکن</h3>
+<p>فرض کن در جدول سفارش‌ها:</p>
+<ul class="source-list" role="list">
+<li>- سبز به معنی پرداخت‌شده</li>
+<li>- قرمز به معنی لغوشده</li>
+<li>- زرد به معنی در انتظار</li>
+</ul>
+<p>باشد.</p>
+<p>اگر وضعیت فقط با رنگ مشخص شود، بعضی کاربران نمی‌توانند مفهوم را به‌درستی تشخیص دهند.</p>
+<p>بهتر است علاوه بر رنگ، از متن، آیکون یا نشانه مناسب استفاده شود.</p>
+<p>مثلاً کنار رنگ سبز، عبارت «پرداخت‌شده» نیز نمایش داده شود.</p>
+<h3 id="۱۹-۳-text-resizing-و-reflow-150">۱۹.۳. Text Resizing و Reflow</h3>
+<p>کاربران باید بتوانند متن را بزرگ کنند، بدون اینکه محتوا یا عملکرد برنامه از بین برود.</p>
+<p>در WCAG 2.2 سطح AA:</p>
+<ul class="source-list" role="list">
+<li>- متن باید تا ۲۰۰ درصد قابل بزرگ‌نمایی باشد، بدون اینکه محتوا یا عملکرد از دست برود.</li>
+<li>- در عرض معادل ۳۲۰ پیکسل CSS، محتوا در حالت معمول نباید نیازمند اسکرول افقی و عمودی هم‌زمان باشد؛ مگر بخش‌هایی که ذاتاً به چیدمان دوبعدی نیاز دارند.</li>
+</ul>
+<p>این موضوع برای Responsive Design و پنل‌های پیچیده اهمیت زیادی دارد. W3C</p>
+<h3 id="۱۹-۴-طراحی-فرم-های-accessible-151">۱۹.۴. طراحی فرم‌های Accessible</h3>
+<p>یک فرم خوب باید برای کاربران مختلف قابل‌فهم و قابل‌استفاده باشد.</p>
+<p>موارد مهم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- هر ورودی Label مشخص داشته باشد.</li>
+<li>- فیلدهای الزامی به‌وضوح معرفی شوند.</li>
+<li>- قالب موردانتظار ورودی توضیح داده شود.</li>
+<li>- خطاها فقط با رنگ مشخص نشوند.</li>
+<li>- پیام خطا در کنار فیلد مربوط قابل‌تشخیص باشد.</li>
+<li>- Focus بعد از خطا به شکل منطقی مدیریت شود.</li>
+<li>- داده واردشده کاربر بی‌دلیل پاک نشود.</li>
+<li>- امکان استفاده از Password Manager فراهم باشد.</li>
+</ul>
+<h3 id="۱۹-۵-accessibility-در-زبان-فارسی-و-رابط-rtl-152">۱۹.۵. Accessibility در زبان فارسی و رابط RTL</h3>
+<p>برای پروژه‌های فارسی، موارد زیر نیز اهمیت دارند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- زبان اصلی صفحه به‌درستی معرفی شود.</li>
+<li>- جهت نوشتار فارسی و چیدمان RTL درست باشد.</li>
+<li>- متن‌های انگلیسی، کدها و شماره‌های لاتین در جای مناسب با جهت نوشتاری مستقل نمایش داده شوند.</li>
+<li>- Labelها و پیام‌های فرم به فارسی واضح باشند.</li>
+<li>- Screen Reader بتواند زبان و ساختار محتوای صفحه را درست تشخیص دهد.</li>
+<li>- ترتیب بصری و ترتیب معنایی محتوا با یکدیگر تعارض نداشته باشند.</li>
+</ul>
+<p>جهت RTL به‌تنهایی جایگزین معرفی زبان صفحه نیست؛ زبان و جهت نوشتار دو مفهوم مستقل‌اند.</p>
+<h3 id="۱۹-۶-accessibility-در-نمودار-و-داده-های-بصری-153">۱۹.۶. Accessibility در نمودار و داده‌های بصری</h3>
+<p>فرض کن پنل مدیریت فروش دارای نمودار درآمد ماهانه است.</p>
+<p>اگر تمام اطلاعات فقط در نمودار رنگی نمایش داده شوند، کاربری که نمی‌تواند نمودار را به‌درستی درک کند، ممکن است به داده‌ها دسترسی نداشته باشد.</p>
+<p>راهکارهای مناسب:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ارائه خلاصه متنی از نمودار</li>
+<li>- ارائه جدول داده‌ها</li>
+<li>- معرفی محورهای نمودار</li>
+<li>- توضیح معنای رنگ‌ها</li>
+<li>- عدم وابستگی صرف به رنگ</li>
+<li>- ارائه نام و مقدار قابل‌دسترسی برای بخش‌های تعاملی نمودار</li>
+</ul>
+<h2 id="۲۰-ارزیابی-و-تست-security-و-accessibility-154">۲۰. ارزیابی و تست Security و Accessibility</h2>
+<p>برای اینکه امنیت و دسترس‌پذیری فقط در حد توصیه باقی نمانند، باید آن‌ها را در فرآیند توسعه و تست قرار دهیم.</p>
+<h3 id="۲۰-۱-تست-امنیت-155">۲۰.۱. تست امنیت</h3>
+<p>برای هر قابلیت باید سناریوهای امنیتی متناسب با ریسک آن در نظر گرفته شوند.</p>
+<p>مثلاً برای فرم ورود:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- آیا درخواست از HTTPS استفاده می‌کند؟</li>
+<li>- آیا پیام خطا وجود حساب را افشا می‌کند؟</li>
+<li>- آیا تلاش‌های ورود محدود شده‌اند؟</li>
+<li>- آیا وضعیت نشست به‌درستی مدیریت می‌شود؟</li>
+<li>- آیا خروج از حساب باعث ابطال نشست می‌شود؟</li>
+<li>- آیا Token حساس در محل نامناسب ذخیره شده است؟</li>
+</ul>
+<p>برای فرم ثبت سفارش:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- آیا مبلغ نهایی در Backend مجدداً محاسبه می‌شود؟</li>
+<li>- آیا کاربر می‌تواند سفارش متعلق به شخص دیگری را مشاهده کند؟</li>
+<li>- آیا درخواست‌های تغییر وضعیت محافظت شده‌اند؟</li>
+<li>- آیا مقادیر ورودی اعتبارسنجی می‌شوند؟</li>
+<li>- آیا عملیات تکراری به‌درستی مدیریت می‌شوند؟</li>
+</ul>
+<h3 id="۲۰-۲-تست-accessibility-156">۲۰.۲. تست Accessibility</h3>
+<p>Accessibility نیز باید به‌صورت پیوسته ارزیابی شود.</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">روش</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>چه چیزی را بررسی می‌کند؟</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">تست دستی با Keyboard</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>امکان استفاده از تمام عملیات</td>
+</tr>
+<tr>
+<th scope="row">تست Screen Reader</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معنای عناصر و ترتیب اعلام محتوا</td>
+</tr>
+<tr>
+<th scope="row">بررسی Semantic HTML</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ساختار معنایی صفحه</td>
+</tr>
+<tr>
+<th scope="row">بررسی Contrast</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خوانایی محتوا</td>
+</tr>
+<tr>
+<th scope="row">بررسی فرم‌ها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Label، خطا و راهنمای ورودی</td>
+</tr>
+<tr>
+<th scope="row">بررسی Focus</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>موقعیت و جابه‌جایی Focus</td>
+</tr>
+<tr>
+<th scope="row">ابزارهای Automated Audit</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بخشی از مشکلات فنی و ساختاری</td>
+</tr>
+<tr>
+<th scope="row">تست واقعی کاربران</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مشکلاتی که ابزارها به‌تنهایی کشف نمی‌کنند</td>
+</tr>
+</tbody></table>
+<h3 id="۲۰-۳-ابزارهای-ارزیابی-accessibility-157">۲۰.۳. ابزارهای ارزیابی Accessibility</h3>
+<p>چند ابزار شناخته‌شده:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- axe-core</li>
+<li>- Lighthouse</li>
+<li>- WAVE</li>
+<li>- Accessibility Insights</li>
+</ul>
+<p>این ابزارها در شناسایی بسیاری از مشکلات مانند نبود نام قابل‌دسترسی، بعضی مسائل کنتراست و ساختار نامناسب کمک می‌کنند.</p>
+<p>اما هیچ ابزار خودکاری به‌تنهایی نمی‌تواند انطباق کامل WCAG را تضمین کند. مثلاً ممکن است یک Button از نظر ابزار خودکار دارای Label باشد، اما عنوان آن برای کاربر معنای مناسبی نداشته باشد.</p>
+<p>به همین دلیل Automated Testing باید در کنار بررسی دستی و در صورت امکان ارزیابی با کاربران واقعی انجام شود.</p>
+<h2 id="۲۱-اشتباهات-رایج-در-امنیت-و-accessibility-158">۲۱. اشتباهات رایج در امنیت و Accessibility</h2>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">اشتباه</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مشکل اصلی</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>راهکار</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">اعتماد به اعتبارسنجی Frontend</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>امکان دور زدن Client وجود دارد.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>اعتبارسنجی مستقل در Backend</td>
+</tr>
+<tr>
+<th scope="row">تصور اینکه React کاملاً ضد XSS است</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نقاط خطرناک همچنان وجود دارند.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Encoding، Sanitization و CSP</td>
+</tr>
+<tr>
+<th scope="row">ذخیره Token حساس در Local Storage</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>امکان استخراج از طریق XSS</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معماری امن Cookie یا BFF</td>
+</tr>
+<tr>
+<th scope="row">اتکا به SameSite به‌تنهایی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پوشش همه سناریوهای CSRF تضمین نمی‌شود.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دفاع چندلایه</td>
+</tr>
+<tr>
+<th scope="row">ارسال API روی HTTP</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خطر شنود و دست‌کاری داده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>HTTPS و HSTS</td>
+</tr>
+<tr>
+<th scope="row">استفاده از HTML خام</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خطر XSS</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Sanitization مناسب</td>
+</tr>
+<tr>
+<th scope="row">مخفی کردن دکمه برای کنترل دسترسی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Backend همچنان ممکن است درخواست را بپذیرد.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Authorization سمت سرور</td>
+</tr>
+<tr>
+<th scope="row">استفاده از Div به‌جای Button</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>رفتار Keyboard و معنای بومی از دست می‌رود.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Semantic HTML</td>
+</tr>
+<tr>
+<th scope="row">افزودن ARIA بدون درک رفتار</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>فناوری کمکی ممکن است اطلاعات نادرست دریافت کند.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>استفاده از HTML بومی و ARIA هدفمند</td>
+</tr>
+<tr>
+<th scope="row">حذف Outline</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Keyboard Focus دیده نمی‌شود.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Focus Indicator مناسب</td>
+</tr>
+<tr>
+<th scope="row">استفاده فقط از رنگ برای نمایش خطا</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اطلاعات برای بعضی کاربران قابل‌تشخیص نیست.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>متن، آیکون و رنگ</td>
+</tr>
+<tr>
+<th scope="row">فرم بدون Label</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>هدف ورودی برای Screen Reader نامشخص می‌شود.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Label متصل به کنترل</td>
+</tr>
+<tr>
+<th scope="row">Modal بدون Focus Management</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کاربر موقعیت خود را از دست می‌دهد.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>انتقال، محدودسازی و بازگرداندن Focus</td>
+</tr>
+<tr>
+<th scope="row">پیام پویا بدون اعلان قابل‌دسترسی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کاربر ممکن است متوجه تغییر نشود.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Live Region مناسب</td>
+</tr>
+<tr>
+<th scope="row">تصور اینکه Lighthouse همه مشکلات را پیدا می‌کند</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بسیاری از مشکلات نیازمند بررسی انسانی‌اند.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تست دستی و واقعی</td>
+</tr>
+</tbody></table>
+<h2 id="۲۲-سؤالات-مصاحبه-فصل-۱۸-همراه-پاسخ-پیشنهادی-159">۲۲. سؤالات مصاحبه فصل ۱۸ همراه پاسخ پیشنهادی</h2>
+<h3 id="سؤال-۱-xss-چیست-160">سؤال ۱: XSS چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>XSS آسیب‌پذیری‌ای است که در آن داده غیرقابل‌اعتماد به شکلی وارد صفحه می‌شود که مرورگر آن را به‌عنوان کد قابل‌اجرا تفسیر می‌کند. این حمله می‌تواند باعث اجرای عملیات مخرب در Context سایت و دسترسی به اطلاعات قابل‌دسترسی کاربر شود.
+سؤال ۲: انواع XSS چه تفاوتی دارند؟
+پاسخ پیشنهادی:</p>
+<p>Stored XSS از محتوای مخرب ذخیره‌شده استفاده می‌کند، Reflected XSS ورودی مخرب را در پاسخ همان درخواست منعکس می‌کند و DOM-based XSS از پردازش ناامن داده در JavaScript سمت مرورگر به وجود می‌آید.
+سؤال ۳: آیا React در برابر XSS ایمن است؟
+پاسخ پیشنهادی:</p>
+<p>React در نمایش معمول متن از Escape خودکار استفاده می‌کند و به کاهش خطر کمک می‌کند؛ اما استفاده از HTML خام، دست‌کاری مستقیم DOM، URLهای نامعتبر و کتابخانه‌های ناامن می‌توانند همچنان خطر XSS ایجاد کنند.</p>
+<h3 id="سؤال-۴-تفاوت-output-encoding-و-sanitization-چ-161">سؤال ۴: تفاوت Output Encoding و Sanitization چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Encoding داده را متناسب با محل نمایش طوری تبدیل می‌کند که به‌عنوان متن تفسیر شود. Sanitization ساختارهای خطرناک را حذف یا محدود می‌کند و بخش‌های مجاز را حفظ می‌کند؛ مثلاً برای نمایش HTML قابل‌ویرایش.</p>
+<h3 id="سؤال-۵-csrf-چیست-162">سؤال ۵: CSRF چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>CSRF حمله‌ای است که مهاجم کاربر واردشده به سایت را وادار می‌کند درخواست ناخواسته‌ای به همان سایت ارسال کند. در این حمله، مرورگر ممکن است اعتبارنامه‌ای مانند Cookie نشست را به‌صورت خودکار ارسال کند.</p>
+<h3 id="سؤال-۶-تفاوت-csrf-و-xss-چیست-163">سؤال ۶: تفاوت CSRF و XSS چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>XSS به اجرای کد مخرب در Context سایت مربوط است، اما CSRF به ارسال درخواست ناخواسته با اعتبار نشست کاربر مربوط می‌شود. روش‌های دفاعی آن‌ها متفاوت است، هرچند XSS می‌تواند بسیاری از دفاع‌های CSRF را تضعیف کند.</p>
+<h3 id="سؤال-۷-samesite-چیست-164">سؤال ۷: SameSite چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>SameSite ویژگی Cookie است که مشخص می‌کند Cookie در چه شرایطی همراه درخواست‌های Cross-Site ارسال شود. مقادیر Strict، Lax و None رفتارهای متفاوتی دارند و این ویژگی یکی از دفاع‌های CSRF محسوب می‌شود.
+سؤال ۸: آیا Frontend می‌تواند از SQL Injection جلوگیری کند؟
+پاسخ پیشنهادی:</p>
+<p>Frontend فقط می‌تواند ورودی را برای تجربه بهتر کاربر اعتبارسنجی کند. جلوگیری اصلی از SQL Injection باید در Backend با Queryهای پارامتری و کنترل مناسب داده انجام شود؛ چون مهاجم می‌تواند درخواست‌ها را خارج از React ارسال کند.</p>
+<h3 id="سؤال-۹-تفاوت-authentication-و-authorization-چ-165">سؤال ۹: تفاوت Authentication و Authorization چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Authentication هویت کاربر را تأیید می‌کند، اما Authorization مشخص می‌کند کاربر چه مجوزهایی دارد. ورود موفق به سیستم به معنی دسترسی به تمام منابع نیست.
+سؤال ۱۰: چرا نباید Token حساس را در Local Storage ذخیره کرد؟
+پاسخ پیشنهادی:</p>
+<p>چون Local Storage برای JavaScript قابل‌دسترسی است و اگر XSS رخ دهد، کد مخرب می‌تواند Token را استخراج کند. برای معماری‌های مبتنی بر Session، Cookie امن HttpOnly یا الگوی BFF می‌تواند انتخاب مناسب‌تری باشد.</p>
+<h3 id="سؤال-۱۱-تفاوت-httponly-و-secure-چیست-166">سؤال ۱۱: تفاوت HttpOnly و Secure چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>HttpOnly دسترسی JavaScript به Cookie را محدود می‌کند، اما Secure باعث می‌شود Cookie فقط روی ارتباط امن HTTPS ارسال شود. این دو ویژگی مکمل یکدیگرند.
+سؤال ۱۲: آیا HttpOnly مانع CSRF می‌شود؟
+پاسخ پیشنهادی:</p>
+<p>خیر. HttpOnly فقط دسترسی مستقیم JavaScript به Cookie را محدود می‌کند. چون مرورگر همچنان Cookie را خودکار ارسال می‌کند، دفاع CSRF مانند Token و SameSite باید جداگانه بررسی شود.
+سؤال ۱۳: HTTPS چه امنیتی فراهم می‌کند؟
+پاسخ پیشنهادی:</p>
+<p>HTTPS با TLS محرمانگی و یکپارچگی ارتباط را فراهم می‌کند و به مرورگر امکان می‌دهد هویت سرور را اعتبارسنجی کند. اما HTTPS جایگزین امنیت Backend، کنترل دسترسی یا جلوگیری از XSS نیست.</p>
+<h3 id="سؤال-۱۴-csp-چیست-167">سؤال ۱۴: CSP چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Content Security Policy سیاستی است که منابع مجاز صفحه و بعضی رفتارهای اجرایی آن را محدود می‌کند. CSP سخت‌گیرانه می‌تواند یک لایه دفاعی در برابر XSS باشد، اما جایگزین Encoding و Sanitization نیست.
+سؤال ۱۵: Input Validation و Output Sanitization چه تفاوتی دارند؟
+پاسخ پیشنهادی:</p>
+<p>Input Validation بررسی می‌کند داده از نظر نوع و قواعد کسب‌وکار معتبر است یا نه. Output Sanitization داده را برای یک Context خاص پاک‌سازی می‌کند. این دو مکمل هستند، نه جایگزین یکدیگر.
+سؤال ۱۶: Secure API Communication شامل چه مواردی است؟
+پاسخ پیشنهادی:</p>
+<p>استفاده از HTTPS، احراز هویت، Authorization سمت سرور، اعتبارسنجی ورودی، محدود کردن CORS، مدیریت امن Token و Cookie، کنترل Rate Limit و جلوگیری از افشای اطلاعات حساس در پاسخ خطا.</p>
+<h3 id="سؤال-۱۷-web-accessibility-چیست-168">سؤال ۱۷: Web Accessibility چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>دسترس‌پذیری وب یعنی طراحی رابط به شکلی که افراد با توانایی‌ها و روش‌های تعامل متفاوت بتوانند محتوای آن را درک کنند و از قابلیت‌های آن استفاده کنند.</p>
+<h3 id="سؤال-۱۸-چهار-اصل-wcag-چیست-169">سؤال ۱۸: چهار اصل WCAG چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Perceivable، Operable، Understandable و Robust. یعنی محتوا قابل‌درک حسی، رابط قابل‌استفاده، رفتار قابل‌فهم و فناوری سازگار با ابزارهای کمکی باشد.
+سؤال ۱۹: چرا Semantic HTML مهم است؟
+پاسخ پیشنهادی:</p>
+<p>چون عناصر معنایی نقش و هدف بخش‌های صفحه را برای مرورگر و فناوری‌های کمکی مشخص می‌کنند. همچنین رفتارهای بومی مانند Keyboard Interaction و Focus را در بسیاری از موارد فراهم می‌کنند.</p>
+<h3 id="سؤال-۲۰-aria-چیست-170">سؤال ۲۰: ARIA چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>ARIA مجموعه‌ای از Roleها، Stateها و Propertyهاست که به فناوری‌های کمکی کمک می‌کند معنای کنترل‌های پیچیده و وضعیت عناصر را بهتر درک کنند. در صورت وجود عنصر Semantic مناسب، استفاده از HTML بومی اولویت دارد.
+سؤال ۲۱: آیا ARIA باعث می‌شود یک Div مانند Button رفتار کند؟
+پاسخ پیشنهادی:</p>
+<p>خیر. Role فقط معنای عنصر را برای فناوری کمکی معرفی می‌کند و رفتار Keyboard را خودکار ایجاد نمی‌کند. توسعه‌دهنده باید تعامل و رفتارهای موردانتظار را نیز پیاده‌سازی کند.
+سؤال ۲۲: چرا Keyboard Navigation مهم است؟
+پاسخ پیشنهادی:</p>
+<p>چون تمام کاربران از Mouse استفاده نمی‌کنند. تمام عملیات اصلی باید از طریق Keyboard قابل‌دسترسی باشند و Focus باید قابل‌مشاهده و قابل‌پیش‌بینی باشد.
+سؤال ۲۳: Screen Reader چگونه با صفحه تعامل می‌کند؟
+پاسخ پیشنهادی:</p>
+<p>Screen Reader از اطلاعات معنایی و Accessibility Tree که توسط مرورگر فراهم می‌شود استفاده می‌کند. Name، Role، Value، State و روابط عناصر به آن کمک می‌کنند محتوا و کنترل‌ها را برای کاربر معرفی کند.
+سؤال ۲۴: Focus Management در Modal چگونه باید باشد؟
+پاسخ پیشنهادی:</p>
+<p>هنگام باز شدن Modal، Focus باید به محل مناسب داخل آن منتقل شود؛ در Modal واقعی نباید با Tab به محتوای پشت آن رفت؛ هنگام بستن نیز Focus باید به محل منطقی قبلی یا مقصد مناسب بازگردد.
+سؤال ۲۵: چه تفاوتی بین Focus و Selection وجود دارد؟
+پاسخ پیشنهادی:</p>
+<p>Focus محل فعلی تعامل صفحه‌کلید است، اما Selection نشان‌دهنده آیتم انتخاب‌شده در یک مجموعه است. ممکن است این دو در Widgetهای پیچیده مانند Tab List با هم متفاوت باشند.
+سؤال ۲۶: آیا Lighthouse به‌تنهایی برای بررسی Accessibility کافی است؟
+پاسخ پیشنهادی:</p>
+<p>خیر. ابزارهای خودکار فقط بخشی از مشکلات را پیدا می‌کنند. باید تست Keyboard، Screen Reader، فرم‌ها، Focus و تجربه واقعی کاربران نیز انجام شود.</p>
+<h2 id="۲۳-چک-لیست-تسلط-بر-فصل-۱۸-171">۲۳. چک‌لیست تسلط بر فصل ۱۸</h2>
+<p>برای مرور این فصل، موارد زیر را بررسی کن:</p><p>پیشرفت مطالعه</p><p>0٪</p>
+<h2 id="0-از-25-موضوع-مرور-شده-172">0 از 25 موضوع مرور شده</h2>
+<ul class="source-list" role="list">
+<li>[ ] XSS</li>
+</ul>
+<p>تفاوت Stored، Reflected و DOM-based XSS را توضیح می‌دهم.</p>
+<ul class="source-list" role="list">
+<li>[ ] XSS</li>
+</ul>
+<p>می‌دانم React چه محافظت‌هایی دارد و کجاها آسیب‌پذیر می‌شود.</p>
+<ul class="source-list" role="list">
+<li>[ ] XSS</li>
+</ul>
+<p>تفاوت Output Encoding و HTML Sanitization را می‌دانم.</p>
+<ul class="source-list" role="list">
+<li>[ ] CSRF</li>
+</ul>
+<p>علت اصلی CSRF و نقش Cookie را توضیح می‌دهم.</p>
+<ul class="source-list" role="list">
+<li>[ ] CSRF</li>
+</ul>
+<p>کاربرد CSRF Token و SameSite را می‌دانم.</p>
+<ul class="source-list" role="list">
+<li>[ ] SQL Injection</li>
+</ul>
+<p>می‌دانم چرا دفاع اصلی SQL Injection در Backend است.</p>
+<ul class="source-list" role="list">
+<li>[ ] Authentication</li>
+</ul>
+<p>تفاوت Authentication و Authorization را توضیح می‌دهم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Authentication</li>
+</ul>
+<p>مفهوم MFA، Session Expiration و Re-authentication را می‌دانم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Token Storage</li>
+</ul>
+<p>مزایا و ریسک‌های Local Storage و Session Storage را می‌دانم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Token Storage</li>
+</ul>
+<p>تفاوت Cookieهای HttpOnly، Secure و SameSite را توضیح می‌دهم.</p>
+<ul class="source-list" role="list">
+<li>[ ] HTTPS</li>
+</ul>
+<p>مفهوم TLS، HTTPS و HSTS را می‌دانم.</p>
+<ul class="source-list" role="list">
+<li>[ ] CSP</li>
+</ul>
+<p>نقش Directive، Nonce، Hash و Report-Only را می‌شناسم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Validation</li>
+</ul>
+<p>تفاوت Client-Side و Server-Side Validation را توضیح می‌دهم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Sanitization</li>
+</ul>
+<p>می‌دانم چرا داده معتبر الزاماً برای نمایش در هر Context امن نیست.</p>
+<ul class="source-list" role="list">
+<li>[ ] API Security</li>
+</ul>
+<p>اصول احراز هویت، Authorization، HTTPS و کنترل خطا را می‌دانم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Accessibility</li>
+</ul>
+<p>تعریف Accessibility و چهار اصل POUR را توضیح می‌دهم.</p>
+<ul class="source-list" role="list">
+<li>[ ] WCAG</li>
+</ul>
+<p>سطوح A، AA و AAA را می‌شناسم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Semantic HTML</li>
+</ul>
+<p>تفاوت Button، Link، Heading، Landmark و Form Semantic را می‌دانم.</p>
+<ul class="source-list" role="list">
+<li>[ ] ARIA</li>
+</ul>
+<h3 id="تفاوت-role-state-و-property-را-توضیح-می-دهم-173">تفاوت Role، State و Property را توضیح می‌دهم.</h3>
+<ul class="source-list" role="list">
+<li>[ ] ARIA</li>
+</ul>
+<p>می‌دانم چرا ARIA جایگزین Semantic HTML نیست.</p>
+<ul class="source-list" role="list">
+<li>[ ] Keyboard</li>
+</ul>
+<p>از Tab، Shift+Tab، Enter، Space و Escape به‌درستی استفاده می‌کنم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Keyboard</li>
+</ul>
+<p>Focus Visible و Keyboard Trap را می‌شناسم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Screen Reader</li>
+</ul>
+<p>Accessible Name، Alt Text و Live Region را توضیح می‌دهم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Focus</li>
+</ul>
+<p>مدیریت Focus در Modal و Navigation را می‌دانم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Testing</li>
+</ul>
+<p>برای امنیت و Accessibility یک برنامه تست دستی و خودکار طراحی می‌کنم.
+پاک کردن تیک‌ها</p>
+<h2 id="۲۴-منابع-رسمی-و-تکمیلی-174">۲۴. منابع رسمی و تکمیلی</h2>
+<p>برای مطالعه عمیق‌تر، منابع زیر مناسب‌اند:</p>
+<h2 id="منابع-امنیت-175">منابع امنیت</h2>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">منبع</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>موضوع</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">OWASP Top 10</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مهم‌ترین ریسک‌های امنیتی برنامه‌های وب</td>
+</tr>
+<tr>
+<th scope="row">OWASP XSS Prevention</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>جلوگیری از XSS</td>
+</tr>
+<tr>
+<th scope="row">OWASP CSRF Prevention</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دفاع در برابر CSRF</td>
+</tr>
+<tr>
+<th scope="row">OWASP SQL Injection Prevention</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>جلوگیری از SQL Injection</td>
+</tr>
+<tr>
+<th scope="row">OWASP Authentication</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>احراز هویت امن</td>
+</tr>
+<tr>
+<th scope="row">OWASP Session Management</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت نشست</td>
+</tr>
+<tr>
+<th scope="row">MDN Set-Cookie</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ویژگی‌های Cookie</td>
+</tr>
+<tr>
+<th scope="row">MDN Content Security Policy</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>CSP</td>
+</tr>
+<tr>
+<th scope="row">MDN HSTS</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>امنیت اتصال HTTPS</td>
+</tr>
+</tbody></table>
+<h2 id="منابع-accessibility-176">منابع Accessibility</h2>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">منبع</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>موضوع</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">WCAG 2.2</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>استاندارد رسمی دسترس‌پذیری</td>
+</tr>
+<tr>
+<th scope="row">WCAG at a Glance</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مرور چهار اصل WCAG</td>
+</tr>
+<tr>
+<th scope="row">ARIA Authoring Practices Guide</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>الگوهای تعاملی Accessible</td>
+</tr>
+<tr>
+<th scope="row">Keyboard Interface</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>رفتار صفحه‌کلید و Focus</td>
+</tr>
+<tr>
+<th scope="row">WAI Page Structure</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ساختار معنایی صفحات</td>
+</tr>
+<tr>
+<th scope="row">WAI Form Labels</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Label و دسترس‌پذیری فرم</td>
+</tr>
+<tr>
+<th scope="row">WAI Images Tutorial</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تصاویر و Alt Text</td>
+</tr>
+<tr>
+<th scope="row">WAI-ARIA</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مفاهیم و کاربرد ARIA</td>
+</tr>
+</tbody></table>
+<h2 id="جمع-بندی-فصل-177">جمع‌بندی فصل</h2>
+<p>در این فصل یاد گرفتیم که امنیت و دسترس‌پذیری دو بخش جدایی‌ناپذیر از کیفیت یک برنامه Frontend هستند.</p>
+<p>در بخش امنیت، با تهدیدهایی مانند XSS، CSRF و SQL Injection آشنا شدیم و نقش React و Backend را در دفاع از برنامه تفکیک کردیم. همچنین درباره احراز هویت امن، مدیریت Token، HTTPS، CSP و ارتباط امن API صحبت کردیم.</p>
+<p>در بخش Accessibility نیز یاد گرفتیم رابط کاربری باید برای کاربران با توانایی‌ها و روش‌های تعامل مختلف قابل‌استفاده باشد. Semantic HTML، ARIA، Keyboard Navigation، Screen Reader و Focus Management ابزارها و مفاهیم اصلی این هدف هستند.</p>
+<p>مهم‌ترین نکات مصاحبه‌ای:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- هیچ داده‌ای که از Frontend می‌آید نباید بدون بررسی در Backend قابل‌اعتماد فرض شود.</li>
+<li>- XSS با CSRF تفاوت دارد و هرکدام دفاع مخصوص خود را می‌خواهند.</li>
+<li>- HttpOnly دسترسی JavaScript به Cookie را محدود می‌کند، اما به‌تنهایی CSRF را حل نمی‌کند.</li>
+<li>- اعتبارسنجی سمت Client جایگزین اعتبارسنجی سمت Server نیست.</li>
+<li>- HTTPS ارتباط را امن می‌کند، نه تمام منطق برنامه را.</li>
+<li>- Semantic HTML معمولاً بر ARIA سفارشی اولویت دارد.</li>
+<li>- ARIA معنای عناصر را توصیف می‌کند، نه اینکه به‌تنهایی رفتار تعاملی بسازد.</li>
+<li>- تمام عملکردهای اصلی باید با Keyboard قابل‌استفاده باشند.</li>
+<li>- Focus باید قابل‌مشاهده، منطقی و قابل‌پیش‌بینی باشد.</li>
+<li>- تست Accessibility باید هم خودکار و هم دستی باشد.</li>
+</ul>
+<p>فصل بعدی پیشنهادی: فصل ۱۹. Deployment و Build Process؛ شامل Environment Variables، Development و Production Build، Bundling، Minification، CI/CD، Hosting، Domain، CDN، Docker، Release و مدیریت نسخه‌های منتشرشده.</p></article>
+<details class="page-outline sticky rounded-2xl border" id="pageOutline" open="">
+<summary>در این صفحه</summary>
+<nav aria-label="پرش به سرفصل‌های این فصل"><ol class="heading-list" id="headingToc"></ol></nav>
+</details>
+</div>
+<section class="chapter-test-cta" aria-labelledby="chapterTestTitle">
+  <div class="chapter-test-copy">
+    <span class="chapter-test-kicker">MR · KNOWLEDGE CHECK</span>
+    <h2 id="chapterTestTitle">آمادگی خودت را در این فصل بسنج</h2>
+    <p>به پرسش‌های مرتبط با همین فصل پاسخ بده و بعد از فکر کردن، پاسخ تشریحی هر سؤال را بررسی کن.</p>
+  </div>
+  <a class="chapter-test-button" href="questions.html?chapter=18" aria-label="شروع آزمون فصل 18: امنیت و Accessibility">
+    <span class="chapter-test-button-icon" aria-hidden="true">✓</span>
+    <span><strong>آزمون و تست این فصل</strong><small>مشاهده سؤال‌های مرتبط با فصل ۱۸</small></span>
+    <span class="chapter-test-arrow" aria-hidden="true">←</span>
+  </a>
+</section>
+
+<nav aria-label="ناوبری فصل‌ها" class="reader-footer-nav">
+<a aria-label="فصل قبلی" class="footer-card next flex items-center" href="index.html#toc" id="prevChapterFooter">
+<span aria-hidden="true" class="footer-arrow">→</span>
+<span class="footer-meta"><span class="footer-kicker">فصل قبلی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+</a>
+<a class="footer-card home-card flex items-center" href="index.html#toc" id="homeChapterFooter"><span aria-hidden="true">⌂</span><span class="footer-name">فهرست</span></a>
+<a aria-label="فصل بعدی" class="footer-card prev flex items-center" href="index.html#toc" id="nextChapterFooter">
+<span class="footer-meta"><span class="footer-kicker">فصل بعدی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+<span aria-hidden="true" class="footer-arrow">←</span>
+</a>
+</nav>
+</div>
+</main>
+<dialog aria-labelledby="globalSearchTitle" class="global-search-dialog" id="globalSearchDialog">
+<div class="global-search-panel" dir="rtl">
+<div class="global-search-heading">
+<div><span class="search-eyebrow">MR · جست‌وجوی هوشمند جزوه</span><h2 id="globalSearchTitle">دنبال چه موضوعی می‌گردی؟</h2></div>
+<button aria-label="بستن جست‌وجو" class="tool-btn search-close" data-search-close="" type="button">✕</button>
+</div>
+<label class="global-search-field">
+<span class="sr-only">عبارت جست‌وجو</span>
+<span aria-hidden="true">⌕</span>
+<input autocomplete="off" id="globalSearchInput" placeholder="نام فصل، سرفصل، مفهوم یا سؤال را بنویس…" type="search"/>
+<kbd>ESC</kbd>
+</label>
+<div class="global-search-meta"><span aria-live="polite" id="globalSearchCount">جست‌وجو در فصل‌ها، سرفصل‌ها و بانک سؤال</span><span class="search-shortcut-hint">Ctrl / ⌘ + K</span></div>
+<div aria-label="نتایج جست‌وجو" class="global-search-results" id="globalSearchResults" role="listbox"></div>
+<div class="global-search-empty" id="globalSearchEmpty">برای شروع، نام یک مفهوم یا بخشی از عنوان را وارد کن.</div>
+</div>
+</dialog></body>
+</html>

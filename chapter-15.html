@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#faf8f3" name="theme-color"/>
+<meta content="جزوه فارسی آمادگی مصاحبه React در قالب کتاب‌خوان دیجیتال." name="description"/>
+<title>Routing و مدیریت صفحات</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="preload"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.tailwindcss.com"></script>
+<script defer="True" src="assets/js/search-index.js"></script><script defer="" src="assets/js/main.js"></script>
+<script defer="" src="assets/js/reader-enhancements.js"></script><script defer="True" src="assets/js/search.js"></script>
+</head>
+<body data-chapter-id="15" data-page="chapter">
+<a class="skip-link" href="#mainContent">رفتن به محتوای اصلی</a>
+<div aria-label="پیشرفت مطالعه" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="reading-progress fixed top-0 inset-x-0 h-[3px]" id="readingProgressBar" role="progressbar"><span id="progressFill"></span></div>
+<header class="reader-topbar" role="banner">
+  <div class="topbar-brand-group">
+    <button aria-controls="readerSidebar" aria-expanded="true" aria-label="باز کردن فهرست فصل‌ها" class="tool-btn topbar-menu-toggle" id="menuToggle" type="button">
+      <span aria-hidden="true" class="tool-icon">☰</span><span class="tool-label">فهرست</span>
+    </button>
+    <a aria-label="MR — صفحه اصلی کتاب‌خوان React" class="topbar-brand" href="index.html">
+      <span aria-hidden="true" class="brand-mark">MR</span>
+      <span class="brand-name"><strong>MR</strong><small>React E-Reader</small></span>
+    </a>
+  </div>
+  <div class="topbar-context">
+    <span class="topbar-eyebrow">MR · READING SPACE</span>
+    <span class="topbar-title" id="currentChapterTitle">کتابخانه مطالعه</span>
+  </div>
+  <nav aria-label="ابزارهای مطالعه" class="topbar-tools">
+    <button aria-controls="globalSearchDialog" aria-haspopup="dialog" aria-label="جست‌وجوی سراسری فصل‌ها و سرفصل‌ها" class="tool-btn search-trigger" id="globalSearchToggle" type="button"><span aria-hidden="true" class="tool-icon">⌕</span><span class="tool-label">جست‌وجو</span></button>
+    <a aria-label="بانک مستقل سؤالات مصاحبه" class="tool-btn questions-nav-link" href="questions.html"><span aria-hidden="true" class="tool-icon">؟</span><span class="tool-label">بانک سؤال</span></a>
+    <div aria-label="تنظیم اندازه متن" class="toolbar-group font-tools">
+      <button aria-label="کوچک‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontDecrease" title="کوچک‌تر کردن قلم" type="button">A−</button>
+      <button aria-label="بزرگ‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontIncrease" title="بزرگ‌تر کردن قلم" type="button">A+</button>
+    </div>
+    <button aria-label="فعال‌کردن پوسته تاریک" aria-pressed="false" class="tool-btn theme-toggle" id="themeToggle" title="تغییر پوسته" type="button"><span aria-hidden="true" class="tool-icon" data-theme-icon="">☾</span></button>
+    <a aria-label="بازگشت به صفحه اصلی" class="tool-btn topbar-home-link" href="index.html"><span aria-hidden="true" class="tool-icon">⌂</span><span class="tool-label">خانه</span></a>
+    <div aria-label="جابجایی میان فصل‌ها" class="chapter-top-nav">
+      <a aria-label="فصل قبلی" class="tool-btn" href="index.html#toc" id="prevChapterTop"><span aria-hidden="true">→</span></a>
+      <a aria-label="فصل بعدی" class="tool-btn" href="index.html#toc" id="nextChapterTop"><span aria-hidden="true">←</span></a>
+    </div>
+  </nav>
+</header>
+<button aria-label="بستن فهرست فصل‌ها" class="drawer-backdrop" id="drawerBackdrop" type="button"></button>
+<aside aria-hidden="false" aria-label="فهرست فصل‌ها" class="reader-sidebar fixed right-0 z-50" id="readerSidebar">
+<div class="sidebar-heading">
+<div><h2>فهرست فصل‌ها</h2><div class="sidebar-subtitle" id="progressLabel">۲۰ فصل</div></div>
+<button aria-label="بستن فهرست" class="tool-btn sidebar-close" id="sidebarClose" type="button">✕</button>
+</div>
+<nav aria-label="ناوبری فصل‌ها"><ol class="toc-list" id="sidebarToc"></ol></nav>
+</aside>
+<main class="reader-main min-h-screen" id="mainContent" role="main">
+<div class="reader-shell mx-auto w-full">
+<div class="reader-layout grid items-start">
+<article aria-labelledby="chapterHeading" class="reader-article w-full" id="chapterArticle"><h1 class="chapter-title" id="chapterHeading">فصل ۱۵: Routing و مدیریت صفحات</h1>
+<p>Routing یا مسیریابی یکی از بخش‌های اساسی هر برنامه چندصفحه‌ای React است. Routing مشخص می‌کند وقتی کاربر به یک آدرس مشخص مراجعه می‌کند، کدام صفحه، Layout یا بخش از رابط کاربری نمایش داده شود.</p>
+<p>در یک فروشگاه اینترنتی، ممکن است مسیرهای مختلفی داشته باشیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- صفحه اصلی</li>
+<li>- فهرست محصولات</li>
+<li>- جزئیات محصول</li>
+<li>- سبد خرید</li>
+<li>- پرداخت</li>
+<li>- پروفایل کاربر</li>
+<li>- سفارش‌های کاربر</li>
+<li>- پنل مدیریت</li>
+<li>- مدیریت محصولات</li>
+<li>- گزارش‌های مالی</li>
+<li>- صفحه ورود و ثبت‌نام</li>
+<li>- صفحه پیدا نشد</li>
+</ul>
+<p>اگر برنامه Routing مناسبی نداشته باشد، مدیریت این صفحات، جابه‌جایی کاربران، آدرس‌دهی مستقیم و حفظ وضعیت مرورگر دشوار می‌شود.</p>
+<p>در این فصل علاوه بر React Router، مفاهیم History API، Route Parameters، Query Parameters، Protected Routes و تفاوت Routing کتابخانه‌ای با Routing فریم‌ورک‌ها را بررسی می‌کنیم.
+نکته نسخه‌ای مهم درباره React Router
+مستندات فعلی React Router مربوط به شاخه نسخه ۸ هستند. طبق Changelog رسمی، نسخه ۸.۵.۳ در ۲۴ نوامبر ۲۰۲۶ منتشر شده است. یک تغییر مهم این نسخه آن است که Package قدیمی react-router-dom حذف شده و APIهای DOM در Package اصلی react-router و مسیر react-router/dom قرار گرفته‌اند.</p>
+<p>بنابراین ممکن است در آموزش‌های قدیمی‌تر همچنان نام react-router-dom را ببینی؛ اما هنگام شروع پروژه جدید باید مستندات متناسب با نسخه مورد استفاده را بررسی کنی. React Router+1</p>
+<h2 id="نقشه-مفهومی-فصل-1">نقشه مفهومی فصل</h2>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">بخش</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>موضوعات</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">مبانی Routing</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Client-Side Routing و History API</td>
+</tr>
+<tr>
+<th scope="row">React Router</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Router، Route، Link و Navigation</td>
+</tr>
+<tr>
+<th scope="row">ساختار مسیرها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Nested، Dynamic و Layout Routes</td>
+</tr>
+<tr>
+<th scope="row">اطلاعات URL</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Route Parameters و Query Parameters</td>
+</tr>
+<tr>
+<th scope="row">کنترل دسترسی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Protected Routes و Authentication</td>
+</tr>
+<tr>
+<th scope="row">بهینه‌سازی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Lazy Routes و Code Splitting</td>
+</tr>
+<tr>
+<th scope="row">مدیریت خطا</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>404 و Route Error Handling</td>
+</tr>
+<tr>
+<th scope="row">معماری</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>React Router در برابر Routing فریم‌ورک‌ها</td>
+</tr>
+</tbody></table>
+<h2 id="۱-مفهوم-client-side-routing-2">۱. مفهوم Client-Side Routing</h2>
+<p>برای درک React Router، ابتدا باید بدانیم Routing در برنامه‌های وب چگونه کار می‌کند.</p>
+<h3 id="۱-۱-routing-چیست-3">۱.۱. Routing چیست؟</h3>
+<p>Routing فرآیند تطبیق آدرس درخواست‌شده با محتوای مناسب است.</p>
+<p>فرض کن کاربر این آدرس را باز می‌کند:</p>
+<p>/products</p>
+<p>برنامه باید تشخیص دهد که کاربر قصد مشاهده صفحه فهرست محصولات را دارد.</p>
+<p>اگر آدرس به این شکل باشد:</p>
+<p>/products/125</p>
+<p>برنامه باید صفحه جزئیات محصولی با شناسه ۱۲۵ را نمایش دهد.</p>
+<p>بنابراین Routing ارتباطی میان URL و رابط کاربری ایجاد می‌کند.</p>
+<h3 id="۱-۲-traditional-routing-یا-مسیریابی-سنتی-4">۱.۲. Traditional Routing یا مسیریابی سنتی</h3>
+<p>در وب‌سایت‌های سنتی چندصفحه‌ای، هنگام مراجعه به یک مسیر جدید معمولاً مرورگر یک درخواست کامل به سرور ارسال می‌کند.</p>
+<p>سرور سند HTML جدید را برمی‌گرداند و مرورگر صفحه جدید را بارگذاری می‌کند.</p>
+<h3 id="فرآیند-معمول-5">فرآیند معمول:</h3>
+<ol class="source-list visual-steps" role="list">
+<li>1. کاربر روی یک لینک کلیک می‌کند.</li>
+<li>2. مرورگر درخواست HTTP جدید ارسال می‌کند.</li>
+<li>3. سرور صفحه مربوط به آدرس را آماده می‌کند.</li>
+<li>4. مرورگر سند جدید را دریافت می‌کند.</li>
+<li>5. صفحه جدید بارگذاری و نمایش داده می‌شود.</li>
+</ol>
+<p>این مدل در معماری‌های Multi-Page Application رایج است.</p>
+<h3 id="۱-۳-client-side-routing-چیست-6">۱.۳. Client-Side Routing چیست؟</h3>
+<p>در Client-Side Routing، برنامه JavaScript داخل مرورگر مسئول مدیریت تغییر مسیرهاست.</p>
+<p>به‌جای اینکه با هر جابه‌جایی کل سند HTML دوباره بارگذاری شود، Router آدرس را تغییر می‌دهد و React محتوای مناسب مسیر جدید را Render می‌کند.</p>
+<h3 id="فرآیند-مفهومی-7">فرآیند مفهومی:</h3>
+<ol class="source-list visual-steps" role="list">
+<li>1. کاربر روی لینک داخلی برنامه کلیک می‌کند.</li>
+<li>2. Router مقصد را تشخیص می‌دهد.</li>
+<li>3. وضعیت Location و History به‌روزرسانی می‌شود.</li>
+<li>4. React صفحه یا Component متناسب با مسیر جدید را نمایش می‌دهد.</li>
+<li>5. در صورت نیاز، اطلاعات یا کد مربوط به مسیر نیز دریافت می‌شوند.</li>
+</ol>
+<p>در این مدل معمولاً Document اصلی دوباره بارگذاری نمی‌شود.</p>
+<h3 id="۱-۴-مثال-واقعی-8">۱.۴. مثال واقعی</h3>
+<p>فرض کن کاربر وارد صفحه محصولات شده است.</p>
+<p>در حالت Client-Side Routing، با انتخاب یک محصول:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- URL تغییر می‌کند.</li>
+<li>- محتوای صفحه جزئیات محصول نمایش داده می‌شود.</li>
+<li>- بخش‌های مشترکی مانند Header و Sidebar می‌توانند حفظ شوند.</li>
+<li>- Router ممکن است داده محصول را دریافت کند.</li>
+<li>- نیازی به بارگذاری کامل سند HTML نیست.</li>
+</ul>
+<p>این فرایند معمولاً باعث جابه‌جایی روان‌تر بین صفحات می‌شود.</p>
+<h3 id="۱-۵-مزایای-client-side-routing-9">۱.۵. مزایای Client-Side Routing</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- جابه‌جایی سریع‌تر بین صفحات در بسیاری از سناریوها</li>
+<li>- جلوگیری از Reload کامل Document</li>
+<li>- حفظ بخش‌های مشترک برنامه</li>
+<li>- امکان حفظ Stateهای مشخص هنگام Navigation</li>
+<li>- کنترل بیشتر روی Transitionها</li>
+<li>- تجربه کاربری مشابه اپلیکیشن‌های دسکتاپ</li>
+<li>- امکان Lazy Loading مسیرها</li>
+</ul>
+<h3 id="۱-۶-معایب-و-چالش-های-client-side-routing-10">۱.۶. معایب و چالش‌های Client-Side Routing</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- نیاز به مدیریت JavaScript در مرورگر</li>
+<li>- اهمیت مدیریت Loading هنگام Navigation</li>
+<li>- نیاز به پیکربندی سرور برای Direct URL Access در SPA</li>
+<li>- لزوم مدیریت 404 و مسیرهای نامعتبر</li>
+<li>- پیچیدگی بیشتر در مدیریت احراز هویت و دسترسی</li>
+<li>- نیاز به توجه به SEO و رندر اولیه</li>
+<li>- احتمال افزایش حجم JavaScript اولیه</li>
+</ul>
+<h3 id="۱-۷-آیا-client-side-routing-یعنی-تمام-برنامه--11">۱.۷. آیا Client-Side Routing یعنی تمام برنامه در مرورگر اجرا می‌شود؟</h3>
+<p>خیر.</p>
+<p>این نکته بسیار مهم است.</p>
+<p>Client-Side Routing فقط به نحوه مدیریت Navigation مربوط می‌شود.</p>
+<p>ممکن است برنامه از SSR یا Server Components استفاده کند و در عین حال Navigationهای داخلی آن با سازوکار Client-Side انجام شوند.</p>
+<p>برای مثال، Next.js و React Router Framework Mode می‌توانند مسیریابی سمت کاربر را با قابلیت‌های سرور ترکیب کنند.</p>
+<p>پس Routing، Rendering و محل اجرای Componentها مفاهیم مرتبط‌اند، اما یکسان نیستند.</p>
+<h2 id="۲-react-router-12">۲. React Router</h2>
+<p>React Router</p>
+<p>ابزار مسیریابی و مدیریت Navigation در React
+React Router یکی از ابزارهای شناخته‌شده برای مدیریت مسیرها در برنامه‌های React است.</p>
+<p>این ابزار فقط برای جابه‌جایی میان Componentها نیست؛ بلکه در حالت‌های پیشرفته‌تر امکاناتی برای مدیریت داده، عملیات فرم، خطا، Navigation و ساختار Route Module نیز ارائه می‌کند.</p>
+<h3 id="۲-۱-react-router-چه-مسئولیت-هایی-دارد-13">۲.۱. React Router چه مسئولیت‌هایی دارد؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- تعریف مسیرهای برنامه</li>
+<li>- تطبیق URL با مسیرها</li>
+<li>- نمایش Component مناسب</li>
+<li>- مدیریت مسیرهای تو‌در‌تو</li>
+<li>- خواندن پارامترهای مسیر</li>
+<li>- مدیریت Query Parameters</li>
+<li>- Navigation برنامه‌ریزی‌شده</li>
+<li>- تشخیص مسیر فعال</li>
+<li>- مدیریت Routeهای نامعتبر</li>
+<li>- پشتیبانی از Lazy Loading</li>
+<li>- در حالت‌های Data و Framework، مدیریت Loader و Action</li>
+<li>- پشتیبانی از Error Boundaryهای مرتبط با Route</li>
+</ul>
+<h3 id="۲-۲-سه-mode-اصلی-react-router-14">۲.۲. سه Mode اصلی React Router</h3>
+<p>یکی از نکات مهم در مستندات جدید React Router این است که این ابزار سه شیوه استفاده اصلی دارد:</p>
+<h2 id="۱-declarative-mode-15">۱. Declarative Mode</h2>
+<p>پایه‌ای
+تعریف مسیرها با Route و مدیریت Navigation با Link، NavLink و useNavigate.</p>
+<h2 id="۲-data-mode-16">۲. Data Mode</h2>
+<p>پیشرفته
+اضافه شدن Loader، Action، Fetcher، Pending State و مدیریت داده در سطح Route.</p>
+<h2 id="۳-framework-mode-17">۳. Framework Mode</h2>
+<p>یکپارچه
+تجربه کامل‌تر Framework با Route Module، Code Splitting، SSR، SPA و Static Rendering.
+این سه Mode قابلیت‌های افزایشی دارند؛ یعنی با حرکت از Declarative به Data و سپس Framework، امکانات بیشتری دریافت می‌کنی، اما بخشی از کنترل سطح پایین معماری نیز به ابزار سپرده می‌شود. React Router+1</p>
+<h3 id="۲-۳-مفاهیم-اصلی-react-router-در-declarative-m-18">۲.۳. مفاهیم اصلی React Router در Declarative Mode</h3>
+<p>برای درک اولیه React Router باید چند مفهوم را بشناسی:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">مفهوم</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مسئولیت</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">BrowserRouter</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اتصال Router به History API مرورگر</td>
+</tr>
+<tr>
+<th scope="row">Routes</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>انتخاب بهترین مسیر منطبق با Location</td>
+</tr>
+<tr>
+<th scope="row">Route</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعریف مسیر و Component متناظر</td>
+</tr>
+<tr>
+<th scope="row">Link</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ایجاد لینک داخلی و Navigation</td>
+</tr>
+<tr>
+<th scope="row">NavLink</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>لینک با قابلیت تشخیص وضعیت Active</td>
+</tr>
+<tr>
+<th scope="row">Outlet</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محل نمایش Route فرزند</td>
+</tr>
+<tr>
+<th scope="row">Navigate</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>هدایت کاربر به مسیر دیگر</td>
+</tr>
+<tr>
+<th scope="row">useNavigate</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Navigation برنامه‌ریزی‌شده</td>
+</tr>
+<tr>
+<th scope="row">useLocation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دسترسی به Location فعلی</td>
+</tr>
+<tr>
+<th scope="row">useParams</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خواندن پارامترهای مسیر</td>
+</tr>
+<tr>
+<th scope="row">useSearchParams</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خواندن و تغییر Query Parameters</td>
+</tr>
+<tr>
+<th scope="row">useMatch</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بررسی انطباق یک مسیر</td>
+</tr>
+<tr>
+<th scope="row">useRoutes</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعریف و Render کردن Routeها به شکل ساختاریافته</td>
+</tr>
+</tbody></table>
+<h3 id="۲-۴-browserrouter-19">۲.۴. BrowserRouter</h3>
+<p>BrowserRouter یکی از Routerهای اصلی React Router برای برنامه‌های تحت وب است.</p>
+<p>این Router از History API مرورگر استفاده می‌کند و امکان مدیریت مسیرهایی با URLهای معمولی را فراهم می‌کند.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- /</li>
+<li>- /products</li>
+<li>- /products/125</li>
+<li>- /profile</li>
+<li>- /admin/orders</li>
+</ul>
+<p>این مسیرها بدون نیاز به علامت # در URL مدیریت می‌شوند.</p>
+<p>نکته مهم: استفاده از BrowserRouter به تنظیم درست وب‌سرور برای مسیرهای مستقیم نیاز دارد؛ زیرا در زمان Refresh یا ورود مستقیم، درخواست URL به سرور نیز ارسال می‌شود. React Router+1</p>
+<h3 id="۲-۵-routes-و-route-20">۲.۵. Routes و Route</h3>
+<p>Route یک مسیر را تعریف می‌کند و مشخص می‌کند در صورت تطبیق URL، چه Component یا ساختار رابط کاربری نمایش داده شود.</p>
+<p>Routes مجموعه‌ای از Routeها را مدیریت می‌کند و بهترین Branch منطبق با Location را انتخاب می‌کند.</p>
+<p>در Declarative Mode، Routeها معمولاً به شکل ساختاری درختی تعریف می‌شوند.</p>
+<p>نکته تخصصی: Routeهایی که فقط داخل &lt;Routes&gt; تعریف می‌شوند، به‌تنهایی از قابلیت‌های Route Module در Data و Framework Mode مانند Loader، Action و Code Splitting خودکار آن Modeها بهره نمی‌برند. React Router+1</p>
+<h3 id="۲-۶-link-و-navlink-21">۲.۶. Link و NavLink</h3>
+<p>این دو Component برای Navigation داخلی استفاده می‌شوند.</p>
+<p>Link</p>
+<p>برای ایجاد یک لینک داخلی معمولی مناسب است.</p>
+<p>NavLink</p>
+<p>برای لینک‌هایی کاربرد دارد که باید بدانند مسیرشان در حال حاضر Active است یا خیر.</p>
+<p>مثلاً در Sidebar پنل مدیریت:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- داشبورد</li>
+<li>- سفارش‌ها</li>
+<li>- محصولات</li>
+<li>- کاربران</li>
+<li>- گزارش‌ها</li>
+</ul>
+<p>وقتی کاربر در مسیر سفارش‌ها قرار دارد، NavLink می‌تواند وضعیت فعال مسیر را مشخص کند تا ظاهر آن تغییر کند.</p>
+<p>این قابلیت برای Navigation Menuها بسیار مفید است. React Router+1</p>
+<h3 id="۲-۷-نکته-ای-درباره-routes-و-data-mode-22">۲.۷. نکته‌ای درباره Routes و Data Mode</h3>
+<p>در React Router دو رویکرد مهم برای تعریف Route وجود دارد:</p>
+<p>Declarative Routing</p>
+<p>در این روش Routeها بیشتر برای ارتباط URL و Component استفاده می‌شوند.</p>
+<p>Data Routing</p>
+<p>در این روش Route علاوه بر Component می‌تواند مسئولیت‌های دیگری نیز داشته باشد، از جمله:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- دریافت داده با Loader</li>
+<li>- تغییر داده با Action</li>
+<li>- مدیریت Revalidation</li>
+<li>- مدیریت وضعیت Navigation</li>
+<li>- مدیریت خطا در سطح Route</li>
+</ul>
+<p>به همین دلیل Data Router برای برنامه‌هایی که داده و عملیات هر صفحه به مسیر آن وابسته است، امکانات بیشتری فراهم می‌کند. React Router+1</p>
+<h2 id="۳-nested-routes-23">۳. Nested Routes</h2>
+<p>Nested Routes یا مسیرهای تو‌در‌تو یکی از مهم‌ترین قابلیت‌های React Router است.</p>
+<p>در این مدل، یک Route می‌تواند Routeهای فرزند داشته باشد.</p>
+<h3 id="۳-۱-nested-routes-چیست-24">۳.۱. Nested Routes چیست؟</h3>
+<p>فرض کن یک پنل مدیریت داریم که بخش‌های مختلف آن عبارت‌اند از:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- داشبورد</li>
+<li>- مدیریت محصولات</li>
+<li>- مدیریت سفارش‌ها</li>
+<li>- مدیریت کاربران</li>
+<li>- تنظیمات</li>
+</ul>
+<p>تمام این صفحات از یک Layout مشترک استفاده می‌کنند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Header</li>
+<li>- Sidebar</li>
+<li>- منوی مدیریت</li>
+<li>- فضای محتوای اصلی</li>
+</ul>
+<p>اگر برای هر صفحه تمام این اجزا را جداگانه تعریف کنیم، تکرار زیادی ایجاد می‌شود.</p>
+<p>Nested Routes امکان تعریف یک Route والد و چند Route فرزند را فراهم می‌کند.</p>
+<p>والد مسئول ساختار مشترک است و فرزندان محتوای اختصاصی خود را ارائه می‌کنند.</p>
+<h3 id="۳-۲-مفهوم-parent-route-و-child-route-25">۳.۲. مفهوم Parent Route و Child Route</h3>
+<p>در این معماری:</p>
+<p>Parent Route</p>
+<p>مسیر والد است و می‌تواند Layout، منو یا اطلاعات مشترک را مدیریت کند.</p>
+<p>Child Route</p>
+<p>زیرمسیری است که محتوای اختصاصی خود را در محدوده Parent نمایش می‌دهد.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- مسیر والد: /admin</li>
+<li>- مسیر فرزند: /admin/products</li>
+<li>- مسیر فرزند: /admin/orders</li>
+<li>- مسیر فرزند: /admin/users</li>
+</ul>
+<p>در این حالت، مسیرهای فرزند از ساختار مشترک والد استفاده می‌کنند.</p>
+<h3 id="۳-۳-outlet-چیست-26">۳.۳. Outlet چیست؟</h3>
+<p>Outlet محلی است که Component مربوط به Route فرزند در آن Render می‌شود.</p>
+<p>Parent Route می‌تواند Header و Sidebar را نمایش دهد و محتوای فرزند را در محل Outlet قرار دهد.</p>
+<p>برای مثال، در صفحه مدیریت سفارش‌ها:</p>
+<ul class="source-list" role="list">
+<li>- Header ثابت باقی می‌ماند.</li>
+<li>- Sidebar ثابت باقی می‌ماند.</li>
+<li>- بخش اصلی با Component سفارش‌ها پر می‌شود.</li>
+</ul>
+<p>وقتی کاربر به مدیریت محصولات می‌رود، فقط محتوای Route فرزند تغییر می‌کند و Layout مشترک حفظ می‌شود.</p>
+<p>این کار به کاهش تکرار و ایجاد تجربه Navigation یکپارچه کمک می‌کند. React Router+1</p>
+<h3 id="۳-۴-index-route-چیست-27">۳.۴. Index Route چیست؟</h3>
+<p>Index Route مسیر پیش‌فرض یک Route والد است.</p>
+<p>فرض کن کاربر وارد مسیر /admin می‌شود.</p>
+<p>این مسیر باید صفحه پیش‌فرض پنل مدیریت را نمایش دهد، مثلاً داشبورد.</p>
+<p>اما وقتی کاربر وارد /admin/orders می‌شود، صفحه سفارش‌ها نمایش داده می‌شود.</p>
+<p>Index Route دقیقاً برای نمایش Component پیش‌فرض در مسیر والد استفاده می‌شود.</p>
+<h3 id="۳-۵-تفاوت-index-route-و-child-route-28">۳.۵. تفاوت Index Route و Child Route</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Index Route</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Child Route</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش محتوای پیش‌فرض والد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش یک زیرصفحه</td>
+</tr>
+<tr>
+<th scope="row">URL مستقل</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مسیر جدید اضافه نمی‌کند</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً Segment جدید دارد</td>
+</tr>
+<tr>
+<th scope="row">محل نمایش</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Outlet والد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Outlet والد</td>
+</tr>
+<tr>
+<th scope="row">مثال</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>داشبورد در /admin</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>سفارش‌ها در /admin/orders</td>
+</tr>
+</tbody></table>
+<h3 id="۳-۶-pathless-layout-route-29">۳.۶. Pathless Layout Route</h3>
+<p>یک قابلیت مفید React Router، تعریف Layout Route بدون Path است.</p>
+<p>در این حالت، Route می‌تواند یک Layout مشترک برای فرزندان ایجاد کند، اما خودش هیچ Segment جدیدی به URL اضافه نمی‌کند.</p>
+<p>مثلاً می‌توانیم یک Layout برای صفحات عمومی و Layout دیگری برای پنل مدیریت داشته باشیم:</p>
+<ul class="source-list" role="list">
+<li>- Layout عمومی: Header و Footer</li>
+<li>- Layout مدیریت: Header مدیریتی و Sidebar</li>
+<li>- Layout احراز هویت: طراحی مستقل ورود و ثبت‌نام</li>
+</ul>
+<p>این روش کمک می‌کند ساختار ظاهری صفحات بر اساس نوع تجربه کاربری تفکیک شود، بدون اینکه URLهای غیرضروری ایجاد شوند. React Router+1</p>
+<h3 id="۳-۷-مزایای-nested-routes-30">۳.۷. مزایای Nested Routes</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- جلوگیری از تکرار Layout</li>
+<li>- سازمان‌دهی بهتر صفحات</li>
+<li>- حفظ اجزای مشترک هنگام Navigation</li>
+<li>- ساختار سلسله‌مراتبی قابل‌فهم</li>
+<li>- امکان مدیریت Routeهای والد و فرزند</li>
+<li>- مناسب برای پنل‌های مدیریتی</li>
+<li>- امکان تعریف Error Boundary و Loader در سطح Routeهای مختلف در حالت‌های Data و Framework</li>
+</ul>
+<h3 id="۳-۸-nested-routes-در-پروژه-واقعی-31">۳.۸. Nested Routes در پروژه واقعی</h3>
+<p>در یک فروشگاه:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">مسیر</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>محتوای Route</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">/account</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>صفحه پیش‌فرض حساب کاربری</td>
+</tr>
+<tr>
+<th scope="row">/account/profile</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اطلاعات پروفایل</td>
+</tr>
+<tr>
+<th scope="row">/account/orders</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>سفارش‌های کاربر</td>
+</tr>
+<tr>
+<th scope="row">/account/addresses</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>آدرس‌ها</td>
+</tr>
+<tr>
+<th scope="row">/account/security</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تنظیمات امنیتی</td>
+</tr>
+</tbody></table>
+<p>تمام این مسیرها می‌توانند از یک Account Layout مشترک استفاده کنند.
+نکته مصاحبه
+Nested Routes فقط برای کوتاه کردن URL نیستند؛ هدف اصلی آن‌ها نمایش ساختارهای تو‌در‌تو و استفاده مجدد از Layout و مسئولیت‌های والد است.</p>
+<h2 id="۴-dynamic-routes-32">۴. Dynamic Routes</h2>
+<p>Dynamic Routes مسیرهایی هستند که بخشی از URL آن‌ها متغیر است.</p>
+<p>این قابلیت برای ساخت صفحات مرتبط با داده‌های مختلف ضروری است.</p>
+<h3 id="۴-۱-dynamic-route-چیست-33">۴.۱. Dynamic Route چیست؟</h3>
+<p>فرض کن فروشگاه هزاران محصول دارد.</p>
+<p>برای هر محصول نمی‌توان یک Route مستقل و ثابت تعریف کرد.</p>
+<p>در عوض، یک الگوی مسیر تعریف می‌کنیم که شناسه محصول بخشی از آن است.</p>
+<p>مثلاً:</p>
+<ul class="source-list" role="list">
+<li>- /products/101</li>
+<li>- /products/102</li>
+<li>- /products/103</li>
+</ul>
+<p>این مسیرها می‌توانند با یک Dynamic Route مشخص شوند.</p>
+<h3 id="۴-۲-dynamic-segment-34">۴.۲. Dynamic Segment</h3>
+<p>در React Router، بخش‌هایی از مسیر که با : مشخص می‌شوند، Dynamic Segment نام دارند.</p>
+<p>برای مثال، الگوی products/:productId می‌تواند مسیرهای مختلف محصول را پوشش دهد.</p>
+<p>مقدار بخش پویا در اختیار APIهای Route مانند useParams قرار می‌گیرد.</p>
+<h3 id="۴-۳-چند-dynamic-segment-35">۴.۳. چند Dynamic Segment</h3>
+<p>گاهی یک مسیر به بیش از یک پارامتر نیاز دارد.</p>
+<p>مثلاً در بخش مدیریت فروشگاه:</p>
+<ul class="source-list" role="list">
+<li>- شناسه دسته‌بندی</li>
+<li>- شناسه محصول</li>
+</ul>
+<p>می‌توان این اطلاعات را در یک مسیر تو‌در‌تو قرار داد.</p>
+<p>در این حالت هر Segment پویا می‌تواند یک مقدار مستقل داشته باشد.</p>
+<h3 id="۴-۴-optional-segments-36">۴.۴. Optional Segments</h3>
+<p>در React Router امکان تعریف Segmentهای اختیاری نیز وجود دارد.</p>
+<p>برای مثال، ممکن است بعضی صفحات بر اساس زبان برنامه مسیر متفاوتی داشته باشند.</p>
+<p>Segment زبان می‌تواند اختیاری باشد؛ یعنی مسیر با آن یا بدون آن قابل‌تطبیق باشد.</p>
+<p>در تعریف مسیرهای اختیاری باید دقت کنیم که الگوهای مختلف باعث Ambiguity یا تطبیق ناخواسته نشوند. React Router</p>
+<h3 id="۴-۵-splat-یا-catch-all-segment-37">۴.۵. Splat یا Catch-All Segment</h3>
+<p>گاهی نیاز داریم ادامه یک مسیر را به‌عنوان یک بخش متغیر دریافت کنیم.</p>
+<p>برای مثال در یک File Manager ممکن است مسیرهای مختلفی مانند این‌ها داشته باشیم:</p>
+<ul class="source-list" role="list">
+<li>- /files/documents</li>
+<li>- /files/documents/contracts</li>
+<li>- /files/images/products/mobile</li>
+</ul>
+<p>در چنین شرایطی Splat Segment می‌تواند بخش باقی‌مانده مسیر را دریافت کند.</p>
+<p>این قابلیت در مدیریت مسیرهای تو‌در‌تو و Catch-All کاربرد دارد.</p>
+<h3 id="۴-۶-dynamic-route-matching-38">۴.۶. Dynamic Route Matching</h3>
+<p>فرض کن دو مسیر داریم:</p>
+<ul class="source-list" role="list">
+<li>- مسیر جزئیات محصول</li>
+<li>- مسیر جست‌وجوی محصولات</li>
+</ul>
+<p>Router باید بر اساس الگوی مسیر، مناسب‌ترین Route را انتخاب کند.</p>
+<p>React Router از الگوریتم Route Matching استفاده می‌کند و فقط به ترتیب ظاهری تعریف Routeها متکی نیست؛ بلکه میزان مشخص و اختصاصی بودن مسیر نیز در انتخاب Branch مؤثر است.</p>
+<p>با این حال طراحی مسیرهای واضح و بدون ابهام همچنان اهمیت دارد.</p>
+<h2 id="۵-route-parameters-39">۵. Route Parameters</h2>
+<p>Route Parameters مقادیر متغیری هستند که بخشی از مسیر URL را تشکیل می‌دهند.</p>
+<p>این پارامترها معمولاً برای شناسایی یک موجودیت یا Resource استفاده می‌شوند.</p>
+<h3 id="۵-۱-route-parameter-چیست-40">۵.۱. Route Parameter چیست؟</h3>
+<p>فرض کن کاربر وارد صفحه جزئیات یک محصول می‌شود.</p>
+<p>شناسه محصول در URL قرار دارد.</p>
+<p>Router مقدار این شناسه را به Component یا Loader مرتبط با Route ارائه می‌کند.</p>
+<p>به این ترتیب، صفحه می‌تواند بر اساس شناسه دریافتی، اطلاعات محصول مناسب را درخواست کند.</p>
+<h3 id="۵-۲-useparams-41">۵.۲. useParams</h3>
+<p>useParams هوکی است که پارامترهای Dynamic Route را در اختیار Component قرار می‌دهد.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- شناسه محصول</li>
+<li>- شناسه کاربر</li>
+<li>- شناسه سفارش</li>
+<li>- شناسه دسته‌بندی</li>
+</ul>
+<p>اگر یک Route والد دارای پارامتر باشد، Routeهای فرزند نیز می‌توانند آن پارامترها را دریافت کنند.</p>
+<h3 id="۵-۳-route-parameter-چه-زمانی-استفاده-می-شود-42">۵.۳. Route Parameter چه زمانی استفاده می‌شود؟</h3>
+<p>زمانی که مقدار موردنظر بخشی از هویت یا مسیر اصلی Resource است.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- شناسه محصول</li>
+<li>- شناسه سفارش</li>
+<li>- شناسه کاربر</li>
+<li>- نام کاربری در مسیر پروفایل</li>
+<li>- شناسه تعمیر</li>
+</ul>
+<h3 id="۵-۴-نکات-مهم-route-parameters-43">۵.۴. نکات مهم Route Parameters</h3>
+<p>اول: پارامترها معمولاً String هستند.</p>
+<p>حتی اگر شناسه از نظر دامنه یک عدد باشد، مقدار دریافتی از URL معمولاً رشته است.</p>
+<p>بنابراین باید آن را در صورت نیاز تبدیل و اعتبارسنجی کنیم.</p>
+<p>دوم: پارامتر خالی یا نامعتبر باید مدیریت شود.</p>
+<p>نباید تصور کنیم هر مقداری که در URL قرار دارد معتبر است.</p>
+<p>سوم: وجود Route Parameter به معنی وجود Resource نیست.</p>
+<p>ممکن است مسیر از نظر الگو معتبر باشد، اما محصول یا سفارش موردنظر در Backend وجود نداشته باشد.</p>
+<p>در این حالت باید نتیجه 404 یا Not Found مدیریت شود.</p>
+<p>چهارم: پارامترها باید متناسب با قرارداد Backend مصرف شوند.</p>
+<p>شناسه دریافت‌شده باید قبل از استفاده در عملیات حساس، اعتبارسنجی شود.</p>
+<p>طبق مستندات فعلی React Router، useParams یک Object از پارامترهای Dynamic Route برمی‌گرداند و پارامترهای والد نیز در Routeهای فرزند قابل‌دسترسی هستند. React Router+1</p>
+<h2 id="۶-query-parameters-44">۶. Query Parameters</h2>
+<p>Query Parameters بخش‌هایی از URL هستند که معمولاً بعد از علامت سؤال قرار می‌گیرند.</p>
+<p>این پارامترها برای کنترل نحوه نمایش یا دریافت اطلاعات استفاده می‌شوند.</p>
+<h3 id="۶-۱-query-parameter-چیست-45">۶.۱. Query Parameter چیست؟</h3>
+<p>فرض کن کاربر در صفحه محصولات این تنظیمات را انتخاب می‌کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- دسته‌بندی موبایل</li>
+<li>- مرتب‌سازی بر اساس قیمت</li>
+<li>- صفحه سوم</li>
+<li>- ۲۰ محصول در هر صفحه</li>
+</ul>
+<p>به‌جای اینکه تمام این اطلاعات فقط در State داخلی React نگهداری شوند، می‌توانیم آن‌ها را در URL قرار دهیم.</p>
+<p>این کار باعث می‌شود وضعیت جست‌وجو و فیلترها قابل‌اشتراک و بازگشت باشد.</p>
+<h3 id="۶-۲-مثال-مفهومی-46">۶.۲. مثال مفهومی</h3>
+<p>یک URL می‌تواند چنین اطلاعاتی داشته باشد:</p><p>نمونه URL</p>
+<p>/products?category=mobile&amp;sort=price&amp;page=3</p><p>category</p>
+<p>mobile</p><p>sort</p>
+<p>price</p><p>page</p>
+<p>3
+در این مثال مسیر اصلی /products است و Query Parameters نحوه دریافت محصولات را مشخص می‌کنند.</p>
+<h3 id="۶-۳-تفاوت-route-parameters-و-query-parameters-47">۶.۳. تفاوت Route Parameters و Query Parameters</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Route Parameters</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Query Parameters</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">محل قرارگیری</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>داخل مسیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بعد از علامت سؤال</td>
+</tr>
+<tr>
+<th scope="row">هدف معمول</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>شناسایی Resource</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کنترل نحوه نمایش یا دریافت داده</td>
+</tr>
+<tr>
+<th scope="row">مثال</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>شناسه محصول</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>فیلتر و مرتب‌سازی</td>
+</tr>
+<tr>
+<th scope="row">ابزار React Router</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>useParams</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>useSearchParams</td>
+</tr>
+<tr>
+<th scope="row">تأثیر بر مسیر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>الگوی Route را تکمیل می‌کند</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً مسیر اصلی را تغییر نمی‌دهد</td>
+</tr>
+</tbody></table>
+<h3 id="۶-۴-usesearchparams-48">۶.۴. useSearchParams</h3>
+<p>useSearchParams برای خواندن و تغییر Query Parameters استفاده می‌شود.</p>
+<p>این Hook امکان دسترسی به پارامترهای موجود در URL و به‌روزرسانی آن‌ها را فراهم می‌کند.</p>
+<p>وقتی Query Parameters را با API مربوط به آن به‌روزرسانی می‌کنیم، Navigation جدیدی در Router اتفاق می‌افتد.</p>
+<h3 id="۶-۵-کاربردهای-query-parameters-49">۶.۵. کاربردهای Query Parameters</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- جست‌وجوی محصولات</li>
+<li>- فیلتر قیمت</li>
+<li>- فیلتر دسته‌بندی</li>
+<li>- مرتب‌سازی</li>
+<li>- Pagination</li>
+<li>- انتخاب Tab</li>
+<li>- وضعیت نمایش گزارش</li>
+<li>- فیلتر تاریخ</li>
+<li>- عبارت جست‌وجو</li>
+<li>- تعیین اندازه صفحه</li>
+</ul>
+<h3 id="۶-۶-چرا-نگهداری-فیلترها-در-url-مفید-است-50">۶.۶. چرا نگهداری فیلترها در URL مفید است؟</h3>
+<p>فرض کن کاربر فهرست محصولات را با فیلترهای خاصی مشاهده می‌کند.</p>
+<p>اگر تمام فیلترها فقط در State داخلی برنامه نگهداری شوند:</p>
+<ul class="source-list" role="list">
+<li>- با Refresh ممکن است از بین بروند.</li>
+<li>- اشتراک‌گذاری URL همان وضعیت دشوار می‌شود.</li>
+<li>- بازگشت به صفحه قبلی ممکن است فیلترها را بازیابی نکند.</li>
+</ul>
+<p>اما وقتی فیلترهای قابل‌اشتراک در Query Parameters باشند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- کاربر می‌تواند URL را برای فرد دیگری ارسال کند.</li>
+<li>- Refresh صفحه فیلترها را حفظ می‌کند.</li>
+<li>- Back و Forward مرورگر می‌توانند وضعیت‌های قبلی را بازیابی کنند.</li>
+<li>- صفحه‌بندی و مرتب‌سازی قابل‌بوکمارک می‌شوند.</li>
+</ul>
+<h3 id="۶-۷-query-parameters-و-urlsearchparams-51">۶.۷. Query Parameters و URLSearchParams</h3>
+<p>در مرورگر، ساختار استاندارد URLSearchParams برای کار با Query String وجود دارد.</p>
+<p>این ابزار امکان موارد زیر را فراهم می‌کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- دریافت مقدار یک پارامتر</li>
+<li>- تغییر مقدار</li>
+<li>- حذف پارامتر</li>
+<li>- بررسی وجود پارامتر</li>
+<li>- دریافت تمام مقادیر یک کلید تکرارشونده</li>
+</ul>
+<p>برای مثال ممکن است چند برند به‌صورت هم‌زمان در URL انتخاب شده باشند.</p>
+<p>نکته مهم: مقادیر Query Parameters معمولاً رشته هستند؛ بنابراین باید مقدارهای عددی، Boolean یا داده‌های پیچیده را مطابق قرارداد برنامه تبدیل و اعتبارسنجی کنیم.</p>
+<h3 id="۶-۸-نکته-تخصصی-usesearchparams-52">۶.۸. نکته تخصصی useSearchParams</h3>
+<p>در مستندات فعلی React Router، شیء searchParams یک Reference پایدار دارد، اما Mutable است.</p>
+<p>یعنی می‌توان به شکل مستقیم آن را تغییر داد، اما اگر بدون فراخوانی تابع به‌روزرسانی Router این کار انجام شود، ممکن است مقدار خوانده‌شده در Renderهای بعدی تغییر کند، بدون آنکه URL واقعاً به‌روزرسانی شده باشد.</p>
+<p>همچنین Callback مربوط به به‌روزرسانی Search Params، رفتار Queue مانند State Updateهای React را تضمین نمی‌کند؛ بنابراین چند تغییر مستقل در یک لحظه باید با دقت طراحی شوند. React Router+1</p>
+<h2 id="۷-navigation-53">۷. Navigation</h2>
+<p>Navigation به فرآیند انتقال کاربر از یک مسیر به مسیر دیگر گفته می‌شود.</p>
+<p>در React Router چند روش مختلف برای Navigation وجود دارد.</p>
+<h3 id="۷-۱-declarative-navigation-54">۷.۱. Declarative Navigation</h3>
+<p>در این روش، لینک مقصد در رابط کاربری مشخص می‌شود.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- رفتن به صفحه محصولات</li>
+<li>- ورود به پروفایل</li>
+<li>- باز کردن صفحه سفارش</li>
+<li>- مشاهده جزئیات محصول</li>
+</ul>
+<p>برای این کار معمولاً از Link یا NavLink استفاده می‌کنیم.</p>
+<h3 id="۷-۲-programmatic-navigation-55">۷.۲. Programmatic Navigation</h3>
+<p>گاهی Navigation باید در واکنش به یک نتیجه یا رویداد برنامه انجام شود.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- پس از ورود موفق به سیستم</li>
+<li>- پس از ثبت سفارش</li>
+<li>- بعد از تکمیل فرم</li>
+<li>- پس از خروج کاربر</li>
+<li>- در صورت منقضی شدن Session</li>
+<li>- پس از انجام یک فرآیند چندمرحله‌ای</li>
+</ul>
+<p>در چنین شرایطی می‌توان از useNavigate استفاده کرد.</p>
+<p>این Hook تابعی در اختیار Component قرار می‌دهد تا بتواند در زمان مناسب به مسیر دیگری برود.</p>
+<h3 id="۷-۳-تفاوت-link-navlink-و-usenavigate-56">۷.۳. تفاوت Link، NavLink و useNavigate</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">ابزار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>کاربرد</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Link</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>لینک معمولی به مسیر داخلی</td>
+</tr>
+<tr>
+<th scope="row">NavLink</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>لینک داخلی با تشخیص Active و در حالت‌های Data/Framework امکان Pending</td>
+</tr>
+<tr>
+<th scope="row">useNavigate</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>جابه‌جایی برنامه‌ریزی‌شده بر اساس منطق برنامه</td>
+</tr>
+<tr>
+<th scope="row">Navigate</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>هدایت کاربر از طریق یک Component</td>
+</tr>
+<tr>
+<th scope="row">redirect</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>هدایت از محدوده Loader یا Action در Data و Framework Mode</td>
+</tr>
+</tbody></table>
+<h3 id="۷-۴-چرا-برای-لینک-عادی-از-link-استفاده-کنیم-57">۷.۴. چرا برای لینک عادی از Link استفاده کنیم؟</h3>
+<p>برای Navigation معمولی بهتر است از Link استفاده کنیم، نه اینکه روی هر عنصر کلیک‌پذیر یک Event Handler بسازیم.</p>
+<p>Link رفتارهای استاندارد مرورگر را بهتر حفظ می‌کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- باز کردن در Tab جدید</li>
+<li>- Copy Link Address</li>
+<li>- پشتیبانی بهتر از صفحه‌کلید</li>
+<li>- رفتار آشنای لینک برای کاربران</li>
+<li>- سازگاری بهتر با دسترس‌پذیری</li>
+</ul>
+<p>React Router نیز استفاده از Link یا NavLink را برای Navigation معمولی به useNavigate ترجیح می‌دهد. React Router</p>
+<h3 id="۷-۵-تفاوت-push-و-replace-در-navigation-58">۷.۵. تفاوت Push و Replace در Navigation</h3>
+<p>در Navigation دو رفتار مهم وجود دارد:</p>
+<p>Push</p>
+<p>یک ورودی جدید به History Stack اضافه می‌کند.</p>
+<p>در نتیجه کاربر می‌تواند با Back به مسیر قبلی برگردد.</p>
+<p>Replace</p>
+<p>ورودی فعلی History را با مسیر جدید جایگزین می‌کند.</p>
+<p>برای مثال، پس از ورود موفق ممکن است بخواهیم کاربر به داشبورد برود، اما مسیر ورود در History باقی نماند.</p>
+<p>در چنین شرایطی Replace می‌تواند مناسب باشد.</p>
+<h3 id="۷-۶-navigation-و-back-forward-59">۷.۶. Navigation و Back/Forward</h3>
+<p>کاربر ممکن است از دکمه‌های Back و Forward مرورگر استفاده کند.</p>
+<p>Router باید تغییر Location را تشخیص دهد و UI مناسب را نمایش دهد.</p>
+<p>به همین دلیل Navigation فقط به کلیک روی لینک‌های داخل برنامه محدود نمی‌شود.</p>
+<h3 id="۷-۷-relative-navigation-60">۷.۷. Relative Navigation</h3>
+<p>در مسیرهای تو‌در‌تو ممکن است Navigation نسبت به Route فعلی یا مسیر فعلی URL انجام شود.</p>
+<p>این تفاوت در پروژه‌های بزرگ مهم است.</p>
+<p>Relative Navigation می‌تواند بر اساس ساختار Routeها یا ساختار Path محاسبه شود.</p>
+<p>در مستندات React Router این دو حالت با مفهوم‌های Route-relative و Path-relative تفکیک شده‌اند. React Router API Reference</p>
+<h3 id="۷-۸-location-چیست-61">۷.۸. Location چیست؟</h3>
+<p>Location اطلاعات مربوط به آدرس فعلی برنامه را نگهداری می‌کند.</p>
+<p>این اطلاعات می‌توانند شامل موارد زیر باشند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Pathname</li>
+<li>- Search</li>
+<li>- Hash</li>
+<li>- State</li>
+<li>- Key</li>
+</ul>
+<p>هوک useLocation برای دسترسی به Location فعلی استفاده می‌شود.</p>
+<p>این قابلیت در موارد زیر مفید است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ثبت Analytics هنگام تغییر مسیر</li>
+<li>- تشخیص مسیر فعلی</li>
+<li>- حفظ بعضی اطلاعات موقت میان صفحات</li>
+<li>- مدیریت Breadcrumb</li>
+<li>- بررسی Search و Hash</li>
+</ul>
+<p>نکته امنیتی و معماری: اطلاعاتی که در History State قرار می‌گیرند بخشی از URL قابل‌اشتراک نیستند و نباید برای داده‌های دائمی یا محرمانه به آن‌ها تکیه کرد.</p>
+<h2 id="۸-protected-routes-62">۸. Protected Routes</h2>
+<p>Protected Route یا مسیر محافظت‌شده، مسیری است که دسترسی به آن به شرایط مشخصی وابسته است.</p>
+<p>معمولاً این شرایط با Authentication و Authorization ارتباط دارند.</p>
+<h3 id="۸-۱-protected-route-چیست-63">۸.۱. Protected Route چیست؟</h3>
+<p>فرض کن در یک فروشگاه اینترنتی مسیرهای زیر وجود دارند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- /profile</li>
+<li>- /orders</li>
+<li>- /checkout</li>
+<li>- /admin</li>
+<li>- /admin/products</li>
+<li>- /admin/reports</li>
+</ul>
+<p>بعضی از این مسیرها فقط باید برای کاربران واردشده قابل‌مشاهده باشند.</p>
+<p>بعضی دیگر علاوه بر ورود، به نقش یا مجوز مشخص نیاز دارند.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- مشتری می‌تواند سفارش‌های خودش را مشاهده کند.</li>
+<li>- مدیر فروشگاه می‌تواند محصولات را مدیریت کند.</li>
+<li>- مدیر مالی می‌تواند گزارش‌های مالی را مشاهده کند.</li>
+<li>- کاربر مهمان فقط می‌تواند صفحات عمومی را ببیند.</li>
+</ul>
+<p>بنابراین باید دسترسی مسیرها را متناسب با هویت و مجوز کاربر مدیریت کنیم.</p>
+<h3 id="۸-۲-authentication-guard-64">۸.۲. Authentication Guard</h3>
+<p>Authentication Guard بررسی می‌کند آیا کاربر احراز هویت شده است یا خیر.</p>
+<p>مثلاً:</p>
+<ul class="source-list" role="list">
+<li>- اگر کاربر وارد سیستم شده باشد، اجازه ورود به صفحه پروفایل دارد.</li>
+<li>- اگر وارد نشده باشد، به صفحه Login هدایت می‌شود.</li>
+</ul>
+<p>این منطق معمولاً در یک محدوده مشترک برای مجموعه‌ای از مسیرهای محافظت‌شده قرار می‌گیرد.</p>
+<h3 id="۸-۳-authorization-guard-65">۸.۳. Authorization Guard</h3>
+<p>Authorization Guard علاوه بر ورود کاربر، مجوز انجام عملیات یا مشاهده بخش موردنظر را بررسی می‌کند.</p>
+<p>مثلاً کاربری وارد سیستم شده است، اما نقش او Customer است.</p>
+<p>او نباید به پنل مدیریت دسترسی داشته باشد.</p>
+<p>در نتیجه:</p>
+<ul class="source-list" role="list">
+<li>- Authentication مشخص می‌کند کاربر کیست.</li>
+<li>- Authorization مشخص می‌کند به چه چیزی دسترسی دارد.</li>
+</ul>
+<p>این دو مفهوم را نباید یکی در نظر بگیریم.</p>
+<h3 id="۸-۴-protected-routes-در-declarative-mode-66">۸.۴. Protected Routes در Declarative Mode</h3>
+<p>در حالت ساده React Router می‌توانیم یک Layout یا Guard برای مسیرهای محافظت‌شده داشته باشیم.</p>
+<p>این Guard وضعیت Authentication را بررسی می‌کند.</p>
+<p>اگر کاربر شرایط ورود را داشته باشد، محتوای Route فرزند نمایش داده می‌شود.</p>
+<p>اگر نداشته باشد، به Login هدایت می‌شود.</p>
+<p>این الگو برای کنترل تجربه کاربری مفید است.</p>
+<h3 id="۸-۵-redirect-و-حفظ-مسیر-مقصد-67">۸.۵. Redirect و حفظ مسیر مقصد</h3>
+<p>فرض کن کاربر بدون ورود، مستقیماً مسیر سفارش‌های خود را باز می‌کند.</p>
+<p>به‌جای اینکه بعد از ورود همیشه به داشبورد منتقل شود، می‌توان مسیر اولیه موردنظر کاربر را نگه داشت.</p>
+<p>پس از ورود موفق، او به همان صفحه سفارش‌ها منتقل می‌شود.</p>
+<p>این رفتار تجربه بهتری ایجاد می‌کند.</p>
+<p>البته مسیر برگشت باید اعتبارسنجی شود و نباید امکان Redirect ناخواسته به دامنه خارجی یا آدرس نامعتبر وجود داشته باشد.</p>
+<h3 id="۸-۶-protected-routes-در-data-mode-و-framework-68">۸.۶. Protected Routes در Data Mode و Framework Mode</h3>
+<p>در حالت‌های Data و Framework، می‌توان از Loader یا Middleware برای بررسی دسترسی قبل از نمایش داده و صفحه استفاده کرد.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- کاربر وارد سیستم شده است یا خیر؟</li>
+<li>- Session معتبر است؟</li>
+<li>- آیا اجازه مشاهده سفارش موردنظر را دارد؟</li>
+<li>- آیا کاربر اجازه تغییر وضعیت محصول را دارد؟</li>
+</ul>
+<p>در Framework Mode همچنین می‌توان از Session و Cookie برای مدیریت هویت استفاده کرد.</p>
+<h3 id="۸-۷-نکته-امنیتی-بسیار-مهم-69">۸.۷. نکته امنیتی بسیار مهم</h3>
+<p>Protected Route در Frontend به‌تنهایی امنیت ایجاد نمی‌کند.</p>
+<p>فرض کن کاربر عادی نتواند صفحه /admin را باز کند.</p>
+<p>اما اگر Backend اجازه دهد همان کاربر درخواست حذف محصول را مستقیماً ارسال کند، عملیات همچنان قابل انجام خواهد بود.</p>
+<p>پس:</p>
+<p>محافظت از Route در React برای کنترل تجربه کاربری است؛ اما Authorization واقعی باید در Backend نیز بررسی شود.</p>
+<p>نکته تخصصی درباره Data Router: Loaderهای Routeهای والد و فرزند ممکن است موازی اجرا شوند. بنابراین نمی‌توان فرض کرد Loader والد همیشه پیش از Loader فرزند اجرا شده و آن را محافظت می‌کند. هر Loader و Action محافظت‌شده باید بررسی‌های لازم را انجام دهد، مگر اینکه Middleware مناسب در سرور این کار را پیش از اجرای آن‌ها تضمین کند. React Router+2</p>
+<h3 id="۸-۸-جدول-دسترسی-مسیرها-70">۸.۸. جدول دسترسی مسیرها</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">مسیر</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مهمان</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مشتری</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مدیر</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مدیر مالی</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">صفحه اصلی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+</tr>
+<tr>
+<th scope="row">محصولات</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+</tr>
+<tr>
+<th scope="row">پروفایل</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+</tr>
+<tr>
+<th scope="row">سفارش‌های شخصی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بر اساس مجوز</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بر اساس مجوز</td>
+</tr>
+<tr>
+<th scope="row">مدیریت محصولات</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+</tr>
+<tr>
+<th scope="row">گزارش مالی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بر اساس مجوز</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+</tr>
+<tr>
+<th scope="row">تنظیمات سیستم</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بر اساس مجوز</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بر اساس مجوز</td>
+</tr>
+</tbody></table>
+<h3 id="۸-۹-اشتباهات-رایج-protected-routes-71">۸.۹. اشتباهات رایج Protected Routes</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- مخفی کردن لینک و تصور کردن آن به‌عنوان امنیت.</li>
+<li>- بررسی نقش کاربر فقط در Frontend.</li>
+<li>- وابسته کردن تمام مسیرهای محافظت‌شده به یک بررسی ناقص در Parent.</li>
+<li>- ذخیره اطلاعات حساس در URL.</li>
+<li>- اعتماد به Role دریافتی از UI بدون اعتبارسنجی سرور.</li>
+<li>- نادیده گرفتن Expiration و وضعیت Session.</li>
+<li>- نداشتن صفحه Access Denied برای کاربر احراز هویت‌شده اما فاقد مجوز.</li>
+</ul>
+<p>سؤال مصاحبه
+آیا Protected Route برای امنیت یک برنامه کافی است؟</p>
+<p>خیر. Protected Route در Client از نمایش صفحه برای کاربران غیرمجاز جلوگیری می‌کند، اما هر API و عملیات حساس باید در Backend نیز Authentication و Authorization مستقل داشته باشد.</p>
+<h2 id="۹-lazy-routes-72">۹. Lazy Routes</h2>
+<p>Lazy Routes روشی برای بارگذاری تأخیری کد مربوط به مسیرهاست.</p>
+<p>این موضوع با Code Splitting ارتباط مستقیم دارد.</p>
+<h3 id="۹-۱-مشکل-بارگذاری-تمام-صفحات-از-ابتدا-73">۹.۱. مشکل بارگذاری تمام صفحات از ابتدا</h3>
+<p>فرض کن یک پنل مدیریتی داریم که شامل این بخش‌هاست:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- داشبورد</li>
+<li>- مدیریت محصولات</li>
+<li>- مدیریت سفارش‌ها</li>
+<li>- مدیریت کاربران</li>
+<li>- گزارش‌های مالی</li>
+<li>- تنظیمات</li>
+<li>- مدیریت تعمیرات</li>
+<li>- مدیریت سیم‌کارت</li>
+</ul>
+<p>ممکن است کاربر در طول یک جلسه فقط از چند بخش استفاده کند.</p>
+<p>اگر کد تمام صفحات در Bundle اولیه قرار بگیرد، کاربر مجبور می‌شود JavaScript مربوط به بخش‌هایی را هم دریافت کند که شاید اصلاً وارد آن‌ها نشود.</p>
+<p>این مسئله می‌تواند حجم بارگذاری اولیه را افزایش دهد.</p>
+<h3 id="۹-۲-lazy-route-چیست-74">۹.۲. Lazy Route چیست؟</h3>
+<p>در Lazy Route، کد مربوط به یک مسیر تا زمان نیاز به آن بارگذاری نمی‌شود یا بخش‌های سنگین پیاده‌سازی آن به تعویق می‌افتند.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- کاربر ابتدا وارد داشبورد می‌شود.</li>
+<li>- کد صفحه داشبورد بارگذاری می‌شود.</li>
+<li>- کاربر وارد گزارش‌های مالی می‌شود.</li>
+<li>- کد مربوط به مسیر گزارش‌ها دریافت می‌شود.</li>
+<li>- بعد از آماده‌شدن، صفحه نمایش داده می‌شود.</li>
+</ul>
+<h3 id="۹-۳-تفاوت-component-lazy-loading-و-route-lazy-75">۹.۳. تفاوت Component Lazy Loading و Route Lazy Loading</h3>
+<p>این دو مفهوم نزدیک‌اند، اما یکسان نیستند.</p>
+<p>Component Lazy Loading</p>
+<p>یک Component مشخص را به‌صورت تنبل بارگذاری می‌کند.</p>
+<p>Route Lazy Loading</p>
+<p>پیاده‌سازی یک مسیر یا بخش قابل‌توجهی از Route را به تعویق می‌اندازد.</p>
+<p>Route Lazy Loading می‌تواند علاوه بر Component، بعضی بخش‌های مرتبط با Route را نیز به‌صورت مستقل بارگذاری کند.</p>
+<h3 id="۹-۴-روش-های-lazy-loading-در-react-router-76">۹.۴. روش‌های Lazy Loading در React Router</h3>
+<p>سه رویکرد مهم وجود دارد:
+روش اول: React.lazy و Suspense
+این روش بیشتر برای برنامه‌های Declarative مناسب است.</p>
+<p>می‌توان Component یک صفحه را به‌صورت تنبل بارگذاری کرد و تا زمان آماده‌شدن آن، Fallback نمایش داد.
+روش دوم: route.lazy در Data Router
+در Data Mode می‌توان پیاده‌سازی یک Route را به‌صورت Lazy بارگذاری کرد.</p>
+<p>در این مدل، بخش‌هایی مانند Component، Loader و Action می‌توانند به‌شکل جداگانه یا همراه یکدیگر از ماژول Route بارگذاری شوند.</p>
+<p>مزیت مهم آن این است که اطلاعات ضروری برای Matching مسیر می‌توانند از ابتدا در دسترس باشند، اما پیاده‌سازی سنگین Route تا زمان نیاز دریافت شود.
+روش سوم: Automatic Code Splitting در Framework Mode
+در Framework Mode، React Router می‌تواند Route Moduleها را به‌صورت خودکار تقسیم کند.</p>
+<p>در نتیجه کد مربوط به Routeهای موردنیاز در بخش‌های جداگانه قرار می‌گیرد و همه پیاده‌سازی صفحات لزوماً در Bundle اولیه مرورگر قرار نمی‌گیرند. React Router API Reference+2</p>
+<h3 id="۹-۵-lazy-route-و-suspense-77">۹.۵. Lazy Route و Suspense</h3>
+<p>هنگام بارگذاری کد یک مسیر ممکن است چند وضعیت داشته باشیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- کاربر هنوز در صفحه قبلی است.</li>
+<li>- Route جدید در حال بارگذاری است.</li>
+<li>- Component جدید آماده نمایش می‌شود.</li>
+<li>- در صورت شکست بارگذاری، خطا مدیریت می‌شود.</li>
+</ul>
+<p>Fallback باید متناسب با نوع Navigation طراحی شود.</p>
+<p>مثلاً بهتر است در جابه‌جایی داخل پنل مدیریت، به‌جای نمایش صفحه سفید، یک وضعیت Loading مناسب در بخش محتوا نمایش داده شود.</p>
+<h3 id="۹-۶-مزایای-lazy-routes-78">۹.۶. مزایای Lazy Routes</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- کاهش JavaScript اولیه</li>
+<li>- بهبود زمان دریافت کد اولیه</li>
+<li>- تقسیم منطقی Bundleها</li>
+<li>- مناسب برای صفحات سنگین</li>
+<li>- مناسب برای پنل‌های بزرگ</li>
+<li>- امکان بارگذاری قابلیت‌های کم‌استفاده فقط هنگام نیاز</li>
+</ul>
+<h3 id="۹-۷-معایب-و-چالش-ها-79">۹.۷. معایب و چالش‌ها</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- اولین ورود به یک مسیر ممکن است زمان‌برتر شود.</li>
+<li>- ممکن است تعداد درخواست‌های شبکه افزایش پیدا کند.</li>
+<li>- مدیریت خطای بارگذاری Chunk اهمیت پیدا می‌کند.</li>
+<li>- تقسیم بیش‌ازحد می‌تواند پیچیدگی ایجاد کند.</li>
+<li>- مسیرهای پرتکرار ممکن است به Prefetching نیاز داشته باشند.</li>
+</ul>
+<h3 id="۹-۸-آیا-باید-تمام-routeها-را-lazy-کنیم-80">۹.۸. آیا باید تمام Routeها را Lazy کنیم؟</h3>
+<p>نه.</p>
+<p>برای تصمیم‌گیری باید این موارد را بررسی کنیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- اندازه کد هر Route</li>
+<li>- میزان استفاده کاربران از مسیر</li>
+<li>- اهمیت سرعت نمایش اولیه</li>
+<li>- هزینه درخواست‌های شبکه</li>
+<li>- اشتراک وابستگی‌ها بین Routeها</li>
+<li>- ساختار Bundleها</li>
+</ul>
+<p>برای مثال، صفحه اصلی و اجزای پایه برنامه معمولاً باید سریع در دسترس باشند؛ اما بخش گزارش‌های پیشرفته و ویرایشگرهای سنگین می‌توانند گزینه‌های مناسبی برای Lazy Loading باشند.</p>
+<h2 id="۱۰-layout-routes-81">۱۰. Layout Routes</h2>
+<p>Layout Route مسیری است که برای سازمان‌دهی ساختار مشترک صفحات استفاده می‌شود.</p>
+<p>این مفهوم با Nested Routes ارتباط نزدیک دارد.</p>
+<h3 id="۱۰-۱-layout-route-چیست-82">۱۰.۱. Layout Route چیست؟</h3>
+<p>فرض کن یک فروشگاه دارای سه نوع Layout متفاوت است:</p>
+<p>Public Layout</p>
+<ul class="source-list" role="list">
+<li>- Header عمومی</li>
+<li>- Footer</li>
+<li>- Navigation اصلی</li>
+</ul>
+<p>Auth Layout</p>
+<ul class="source-list" role="list">
+<li>- طراحی مستقل ورود</li>
+<li>- فرم ثبت‌نام</li>
+<li>- پیام‌های مربوط به حساب</li>
+</ul>
+<p>Admin Layout</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Header مدیریتی</li>
+<li>- Sidebar</li>
+<li>- فضای کاری</li>
+<li>- منوی مدیریت</li>
+</ul>
+<p>به‌جای تعریف این بخش‌ها در تک‌تک صفحات، می‌توان برای هر گروه مسیر یک Layout مشترک در نظر گرفت.</p>
+<h3 id="۱۰-۲-تفاوت-layout-route-و-route-معمولی-83">۱۰.۲. تفاوت Layout Route و Route معمولی</h3>
+<p>Route معمولی بیشتر برای تعریف یک مقصد و محتوای مشخص استفاده می‌شود.</p>
+<p>Layout Route مسئول ساختار مشترکی است که یک یا چند Route فرزند در داخل آن نمایش داده می‌شوند.</p>
+<p>یک Layout می‌تواند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Header داشته باشد.</li>
+<li>- Sidebar داشته باشد.</li>
+<li>- Navigation مشترک داشته باشد.</li>
+<li>- Footer داشته باشد.</li>
+<li>- فضای محتوای اصلی را مدیریت کند.</li>
+</ul>
+<h3 id="۱۰-۳-pathless-layout-84">۱۰.۳. Pathless Layout</h3>
+<p>در React Router می‌توان Layoutی تعریف کرد که بخش جدیدی به URL اضافه نمی‌کند.</p>
+<p>مثلاً چند صفحه عمومی می‌توانند از یک Layout مشترک استفاده کنند، بدون اینکه نام Layout بخشی از URL باشد.</p>
+<p>این قابلیت در ساختارهای چندبخشی بسیار مفید است. React Router+1</p>
+<h3 id="۱۰-۴-چرا-layout-routes-مهم-اند-85">۱۰.۴. چرا Layout Routes مهم‌اند؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- جلوگیری از تکرار UI</li>
+<li>- حفظ بخش‌های مشترک هنگام Navigation</li>
+<li>- تفکیک تجربه کاربری گروه‌های مختلف</li>
+<li>- امکان تعریف Error Boundary مشترک</li>
+<li>- امکان استفاده از Loader مشترک در معماری Data</li>
+<li>- ساده‌تر شدن مدیریت منو و Navigation</li>
+</ul>
+<h3 id="۱۰-۵-مثال-فروشگاه-و-پنل-مدیریت-86">۱۰.۵. مثال فروشگاه و پنل مدیریت</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">مسیر</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Layout</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">/</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Public Layout</td>
+</tr>
+<tr>
+<th scope="row">/products</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Public Layout</td>
+</tr>
+<tr>
+<th scope="row">/products/125</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Public Layout</td>
+</tr>
+<tr>
+<th scope="row">/login</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Auth Layout</td>
+</tr>
+<tr>
+<th scope="row">/register</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Auth Layout</td>
+</tr>
+<tr>
+<th scope="row">/workspace</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Workspace Layout</td>
+</tr>
+<tr>
+<th scope="row">/workspace/products</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Workspace Layout</td>
+</tr>
+<tr>
+<th scope="row">/workspace/orders</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Workspace Layout</td>
+</tr>
+</tbody></table>
+<p>در این ساختار، تغییر مسیر بین محصولات و جزئیات یک محصول نباید باعث بازسازی غیرضروری کل Layout عمومی شود.</p>
+<h2 id="۱۱-browser-history-api-87">۱۱. Browser History API</h2>
+<p>Browser History API یکی از APIهای اصلی مرورگر برای مدیریت تاریخچه Navigation است.</p>
+<p>React Router در BrowserRouter از این قابلیت استفاده می‌کند تا مسیرهای برنامه را بدون بارگذاری کامل Document مدیریت کند.</p>
+<h3 id="۱۱-۱-history-api-چیست-88">۱۱.۱. History API چیست؟</h3>
+<p>مرورگر تاریخچه‌ای از مسیرهایی که کاربر در یک Tab مشاهده کرده است نگهداری می‌کند.</p>
+<p>برای مثال:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. صفحه اصلی را باز می‌کند.</li>
+<li>2. وارد فروشگاه می‌شود.</li>
+<li>3. یک محصول را مشاهده می‌کند.</li>
+<li>4. وارد سبد خرید می‌شود.</li>
+</ol>
+<p>این مسیرها در History Stack مرورگر ثبت می‌شوند.</p>
+<p>کاربر می‌تواند با دکمه‌های Back و Forward بین آن‌ها حرکت کند.</p>
+<p>History API اجازه می‌دهد برنامه JavaScript این تاریخچه را نیز مدیریت کند.</p>
+<h3 id="۱۱-۲-pushstate-89">۱۱.۲. pushState</h3>
+<p>pushState یک ورودی جدید به History Stack اضافه می‌کند.</p>
+<p>برای مثال، وقتی کاربر از فهرست محصولات وارد جزئیات یک محصول می‌شود، معمولاً مسیر جدیدی به تاریخچه اضافه می‌شود.</p>
+<p>در این حالت:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- URL تغییر می‌کند.</li>
+<li>- صفحه کامل Reload نمی‌شود.</li>
+<li>- ورودی جدیدی در History ایجاد می‌شود.</li>
+<li>- کاربر می‌تواند با Back به مسیر قبلی برگردد.</li>
+</ul>
+<h3 id="۱۱-۳-replacestate-90">۱۱.۳. replaceState</h3>
+<p>replaceState ورودی فعلی History را تغییر می‌دهد و ورودی جدیدی به انتهای Stack اضافه نمی‌کند.</p>
+<p>مثلاً ممکن است در بعضی Redirectها بخواهیم آدرس فعلی با مقصد جایگزین شود تا کاربر با Back دوباره به مسیر قبلی بازنگردد.</p>
+<h3 id="۱۱-۴-popstate-91">۱۱.۴. popstate</h3>
+<p>وقتی کاربر در History میان ورودی‌های مختلف حرکت می‌کند، رویداد popstate می‌تواند به برنامه اطلاع دهد که ورودی فعال تغییر کرده است.</p>
+<p>این رویداد برای هماهنگی وضعیت مرورگر با رابط کاربری SPA اهمیت دارد.</p>
+<p>یک نکته فنی: فراخوانی pushState یا replaceState به‌خودی‌خود همان رویداد popstate را ایجاد نمی‌کند؛ این رویداد معمولاً هنگام پیمایش میان ورودی‌های History رخ می‌دهد.</p>
+<p>این APIها پایه مهم مسیریابی مدرن SPA هستند. MDN+2</p>
+<h3 id="۱۱-۵-history-stack-92">۱۱.۵. History Stack</h3>
+<p>برای درک بهتر، فرض کن کاربر این مسیرها را طی کرده است:
+تاریخچه Navigation
+صفحه اصلی
+محصولات
+جزئیات محصول
+سبد خرید
+فعلی
+با Back به جزئیات محصول برمی‌گردد؛ با Forward دوباره به سبد خرید می‌رود.</p>
+<h3 id="۱۱-۶-browserrouter-و-hashrouter-93">۱۱.۶. BrowserRouter و HashRouter</h3>
+<p>React Router علاوه بر BrowserRouter، Router دیگری به نام HashRouter نیز دارد.</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>BrowserRouter</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>HashRouter</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">محل مسیر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Path معمولی URL</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بخش Fragment پس از #</td>
+</tr>
+<tr>
+<th scope="row">نمونه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>/products/25</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>/#/products/25</td>
+</tr>
+<tr>
+<th scope="row">استفاده از History API</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>برای مدیریت مسیر از Hash استفاده می‌کند</td>
+</tr>
+<tr>
+<th scope="row">نیاز به Rewrite سمت سرور</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً کمتر</td>
+</tr>
+<tr>
+<th scope="row">ظاهر URL</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تمیزتر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارای علامت #</td>
+</tr>
+<tr>
+<th scope="row">کاربرد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اغلب برنامه‌های وب مدرن</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بعضی محیط‌های میزبانی محدود</td>
+</tr>
+</tbody></table>
+<p>در HashRouter، قسمت Hash برای مسیریابی Client استفاده می‌شود و همراه درخواست HTTP به سرور ارسال نمی‌شود.</p>
+<p>این ویژگی می‌تواند در بعضی محیط‌های Static Hosting مفید باشد؛ اما اگر امکان تنظیم Rewrite در سرور وجود داشته باشد، BrowserRouter معمولاً URLهای تمیزتری ارائه می‌دهد. React Router+1</p>
+<ol class="source-list" role="list">
+<li>۱۲. مدیریت 404</li>
+</ol>
+<p>404 یا Not Found زمانی رخ می‌دهد که مسیر یا منبع موردنظر پیدا نشده باشد.</p>
+<p>در React Router باید میان دو نوع 404 تفاوت بگذاریم.</p>
+<h3 id="۱۲-۱-route-not-found-94">۱۲.۱. Route Not Found</h3>
+<p>این حالت زمانی رخ می‌دهد که URL واردشده با هیچ‌کدام از Routeهای برنامه مطابقت نداشته باشد.</p>
+<p>مثلاً کاربر مسیر نامعتبری را باز می‌کند که در Routeهای تعریف‌شده وجود ندارد.</p>
+<p>در Declarative Routing می‌توان یک مسیر Catch-All برای چنین شرایطی تعریف کرد.</p>
+<p>این مسیر معمولاً با الگوی * شناخته می‌شود.</p>
+<p>در این حالت می‌توان صفحه اختصاصی Not Found نمایش داد.</p>
+<h3 id="۱۲-۲-resource-not-found-95">۱۲.۲. Resource Not Found</h3>
+<p>این حالت زمانی رخ می‌دهد که Route معتبر است، اما منبع موردنظر در Backend وجود ندارد.</p>
+<p>مثلاً:</p>
+<ul class="source-list" role="list">
+<li>- مسیر /products/125 معتبر است.</li>
+<li>- اما محصول ۱۲۵ در دیتابیس وجود ندارد.</li>
+</ul>
+<p>در این شرایط URL از نظر Routing درست است، اما Resource موردنظر پیدا نشده است.</p>
+<p>بنابراین باید پاسخ Backend و وضعیت 404 را مدیریت کنیم.</p>
+<h3 id="۱۲-۳-تفاوت-دو-نوع-404-96">۱۲.۳. تفاوت دو نوع 404</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Route Not Found</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Resource Not Found</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">منشأ</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>عدم تطبیق URL با Route</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پیدا نشدن داده</td>
+</tr>
+<tr>
+<th scope="row">مثال</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>/unknown-page</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>محصول ناموجود با شناسه مشخص</td>
+</tr>
+<tr>
+<th scope="row">محل مدیریت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Routing</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Data Layer یا Route Loader</td>
+</tr>
+<tr>
+<th scope="row">UI</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>صفحه عمومی 404</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>صفحه محصول ناموجود یا خطای مرتبط</td>
+</tr>
+</tbody></table>
+<h3 id="۱۲-۴-error-boundary-در-react-router-97">۱۲.۴. Error Boundary در React Router</h3>
+<p>در Data و Framework Mode، می‌توان Error Boundary مخصوص Route تعریف کرد.</p>
+<p>اگر Loader، Action یا Render یک Route با خطای قابل‌مدیریت مواجه شود، نزدیک‌ترین Error Boundary مناسب می‌تواند به‌جای Component اصلی نمایش داده شود.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- محصول پیدا نشد.</li>
+<li>- دریافت اطلاعات سفارش شکست خورد.</li>
+<li>- دسترسی به Route غیرمجاز است.</li>
+<li>- پردازش داده مسیر خطا داده است.</li>
+</ul>
+<p>این قابلیت اجازه می‌دهد خطاها را در سطح Route یا محدوده‌های منطقی مدیریت کنیم؛ بدون اینکه تمام برنامه از کار بیفتد. React Router+1</p>
+<h3 id="۱۲-۵-404-در-spa-و-پیکربندی-وب-سرور-98">۱۲.۵. 404 در SPA و پیکربندی وب‌سرور</h3>
+<p>یکی از مشکلات رایج React SPA این است که وقتی کاربر مستقیماً یک URL داخلی را باز می‌کند، سرور باید بداند درخواست مربوط به برنامه React است.</p>
+<p>فرض کن کاربر مستقیماً این آدرس را وارد کند:</p>
+<p>/products/125</p>
+<p>اگر سرور فقط فایل‌های فیزیکی موجود را بشناسد، ممکن است تصور کند چنین فایلی وجود ندارد و پاسخ 404 بدهد.</p>
+<p>درحالی‌که این مسیر در React Router کاملاً معتبر است.</p>
+<p>برای حل این مسئله معمولاً باید وب‌سرور طوری تنظیم شود که درخواست مسیرهای معتبر Frontend را به فایل اصلی SPA یعنی index.html هدایت کند.</p>
+<p>پس از دریافت HTML، React Router مسیر واقعی را در مرورگر تشخیص می‌دهد.</p>
+<p>این رفتار در مستندات React Router برای SPA نیز توضیح داده شده است. React Router</p>
+<h3 id="۱۲-۶-تفاوت-404-در-spa-و-404-واقعی-http-99">۱۲.۶. تفاوت 404 در SPA و 404 واقعی HTTP</h3>
+<p>این نکته برای SEO، مانیتورینگ و تجربه کاربری مهم است.</p>
+<p>در یک SPA استاتیک، ممکن است وب‌سرور حتی برای URL نامعتبر هم index.html را با Status 200 برگرداند و سپس React صفحه Not Found را نمایش دهد.</p>
+<p>از دید کاربر صفحه 404 نمایش داده شده، اما از دید پروتکل HTTP پاسخ ممکن است 200 باشد.</p>
+<p>این وضعیت را گاهی Soft 404 می‌نامند.</p>
+<p>در معماری SSR یا Framework Mode می‌توان برای مسیر یا Resource ناموجود، پاسخ HTTP واقعی 404 ارائه کرد.</p>
+<p>بنابراین باید میان ظاهر صفحه Not Found و Status واقعی HTTP تفاوت قائل شویم.</p>
+<h3 id="۱۲-۷-طراحی-مناسب-صفحه-404-100">۱۲.۷. طراحی مناسب صفحه 404</h3>
+<p>یک صفحه 404 حرفه‌ای بهتر است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- پیام واضح داشته باشد.</li>
+<li>- کاربر را به صفحه اصلی هدایت کند.</li>
+<li>- امکان بازگشت به صفحه قبلی بدهد.</li>
+<li>- در صورت نیاز جست‌وجو داشته باشد.</li>
+<li>- طراحی آن با Theme برنامه هماهنگ باشد.</li>
+<li>- از نمایش جزئیات فنی و Stack Trace خودداری کند.</li>
+</ul>
+<h2 id="۱۳-routing-در-react-router-data-mode-101">۱۳. Routing در React Router Data Mode</h2>
+<p>تا اینجا بیشتر درباره Declarative Mode صحبت کردیم.</p>
+<p>اما React Router در Data Mode امکانات بیشتری در اختیار ما قرار می‌دهد.</p>
+<p>این Mode برای برنامه‌هایی مفید است که بارگذاری و تغییر اطلاعات را به Routeها نزدیک می‌کنند.</p>
+<h3 id="۱۳-۱-loader-چیست-102">۱۳.۱. Loader چیست؟</h3>
+<p>Loader تابعی است که برای دریافت داده موردنیاز یک Route استفاده می‌شود.</p>
+<p>فرض کن کاربر وارد صفحه جزئیات سفارش می‌شود.</p>
+<p>این صفحه برای نمایش خود به اطلاعات سفارش نیاز دارد.</p>
+<p>در مدل Data Router می‌توان دریافت اطلاعات سفارش را به خود Route مرتبط کرد.</p>
+<p>در نتیجه Routing و Data Fetching در سطح Route هماهنگ می‌شوند.</p>
+<h3 id="۱۳-۲-loader-چه-مزیتی-دارد-103">۱۳.۲. Loader چه مزیتی دارد؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- جداسازی دریافت داده از Component</li>
+<li>- ارتباط مستقیم داده با مسیر</li>
+<li>- امکان مدیریت خطا در سطح Route</li>
+<li>- پشتیبانی از Navigation Pending State</li>
+<li>- امکان استفاده از داده قبل از نمایش صفحه</li>
+<li>- سازمان‌دهی بهتر Data Requirements</li>
+</ul>
+<h3 id="۱۳-۳-action-چیست-104">۱۳.۳. Action چیست؟</h3>
+<p>Action در React Router Data Mode برای پردازش عملیات تغییر داده استفاده می‌شود.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ثبت محصول</li>
+<li>- حذف سفارش</li>
+<li>- تغییر مشخصات کاربر</li>
+<li>- ارسال فرم</li>
+<li>- تغییر وضعیت تعمیر</li>
+</ul>
+<p>در این مدل Action به Route مربوط می‌شود و پس از اجرای آن می‌توان Revalidation داده‌های مرتبط را مدیریت کرد.</p>
+<h3 id="۱۳-۴-loader-و-action-چه-تفاوتی-دارند-105">۱۳.۴. Loader و Action چه تفاوتی دارند؟</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Loader</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Action</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دریافت اطلاعات</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پردازش عملیات تغییر</td>
+</tr>
+<tr>
+<th scope="row">کاربرد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش صفحه</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Submit و Mutation</td>
+</tr>
+<tr>
+<th scope="row">زمان اجرا</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>هنگام Navigation یا Revalidation مناسب</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>هنگام ارسال عملیات</td>
+</tr>
+<tr>
+<th scope="row">مثال</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دریافت جزئیات محصول</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ثبت محصول جدید</td>
+</tr>
+<tr>
+<th scope="row">نتیجه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>داده موردنیاز Route</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نتیجه عملیات و به‌روزرسانی اطلاعات مرتبط</td>
+</tr>
+</tbody></table>
+<h3 id="۱۳-۵-usenavigation-106">۱۳.۵. useNavigation</h3>
+<p>در Data و Framework Mode، هوک useNavigation اطلاعات مربوط به وضعیت Navigation را فراهم می‌کند.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- آیا جابه‌جایی در حال انجام است؟</li>
+<li>- آیا Loaderها در حال اجرا هستند؟</li>
+<li>- آیا Action در حال پردازش است؟</li>
+<li>- کاربر در چه وضعیتی از Navigation قرار دارد؟</li>
+</ul>
+<p>به کمک این اطلاعات می‌توان UI مناسبی برای حالت Pending طراحی کرد.</p>
+<h3 id="۱۳-۶-usefetcher-107">۱۳.۶. useFetcher</h3>
+<p>useFetcher در React Router برای اجرای عملیات Data و Action بدون Navigation کامل به مسیر دیگر استفاده می‌شود.</p>
+<p>برای مثال، فرض کن در صفحه سفارش‌ها دکمه تغییر وضعیت هر سفارش وجود دارد.</p>
+<p>لازم نیست با هر تغییر وضعیت، کاربر به صفحه دیگری منتقل شود.</p>
+<p>می‌توان عملیات موردنظر را از طریق Fetcher انجام داد و نتیجه را در همان صفحه مدیریت کرد.</p>
+<p>این ابزار در Data و Framework Mode برای تعاملات مستقل از Navigation بسیار مفید است. React Router+2</p>
+<h2 id="۱۴-تفاوت-react-router-و-routing-در-frameworkه-108">۱۴. تفاوت React Router و Routing در Frameworkها</h2>
+<p>این بخش یکی از مهم‌ترین مباحث فصل است؛ چون در بسیاری از مصاحبه‌ها درباره تفاوت React Router، Next.js و Frameworkهای مبتنی بر React سؤال می‌شود.</p>
+<p>ابتدا باید یک تفکیک مهم داشته باشیم:</p>
+<p>React Router در حالت Declarative فقط یک کتابخانه Routing است؛ اما در Framework Mode خودش قابلیت‌های یک Framework را نیز فراهم می‌کند.</p>
+<p>بنابراین مقایسه React Router با Next.js باید بر اساس Mode مورد استفاده انجام شود.</p>
+<h3 id="۱۴-۱-routing-در-کتابخانه-react-router-109">۱۴.۱. Routing در کتابخانه React Router</h3>
+<p>در حالت Library یا Declarative Mode:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- مسیرها را توسعه‌دهنده تعریف می‌کند.</li>
+<li>- URL با Componentها تطبیق داده می‌شود.</li>
+<li>- Navigation در مرورگر مدیریت می‌شود.</li>
+<li>- Nested Routes و Layout قابل تعریف هستند.</li>
+<li>- Route Parameters و Query Parameters قابل‌دسترسی‌اند.</li>
+<li>- می‌توان از ابزارهای Data Fetching جداگانه استفاده کرد.</li>
+</ul>
+<p>در این حالت، React Router به‌تنهایی تمام امکانات SSR، Data Loading سمت سرور و ساختار Build یک Framework کامل را ارائه نمی‌کند.</p>
+<h3 id="۱۴-۲-routing-در-next-js-110">۱۴.۲. Routing در Next.js</h3>
+<p>Next.js</p>
+<p>Framework برای توسعه برنامه‌های React
+Next.js از یک سیستم File-System Based Routing استفاده می‌کند.</p>
+<p>یعنی ساختار پوشه‌ها و فایل‌های مشخص، بخش مهمی از تعریف مسیرها را تشکیل می‌دهد.</p>
+<p>در App Router:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- پوشه‌ها Route Segment را مشخص می‌کنند.</li>
+<li>- فایل‌های ویژه مانند page رابط کاربری مسیر را مشخص می‌کنند.</li>
+<li>- فایل‌های layout ساختار مشترک صفحات را مدیریت می‌کنند.</li>
+<li>- Layoutهای تو‌در‌تو می‌توانند حفظ شوند.</li>
+<li>- قابلیت‌های Server Components در معماری آن نقش مهمی دارند.</li>
+</ul>
+<p>برای مثال، ساختار پوشه‌ای شامل app و فایل‌های page و layout می‌تواند مسیرها و Layoutهای برنامه را تعیین کند. Next.js+1</p>
+<h3 id="۱۴-۳-routing-در-react-router-framework-mode-111">۱۴.۳. Routing در React Router Framework Mode</h3>
+<p>نکته مهم این است که خود React Router نیز Framework Mode دارد.</p>
+<p>در این حالت:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Route Config در محدوده مشخصی تعریف می‌شود.</li>
+<li>- Route Moduleها مسئول رفتار هر Route هستند.</li>
+<li>- Loader برای دریافت داده وجود دارد.</li>
+<li>- Action برای تغییر داده استفاده می‌شود.</li>
+<li>- Error Boundary در سطح Route قابل‌تعریف است.</li>
+<li>- Code Splitting به‌صورت خودکار فراهم می‌شود.</li>
+<li>- SSR، SPA و Static Rendering قابل‌پشتیبانی هستند.</li>
+<li>- Type Safety برای Route Parameters و Loader Data فراهم می‌شود.</li>
+</ul>
+<p>در این Mode، React Router از یک کتابخانه معمول Routing فراتر می‌رود و امکانات Framework را در اختیار برنامه قرار می‌دهد. React Router+2</p>
+<h3 id="۱۴-۴-جدول-مقایسه-112">۱۴.۴. جدول مقایسه</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>React Router Declarative</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>React Router Framework</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Next.js App Router</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">مدل تعریف مسیر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Route Config در React</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Route Config و Route Modules</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>File-System Based</td>
+</tr>
+<tr>
+<th scope="row">Nested Routes</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+</tr>
+<tr>
+<th scope="row">Layout Routes</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+</tr>
+<tr>
+<th scope="row">Dynamic Routes</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+</tr>
+<tr>
+<th scope="row">Route Parameters</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+</tr>
+<tr>
+<th scope="row">Query Parameters</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+</tr>
+<tr>
+<th scope="row">Data Loading</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً با راهکار جداگانه</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Loader و Client Loader</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>الگوهای Data Fetching در Framework</td>
+</tr>
+<tr>
+<th scope="row">Mutation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً با API یا کتابخانه خارجی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Action و Client Action</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Server Actions و Route Handlerها</td>
+</tr>
+<tr>
+<th scope="row">Code Splitting</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>باید طراحی شود</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خودکار و Route-Based</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>یکپارچه با سیستم Build</td>
+</tr>
+<tr>
+<th scope="row">SSR</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>به راهکار بیرونی نیاز دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پشتیبانی می‌شود</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پشتیبانی می‌شود</td>
+</tr>
+<tr>
+<th scope="row">Server Components</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>به‌صورت داخلی و خودکار ارائه نمی‌شود</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>وابسته به قابلیت‌ها و پشتیبانی Mode</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>جزء معماری App Router</td>
+</tr>
+<tr>
+<th scope="row">SPA</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>با Navigation کلاینتی و ساختار Framework</td>
+</tr>
+<tr>
+<th scope="row">Static Rendering</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیاز به ابزار دیگر دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پشتیبانی می‌شود</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پشتیبانی می‌شود</td>
+</tr>
+<tr>
+<th scope="row">کنترل معماری</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بیشتر در اختیار توسعه‌دهنده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>متوازن با امکانات Framework</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بیشتر متکی بر قراردادهای Next.js</td>
+</tr>
+</tbody></table>
+<h3 id="۱۴-۵-تفاوت-file-based-و-config-based-routing-113">۱۴.۵. تفاوت File-Based و Config-Based Routing</h3>
+<p>File-Based Routing</p>
+<p>مسیرها بر اساس ساختار فایل و پوشه تعریف می‌شوند.</p>
+<p>مزایا:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ارتباط واضح میان فایل و URL</li>
+<li>- سازمان‌دهی Routeها در ساختار پوشه‌ها</li>
+<li>- قراردادهای از پیش تعیین‌شده</li>
+<li>- مناسب برای پروژه‌های Framework-Based</li>
+</ul>
+<p>Config-Based Routing</p>
+<p>مسیرها در یک ساختار پیکربندی تعریف می‌شوند.</p>
+<p>مزایا:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- کنترل مستقیم روی ساختار Route</li>
+<li>- امکان تعریف روابط پیچیده</li>
+<li>- جداسازی Route از الزام ساختار فایل</li>
+<li>- انعطاف در سازمان‌دهی پوشه‌ها</li>
+</ul>
+<p>نکته: React Router Framework Mode نیز Route Config مشخصی دارد، اما پیاده‌سازی هر مسیر در Route Moduleهای مستقل انجام می‌شود.</p>
+<h3 id="۱۴-۶-تفاوت-loader-و-data-fetching-در-next-js-114">۱۴.۶. تفاوت Loader و Data Fetching در Next.js</h3>
+<p>در React Router Framework Mode، Loader یکی از مفاهیم مرکزی برای دریافت داده مرتبط با Route است.</p>
+<p>در Next.js App Router، داده می‌تواند از طریق Server Components و سایر APIهای Data Fetching Framework دریافت شود.</p>
+<p>بنابراین مدل Data Loading در این دو معماری یکسان نیست، حتی اگر هر دو در نهایت اطلاعات موردنیاز صفحه را فراهم کنند.</p>
+<h3 id="۱۴-۷-چه-زمانی-react-router-declarative-مناسب--115">۱۴.۷. چه زمانی React Router Declarative مناسب است؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- پروژه SPA مبتنی بر Vite</li>
+<li>- پروژه‌ای که Backend مستقل دارد</li>
+<li>- برنامه‌ای که کنترل ساختار Routing برای تیم مهم است</li>
+<li>- نیاز به Nested Routes و Navigation بدون قابلیت‌های کامل یک Framework</li>
+<li>- پروژه‌ای که Data Fetching آن با TanStack Query یا ابزار دیگری مدیریت می‌شود</li>
+</ul>
+<h3 id="۱۴-۸-چه-زمانی-react-router-framework-mode-منا-116">۱۴.۸. چه زمانی React Router Framework Mode مناسب است؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- برنامه‌ای که به Loader و Action یکپارچه نیاز دارد.</li>
+<li>- پروژه‌ای که SSR یا Static Rendering می‌خواهد.</li>
+<li>- نیاز به Route Module و Code Splitting خودکار دارد.</li>
+<li>- می‌خواهد کنترل Route و Data Loading را در یک معماری نگه دارد.</li>
+<li>- ساختار Framework سبک‌تر و نزدیک به اکوسیستم React Router می‌خواهد.</li>
+</ul>
+<h3 id="۱۴-۹-چه-زمانی-next-js-مناسب-است-117">۱۴.۹. چه زمانی Next.js مناسب است؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- نیاز به App Router و File-System Routing</li>
+<li>- استفاده گسترده از Server Components</li>
+<li>- نیاز به الگوهای یکپارچه SSR و Static Generation</li>
+<li>- ساخت وب‌سایت‌های محتوایی و عمومی با ملاحظات SEO</li>
+<li>- استفاده از امکانات یک Framework کامل React</li>
+</ul>
+<p>البته این انتخاب‌ها مطلق نیستند. نیاز پروژه، مدل Deployment، تیم توسعه و تجربه فنی اعضای آن تعیین‌کننده هستند.</p>
+<h2 id="۱۵-طراحی-ساختار-routing-در-یک-پروژه-واقعی-118">۱۵. طراحی ساختار Routing در یک پروژه واقعی</h2>
+<p>برای اینکه مفاهیم فصل کاربردی‌تر شوند، یک فروشگاه اینترنتی با سه ماژول اصلی را در نظر بگیر:</p>
+<ul class="source-list" role="list">
+<li>- فروشگاه</li>
+<li>- سیم‌کارت</li>
+<li>- تعمیرات</li>
+</ul>
+<p>همچنین پنل مدیریت و بخش حساب کاربری نیز وجود دارند.</p>
+<h3 id="۱۵-۱-گروه-بندی-مسیرها-بر-اساس-نوع-layout-119">۱۵.۱. گروه‌بندی مسیرها بر اساس نوع Layout</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">گروه</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مسیرهای نمونه</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Layout</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">عمومی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>/، /about، /contact</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Public Layout</td>
+</tr>
+<tr>
+<th scope="row">فروشگاه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>/products، /products/:productId</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Store Layout</td>
+</tr>
+<tr>
+<th scope="row">حساب کاربری</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>/account، /account/orders</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Account Layout</td>
+</tr>
+<tr>
+<th scope="row">احراز هویت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>/login، /register</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Auth Layout</td>
+</tr>
+<tr>
+<th scope="row">سیم‌کارت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>/sim-cards، /sim-cards/:id</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>SIM Layout</td>
+</tr>
+<tr>
+<th scope="row">تعمیرات</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>/repairs، /repairs/:repairId</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Repair Layout</td>
+</tr>
+<tr>
+<th scope="row">مدیریت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>/workspace، /workspace/orders</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Workspace Layout</td>
+</tr>
+<tr>
+<th scope="row">خطا</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مسیرهای نامعتبر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Error / Not Found Layout</td>
+</tr>
+</tbody></table>
+<p>این دسته‌بندی کمک می‌کند Routeها علاوه بر URL، از نظر تجربه کاربری نیز سازمان‌دهی شوند.</p>
+<h3 id="۱۵-۲-ساختار-ذهنی-درخت-routeها-120">۱۵.۲. ساختار ذهنی درخت Routeها</h3>
+<ul class="source-list" role="list">
+<li>- Root Layout</li>
+<li>  - Public Layout- Home</li>
+<li>    - Products- Product List</li>
+<li>      - Product Details</li>
+<li>    - SIM Cards</li>
+<li>    - Repairs</li>
+<li>  - Auth Layout- Login</li>
+<li>    - Register</li>
+<li>  - Account Layout- Profile</li>
+<li>    - Orders</li>
+<li>    - Addresses</li>
+<li>  - Workspace Layout- Dashboard</li>
+<li>    - Products Management</li>
+<li>    - Orders Management</li>
+<li>    - Financial Reports</li>
+</ul>
+<h3 id="۱۵-۳-مرزبندی-featureها-و-routeها-121">۱۵.۳. مرزبندی Featureها و Routeها</h3>
+<p>یک نکته معماری مهم این است که Route نباید تنها محل تعریف منطق هر Feature باشد.</p>
+<p>برای مثال، Feature سفارش‌ها ممکن است شامل موارد زیر باشد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Route فهرست سفارش‌ها</li>
+<li>- Route جزئیات سفارش</li>
+<li>- Componentهای مشترک سفارش</li>
+<li>- Hookهای مربوط به سفارش</li>
+<li>- APIهای مربوط به سفارش</li>
+<li>- قواعد نمایش و عملیات سفارش</li>
+</ul>
+<p>بنابراین Route وظیفه تعیین نقطه ورود و اتصال بخش‌ها را دارد؛ اما تمام منطق Feature نباید داخل فایل Route متمرکز شود.</p>
+<h3 id="۱۵-۴-چه-اطلاعاتی-را-در-url-نگهداری-کنیم-122">۱۵.۴. چه اطلاعاتی را در URL نگهداری کنیم؟</h3>
+<p>یک تصمیم معماری مهم این است که چه چیزی باید در URL باشد و چه چیزی در State داخلی برنامه.</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">نوع اطلاعات</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>محل مناسب معمول</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">شناسه محصول</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Route Parameter</td>
+</tr>
+<tr>
+<th scope="row">شناسه سفارش</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Route Parameter</td>
+</tr>
+<tr>
+<th scope="row">دسته‌بندی انتخاب‌شده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Query Parameter</td>
+</tr>
+<tr>
+<th scope="row">شماره صفحه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Query Parameter</td>
+</tr>
+<tr>
+<th scope="row">عبارت جست‌وجو</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Query Parameter</td>
+</tr>
+<tr>
+<th scope="row">Sort و Filter قابل‌اشتراک</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Query Parameter</td>
+</tr>
+<tr>
+<th scope="row">Tab انتخاب‌شده و قابل‌بوکمارک</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Query Parameter</td>
+</tr>
+<tr>
+<th scope="row">باز بودن یک Modal موقت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Client State</td>
+</tr>
+<tr>
+<th scope="row">متن تایپ‌شده و ذخیره‌نشده فرم</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Form State</td>
+</tr>
+<tr>
+<th scope="row">وضعیت باز یا بسته بودن یک Tooltip</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Local State</td>
+</tr>
+<tr>
+<th scope="row">اطلاعات محرمانه احراز هویت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Session یا سازوکار امن سرور، نه URL</td>
+</tr>
+</tbody></table>
+<p>این تفکیک باعث می‌شود URL نماینده مناسبی از وضعیت قابل‌اشتراک صفحه باشد.</p>
+<h2 id="۱۶-اشتباهات-رایج-در-routing-123">۱۶. اشتباهات رایج در Routing</h2>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">اشتباه</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>راهکار صحیح</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">استفاده از لینک معمولی HTML برای تمام Navigationهای داخلی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>برای مسیرهای داخلی از Link یا NavLink استفاده کن.</td>
+</tr>
+<tr>
+<th scope="row">استفاده از useNavigate برای تمام لینک‌ها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Navigation عادی را با Link مدیریت کن؛ useNavigate برای Navigation برنامه‌ریزی‌شده مناسب است.</td>
+</tr>
+<tr>
+<th scope="row">تکرار Layout در تمام صفحات</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>از Nested Routes و Layout Routes استفاده کن.</td>
+</tr>
+<tr>
+<th scope="row">قرار دادن تمام مسیرها در یک ساختار بسیار بزرگ</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Routeها را بر اساس Feature و Layout سازمان‌دهی کن.</td>
+</tr>
+<tr>
+<th scope="row">نگهداری فیلترهای قابل‌اشتراک فقط در State</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>از Query Parameters استفاده کن.</td>
+</tr>
+<tr>
+<th scope="row">نگهداری شناسه Resource در Query بدون دلیل</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً شناسه موجودیت بهتر است Route Parameter باشد.</td>
+</tr>
+<tr>
+<th scope="row">تصور اینکه هر Route Parameter معتبر است</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مقدار را اعتبارسنجی کن و Resource را از Backend بررسی کن.</td>
+</tr>
+<tr>
+<th scope="row">محافظت از صفحه فقط با مخفی کردن لینک</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Backend باید مجوز را مستقل بررسی کند.</td>
+</tr>
+<tr>
+<th scope="row">اعتماد به Loader والد برای محافظت از تمام Loaderهای فرزند</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>هر عملیات محافظت‌شده باید کنترل امنیتی معتبر داشته باشد یا Middleware مناسب داشته باشد.</td>
+</tr>
+<tr>
+<th scope="row">قرار دادن همه صفحات در Bundle اولیه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Lazy Loading و Code Splitting را بررسی کن.</td>
+</tr>
+<tr>
+<th scope="row">استفاده افراطی از Lazy Loading</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مسیرهای پرتکرار و ضروری را بی‌دلیل تنبل نکن.</td>
+</tr>
+<tr>
+<th scope="row">تعریف 404 فقط برای API</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Route Not Found و Resource Not Found را جداگانه مدیریت کن.</td>
+</tr>
+<tr>
+<th scope="row">فراموش کردن Rewrite در SPA Hosting</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>درخواست مسیرهای داخلی معتبر را به index.html هدایت کن.</td>
+</tr>
+<tr>
+<th scope="row">تصور اینکه هر صفحه 404 الزاماً HTTP Status 404 دارد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Status واقعی پاسخ سرور را نیز بررسی کن.</td>
+</tr>
+<tr>
+<th scope="row">نادیده گرفتن Back و Forward مرورگر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Navigation باید با History API هماهنگ باشد.</td>
+</tr>
+<tr>
+<th scope="row">استفاده از Query String برای اطلاعات محرمانه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>URL قابل‌اشتراک و قابل‌ثبت در History است؛ داده حساس را در آن قرار نده.</td>
+</tr>
+<tr>
+<th scope="row">اعتماد به State داخل History برای نگهداری اطلاعات دائمی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اطلاعات اصلی باید در منبع پایدار مناسب نگهداری شوند.</td>
+</tr>
+<tr>
+<th scope="row">مخلوط کردن منطق API با Route و UI</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Data Loading و منطق Feature را در لایه مناسب سازمان‌دهی کن.</td>
+</tr>
+<tr>
+<th scope="row">نادیده گرفتن خطاهای Route</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>برای مسیرهای مهم Error Boundary مناسب تعریف کن.</td>
+</tr>
+<tr>
+<th scope="row">فرض کردن اینکه React Router فقط یک کتابخانه SPA است</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>سه Mode آن را بشناس: Declarative، Data و Framework.</td>
+</tr>
+</tbody></table>
+<h2 id="۱۷-سؤالات-مهم-مصاحبه-از-فصل-۱۵-124">۱۷. سؤالات مهم مصاحبه از فصل ۱۵</h2>
+<p>این سؤالات برای مصاحبه سطح Mid-Level طراحی شده‌اند. پاسخ‌ها باید علاوه بر تعریف، دلیل استفاده و کاربرد واقعی را نیز پوشش دهند.</p>
+<h3 id="سؤال-۱-client-side-routing-چیست-125">سؤال ۱: Client-Side Routing چیست؟</h3>
+<p>روشی برای مدیریت مسیرها در مرورگر است که به‌جای بارگذاری کامل Document در هر Navigation، URL را به‌روزرسانی می‌کند و React رابط کاربری متناسب با مسیر جدید را نمایش می‌دهد.</p>
+<h3 id="سؤال-۲-تفاوت-routing-سنتی-و-client-side-routi-126">سؤال ۲: تفاوت Routing سنتی و Client-Side Routing چیست؟</h3>
+<p>در Routing سنتی معمولاً با تغییر صفحه درخواست کامل HTML جدید ارسال می‌شود. در Client-Side Routing، Router داخل مرورگر Navigation را مدیریت می‌کند و معمولاً فقط بخش‌های لازم از UI تغییر می‌کنند.</p>
+<h3 id="سؤال-۳-react-router-چیست-127">سؤال ۳: React Router چیست؟</h3>
+<p>ابزاری برای مدیریت مسیرها و Navigation در React است. علاوه بر Route Matching، امکاناتی مانند Nested Routes، Dynamic Routes، Navigation و در Modeهای Data و Framework قابلیت‌هایی مانند Loader، Action و Route Error Handling دارد.</p>
+<h3 id="سؤال-۴-تفاوت-browserrouter-و-hashrouter-چیست-128">سؤال ۴: تفاوت BrowserRouter و HashRouter چیست؟</h3>
+<p>BrowserRouter از History API و مسیرهای معمولی URL استفاده می‌کند. HashRouter مسیر را در بخش Hash آدرس نگهداری می‌کند؛ در نتیجه مسیر در درخواست HTTP به سرور ارسال نمی‌شود و در بعضی محیط‌های Static Hosting کاربرد دارد.</p>
+<h3 id="سؤال-۵-nested-routes-چیست-129">سؤال ۵: Nested Routes چیست؟</h3>
+<p>روشی برای تعریف Routeهای فرزند درون Route والد است. Route والد می‌تواند Layout مشترک داشته باشد و محتوای فرزند در محل Outlet نمایش داده شود.
+سؤال ۶: Outlet چه کاربردی دارد؟
+Outlet محل Render شدن Route فرزند در ساختار Route والد است. این قابلیت به ایجاد Layoutهای مشترک و مسیرهای تو‌در‌تو کمک می‌کند.</p>
+<h3 id="سؤال-۷-index-route-چیست-130">سؤال ۷: Index Route چیست؟</h3>
+<p>Route پیش‌فرض یک مسیر والد است که در URL جدیدی Segment ایجاد نمی‌کند و محتوای پیش‌فرض آن مسیر را نمایش می‌دهد.</p>
+<h3 id="سؤال-۸-dynamic-route-چیست-131">سؤال ۸: Dynamic Route چیست؟</h3>
+<p>مسیری است که بخشی از آن متغیر است. برای مثال، مسیر جزئیات محصول از یک Segment پویا برای شناسه محصول استفاده می‌کند.</p>
+<h3 id="سؤال-۹-تفاوت-dynamic-route-و-route-parameter--132">سؤال ۹: تفاوت Dynamic Route و Route Parameter چیست؟</h3>
+<p>Dynamic Route الگوی مسیری است که Segment متغیر دارد. Route Parameter مقدار واقعی آن Segment در URL است.
+سؤال ۱۰: useParams چه کاربردی دارد؟
+برای دریافت پارامترهای Dynamic Route استفاده می‌شود. این مقادیر معمولاً رشته هستند و در صورت نیاز باید تبدیل و اعتبارسنجی شوند.</p>
+<h3 id="سؤال-۱۱-تفاوت-route-parameters-و-query-parame-133">سؤال ۱۱: تفاوت Route Parameters و Query Parameters چیست؟</h3>
+<p>Route Parameters معمولاً برای شناسایی Resource استفاده می‌شوند، اما Query Parameters بیشتر برای فیلتر، جست‌وجو، Sort، Pagination و تنظیم حالت نمایش کاربرد دارند.
+سؤال ۱۲: چرا بهتر است فیلتر محصولات در Query Parameters باشد؟
+چون وضعیت فیلتر قابل‌اشتراک، قابل‌بوکمارک و قابل‌بازیابی پس از Refresh خواهد بود. همچنین Back و Forward مرورگر می‌توانند وضعیت‌های قبلی فیلترها را حفظ کنند.</p>
+<h3 id="سؤال-۱۳-تفاوت-link-و-navlink-چیست-134">سؤال ۱۳: تفاوت Link و NavLink چیست؟</h3>
+<p>Link برای Navigation عادی استفاده می‌شود. NavLink علاوه بر Navigation، وضعیت Active مسیر را نیز مشخص می‌کند و برای منوها و Sidebar کاربرد دارد.
+سؤال ۱۴: چه زمانی از useNavigate استفاده می‌کنی؟
+زمانی که Navigation باید در نتیجه یک عملیات برنامه‌ریزی‌شده انجام شود؛ مانند ورود موفق، ثبت سفارش، خروج کاربر یا تکمیل یک فرم.</p>
+<h3 id="سؤال-۱۵-تفاوت-push-و-replace-چیست-135">سؤال ۱۵: تفاوت Push و Replace چیست؟</h3>
+<p>Push ورودی جدیدی در History Stack ایجاد می‌کند. Replace ورودی فعلی را با مسیر جدید جایگزین می‌کند و به این ترتیب مسیر قبلی به‌عنوان یک ورودی جدید حفظ نمی‌شود.</p>
+<h3 id="سؤال-۱۶-protected-route-چیست-136">سؤال ۱۶: Protected Route چیست؟</h3>
+<p>مسیر محافظت‌شده‌ای است که دسترسی به آن بر اساس شرایطی مانند Authentication یا Authorization کنترل می‌شود.
+سؤال ۱۷: آیا Protected Route امنیت کافی ایجاد می‌کند؟
+خیر. این قابلیت برای کنترل نمایش و تجربه کاربری در Client است. Backend باید Authentication و Authorization هر API و عملیات حساس را مستقل بررسی کند.</p>
+<h3 id="سؤال-۱۸-تفاوت-authentication-guard-و-authoriz-137">سؤال ۱۸: تفاوت Authentication Guard و Authorization Guard چیست؟</h3>
+<p>Authentication Guard بررسی می‌کند کاربر وارد سیستم شده است یا خیر. Authorization Guard بررسی می‌کند کاربر با توجه به هویت و مجوزهایش اجازه انجام عملیات یا مشاهده Resource را دارد یا نه.</p>
+<h3 id="سؤال-۱۹-تفاوت-react-lazy-و-route-lazy-چیست-138">سؤال ۱۹: تفاوت React.lazy و Route Lazy چیست؟</h3>
+<p>React.lazy یک Component را به‌صورت تنبل بارگذاری می‌کند. Route Lazy می‌تواند پیاده‌سازی یک Route و بخش‌های مرتبط با آن را تا زمان نیاز به تعویق بیندازد.
+سؤال ۲۰: چرا Lazy Loading همه صفحات همیشه مناسب نیست؟
+چون Lazy Loading می‌تواند حجم اولیه را کاهش دهد، اما اولین ورود به هر Route را وابسته به دریافت Chunk جدید کند. باید اندازه Bundle، میزان استفاده از Route و تجربه Navigation بررسی شود.</p>
+<h3 id="سؤال-۲۱-browser-history-api-چیست-139">سؤال ۲۱: Browser History API چیست؟</h3>
+<p>API مرورگر برای مدیریت History Stack و جابه‌جایی میان صفحات است. متدهایی مانند pushState و replaceState برای تغییر ورودی‌های تاریخچه و رویداد popstate برای تشخیص حرکت در History استفاده می‌شوند.</p>
+<h3 id="سؤال-۲۲-تفاوت-pushstate-و-replacestate-چیست-140">سؤال ۲۲: تفاوت pushState و replaceState چیست؟</h3>
+<p>pushState یک ورودی جدید ایجاد می‌کند؛ replaceState ورودی فعلی را جایگزین می‌کند و ورودی جدیدی به History اضافه نمی‌کند.
+سؤال ۲۳: چرا یک URL معتبر در SPA ممکن است بعد از Refresh خطای 404 بدهد؟
+چون مرورگر در Refresh درخواست مسیر را به وب‌سرور می‌فرستد. اگر سرور مسیرهای داخلی Frontend را به فایل اصلی SPA هدایت نکند، ممکن است آن مسیر را یک فایل ناموجود تلقی کند.
+سؤال ۲۴: چطور مشکل Refresh در BrowserRouter را حل می‌کنی؟
+وب‌سرور یا Static Host را طوری تنظیم می‌کنم که مسیرهای Frontend را به index.html هدایت کند، مگر اینکه مسیر مربوط به یک فایل واقعی یا Endpoint سرور باشد.</p>
+<h3 id="سؤال-۲۵-تفاوت-route-not-found-و-resource-not--141">سؤال ۲۵: تفاوت Route Not Found و Resource Not Found چیست؟</h3>
+<p>Route Not Found یعنی URL با هیچ Route تعریف‌شده‌ای تطبیق ندارد. Resource Not Found یعنی Route معتبر است، اما داده موردنظر در Backend وجود ندارد.</p>
+<h3 id="سؤال-۲۶-تفاوت-react-router-declarative-و-data-142">سؤال ۲۶: تفاوت React Router Declarative و Data Mode چیست؟</h3>
+<p>Declarative Mode روی Route Matching و Navigation تمرکز دارد. Data Mode قابلیت‌هایی مانند Loader، Action، Fetcher، Pending State و مدیریت داده در سطح Route را اضافه می‌کند.</p>
+<h3 id="سؤال-۲۷-react-router-framework-mode-چیست-143">سؤال ۲۷: React Router Framework Mode چیست؟</h3>
+<p>حالت یکپارچه‌تر React Router است که با Route Moduleها، Loader، Action، Code Splitting، SSR، SPA و Static Rendering قابلیت‌های یک Framework را فراهم می‌کند.</p>
+<h3 id="سؤال-۲۸-تفاوت-react-router-framework-mode-و-n-144">سؤال ۲۸: تفاوت React Router Framework Mode و Next.js App Router چیست؟</h3>
+<p>React Router Framework Mode بر Route Config و Route Moduleها تکیه دارد، درحالی‌که Next.js App Router از File-System Routing استفاده می‌کند. هر دو Nested Layout و رندر سرور را پشتیبانی می‌کنند، اما قراردادهای Routing و Data Loading آن‌ها متفاوت است.
+سؤال ۲۹: Loader و Action چه تفاوتی دارند؟
+Loader برای دریافت داده موردنیاز Route است. Action برای اجرای عملیات تغییر داده مانند Submit فرم، ایجاد، ویرایش یا حذف Resource استفاده می‌شود.
+سؤال ۳۰: آیا Loader والد می‌تواند امنیت تمام Routeهای فرزند را تضمین کند؟
+خیر. در Data و Framework Mode، Loaderهای Routeهای منطبق ممکن است موازی اجرا شوند یا مستقل فراخوانی شوند. بنابراین هر عملیات محافظت‌شده باید کنترل دسترسی مناسب داشته باشد یا Middleware سروری آن را تضمین کند.</p>
+<h2 id="۱۸-چک-لیست-تسلط-بر-فصل-۱۵-145">۱۸. چک‌لیست تسلط بر فصل ۱۵</h2>
+<p>این چک‌لیست را برای مرور و ارزیابی آمادگی خودت استفاده کن. بهتر است هر مورد را زمانی علامت بزنی که بتوانی آن را با مثال از یک پروژه واقعی توضیح دهی.
+پیشرفت یادگیری فصل ۱۵
+0٪
+0 از 40 مورد تکمیل شده</p>
+<h2 id="1-مبانی-routing-146">1. مبانی Routing</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] مفهوم Routing را توضیح می‌دهم.</li>
+<li>[ ] تفاوت Traditional Routing و Client-Side Routing را می‌دانم.</li>
+<li>[ ] ارتباط Routing با SPA را درک می‌کنم.</li>
+<li>[ ] BrowserRouter و HashRouter را مقایسه می‌کنم.</li>
+<li>[ ] می‌دانم Router با Rendering چه تفاوتی دارد.</li>
+</ul>
+<h2 id="2-react-router-147">2. React Router</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] مفهوم BrowserRouter، Routes و Route را می‌شناسم.</li>
+<li>[ ] تفاوت Link و NavLink را توضیح می‌دهم.</li>
+<li>[ ] کاربرد useNavigate را می‌دانم.</li>
+<li>[ ] کاربرد useLocation را می‌شناسم.</li>
+<li>[ ] Modeهای Declarative، Data و Framework را تفکیک می‌کنم.</li>
+<li>[ ] می‌دانم Routeهای داخل Routes از قابلیت‌های کامل Data Router برخوردار نیستند.</li>
+</ul>
+<h2 id="3-ساختار-مسیرها-148">3. ساختار مسیرها</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] Nested Routes را توضیح می‌دهم.</li>
+<li>[ ] نقش Outlet را می‌شناسم.</li>
+<li>[ ] Index Route را از Child Route تفکیک می‌کنم.</li>
+<li>[ ] Layout Routes را طراحی می‌کنم.</li>
+<li>[ ] Pathless Layout را می‌شناسم.</li>
+<li>[ ] Dynamic Routes و Optional Segments را توضیح می‌دهم.</li>
+<li>[ ] کاربرد Catch-All یا Splat Route را می‌دانم.</li>
+</ul>
+<h2 id="4-پارامترها-و-navigation-149">4. پارامترها و Navigation</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] Route Parameters و Query Parameters را تفکیک می‌کنم.</li>
+<li>[ ] کاربرد useParams را می‌دانم.</li>
+<li>[ ] کاربرد useSearchParams را می‌شناسم.</li>
+<li>[ ] فیلتر و Pagination را در URL طراحی می‌کنم.</li>
+<li>[ ] Push و Replace را از هم تفکیک می‌کنم.</li>
+<li>[ ] Navigation برنامه‌ریزی‌شده و عادی را مقایسه می‌کنم.</li>
+<li>[ ] Back و Forward مرورگر را درک می‌کنم.</li>
+</ul>
+<h2 id="5-امنیت-و-مدیریت-خطا-150">5. امنیت و مدیریت خطا</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] Protected Routes را توضیح می‌دهم.</li>
+<li>[ ] Authentication و Authorization را تفکیک می‌کنم.</li>
+<li>[ ] محدودیت امنیتی Guard سمت Client را می‌دانم.</li>
+<li>[ ] کنترل دسترسی Loader و Action را می‌شناسم.</li>
+<li>[ ] تفاوت Route Not Found و Resource Not Found را توضیح می‌دهم.</li>
+<li>[ ] تفاوت Soft 404 و HTTP 404 را درک می‌کنم.</li>
+<li>[ ] نقش Route Error Boundary را می‌شناسم.</li>
+</ul>
+<h2 id="6-بهینه-سازی-و-معماری-151">6. بهینه‌سازی و معماری</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] React.lazy و Route Lazy را تفکیک می‌کنم.</li>
+<li>[ ] Route-Based Code Splitting را درک می‌کنم.</li>
+<li>[ ] Browser History API را توضیح می‌دهم.</li>
+<li>[ ] pushState، replaceState و popstate را می‌شناسم.</li>
+<li>[ ] مشکل Refresh مسیرهای SPA را می‌توانم حل کنم.</li>
+<li>[ ] تفاوت React Router Declarative و Framework Mode را می‌دانم.</li>
+<li>[ ] تفاوت React Router Framework Mode و Next.js App Router را توضیح می‌دهم.</li>
+<li>[ ] می‌توانم ساختار Route یک پروژه چندبخشی را طراحی کنم.</li>
+</ul>
+<p>پاک کردن تیک‌ها</p>
+<h2 id="۱۹-اولویت-مطالعه-برای-مصاحبه-mid-level-152">۱۹. اولویت مطالعه برای مصاحبه Mid-Level</h2>
+<p>اولویت بسیار بالا</p><p>ضروری</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Client-Side Routing</li>
+<li>- React Router و Modeهای آن</li>
+<li>- Nested Routes و Outlet</li>
+<li>- Dynamic Routes و Route Parameters</li>
+<li>- Query Parameters</li>
+<li>- Link، NavLink و useNavigate</li>
+<li>- Protected Routes و تفاوت Authentication و Authorization</li>
+<li>- Browser History API</li>
+<li>- مدیریت 404</li>
+</ul>
+<p>اولویت بالا</p><p>مهم</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Layout Routes و Index Routes</li>
+<li>- Lazy Routes و Code Splitting</li>
+<li>- Data Router و Loader و Action</li>
+<li>- Direct URL Access و تنظیم Rewrite سرور</li>
+<li>- Error Boundary در Routeها</li>
+<li>- تفاوت React Router و Next.js</li>
+</ul>
+<p>اولویت تکمیلی</p><p>تخصصی</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Framework Mode در React Router</li>
+<li>- Route Middleware</li>
+<li>- Session Management در Routeها</li>
+<li>- Route Module و Automatic Code Splitting</li>
+<li>- SSR و SPA Mode</li>
+<li>- Static Rendering</li>
+<li>- Route Data Revalidation</li>
+<li>- Route-level Pending State</li>
+</ul>
+<h2 id="۲۰-منابع-رسمی-برای-مطالعه-بیشتر-153">۲۰. منابع رسمی برای مطالعه بیشتر</h2>
+<p>React Router</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. Picking a Mode — مقایسه Declarative، Data و Framework Mode.</li>
+<li>2. Declarative Routing — تعریف Route، Nested Routes و Outlet.</li>
+<li>3. Framework Routing — Route Config و Layout در Framework Mode.</li>
+<li>4. Navigating — Link، NavLink و useNavigate.</li>
+<li>5. useParams — مدیریت Route Parameters.</li>
+<li>6. useSearchParams — مدیریت Query Parameters.</li>
+<li>7. Data Routing — Route Objects و Nested Routes در Data Mode.</li>
+<li>8. Data Loading — Loader و دریافت داده.</li>
+<li>9. Route Middleware — مدیریت Middleware و امنیت مسیرها.</li>
+<li>10. Error Boundaries — مدیریت خطا در سطح Route.</li>
+<li>11. Automatic Code Splitting — تقسیم کد Routeها.</li>
+<li>12. Single Page App Mode — استقرار SPA و تنظیم مسیرهای مستقیم.</li>
+<li>13. React Router Changelog — تغییرات نسخه‌های جدید و نکات مهاجرت.</li>
+</ol>
+<p>Next.js و Browser APIs</p>
+<ol class="source-list visual-steps" role="list">
+<li>14. Next.js App Router — معماری App Router.</li>
+<li>15. Next.js Layouts and Pages — صفحات و Layoutهای تو‌در‌تو.</li>
+<li>16. Next.js Linking and Navigating — Navigation و انتقال میان مسیرها.</li>
+<li>17. MDN History API — مبانی History API.</li>
+<li>18. MDN pushState — افزودن ورودی جدید به History.</li>
+</ol>
+<h2 id="جمع-بندی-نهایی-فصل-۱۵-154">جمع‌بندی نهایی فصل ۱۵</h2>
+<p>در این فصل یاد گرفتی که مدیریت صفحات در React فقط به نمایش Component متناسب با URL محدود نمی‌شود؛ بلکه شامل معماری Navigation، مدیریت Layout، کنترل دسترسی، مدیریت داده‌های وابسته به Route و بهینه‌سازی بارگذاری صفحات است.</p>
+<p>مهم‌ترین مفاهیم:</p>
+<ul class="source-list" role="list">
+<li>- Client-Side Routing: مدیریت مسیرها و جابه‌جایی صفحات داخل مرورگر بدون Reload کامل.</li>
+<li>- React Router: ابزار مدیریت مسیرها، Navigation و در Modeهای پیشرفته‌تر Data Loading و Route Modules.</li>
+<li>- Nested Routes: تعریف مسیرهای فرزند و استفاده از ساختار مشترک والد.</li>
+<li>- Dynamic Routes: ساخت مسیرهایی با Segmentهای متغیر.</li>
+<li>- Route Parameters: دریافت مقادیر متغیر داخل Path.</li>
+<li>- Query Parameters: مدیریت فیلتر، جست‌وجو، مرتب‌سازی و Pagination در URL.</li>
+<li>- Navigation: جابه‌جایی با Link، NavLink، useNavigate و روش‌های دیگر.</li>
+<li>- Protected Routes: محدود کردن نمایش صفحات بر اساس هویت و مجوز.</li>
+<li>- Lazy Routes: بارگذاری تأخیری کد مربوط به صفحات.</li>
+<li>- Layout Routes: استفاده مجدد از ساختار مشترک میان صفحات.</li>
+<li>- Browser History API: مدیریت تاریخچه مسیرها و Back و Forward.</li>
+<li>- 404 Handling: تفکیک مسیر نامعتبر از Resource ناموجود.</li>
+<li>- Framework Routing: استفاده از قابلیت‌های یکپارچه Routing، Data Loading، SSR و Code Splitting در Frameworkها.</li>
+</ul>
+<p>نکته کلیدی مصاحبه: باید بتوانی برای یک پروژه واقعی توضیح دهی چگونه Routeها را گروه‌بندی می‌کنی، کدام صفحات Layout مشترک دارند، اطلاعات URL را چگونه نگهداری می‌کنی، دسترسی را کجا کنترل می‌کنی، مسیرهای Lazy را چگونه طراحی می‌کنی و چرا محافظت سمت Client به‌تنهایی امنیت محسوب نمی‌شود.</p>
+<p>همچنین تفاوت سه Mode فعلی React Router و تفاوت آن با File-Based Routing در Next.js را حتماً درک کن؛ این موضوع در مصاحبه‌های جدید React می‌تواند نشان‌دهنده شناخت معماری فراتر از سطح Component باشد.</p></article>
+<details class="page-outline sticky rounded-2xl border" id="pageOutline" open="">
+<summary>در این صفحه</summary>
+<nav aria-label="پرش به سرفصل‌های این فصل"><ol class="heading-list" id="headingToc"></ol></nav>
+</details>
+</div>
+<section class="chapter-test-cta" aria-labelledby="chapterTestTitle">
+  <div class="chapter-test-copy">
+    <span class="chapter-test-kicker">MR · KNOWLEDGE CHECK</span>
+    <h2 id="chapterTestTitle">آمادگی خودت را در این فصل بسنج</h2>
+    <p>به پرسش‌های مرتبط با همین فصل پاسخ بده و بعد از فکر کردن، پاسخ تشریحی هر سؤال را بررسی کن.</p>
+  </div>
+  <a class="chapter-test-button" href="questions.html?chapter=15" aria-label="شروع آزمون فصل 15: Routing و مدیریت صفحات">
+    <span class="chapter-test-button-icon" aria-hidden="true">✓</span>
+    <span><strong>آزمون و تست این فصل</strong><small>مشاهده سؤال‌های مرتبط با فصل ۱۵</small></span>
+    <span class="chapter-test-arrow" aria-hidden="true">←</span>
+  </a>
+</section>
+
+<nav aria-label="ناوبری فصل‌ها" class="reader-footer-nav">
+<a aria-label="فصل قبلی" class="footer-card next flex items-center" href="index.html#toc" id="prevChapterFooter">
+<span aria-hidden="true" class="footer-arrow">→</span>
+<span class="footer-meta"><span class="footer-kicker">فصل قبلی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+</a>
+<a class="footer-card home-card flex items-center" href="index.html#toc" id="homeChapterFooter"><span aria-hidden="true">⌂</span><span class="footer-name">فهرست</span></a>
+<a aria-label="فصل بعدی" class="footer-card prev flex items-center" href="index.html#toc" id="nextChapterFooter">
+<span class="footer-meta"><span class="footer-kicker">فصل بعدی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+<span aria-hidden="true" class="footer-arrow">←</span>
+</a>
+</nav>
+</div>
+</main>
+<dialog aria-labelledby="globalSearchTitle" class="global-search-dialog" id="globalSearchDialog">
+<div class="global-search-panel" dir="rtl">
+<div class="global-search-heading">
+<div><span class="search-eyebrow">MR · جست‌وجوی هوشمند جزوه</span><h2 id="globalSearchTitle">دنبال چه موضوعی می‌گردی؟</h2></div>
+<button aria-label="بستن جست‌وجو" class="tool-btn search-close" data-search-close="" type="button">✕</button>
+</div>
+<label class="global-search-field">
+<span class="sr-only">عبارت جست‌وجو</span>
+<span aria-hidden="true">⌕</span>
+<input autocomplete="off" id="globalSearchInput" placeholder="نام فصل، سرفصل، مفهوم یا سؤال را بنویس…" type="search"/>
+<kbd>ESC</kbd>
+</label>
+<div class="global-search-meta"><span aria-live="polite" id="globalSearchCount">جست‌وجو در فصل‌ها، سرفصل‌ها و بانک سؤال</span><span class="search-shortcut-hint">Ctrl / ⌘ + K</span></div>
+<div aria-label="نتایج جست‌وجو" class="global-search-results" id="globalSearchResults" role="listbox"></div>
+<div class="global-search-empty" id="globalSearchEmpty">برای شروع، نام یک مفهوم یا بخشی از عنوان را وارد کن.</div>
+</div>
+</dialog></body>
+</html>

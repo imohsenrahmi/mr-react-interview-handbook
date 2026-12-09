@@ -1,0 +1,2375 @@
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#faf8f3" name="theme-color"/>
+<meta content="جزوه فارسی آمادگی مصاحبه React در قالب کتاب‌خوان دیجیتال." name="description"/>
+<title>Testing و Debugging</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="preload"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.tailwindcss.com"></script>
+<script defer="True" src="assets/js/search-index.js"></script><script defer="" src="assets/js/main.js"></script>
+<script defer="" src="assets/js/reader-enhancements.js"></script><script defer="True" src="assets/js/search.js"></script>
+</head>
+<body data-chapter-id="17" data-page="chapter">
+<a class="skip-link" href="#mainContent">رفتن به محتوای اصلی</a>
+<div aria-label="پیشرفت مطالعه" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="reading-progress fixed top-0 inset-x-0 h-[3px]" id="readingProgressBar" role="progressbar"><span id="progressFill"></span></div>
+<header class="reader-topbar" role="banner">
+  <div class="topbar-brand-group">
+    <button aria-controls="readerSidebar" aria-expanded="true" aria-label="باز کردن فهرست فصل‌ها" class="tool-btn topbar-menu-toggle" id="menuToggle" type="button">
+      <span aria-hidden="true" class="tool-icon">☰</span><span class="tool-label">فهرست</span>
+    </button>
+    <a aria-label="MR — صفحه اصلی کتاب‌خوان React" class="topbar-brand" href="index.html">
+      <span aria-hidden="true" class="brand-mark">MR</span>
+      <span class="brand-name"><strong>MR</strong><small>React E-Reader</small></span>
+    </a>
+  </div>
+  <div class="topbar-context">
+    <span class="topbar-eyebrow">MR · READING SPACE</span>
+    <span class="topbar-title" id="currentChapterTitle">کتابخانه مطالعه</span>
+  </div>
+  <nav aria-label="ابزارهای مطالعه" class="topbar-tools">
+    <button aria-controls="globalSearchDialog" aria-haspopup="dialog" aria-label="جست‌وجوی سراسری فصل‌ها و سرفصل‌ها" class="tool-btn search-trigger" id="globalSearchToggle" type="button"><span aria-hidden="true" class="tool-icon">⌕</span><span class="tool-label">جست‌وجو</span></button>
+    <a aria-label="بانک مستقل سؤالات مصاحبه" class="tool-btn questions-nav-link" href="questions.html"><span aria-hidden="true" class="tool-icon">؟</span><span class="tool-label">بانک سؤال</span></a>
+    <div aria-label="تنظیم اندازه متن" class="toolbar-group font-tools">
+      <button aria-label="کوچک‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontDecrease" title="کوچک‌تر کردن قلم" type="button">A−</button>
+      <button aria-label="بزرگ‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontIncrease" title="بزرگ‌تر کردن قلم" type="button">A+</button>
+    </div>
+    <button aria-label="فعال‌کردن پوسته تاریک" aria-pressed="false" class="tool-btn theme-toggle" id="themeToggle" title="تغییر پوسته" type="button"><span aria-hidden="true" class="tool-icon" data-theme-icon="">☾</span></button>
+    <a aria-label="بازگشت به صفحه اصلی" class="tool-btn topbar-home-link" href="index.html"><span aria-hidden="true" class="tool-icon">⌂</span><span class="tool-label">خانه</span></a>
+    <div aria-label="جابجایی میان فصل‌ها" class="chapter-top-nav">
+      <a aria-label="فصل قبلی" class="tool-btn" href="index.html#toc" id="prevChapterTop"><span aria-hidden="true">→</span></a>
+      <a aria-label="فصل بعدی" class="tool-btn" href="index.html#toc" id="nextChapterTop"><span aria-hidden="true">←</span></a>
+    </div>
+  </nav>
+</header>
+<button aria-label="بستن فهرست فصل‌ها" class="drawer-backdrop" id="drawerBackdrop" type="button"></button>
+<aside aria-hidden="false" aria-label="فهرست فصل‌ها" class="reader-sidebar fixed right-0 z-50" id="readerSidebar">
+<div class="sidebar-heading">
+<div><h2>فهرست فصل‌ها</h2><div class="sidebar-subtitle" id="progressLabel">۲۰ فصل</div></div>
+<button aria-label="بستن فهرست" class="tool-btn sidebar-close" id="sidebarClose" type="button">✕</button>
+</div>
+<nav aria-label="ناوبری فصل‌ها"><ol class="toc-list" id="sidebarToc"></ol></nav>
+</aside>
+<main class="reader-main min-h-screen" id="mainContent" role="main">
+<div class="reader-shell mx-auto w-full">
+<div class="reader-layout grid items-start">
+<article aria-labelledby="chapterHeading" class="reader-article w-full" id="chapterArticle"><h1 class="chapter-title" id="chapterHeading">فصل ۱۷: Testing و Debugging</h1>
+<p>در توسعه نرم‌افزار، تمام شدن پیاده‌سازی یک قابلیت به معنی تمام شدن کار نیست. باید مطمئن شویم قابلیت درست کار می‌کند، در شرایط مختلف رفتار قابل‌پیش‌بینی دارد و تغییرات بعدی باعث خراب شدن بخش‌های قبلی نمی‌شوند.</p>
+<p>دو مفهوم مهم برای رسیدن به این هدف عبارت‌اند از:</p>
+<p>Testing: بررسی سیستماتیک رفتار نرم‌افزار برای اطمینان از درستی عملکرد آن.</p>
+<p>Debugging: شناسایی، تحلیل و رفع علت خطاها و رفتارهای غیرمنتظره نرم‌افزار.</p>
+<p>برای مثال، فرض کن در یک فروشگاه اینترنتی قابلیت ثبت سفارش را پیاده‌سازی کرده‌ایم. فقط کافی نیست دکمه ثبت سفارش کار کند؛ باید مطمئن شویم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- کاربر بدون ورود به حساب نمی‌تواند سفارش ثبت کند.</li>
+<li>- قیمت نهایی به‌درستی محاسبه می‌شود.</li>
+<li>- موجودی محصول کنترل می‌شود.</li>
+<li>- خطای Backend به‌درستی نمایش داده می‌شود.</li>
+<li>- کلیک چندباره باعث ثبت سفارش تکراری نمی‌شود.</li>
+<li>- پس از ثبت سفارش، اطلاعات سفارش در صفحه مربوط به‌درستی نمایش داده می‌شود.</li>
+<li>- تغییرات آینده در سبد خرید، فرآیند ثبت سفارش را خراب نمی‌کنند.</li>
+</ul>
+<p>Testing کمک می‌کند این رفتارها را به‌صورت قابل‌تکرار بررسی کنیم. Debugging نیز زمانی وارد عمل می‌شود که یکی از این بررسی‌ها یا رفتارهای واقعی برنامه دچار مشکل شود.</p>
+<h2 id="نقشه-مفهومی-فصل-1">نقشه مفهومی فصل</h2>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">حوزه</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>موضوعات</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">مبانی تست</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Software Testing و Test Strategy</td>
+</tr>
+<tr>
+<th scope="row">انواع تست</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Unit، Integration، End-to-End و Component</td>
+</tr>
+<tr>
+<th scope="row">ابزارهای تست</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Jest، Vitest، React Testing Library</td>
+</tr>
+<tr>
+<th scope="row">تست مرورگر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Cypress و Playwright</td>
+</tr>
+<tr>
+<th scope="row">شبیه‌سازی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Mocking و Test Doubles</td>
+</tr>
+<tr>
+<th scope="row">سنجش کیفیت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Test Coverage</td>
+</tr>
+<tr>
+<th scope="row">رفع خطا</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Debugging و Browser Developer Tools</td>
+</tr>
+<tr>
+<th scope="row">ابزار React</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>React Developer Tools</td>
+</tr>
+<tr>
+<th scope="row">خطا در Production</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Error Tracking</td>
+</tr>
+<tr>
+<th scope="row">مدیریت خطا در React</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Error Boundaries</td>
+</tr>
+</tbody></table>
+<h2 id="۱-مفهوم-software-testing-2">۱. مفهوم Software Testing</h2>
+<h3 id="۱-۱-software-testing-چیست-3">۱.۱. Software Testing چیست؟</h3>
+<p>Software Testing فرآیندی است برای ارزیابی نرم‌افزار با هدف بررسی اینکه آیا رفتار واقعی آن با رفتار موردانتظار مطابقت دارد یا خیر.</p>
+<p>در این فرآیند، شرایط مختلفی برای برنامه ایجاد می‌کنیم و نتیجه را با انتظارات خود مقایسه می‌کنیم.</p>
+<p>برای مثال، فرض کن یک تابع محاسبه تخفیف در فروشگاه داریم.</p>
+<p>باید رفتار آن را در شرایط مختلف بررسی کنیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- محصول تخفیف ندارد.</li>
+<li>- محصول تخفیف ۱۰ درصدی دارد.</li>
+<li>- تخفیف از سقف مجاز بیشتر است.</li>
+<li>- قیمت محصول صفر است.</li>
+<li>- مقدار ورودی نامعتبر است.</li>
+<li>- کاربر چند تخفیف هم‌زمان دارد.</li>
+</ul>
+<p>اگر فقط حالت عادی را آزمایش کنیم، ممکن است خطاهای مهم در شرایط مرزی کشف نشوند.</p>
+<h3 id="۱-۲-هدف-software-testing-چیست-4">۱.۲. هدف Software Testing چیست؟</h3>
+<p>Testing اهداف متعددی دارد:</p>
+<h2 id="۱-بررسی-صحت-عملکرد-5">۱. بررسی صحت عملکرد</h2>
+<p>اطمینان از اینکه نرم‌افزار وظایف موردانتظار را انجام می‌دهد.</p>
+<h2 id="۲-شناسایی-خطاها-6">۲. شناسایی خطاها</h2>
+<p>کشف مشکلات پیش از رسیدن آن‌ها به کاربران.</p>
+<h2 id="۳-جلوگیری-از-regression-7">۳. جلوگیری از Regression</h2>
+<p>Regression یعنی یک تغییر جدید باعث خراب شدن قابلیتی شود که قبلاً درست کار می‌کرده است.</p>
+<p>برای مثال، تغییر در منطق احراز هویت ممکن است ناخواسته فرآیند ثبت سفارش را مختل کند.</p>
+<h2 id="۴-افزایش-اعتماد-به-تغییرات-8">۴. افزایش اعتماد به تغییرات</h2>
+<p>وقتی مجموعه‌ای از تست‌های قابل‌اعتماد داریم، می‌توانیم با اطمینان بیشتری Refactor و توسعه را انجام دهیم.</p>
+<h2 id="۵-مستندسازی-رفتار-سیستم-9">۵. مستندسازی رفتار سیستم</h2>
+<p>تست‌های خوب نشان می‌دهند یک قابلیت در شرایط مختلف چه رفتاری باید داشته باشد.</p>
+<h2 id="۶-کاهش-هزینه-رفع-خطا-10">۶. کاهش هزینه رفع خطا</h2>
+<p>کشف مشکل در مراحل اولیه معمولاً ساده‌تر از کشف آن در Production است؛ چون تعداد وابستگی‌ها و عوامل ناشناخته کمتر است.</p>
+<h3 id="۱-۳-تفاوت-verification-و-validation-11">۱.۳. تفاوت Verification و Validation</h3>
+<p>این دو اصطلاح در مباحث کیفیت نرم‌افزار اهمیت دارند.</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">مفهوم</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>سؤال اصلی</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>هدف</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Verification</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>آیا محصول را درست ساخته‌ایم؟</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بررسی انطباق پیاده‌سازی با مشخصات</td>
+</tr>
+<tr>
+<th scope="row">Validation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>آیا محصول درست را ساخته‌ایم؟</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بررسی برآورده شدن نیاز واقعی کاربر</td>
+</tr>
+</tbody></table>
+<p>مثلاً ممکن است فرم ثبت سفارش کاملاً مطابق مستندات فنی پیاده‌سازی شده باشد، اما نیاز واقعی مشتری را برطرف نکند.</p>
+<p>در این شرایط Verification می‌تواند موفق باشد، اما Validation موفق نیست.</p>
+<h3 id="۱-۴-manual-testing-و-automated-testing-12">۱.۴. Manual Testing و Automated Testing</h3>
+<p>تست نرم‌افزار می‌تواند دستی یا خودکار باشد.</p>
+<p>Manual Testing</p>
+<p>تستر یا توسعه‌دهنده با تعامل مستقیم با نرم‌افزار، رفتار آن را بررسی می‌کند.</p>
+<p>مثلاً وارد صفحه ورود می‌شود، اطلاعات را ثبت می‌کند و نتیجه را بررسی می‌کند.</p>
+<p>مزایا:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- مناسب برای بررسی تجربه کاربری</li>
+<li>- مناسب برای تست اکتشافی</li>
+<li>- مفید برای ارزیابی بصری و Usability</li>
+<li>- مناسب برای سناریوهای پیچیده‌ای که هنوز خودکارسازی نشده‌اند</li>
+</ul>
+<h3 id="معایب-13">معایب:</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- زمان‌بر</li>
+<li>- وابسته به دقت فرد</li>
+<li>- تکرار دشوار</li>
+<li>- مستعد خطای انسانی</li>
+</ul>
+<p>Automated Testing</p>
+<p>رفتارهای موردانتظار به شکل تست‌های خودکار تعریف می‌شوند و ابزار تست آن‌ها را اجرا و نتیجه را بررسی می‌کند.</p>
+<p>مزایا:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- قابلیت اجرای مکرر</li>
+<li>- سرعت مناسب در مجموعه‌های بزرگ</li>
+<li>- کاهش خطای انسانی در اجرای سناریوها</li>
+<li>- امکان اجرا در CI/CD</li>
+<li>- شناسایی سریع Regression</li>
+</ul>
+<h3 id="معایب-14">معایب:</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- هزینه اولیه طراحی و نگهداری</li>
+<li>- امکان نوشتن تست‌های شکننده</li>
+<li>- نیاز به مدیریت محیط و داده‌های تست</li>
+<li>- امکان ایجاد اطمینان کاذب در صورت طراحی ضعیف</li>
+</ul>
+<p>در پروژه حرفه‌ای معمولاً ترکیبی از Manual Testing و Automated Testing لازم است.</p>
+<h3 id="۱-۵-test-case-چیست-15">۱.۵. Test Case چیست؟</h3>
+<p>Test Case یک سناریوی مشخص برای بررسی یک رفتار نرم‌افزار است.</p>
+<p>یک Test Case مناسب معمولاً شامل این اطلاعات است:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">بخش</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>توضیح</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Test ID</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>شناسه تست</td>
+</tr>
+<tr>
+<th scope="row">Description</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>رفتاری که باید بررسی شود</td>
+</tr>
+<tr>
+<th scope="row">Preconditions</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>شرایط اولیه</td>
+</tr>
+<tr>
+<th scope="row">Test Data</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اطلاعات ورودی</td>
+</tr>
+<tr>
+<th scope="row">Steps</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مراحل اجرای سناریو</td>
+</tr>
+<tr>
+<th scope="row">Expected Result</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نتیجه موردانتظار</td>
+</tr>
+<tr>
+<th scope="row">Actual Result</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نتیجه واقعی</td>
+</tr>
+<tr>
+<th scope="row">Status</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>موفق یا ناموفق</td>
+</tr>
+</tbody></table>
+<p>مثلاً برای فرم ورود:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- شرایط اولیه: کاربر در صفحه ورود قرار دارد.</li>
+<li>- داده ورودی: ایمیل و رمز عبور معتبر.</li>
+<li>- عملیات: ارسال فرم.</li>
+<li>- نتیجه موردانتظار: ورود موفق و انتقال به صفحه مجاز.</li>
+</ul>
+<p>تست دیگری نیز باید برای رمز عبور اشتباه، حساب غیرفعال و خطای شبکه تعریف شود.</p>
+<h3 id="۱-۶-test-suite-و-test-runner-16">۱.۶. Test Suite و Test Runner</h3>
+<p>Test Suite مجموعه‌ای از تست‌های مرتبط است.</p>
+<p>برای مثال، تمام تست‌های مربوط به سبد خرید می‌توانند در یک Suite قرار بگیرند.</p>
+<p>Test Runner ابزاری است که تست‌ها را پیدا می‌کند، اجرا می‌کند، نتیجه را جمع‌آوری می‌کند و گزارش می‌دهد.</p>
+<p>Jest و Vitest نمونه‌هایی از Test Runner هستند.</p>
+<h3 id="۱-۷-مفهوم-assertion-17">۱.۷. مفهوم Assertion</h3>
+<p>Assertion یعنی بررسی یک شرط یا انتظار مشخص.</p>
+<p>مثلاً انتظار داریم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- مقدار نهایی سفارش برابر مقدار محاسبه‌شده باشد.</li>
+<li>- دکمه ثبت سفارش نمایش داده شود.</li>
+<li>- پیام خطا پس از ارسال داده نامعتبر ظاهر شود.</li>
+<li>- درخواست به Endpoint موردنظر ارسال شده باشد.</li>
+</ul>
+<p>اگر Assertion برقرار باشد، آن بخش از تست موفق است؛ در غیر این صورت تست شکست می‌خورد.</p>
+<h3 id="۱-۸-تست-مثبت-و-منفی-18">۱.۸. تست مثبت و منفی</h3>
+<p>Positive Testing: بررسی رفتار نرم‌افزار با ورودی‌های معتبر و شرایط عادی.</p>
+<p>Negative Testing: بررسی رفتار نرم‌افزار در شرایط نامعتبر، غیرعادی یا خطا.</p>
+<p>برای مثال در فرم ثبت‌نام:</p>
+<ul class="source-list" role="list">
+<li>- تست مثبت: ثبت‌نام با اطلاعات معتبر.</li>
+<li>- تست منفی: ایمیل نامعتبر، رمز عبور ناقص، فیلدهای خالی یا ایمیل تکراری.</li>
+</ul>
+<p>هر دو نوع تست ضروری هستند.</p>
+<h3 id="۱-۹-test-pyramid-19">۱.۹. Test Pyramid</h3>
+<p>Test Pyramid یک مدل مفهومی برای تفکر درباره ترکیب تست‌هاست.</p><figure aria-label="هرم مفهومی انواع تست" class="test-pyramid" role="group"><figcaption>Test Pyramid</figcaption><div class="test-pyramid-layer pyramid-top"><strong>E2E Tests</strong><span>تعداد کمتر، پوشش جریان‌های اصلی</span></div><div class="test-pyramid-layer pyramid-middle"><strong>Integration / Component</strong><span>بررسی ارتباط بخش‌ها و UI</span></div><div class="test-pyramid-layer pyramid-base"><strong>Unit Tests</strong><span>تست‌های کوچک و متمرکز</span></div><p class="test-pyramid-note">مدل مفهومی Test Pyramid؛ نسبت واقعی تست‌ها باید با معماری و ریسک پروژه هماهنگ باشد.</p></figure><p>در این مدل:</p>
+<ul class="source-list" role="list">
+<li>- Unit Testها معمولاً سریع‌تر و پرتعدادتر هستند.</li>
+<li>- Integration و Component Testها ارتباط قسمت‌های مختلف را بررسی می‌کنند.</li>
+<li>- E2E Testها مسیرهای کامل کاربر را بررسی می‌کنند و معمولاً اجرای پرهزینه‌تری دارند.</li>
+</ul>
+<p>این هرم قانون قطعی نیست. در بعضی پروژه‌ها تست‌های Component و Integration سهم بسیار زیادی دارند. اصل مهم این است که تست‌ها در لایه مناسب و با هزینه نگهداری قابل‌قبول طراحی شوند.</p>
+<h2 id="۲-unit-testing-20">۲. Unit Testing</h2>
+<h3 id="۲-۱-unit-testing-چیست-21">۲.۱. Unit Testing چیست؟</h3>
+<p>Unit Testing یعنی بررسی کوچک‌ترین واحدهای مستقل و قابل‌آزمایش نرم‌افزار.</p>
+<p>این واحد می‌تواند موارد مختلفی باشد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Function</li>
+<li>- Utility</li>
+<li>- محاسبه‌گر</li>
+<li>- Validator</li>
+<li>- Reducer</li>
+<li>- Selector</li>
+<li>- منطق مستقل یک ماژول</li>
+</ul>
+<p>هدف این است که رفتار هر واحد بدون وابستگی غیرضروری به سایر بخش‌های سیستم بررسی شود.</p>
+<h3 id="۲-۲-مثال-در-پروژه-فروشگاه-22">۲.۲. مثال در پروژه فروشگاه</h3>
+<p>فرض کن منطق محاسبه قیمت سفارش شامل این موارد است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- قیمت محصولات</li>
+<li>- تعداد هر محصول</li>
+<li>- تخفیف</li>
+<li>- مالیات</li>
+<li>- هزینه ارسال</li>
+</ul>
+<p>می‌توانیم منطق محاسبه هر بخش را جداگانه آزمایش کنیم.</p>
+<p>در این حالت اگر نتیجه نهایی اشتباه باشد، پیدا کردن محل مشکل ساده‌تر است.</p>
+<h3 id="۲-۳-ویژگی-های-unit-test-مناسب-23">۲.۳. ویژگی‌های Unit Test مناسب</h3>
+<p>یک Unit Test خوب معمولاً:</p>
+<p>Isolated: تا حد امکان مستقل از شبکه، پایگاه داده و سرویس‌های خارجی است.</p>
+<p>Fast: سریع اجرا می‌شود.</p>
+<p>Deterministic: با ورودی و شرایط ثابت، نتیجه قابل‌پیش‌بینی دارد.</p>
+<p>Focused: یک رفتار مشخص را بررسی می‌کند.</p>
+<p>Repeatable: بارها قابل‌اجراست و به ترتیب اجرای تست‌های دیگر وابسته نیست.</p>
+<h3 id="۲-۴-aaa-pattern-24">۲.۴. AAA Pattern</h3>
+<p>یکی از الگوهای رایج طراحی تست، AAA است:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">بخش</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مفهوم</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Arrange</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>آماده‌سازی شرایط و داده‌های تست</td>
+</tr>
+<tr>
+<th scope="row">Act</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اجرای عملیات موردنظر</td>
+</tr>
+<tr>
+<th scope="row">Assert</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بررسی نتیجه</td>
+</tr>
+</tbody></table>
+<p>برای مثال در تست محاسبه تخفیف:</p>
+<ul class="source-list" role="list">
+<li>- Arrange: تعیین قیمت و درصد تخفیف.</li>
+<li>- Act: اجرای عملیات محاسبه.</li>
+<li>- Assert: بررسی قیمت نهایی.</li>
+</ul>
+<p>این الگو باعث می‌شود تست خواناتر و قابل‌فهم‌تر باشد.</p>
+<h3 id="۲-۵-edge-cases-در-unit-testing-25">۲.۵. Edge Cases در Unit Testing</h3>
+<p>Edge Case شرایط مرزی یا غیرمعمولی است که ممکن است رفتار سیستم را تغییر دهد.</p>
+<p>مثلاً برای تعداد محصول:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- مقدار صفر</li>
+<li>- مقدار منفی</li>
+<li>- مقدار اعشاری</li>
+<li>- مقدار بسیار بزرگ</li>
+<li>- مقدار خالی</li>
+<li>- مقدار غیرعددی</li>
+</ul>
+<p>تست نکردن این شرایط می‌تواند باعث خطاهای پنهان شود.</p>
+<h3 id="۲-۶-مزایا-و-محدودیت-های-unit-testing-26">۲.۶. مزایا و محدودیت‌های Unit Testing</h3>
+<p>مزایا:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- شناسایی سریع مشکلات منطق</li>
+<li>- اجرای سریع</li>
+<li>- ساده‌تر شدن Refactoring</li>
+<li>- مستندسازی رفتار Functionها</li>
+<li>- کاهش وابستگی تست به محیط خارجی</li>
+</ul>
+<p>محدودیت‌ها:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تضمین نمی‌کند Componentها درست با هم کار کنند.</li>
+<li>- رفتار واقعی مرورگر را بررسی نمی‌کند.</li>
+<li>- ممکن است منطق درست باشد اما Integration خراب باشد.</li>
+<li>- اگر بیش‌ازحد به جزئیات پیاده‌سازی وابسته باشد، تست شکننده می‌شود.</li>
+</ul>
+<h2 id="۳-integration-testing-27">۳. Integration Testing</h2>
+<h3 id="۳-۱-integration-testing-چیست-28">۳.۱. Integration Testing چیست؟</h3>
+<p>Integration Testing یا تست یکپارچه‌سازی، بررسی می‌کند چند واحد یا بخش مستقل چگونه در کنار هم کار می‌کنند.</p>
+<p>در Unit Testing یک قسمت به‌صورت مستقل آزمایش می‌شود؛ اما در Integration Testing ارتباط میان بخش‌ها نیز اهمیت دارد.</p>
+<h3 id="۳-۲-مثال-در-react-29">۳.۲. مثال در React</h3>
+<p>فرض کن در پنل مدیریت سفارش‌ها این بخش‌ها وجود دارند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- OrdersPage</li>
+<li>- OrdersFilters</li>
+<li>- OrdersTable</li>
+<li>- Pagination</li>
+<li>- API Service</li>
+<li>- Query Cache</li>
+</ul>
+<p>در یک تست Integration ممکن است بررسی کنیم که:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. صفحه سفارش‌ها بارگذاری شود.</li>
+<li>2. داده‌های سفارش دریافت شوند.</li>
+<li>3. جدول اطلاعات را نمایش دهد.</li>
+<li>4. تغییر فیلتر باعث دریافت یا انتخاب داده مناسب شود.</li>
+<li>5. وضعیت Loading و Error درست نمایش داده شود.</li>
+</ol>
+<p>در چنین تستی هدف بررسی تعامل چند بخش با یکدیگر است.</p>
+<h3 id="۳-۳-integration-testing-چه-چیزی-را-کشف-می-کند-30">۳.۳. Integration Testing چه چیزی را کشف می‌کند؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- اشتباه در انتقال داده بین Componentها</li>
+<li>- ناهماهنگی قراردادهای API</li>
+<li>- مشکل در مدیریت State</li>
+<li>- ناسازگاری میان Hookها و Providerها</li>
+<li>- خطا در جریان داده و ارتباط ماژول‌ها</li>
+<li>- مشکل در تعامل میان لایه‌های مختلف برنامه</li>
+</ul>
+<h3 id="۳-۴-تفاوت-unit-و-integration-testing-31">۳.۴. تفاوت Unit و Integration Testing</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Unit Test</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Integration Test</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">محدوده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>واحد کوچک و مستقل</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>چند واحد مرتبط</td>
+</tr>
+<tr>
+<th scope="row">وابستگی‌ها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً محدود یا Mock شده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بخشی از وابستگی‌ها واقعی</td>
+</tr>
+<tr>
+<th scope="row">سرعت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>عموماً بالاتر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً پایین‌تر</td>
+</tr>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>صحت یک منطق</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>صحت ارتباط اجزا</td>
+</tr>
+<tr>
+<th scope="row">مثال</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محاسبه تخفیف</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>اتصال فرم سفارش به State و API</td>
+</tr>
+</tbody></table>
+<h3 id="۳-۵-آیا-integration-test-باید-همه-چیز-را-واقع-32">۳.۵. آیا Integration Test باید همه چیز را واقعی آزمایش کند؟</h3>
+<p>خیر.</p>
+<p>Integration Test می‌تواند ترکیبی از وابستگی‌های واقعی و Mock شده داشته باشد.</p>
+<p>مثلاً می‌توانیم Component، Hook، Provider و منطق State را واقعی نگه داریم، ولی پاسخ Backend را Mock کنیم.</p>
+<p>این کار کمک می‌کند بدون نیاز به اجرای سرویس واقعی، رفتار یکپارچه بخش Frontend را بررسی کنیم.</p>
+<h2 id="۴-end-to-end-testing-33">۴. End-to-End Testing</h2>
+<h3 id="۴-۱-e2e-testing-چیست-34">۴.۱. E2E Testing چیست؟</h3>
+<p>End-to-End Testing یا تست سرتاسری، کل یک جریان کاری را از دید کاربر بررسی می‌کند.</p>
+<p>در این تست معمولاً نرم‌افزار از طریق مرورگر واقعی یا محیط نزدیک به مرورگر اجرا می‌شود و تعامل کاربر شبیه‌سازی می‌شود.</p>
+<h3 id="۴-۲-مثال-واقعی-خرید-محصول-35">۴.۲. مثال واقعی: خرید محصول</h3>
+<p>فرض کن می‌خواهیم فرآیند خرید در فروشگاه را بررسی کنیم.</p>
+<p>یک سناریوی E2E می‌تواند چنین مراحلی داشته باشد:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. کاربر وارد سایت می‌شود.</li>
+<li>2. محصولی را جست‌وجو می‌کند.</li>
+<li>3. وارد صفحه جزئیات محصول می‌شود.</li>
+<li>4. محصول را به سبد خرید اضافه می‌کند.</li>
+<li>5. سبد خرید را باز می‌کند.</li>
+<li>6. آدرس تحویل را انتخاب می‌کند.</li>
+<li>7. سفارش را ثبت می‌کند.</li>
+<li>8. نتیجه سفارش نمایش داده می‌شود.</li>
+</ol>
+<p>در این تست فقط یک Function را بررسی نمی‌کنیم؛ بلکه هماهنگی میان صفحات، Routing، State، درخواست‌های Backend و رفتار رابط کاربری اهمیت دارد.</p>
+<h3 id="۴-۳-مزایای-e2e-testing-36">۴.۳. مزایای E2E Testing</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- بررسی جریان کامل کاربر</li>
+<li>- کشف مشکلات Integration در سطح سیستم</li>
+<li>- بررسی Navigation و Routing</li>
+<li>- بررسی ارتباط Frontend و Backend</li>
+<li>- شناسایی مشکلات واقعی‌تر UI</li>
+<li>- افزایش اطمینان پیش از انتشار</li>
+</ul>
+<h3 id="۴-۴-معایب-e2e-testing-37">۴.۴. معایب E2E Testing</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- اجرای کندتر نسبت به Unit Test</li>
+<li>- راه‌اندازی و نگهداری دشوارتر</li>
+<li>- حساسیت به محیط اجرا</li>
+<li>- نیاز احتمالی به داده‌های تست و زیرساخت</li>
+<li>- احتمال Flaky Test</li>
+<li>- هزینه بیشتر برای اجرای تعداد زیادی سناریو</li>
+</ul>
+<p>Flaky Test تستی است که گاهی موفق و گاهی ناموفق می‌شود، بدون اینکه تغییر واقعی در کد یا شرایط موردانتظار رخ داده باشد.</p>
+<p>برای کاهش آن باید از انتظارهای قابل‌اعتماد، داده‌های ایزوله و شرایط اجرای قابل‌تکرار استفاده کنیم.</p>
+<p>Cypress، E2E را برای بررسی جریان‌های کامل کاربر مانند احراز هویت و خرید مناسب می‌داند و Playwright نیز با Browser Contextهای ایزوله، استقلال تست‌ها را تقویت می‌کند. Cypress Documentation+2</p>
+<h3 id="۴-۵-تفاوت-unit-integration-و-e2e-38">۴.۵. تفاوت Unit، Integration و E2E</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Unit</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Integration</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>E2E</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">محدوده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کوچک</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>چند بخش مرتبط</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کل جریان سیستم</td>
+</tr>
+<tr>
+<th scope="row">محیط</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً Runtime تست</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>محیط تست UI یا ماژول</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مرورگر</td>
+</tr>
+<tr>
+<th scope="row">سرعت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>سریع</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>متوسط</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً کندتر</td>
+</tr>
+<tr>
+<th scope="row">وابستگی خارجی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>حداقل</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بسته به سناریو</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>می‌تواند واقعی باشد</td>
+</tr>
+<tr>
+<th scope="row">هزینه نگهداری</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کم تا متوسط</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>متوسط</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً بیشتر</td>
+</tr>
+<tr>
+<th scope="row">مثال</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محاسبه مالیات</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش داده سفارش</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ثبت خرید کامل</td>
+</tr>
+</tbody></table>
+<h2 id="۵-component-testing-39">۵. Component Testing</h2>
+<h3 id="۵-۱-component-testing-چیست-40">۵.۱. Component Testing چیست؟</h3>
+<p>Component Testing به معنی آزمایش یک Component به‌صورت مستقل یا در محدوده مشخصی از رابط کاربری است.</p>
+<p>در React، Component Testing معمولاً بررسی می‌کند که یک Component:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- با Props مشخص چه چیزی نمایش می‌دهد.</li>
+<li>- با تعامل کاربر چگونه واکنش نشان می‌دهد.</li>
+<li>- State خود را چگونه تغییر می‌دهد.</li>
+<li>- خطاها و حالت‌های مختلف را چگونه مدیریت می‌کند.</li>
+<li>- با Componentها و Providerهای موردنیازش چگونه همکاری می‌کند.</li>
+</ul>
+<p>برای مثال، می‌توانیم Component فرم ورود را بررسی کنیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- آیا ورودی ایمیل نمایش داده می‌شود؟</li>
+<li>- آیا فیلد رمز عبور وجود دارد؟</li>
+<li>- آیا Labelها درست به ورودی‌ها متصل هستند؟</li>
+<li>- آیا ارسال اطلاعات نامعتبر پیام خطا نشان می‌دهد؟</li>
+<li>- آیا هنگام ارسال درخواست، وضعیت Loading نمایش داده می‌شود؟</li>
+<li>- آیا پس از موفقیت، رفتار موردانتظار اتفاق می‌افتد؟</li>
+</ul>
+<h3 id="۵-۲-component-testing-چه-تفاوتی-با-unit-testi-41">۵.۲. Component Testing چه تفاوتی با Unit Testing دارد؟</h3>
+<p>Unit Test می‌تواند منطق مستقل اعتبارسنجی ایمیل را بررسی کند.</p>
+<p>اما Component Test می‌تواند بررسی کند که آیا کاربر هنگام ورود ایمیل نامعتبر، پیام خطای مناسب را در رابط کاربری مشاهده می‌کند یا خیر.</p>
+<p>پس Component Testing بیشتر روی رفتار قابل‌مشاهده Component تمرکز دارد.</p>
+<h3 id="۵-۳-component-testing-چه-تفاوتی-با-integratio-42">۵.۳. Component Testing چه تفاوتی با Integration Testing دارد؟</h3>
+<p>این دو مفهوم هم‌پوشانی دارند.</p>
+<p>یک Component ممکن است به‌تنهایی تست شود، یا همراه Providerها، Hookها و سرویس‌های مرتبط آزمایش شود.</p>
+<p>هرچه وابستگی‌های بیشتری در تست حضور داشته باشند، تست به سمت Integration Testing نزدیک‌تر می‌شود.</p>
+<p>بنابراین مرز این دو مفهوم همیشه کاملاً قطعی نیست.</p>
+<h3 id="۵-۴-چه-چیزهایی-را-در-component-testing-بررسی--43">۵.۴. چه چیزهایی را در Component Testing بررسی کنیم؟</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">بخش</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>سناریو</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Rendering</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش درست عناصر</td>
+</tr>
+<tr>
+<th scope="row">Props</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>رفتار با مقادیر مختلف Props</td>
+</tr>
+<tr>
+<th scope="row">User Interaction</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کلیک، تایپ، انتخاب</td>
+</tr>
+<tr>
+<th scope="row">State</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تغییر وضعیت رابط کاربری</td>
+</tr>
+<tr>
+<th scope="row">Validation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش خطاهای فرم</td>
+</tr>
+<tr>
+<th scope="row">Loading</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش وضعیت انتظار</td>
+</tr>
+<tr>
+<th scope="row">Error</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش پیام خطا</td>
+</tr>
+<tr>
+<th scope="row">Accessibility</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نقش‌ها، Labelها و دسترسی‌پذیری</td>
+</tr>
+<tr>
+<th scope="row">Conditional UI</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش شرطی بخش‌ها</td>
+</tr>
+</tbody></table>
+<h3 id="۵-۵-یک-اصل-مهم-در-component-testing-44">۵.۵. یک اصل مهم در Component Testing</h3>
+<p>بهتر است رفتار Component را از دید کاربر آزمایش کنیم، نه جزئیات داخلی آن را.</p>
+<p>مثلاً اهمیت دارد که پس از کلیک روی دکمه، پیام موفقیت ظاهر شود؛ نه اینکه الزاماً State داخلی Component نام خاصی داشته باشد.</p>
+<p>این اصل باعث می‌شود تست‌ها در برابر Refactoring مقاوم‌تر باشند.</p>
+<p>React Testing Library همین رویکرد را دنبال می‌کند: تست باید تا حد امکان شبیه نحوه استفاده واقعی کاربر از نرم‌افزار باشد. Testing Library+1</p>
+<h2 id="۶-jest-45">۶. Jest</h2>
+<h3 id="۶-۱-jest-چیست-46">۶.۱. Jest چیست؟</h3>
+<p> یک JavaScript Testing Framework است که برای اجرای تست‌ها، تعریف Assertionها، Mocking و تهیه گزارش Coverage استفاده می‌شود.</p>
+<p>Jest در اکوسیستم JavaScript و React شناخته‌شده است و امکانات مختلفی برای تست واحد و تست‌های مرتبط با UI فراهم می‌کند.</p>
+<h3 id="۶-۲-قابلیت-های-مهم-jest-47">۶.۲. قابلیت‌های مهم Jest</h3>
+<p>Test Runner</p>
+<p>تست‌ها را پیدا و اجرا می‌کند و نتیجه را گزارش می‌دهد.</p>
+<p>Assertions و Matchers</p>
+<p>امکان تعریف انتظارات درباره خروجی و رفتار برنامه را فراهم می‌کند.</p>
+<p>Mock Functions</p>
+<p>تابع‌های شبیه‌سازی‌شده ایجاد می‌کند و اطلاعات مربوط به فراخوانی آن‌ها را نگهداری می‌کند.</p>
+<p>Module Mocking</p>
+<p>امکان جایگزین کردن وابستگی‌های یک Module را در محیط تست فراهم می‌کند.</p>
+<p>Snapshot Testing</p>
+<p>برای مقایسه خروجی Snapshot و تشخیص تغییرات ناخواسته مفید است.</p>
+<p>Code Coverage</p>
+<p>امکان اندازه‌گیری میزان اجرای بخش‌های مختلف کد در تست‌ها را فراهم می‌کند.</p>
+<p>Setup و Teardown</p>
+<p>امکان تعریف عملیات آماده‌سازی و پاک‌سازی قبل و بعد از تست‌ها را فراهم می‌کند.</p>
+<h3 id="۶-۳-jest-در-پروژه-react-چه-نقشی-دارد-48">۶.۳. Jest در پروژه React چه نقشی دارد؟</h3>
+<p>Jest به‌تنهایی یک ابزار کامل برای درک رفتار واقعی کاربر در مرورگر نیست.</p>
+<p>در پروژه React معمولاً آن را کنار ابزارهایی مانند React Testing Library و محیط‌های شبیه‌ساز DOM استفاده می‌کنند.</p>
+<p>تقسیم مسئولیت به این شکل قابل‌تصور است:</p>
+<ul class="source-list" role="list">
+<li>- Jest: اجرای تست‌ها، Assertion، Mock و Coverage</li>
+<li>- React Testing Library: نمایش Component و تعامل با DOM</li>
+<li>- JSDOM: فراهم کردن محیط شبیه‌سازی DOM در Node.js</li>
+</ul>
+<h3 id="۶-۴-مفاهیم-مهم-jest-49">۶.۴. مفاهیم مهم Jest</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">مفهوم</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>کاربرد</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">describe</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>گروه‌بندی تست‌های مرتبط</td>
+</tr>
+<tr>
+<th scope="row">test / it</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعریف یک Test Case</td>
+</tr>
+<tr>
+<th scope="row">expect</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعریف انتظار</td>
+</tr>
+<tr>
+<th scope="row">Matcher</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بررسی شرط موردنظر</td>
+</tr>
+<tr>
+<th scope="row">beforeEach</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اجرای آماده‌سازی پیش از هر تست</td>
+</tr>
+<tr>
+<th scope="row">afterEach</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پاک‌سازی پس از هر تست</td>
+</tr>
+<tr>
+<th scope="row">beforeAll</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>آماده‌سازی پیش از مجموعه تست</td>
+</tr>
+<tr>
+<th scope="row">afterAll</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پاک‌سازی پس از مجموعه تست</td>
+</tr>
+<tr>
+<th scope="row">Mock Function</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>شبیه‌سازی تابع</td>
+</tr>
+<tr>
+<th scope="row">Snapshot</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ثبت و مقایسه خروجی</td>
+</tr>
+</tbody></table>
+<h3 id="۶-۵-mock-function-در-jest-50">۶.۵. Mock Function در Jest</h3>
+<p>Mock Function تابعی جایگزین است که رفتار آن در محیط تست قابل‌کنترل است.</p>
+<p>می‌توانیم مشخص کنیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- چه مقداری برگرداند.</li>
+<li>- چند بار فراخوانی شود.</li>
+<li>- با چه آرگومان‌هایی فراخوانی شود.</li>
+<li>- آیا خطا ایجاد کند یا نتیجه موفق برگرداند.</li>
+</ul>
+<p>مثلاً در یک فرم ثبت سفارش، ممکن است بخواهیم بررسی کنیم که تابع ارسال سفارش دقیقاً با اطلاعات موردانتظار فراخوانی شده است.</p>
+<p>Jest امکانات Mock Function و Manual Mock را برای شبیه‌سازی و بررسی ارتباط میان ماژول‌ها فراهم می‌کند. Jest+1</p>
+<h3 id="۶-۶-snapshot-testing-51">۶.۶. Snapshot Testing</h3>
+<p>Snapshot Testing خروجی یک ساختار را ذخیره می‌کند تا در اجراهای بعدی با آن مقایسه شود.</p>
+<p>در React، این روش می‌تواند برای بررسی تغییرات ساختاری خروجی یک Component به کار رود.</p>
+<p>اما یک مشکل مهم وجود دارد:</p>
+<p>ممکن است Snapshot تغییر کرده باشد، ولی این تغییر از نظر کاربر کاملاً درست باشد.</p>
+<p>همچنین Snapshot بسیار بزرگ و پیچیده ممکن است به‌جای کمک به تست، به فایلی تبدیل شود که توسعه‌دهنده بدون بررسی دقیق آن را به‌روزرسانی می‌کند.</p>
+<p>پس Snapshot Testing باید هدفمند باشد و جایگزین تست رفتار کاربر نشود.</p>
+<h3 id="۶-۷-مزایا-و-محدودیت-های-jest-52">۶.۷. مزایا و محدودیت‌های Jest</h3>
+<p>مزایا:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- اکوسیستم بالغ</li>
+<li>- امکانات گسترده Mocking</li>
+<li>- ابزارهای Assertion</li>
+<li>- پشتیبانی از Coverage</li>
+<li>- مستندات و منابع آموزشی فراوان</li>
+</ul>
+<p>محدودیت‌ها:</p>
+<ul class="source-list" role="list">
+<li>- در پروژه‌های مبتنی بر Vite ممکن است به تنظیمات و هماهنگی بیشتری نیاز داشته باشد.</li>
+<li>- اجرای تست در محیط شبیه‌سازی‌شده DOM معادل رفتار کامل مرورگر نیست.</li>
+<li>- Mocking بیش‌ازحد می‌تواند باعث شود تست‌ها از رفتار واقعی سیستم فاصله بگیرند.</li>
+</ul>
+<h2 id="۷-vitest-53">۷. Vitest</h2>
+<h3 id="۷-۱-vitest-چیست-54">۷.۱. Vitest چیست؟</h3>
+<p>Vitest یک Testing Framework مدرن برای JavaScript و TypeScript است که با Vite یکپارچگی زیادی دارد.</p>
+<p>این ابزار برای پروژه‌هایی که از Vite استفاده می‌کنند، گزینه‌ای طبیعی برای اجرای تست محسوب می‌شود.</p>
+<h3 id="۷-۲-چرا-vitest-به-وجود-آمد-55">۷.۲. چرا Vitest به وجود آمد؟</h3>
+<p>در بسیاری از پروژه‌ها، ابزار Build و ابزار Test تنظیمات و سیستم‌های پردازش متفاوتی دارند.</p>
+<p>این تفاوت می‌تواند باعث شود تنظیمات Moduleها، Aliasها، Pluginها و پردازش فایل‌ها در محیط تست با محیط اجرای اصلی هماهنگ نباشد.</p>
+<p>Vitest تلاش می‌کند از تنظیمات و قابلیت‌های Vite استفاده کند تا این فاصله کاهش یابد.</p>
+<h3 id="۷-۳-امکانات-مهم-vitest-56">۷.۳. امکانات مهم Vitest</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- Test Runner</li>
+<li>- Assertionهای سازگار با APIهای رایج Jest</li>
+<li>- Mocking</li>
+<li>- Snapshot Testing</li>
+<li>- Watch Mode</li>
+<li>- TypeScript و JSX</li>
+<li>- پشتیبانی از ESM</li>
+<li>- محیط‌های JSDOM و Happy DOM</li>
+<li>- Browser Mode</li>
+<li>- Coverage</li>
+<li>- اجرای تست‌های هم‌زمان</li>
+<li>- Benchmarking</li>
+</ul>
+<p>Vitest از تنظیمات، Transformerها، Resolverها و Pluginهای Vite استفاده می‌کند و به این ترتیب می‌تواند نیاز به پیکربندی موازی را کاهش دهد. Vitest</p>
+<h3 id="۷-۴-vitest-و-hot-reload-در-تست-ها-57">۷.۴. Vitest و Hot Reload در تست‌ها</h3>
+<p>Vitest دارای Watch Mode است.</p>
+<p>در این حالت، هنگام تغییر فایل‌ها می‌تواند تست‌های مرتبط را دوباره اجرا کند.</p>
+<p>این قابلیت برای توسعه روزمره مفید است؛ چون توسعه‌دهنده بلافاصله بعد از تغییر منطق یا Component، نتیجه تست را می‌بیند.</p>
+<h3 id="۷-۵-vitest-و-coverage-58">۷.۵. Vitest و Coverage</h3>
+<p>Vitest از دو Provider اصلی برای Code Coverage پشتیبانی می‌کند:</p>
+<ul class="source-list" role="list">
+<li>- V8</li>
+<li>- Istanbul</li>
+</ul>
+<p>این دو روش از نظر نحوه جمع‌آوری اطلاعات Coverage متفاوت‌اند.</p>
+<p>V8 از قابلیت‌های موتور اجرایی مبتنی بر V8 برای جمع‌آوری اطلاعات استفاده می‌کند.</p>
+<p>Istanbul با Instrument کردن کد، اطلاعات مربوط به اجرای قسمت‌های مختلف را ثبت می‌کند.</p>
+<p>نسخه‌های فعلی Vitest در مستندات خود درباره دقت Coverage مبتنی بر V8 و محدودیت‌های هر Provider توضیح داده‌اند. Vitest</p>
+<h3 id="۷-۶-jest-در-برابر-vitest-59">۷.۶. Jest در برابر Vitest</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Jest</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Vitest</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">ماهیت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Testing Framework</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Testing Framework</td>
+</tr>
+<tr>
+<th scope="row">ارتباط با Vite</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند هماهنگی تنظیمات متناسب</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>یکپارچگی مستقیم</td>
+</tr>
+<tr>
+<th scope="row">Watch Mode</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">Mocking</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">Coverage</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">Snapshot</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">ESM</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پشتیبانی دارد و به تنظیمات وابسته است</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>طراحی ESM-first</td>
+</tr>
+<tr>
+<th scope="row">DOM Testing</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>با محیط‌هایی مانند JSDOM</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>با JSDOM و Happy DOM</td>
+</tr>
+<tr>
+<th scope="row">Browser Mode</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>رویکرد اصلی آن نیست</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پشتیبانی دارد</td>
+</tr>
+<tr>
+<th scope="row">اکوسیستم</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>قدیمی‌تر و بالغ‌تر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>جدیدتر و نزدیک به Vite</td>
+</tr>
+</tbody></table>
+<h3 id="۷-۷-کدام-یک-را-انتخاب-کنیم-60">۷.۷. کدام‌یک را انتخاب کنیم؟</h3>
+<p>برای پروژه‌ای که با Vite توسعه داده شده است، Vitest معمولاً انتخاب ساده و هماهنگی است.</p>
+<p>برای پروژه‌ای که از قبل زیرساخت Jest دارد، مهاجرت الزاماً ارزشمند نیست.</p>
+<p>انتخاب ابزار باید بر اساس معماری پروژه، وابستگی‌ها، امکانات موردنیاز تیم و هزینه نگهداری انجام شود؛ نه صرفاً جدیدتر بودن ابزار.</p>
+<h2 id="۸-react-testing-library-61">۸. React Testing Library</h2>
+<h3 id="۸-۱-react-testing-library-چیست-62">۸.۱. React Testing Library چیست؟</h3>
+<p>React Testing Library مجموعه‌ای از ابزارها برای تست رفتار Componentهای React از طریق DOM است.</p>
+<p>این کتابخانه تلاش می‌کند تست‌ها از دید کاربر نوشته شوند.</p>
+<p>یعنی به‌جای بررسی مستقیم متغیرهای داخلی Component، عناصر قابل‌مشاهده و تعاملات واقعی رابط کاربری را بررسی کنیم.</p>
+<h3 id="۸-۲-فلسفه-اصلی-react-testing-library-63">۸.۲. فلسفه اصلی React Testing Library</h3>
+<p>یکی از اصول راهنمای این کتابخانه این است:</p>
+<p>هرچه تست‌ها بیشتر شبیه نحوه استفاده کاربران از نرم‌افزار باشند، اعتماد بیشتری به عملکرد واقعی نرم‌افزار ایجاد می‌کنند.</p>
+<p>برای مثال، وقتی می‌خواهیم دکمه ثبت سفارش را آزمایش کنیم، بهتر است:</p>
+<ul class="source-list" role="list">
+<li>- دکمه را با نام قابل‌دسترسی پیدا کنیم.</li>
+<li>- رفتار کلیک کاربر را شبیه‌سازی کنیم.</li>
+<li>- نتیجه‌ای را که کاربر مشاهده می‌کند بررسی کنیم.</li>
+</ul>
+<p>بهتر است به نام یک متغیر State یا جزئیات پیاده‌سازی داخلی وابسته نشویم.</p>
+<p>مستندات Testing Library استفاده از DOM و Queryهای مبتنی بر تجربه کاربر را به بررسی Instance و جزئیات داخلی Component ترجیح می‌دهد. Testing Library+1</p>
+<h3 id="۸-۳-queryها-در-react-testing-library-64">۸.۳. Queryها در React Testing Library</h3>
+<p>Queryها روش‌هایی برای پیدا کردن عناصر داخل DOM هستند.</p>
+<p>مهم‌ترین گروه‌ها:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">Query</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>رفتار</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">getBy</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>انتظار دارد عنصر وجود داشته باشد؛ در غیر این صورت خطا می‌دهد.</td>
+</tr>
+<tr>
+<th scope="row">queryBy</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اگر عنصر وجود نداشته باشد، مقدار Null می‌دهد.</td>
+</tr>
+<tr>
+<th scope="row">findBy</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>برای پیدا کردن عنصر به‌صورت Async و با انتظار مناسب استفاده می‌شود.</td>
+</tr>
+</tbody></table>
+<p>این تفاوت در تست‌های Asynchronous اهمیت زیادی دارد.</p>
+<p>مثلاً:</p>
+<ul class="source-list" role="list">
+<li>- برای بررسی وجود فوری یک دکمه، Query مناسب لازم است.</li>
+<li>- برای بررسی نبودن یک پیام خطا، Query‌ای لازم است که نبود عنصر را به‌عنوان نتیجه قابل‌بررسی در نظر بگیرد.</li>
+<li>- برای دریافت پاسخ Async از API و انتظار نمایش نتیجه، Query مناسب Async لازم است.</li>
+</ul>
+<h3 id="۸-۴-اولویت-انتخاب-عناصر-65">۸.۴. اولویت انتخاب عناصر</h3>
+<p>برای پیدا کردن عناصر، بهتر است از راه‌هایی استفاده کنیم که به نحوه دسترسی واقعی کاربر نزدیک‌تر هستند.</p>
+<p>ترتیب پیشنهادی:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. Role و Accessible Name</li>
+<li>2. Label متن فرم</li>
+<li>3. Placeholder در شرایط مناسب</li>
+<li>4. متن قابل‌مشاهده</li>
+</ol>
+<h2 id="5-test-id-در-صورت-نبود-راه-بهتر-66">5. Test ID در صورت نبود راه بهتر</h2>
+<p>برای مثال، پیدا کردن یک دکمه با نقش و نام قابل‌دسترسی معمولاً بهتر از وابستگی مستقیم به یک کلاس CSS داخلی است.</p>
+<p>مستندات Queryهای Testing Library، استفاده از Role و Label را در اولویت قرار می‌دهند. Testing Library+1</p>
+<h3 id="۸-۵-user-event-و-fireevent-67">۸.۵. user-event و fireEvent</h3>
+<p>در Testing Library دو مفهوم مرتبط با تعامل وجود دارند:</p>
+<p>fireEvent</p>
+<p>یک Event مشخص را روی عنصر اجرا می‌کند.</p>
+<p>user-event</p>
+<p>تعاملات کاربر را در سطح بالاتری شبیه‌سازی می‌کند.</p>
+<p>مثلاً تایپ کردن در یک Input در عمل شامل مجموعه‌ای از Eventهاست؛ بنابراین user-event در بسیاری از تست‌های تعاملی رفتار نزدیک‌تری به استفاده واقعی دارد.</p>
+<h3 id="۸-۶-async-testing-68">۸.۶. Async Testing</h3>
+<p>بسیاری از عملیات React غیرهم‌زمان هستند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- دریافت داده از API</li>
+<li>- نمایش پیام پس از پاسخ</li>
+<li>- تغییر وضعیت Loading</li>
+<li>- بارگذاری Lazy Component</li>
+<li>- تغییر UI پس از Promise</li>
+</ul>
+<p>در این حالت، تست نباید فرض کند که نتیجه بلافاصله پس از عملیات آماده است.</p>
+<p>باید شرایط قابل‌انتظار را بررسی کند و برای تکمیل عملیات Async زمان مناسب در نظر بگیرد.</p>
+<h3 id="۸-۷-rtl-چه-چیزی-نیست-69">۸.۷. RTL چه چیزی نیست؟</h3>
+<p>React Testing Library:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Test Runner نیست.</li>
+<li>- ابزار Build نیست.</li>
+<li>- جایگزین کامل مرورگر واقعی نیست.</li>
+<li>- ابزار E2E کامل نیست.</li>
+<li>- برای بررسی جزئیات Performance کاربرد اصلی ندارد.</li>
+</ul>
+<p>این کتابخانه در کنار Jest یا Vitest برای تست Componentها استفاده می‌شود. Testing Library</p>
+<h2 id="۹-cypress-70">۹. Cypress</h2>
+<h3 id="۹-۱-cypress-چیست-71">۹.۱. Cypress چیست؟</h3>
+<p>Cypress یک ابزار تست و اتوماسیون برای برنامه‌های وب است.</p>
+<p>این ابزار برای E2E Testing شناخته‌شده است و قابلیت Component Testing نیز دارد.</p>
+<p>Cypress امکان تعامل با برنامه در محیط مرورگر، مشاهده وضعیت اجرا و بررسی درخواست‌های شبکه را فراهم می‌کند.</p>
+<h3 id="۹-۲-قابلیت-های-cypress-72">۹.۲. قابلیت‌های Cypress</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- End-to-End Testing</li>
+<li>- Component Testing</li>
+<li>- API Testing</li>
+<li>- Assertion</li>
+<li>- Network Interception</li>
+<li>- Mocking پاسخ‌های شبکه</li>
+<li>- Screenshot و Video در سناریوهای پشتیبانی‌شده</li>
+<li>- Test Retries</li>
+<li>- Debugging و Command Log</li>
+<li>- اجرای تست در CI</li>
+</ul>
+<h3 id="۹-۳-cypress-و-component-testing-73">۹.۳. Cypress و Component Testing</h3>
+<p>Cypress می‌تواند Componentهای React را در محیط مرورگر Mount کند و رفتار آن‌ها را بررسی کند.</p>
+<p>این قابلیت برای بررسی Componentهای تعاملی و پیچیده مفید است.</p>
+<p>براساس مستندات فعلی Cypress، Component Testing برای React 18 و React 19 و بعضی محیط‌های Build مانند Vite، Webpack و Next.js پشتیبانی می‌شود. Cypress Documentation</p>
+<h3 id="۹-۴-retry-ability-در-cypress-74">۹.۴. Retry-ability در Cypress</h3>
+<p>یکی از ویژگی‌های مهم Cypress، Retry-ability است.</p>
+<p>فرض کن پس از کلیک کاربر، اطلاعات با تأخیر در DOM نمایش داده می‌شوند.</p>
+<p>به‌جای انتظار ثابت و غیرضروری، Cypress می‌تواند Queryها و Assertionهای مشخص را تا زمانی که شرط برقرار شود یا Timeout تمام شود، دوباره بررسی کند.</p>
+<p>این ویژگی به کاهش Flaky Testها کمک می‌کند.</p>
+<p>اما باید تفاوت Query، Assertion و Action را درک کنیم؛ زیرا خود Actionها مانند کلیک نباید بی‌دلیل تکرار شوند. Cypress Documentation</p>
+<h3 id="۹-۵-چه-زمانی-cypress-مناسب-است-75">۹.۵. چه زمانی Cypress مناسب است؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- بررسی مسیرهای اصلی کاربر</li>
+<li>- تست فرم‌ها و جریان‌های تعاملی</li>
+<li>- بررسی درخواست‌های شبکه</li>
+<li>- تست Component در مرورگر</li>
+<li>- تست Smoke پیش از انتشار</li>
+<li>- بررسی رفتار UI در شرایط مختلف</li>
+</ul>
+<h3 id="۹-۶-محدودیت-ها-و-ملاحظات-cypress-76">۹.۶. محدودیت‌ها و ملاحظات Cypress</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- اجرای تست‌ها به مرورگر و محیط تست وابسته است.</li>
+<li>- تست‌های بزرگ می‌توانند هزینه نگهداری داشته باشند.</li>
+<li>- باید وابستگی تست‌ها و وضعیت مشترک کنترل شوند.</li>
+<li>- تست نباید به Timing ثابت و حدس‌زدن زمان بارگذاری متکی باشد.</li>
+<li>- Mocking بیش‌ازحد ممکن است فاصله تست با رفتار واقعی Backend را زیاد کند.</li>
+</ul>
+<h2 id="۱۰-playwright-77">۱۰. Playwright</h2>
+<h3 id="۱۰-۱-playwright-چیست-78">۱۰.۱. Playwright چیست؟</h3>
+<p>Playwright یک Framework برای End-to-End Testing و Browser Automation است.</p>
+<p>این ابزار امکان اجرای تست در مرورگرهای مختلف را فراهم می‌کند و برای بررسی جریان‌های کامل کاربر کاربرد دارد.</p>
+<h3 id="۱۰-۲-مرورگرهای-پشتیبانی-شده-79">۱۰.۲. مرورگرهای پشتیبانی‌شده</h3>
+<p>Playwright از موتورهای اصلی مرورگر پشتیبانی می‌کند:</p>
+<ul class="source-list" role="list">
+<li>- Chromium</li>
+<li>- Firefox</li>
+<li>- WebKit</li>
+</ul>
+<p>این موضوع کمک می‌کند رفتار برنامه در مرورگرهای مختلف بررسی شود.</p>
+<p>برای مثال، تستی که در Chromium موفق است ممکن است در WebKit یا Firefox رفتار متفاوتی داشته باشد.</p>
+<p>Playwright امکان اجرای تست در سیستم‌عامل‌های مختلف و حالت‌های Headless و Headed را نیز فراهم می‌کند. Playwright</p>
+<h3 id="۱۰-۳-قابلیت-های-اصلی-playwright-80">۱۰.۳. قابلیت‌های اصلی Playwright</h3>
+<ul class="source-list" role="list">
+<li>- Test Runner</li>
+<li>- Browser Automation</li>
+<li>- Assertions</li>
+<li>- Auto-waiting</li>
+<li>- Browser Context</li>
+<li>- Parallel Execution</li>
+<li>- Network Interception</li>
+<li>- API Mocking</li>
+<li>- Screenshot</li>
+<li>- Trace Viewer</li>
+<li>- HTML Report</li>
+<li>- Debugging</li>
+<li>- Mobile Device Emulation</li>
+</ul>
+<h3 id="۱۰-۴-browser-context-چیست-81">۱۰.۴. Browser Context چیست؟</h3>
+<p>Browser Context محیطی جداگانه برای اجرای یک Session مرورگر است.</p>
+<p>هر Context می‌تواند اطلاعات مستقل خودش را داشته باشد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Cookie</li>
+<li>- Local Storage</li>
+<li>- Session Storage</li>
+<li>- وضعیت Session</li>
+<li>- صفحات بازشده</li>
+</ul>
+<p>با این روش تست‌ها می‌توانند از یکدیگر مستقل باشند.</p>
+<p>مثلاً تست ورود یک کاربر نباید باعث شود تست کاربر دیگر از همان Session استفاده کند.</p>
+<p>Playwright برای هر تست به‌طور پیش‌فرض محیط ایزوله‌ای ایجاد می‌کند تا Failure یک تست باعث آلودگی وضعیت تست‌های دیگر نشود. Playwright</p>
+<h3 id="۱۰-۵-auto-waiting-در-playwright-82">۱۰.۵. Auto-waiting در Playwright</h3>
+<p>در تست مرورگر، ممکن است یک عنصر هنوز آماده تعامل نباشد.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- هنوز وارد DOM نشده باشد.</li>
+<li>- مخفی باشد.</li>
+<li>- غیرفعال باشد.</li>
+<li>- پشت عنصر دیگری قرار گرفته باشد.</li>
+<li>- از نظر مرورگر قابل‌تعامل نباشد.</li>
+</ul>
+<p>Playwright پیش از بعضی Actionها، شرایط Actionability را بررسی می‌کند و Assertionهای Async نیز می‌توانند تا برآورده شدن انتظار دوباره بررسی شوند. Playwright+1</p>
+<h3 id="۱۰-۶-network-mocking-83">۱۰.۶. Network Mocking</h3>
+<p>Playwright امکان رهگیری درخواست‌های شبکه را فراهم می‌کند.</p>
+<p>می‌توانیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- درخواست را مشاهده کنیم.</li>
+<li>- پاسخ سفارشی برگردانیم.</li>
+<li>- درخواست را تغییر دهیم.</li>
+<li>- درخواست را Block کنیم.</li>
+<li>- پاسخ‌های HAR را شبیه‌سازی کنیم.</li>
+</ul>
+<p>مثلاً می‌توانیم در تست صفحه سفارش‌ها، پاسخ Backend را به حالتی تبدیل کنیم که هیچ سفارشی وجود ندارد و UI مربوط به Empty State را بررسی کنیم. Playwright+1</p>
+<h3 id="۱۰-۷-trace-viewer-84">۱۰.۷. Trace Viewer</h3>
+<p>Trace Viewer یکی از ابزارهای مفید Playwright برای Debugging تست‌هاست.</p>
+<p>در آن می‌توان بخش‌هایی از اجرای تست را بررسی کرد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Actionهای انجام‌شده</li>
+<li>- Snapshotهای DOM</li>
+<li>- خطاها</li>
+<li>- درخواست‌های شبکه</li>
+<li>- اطلاعات زمانی</li>
+<li>- Screenshotهای مرتبط</li>
+</ul>
+<p>این ابزار برای تحلیل تست‌های ناموفق یا غیرقابل‌تکرار مفید است. Playwright</p>
+<h3 id="۱۰-۸-cypress-در-برابر-playwright-85">۱۰.۸. Cypress در برابر Playwright</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Cypress</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Playwright</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">هدف اصلی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تست وب و Component/E2E</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تست مرورگر و E2E</td>
+</tr>
+<tr>
+<th scope="row">Component Testing</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تمرکز اصلی آن نیست</td>
+</tr>
+<tr>
+<th scope="row">مرورگرها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پشتیبانی از مرورگرهای مهم</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Chromium، Firefox و WebKit</td>
+</tr>
+<tr>
+<th scope="row">Auto-waiting</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Retry-ability</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Auto-waiting و Assertions</td>
+</tr>
+<tr>
+<th scope="row">Network Mocking</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">Test Isolation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>با سازوکارهای Cypress</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Browser Contextهای ایزوله</td>
+</tr>
+<tr>
+<th scope="row">Parallel Execution</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>امکانات مرتبط دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پشتیبانی داخلی و گسترده</td>
+</tr>
+<tr>
+<th scope="row">Debugging</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Command Log و ابزارهای Cypress</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Inspector، UI Mode و Trace Viewer</td>
+</tr>
+<tr>
+<th scope="row">کاربرد متداول</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تست E2E و Component</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>E2E و Cross-browser Testing</td>
+</tr>
+</tbody></table>
+<h3 id="۱۰-۹-کدام-یک-بهتر-است-86">۱۰.۹. کدام‌یک بهتر است؟</h3>
+<p>پاسخ مطلقی وجود ندارد.</p>
+<p>Cypress برای تیم‌هایی که تجربه خوبی با ابزارهای آن دارند و Component Testing هم برایشان اهمیت دارد، انتخاب مناسبی است.</p>
+<p>Playwright برای تست‌های Cross-browser، اجرای موازی، ایزوله‌سازی Sessionها و Trace-based Debugging گزینه قدرتمندی است.</p>
+<p>مهم‌تر از انتخاب ابزار، کیفیت سناریوها، قابلیت اعتماد تست‌ها و هزینه نگهداری آن‌هاست.</p>
+<h2 id="۱۱-mocking-87">۱۱. Mocking</h2>
+<h3 id="۱۱-۱-mocking-چیست-88">۱۱.۱. Mocking چیست؟</h3>
+<p>Mocking تکنیکی در تست نرم‌افزار است که به ما اجازه می‌دهد یک وابستگی واقعی را با یک نمونه کنترل‌شده جایگزین کنیم.</p>
+<p>فرض کن می‌خواهیم فرم ورود را آزمایش کنیم.</p>
+<p>این فرم برای ورود کاربر به Backend درخواست می‌فرستد. اگر در هر بار اجرای تست، واقعاً به Backend متصل شویم، نتیجه تست ممکن است به وضعیت سرور، شبکه، پایگاه داده و اطلاعات حساب کاربری وابسته شود.</p>
+<p>برای مستقل‌تر کردن تست، می‌توانیم پاسخ سرویس احراز هویت را شبیه‌سازی کنیم.</p>
+<p>در این حالت کنترل داریم که سرویس:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ورود موفق برگرداند.</li>
+<li>- خطای رمز عبور ایجاد کند.</li>
+<li>- خطای شبکه برگرداند.</li>
+<li>- پاسخ با تأخیر ارائه دهد.</li>
+<li>- پاسخ خالی یا نامعتبر برگرداند.</li>
+</ul>
+<h3 id="۱۱-۲-چرا-از-mocking-استفاده-می-کنیم-89">۱۱.۲. چرا از Mocking استفاده می‌کنیم؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- مستقل کردن تست از سرویس‌های خارجی</li>
+<li>- کنترل شرایط مختلف</li>
+<li>- جلوگیری از ارسال درخواست واقعی</li>
+<li>- کاهش زمان اجرای تست</li>
+<li>- بررسی رفتار در شرایط خطا</li>
+<li>- بررسی نحوه فراخوانی توابع</li>
+<li>- ایجاد سناریوهایی که در محیط واقعی سخت ایجاد می‌شوند</li>
+</ul>
+<h3 id="۱۱-۳-انواع-test-doubles-90">۱۱.۳. انواع Test Doubles</h3>
+<p>در مهندسی تست، اصطلاح Test Double به نمونه‌ای جایگزین گفته می‌شود که به‌جای یک وابستگی واقعی استفاده می‌شود.</p>
+<p>چند نوع رایج آن عبارت‌اند از:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">نوع</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مفهوم</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مثال</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Dummy</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>شیئی که فقط برای تکمیل ورودی لازم است و استفاده واقعی ندارد.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>یک مقدار آزمایشی برای پارامتر اجباری</td>
+</tr>
+<tr>
+<th scope="row">Fake</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پیاده‌سازی ساده و قابل‌استفاده از یک وابستگی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>حافظه موقت به‌جای Database</td>
+</tr>
+<tr>
+<th scope="row">Stub</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>وابستگی‌ای که پاسخ از پیش تعیین‌شده برمی‌گرداند.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>سرویس ورود با پاسخ موفق</td>
+</tr>
+<tr>
+<th scope="row">Spy</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>رفتار فراخوانی یک تابع را مشاهده می‌کند.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بررسی تعداد فراخوانی تابع</td>
+</tr>
+<tr>
+<th scope="row">Mock</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>وابستگی‌ای که رفتار و انتظارهای تعامل آن کنترل می‌شود.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بررسی فراخوانی سرویس با آرگومان مشخص</td>
+</tr>
+</tbody></table>
+<p>در گفت‌وگوی روزمره توسعه‌دهندگان، Mock گاهی به‌عنوان اصطلاحی عمومی برای تمام این جایگزین‌ها استفاده می‌شود؛ اما از نظر مفهومی تفاوت‌هایی میان آن‌ها وجود دارد.</p>
+<h3 id="۱۱-۴-mocking-در-react-91">۱۱.۴. Mocking در React</h3>
+<p>در پروژه React می‌توانیم وابستگی‌های مختلفی را Mock کنیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- API Service</li>
+<li>- Hookهای اختصاصی</li>
+<li>- ماژول‌های خارجی</li>
+<li>- توابع Analytics</li>
+<li>- سرویس احراز هویت</li>
+<li>- Browser APIها</li>
+<li>- Clock و Timer</li>
+<li>- Local Storage</li>
+</ul>
+<p>مثلاً در صفحه سفارش‌ها می‌توانیم پاسخ API را کنترل کنیم و سه وضعیت را آزمایش کنیم:</p>
+<ol class="source-list" role="list">
+<li>1. دریافت موفق سفارش‌ها.</li>
+<li>2. خطای سرور.</li>
+<li>3. نبود سفارش.</li>
+</ol>
+<p>در هر حالت باید رابط کاربری رفتار مناسبی داشته باشد.</p>
+<h3 id="۱۱-۵-api-mocking-92">۱۱.۵. API Mocking</h3>
+<p>API Mocking به معنی شبیه‌سازی درخواست و پاسخ شبکه است.</p>
+<p>مثلاً در تست صفحه محصولات می‌توانیم پاسخ‌های مختلفی شبیه‌سازی کنیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- فهرست دارای چند محصول</li>
+<li>- فهرست خالی</li>
+<li>- پاسخ ۴۰۴</li>
+<li>- پاسخ ۵۰۰</li>
+<li>- تأخیر شبکه</li>
+<li>- قطع ارتباط</li>
+<li>- پاسخ ناقص یا نامعتبر</li>
+</ul>
+<p>ابزارهایی مانند Playwright و Cypress امکان Intercept کردن درخواست‌ها و کنترل پاسخ‌های HTTP را فراهم می‌کنند. Playwright+2</p>
+<h3 id="۱۱-۶-خطر-mocking-بیش-ازحد-93">۱۱.۶. خطر Mocking بیش‌ازحد</h3>
+<p>Mocking بیش‌ازحد می‌تواند باعث شود تست از رفتار واقعی برنامه فاصله بگیرد.</p>
+<p>فرض کن تمام وابستگی‌های یک صفحه را Mock کرده‌ایم، حتی Hookها و Componentهای اصلی را.</p>
+<p>در این حالت شاید تست موفق شود، اما در برنامه واقعی ارتباط میان این بخش‌ها به‌درستی کار نکند.</p>
+<p>پس باید مشخص کنیم چه چیزی را می‌خواهیم آزمایش کنیم و فقط وابستگی‌هایی را Mock کنیم که برای آن هدف نیاز به کنترل یا جداسازی دارند.</p>
+<h3 id="۱۱-۷-چه-چیزی-را-mock-کنیم-و-چه-چیزی-را-واقعی--94">۱۱.۷. چه چیزی را Mock کنیم و چه چیزی را واقعی نگه داریم؟</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">سناریو</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>تصمیم پیشنهادی</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">تست محاسبه مستقل</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>وابستگی خارجی معمولاً لازم نیست.</td>
+</tr>
+<tr>
+<th scope="row">تست Component</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ترجیحاً رفتار خود Component واقعی باشد.</td>
+</tr>
+<tr>
+<th scope="row">تست API Service</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Backend یا Transport را می‌توان جایگزین کرد.</td>
+</tr>
+<tr>
+<th scope="row">تست Integration</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اجزای اصلی مرتبط را واقعی نگه داریم.</td>
+</tr>
+<tr>
+<th scope="row">تست E2E</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>جریان واقعی کاربر را حفظ کنیم؛ در صورت نیاز بعضی APIها را Mock کنیم.</td>
+</tr>
+<tr>
+<th scope="row">تست خطای شبکه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>شبکه یا پاسخ را کنترل‌شده شبیه‌سازی کنیم.</td>
+</tr>
+</tbody></table>
+<p>نکته مصاحبه: هدف Mocking، آسان کردن تست و کنترل وابستگی‌هاست؛ نه ساختن یک محیط مصنوعی که دیگر رفتار واقعی سیستم را بررسی نمی‌کند.</p>
+<h2 id="۱۲-test-coverage-95">۱۲. Test Coverage</h2>
+<h3 id="۱۲-۱-test-coverage-چیست-96">۱۲.۱. Test Coverage چیست؟</h3>
+<p>Test Coverage یا میزان پوشش تست، معیاری است که نشان می‌دهد تست‌های اجراشده چه بخش‌هایی از کد را پوشش داده‌اند.</p>
+<p>برای مثال، اگر ۱۰۰ خط کد قابل‌اندازه‌گیری داشته باشیم و تست‌ها ۸۰ خط آن را اجرا کنند، ممکن است Line Coverage برابر ۸۰ درصد باشد.</p>
+<p>اما Coverage فقط میزان اجرا شدن کد را نشان می‌دهد، نه لزوماً صحت تست‌ها را.</p>
+<h3 id="۱۲-۲-انواع-coverage-97">۱۲.۲. انواع Coverage</h3>
+<p>چهار نوع مهم Coverage عبارت‌اند از:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">نوع</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مفهوم</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Line Coverage</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>چه درصدی از خطوط کد اجرا شده‌اند؟</td>
+</tr>
+<tr>
+<th scope="row">Statement Coverage</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>چه درصدی از دستورات اجرایی اجرا شده‌اند؟</td>
+</tr>
+<tr>
+<th scope="row">Function Coverage</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>چه درصدی از توابع فراخوانی شده‌اند؟</td>
+</tr>
+<tr>
+<th scope="row">Branch Coverage</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>چه درصدی از مسیرهای شرطی اجرا شده‌اند؟</td>
+</tr>
+</tbody></table>
+<h3 id="۱۲-۳-line-coverage-98">۱۲.۳. Line Coverage</h3>
+<p>Line Coverage نشان می‌دهد چند درصد از خطوط کد در جریان اجرای تست‌ها اجرا شده‌اند.</p>
+<p>مثلاً اگر یک فایل ۱۰۰ خط اجرایی داشته باشد و ۷۰ خط آن اجرا شود، Line Coverage برابر ۷۰ درصد خواهد بود.</p>
+<h3 id="۱۲-۴-statement-coverage-99">۱۲.۴. Statement Coverage</h3>
+<p>Statement Coverage بررسی می‌کند چه تعداد از دستورات اجرایی واقعاً اجرا شده‌اند.</p>
+<p>این معیار از نظر مفهومی به Line Coverage نزدیک است، اما یک خط ممکن است چند دستور داشته باشد.</p>
+<p>در چنین شرایطی اجرای یک دستور الزاماً به معنی اجرای تمام دستورات همان خط نیست.</p>
+<h3 id="۱۲-۵-function-coverage-100">۱۲.۵. Function Coverage</h3>
+<p>Function Coverage نشان می‌دهد چه درصدی از توابع در تست‌ها فراخوانی شده‌اند.</p>
+<p>ممکن است تمام توابع یک فایل حداقل یک بار اجرا شده باشند، اما مسیرهای مختلف آن‌ها بررسی نشده باشند.</p>
+<h3 id="۱۲-۶-branch-coverage-101">۱۲.۶. Branch Coverage</h3>
+<p>Branch Coverage بررسی می‌کند مسیرهای مختلف تصمیم‌گیری تا چه میزان اجرا شده‌اند.</p>
+<p>مثلاً فرض کن یک منطق اعتبارسنجی دو مسیر دارد:</p>
+<ul class="source-list" role="list">
+<li>- اطلاعات معتبر</li>
+<li>- اطلاعات نامعتبر</li>
+</ul>
+<p>اگر فقط حالت معتبر آزمایش شده باشد، ممکن است Function Coverage کامل باشد، اما Branch Coverage کامل نباشد.</p>
+<p>Branch Coverage به‌ویژه در منطق دارای شرط‌های پیچیده اهمیت دارد.</p>
+<h3 id="۱۲-۷-آیا-coverage-صددرصدی-به-معنی-نرم-افزار-ب-102">۱۲.۷. آیا Coverage صددرصدی به معنی نرم‌افزار بدون خطاست؟</h3>
+<p>خیر.</p>
+<p>این یکی از نکات بسیار مهم مصاحبه است.</p>
+<p>فرض کن تست یک تابع را اجرا می‌کند و فقط بررسی می‌کند که تابع خطا نداده است.</p>
+<p>ممکن است تمام خطوط تابع اجرا شوند، اما خروجی اشتباه باشد.</p>
+<p>پس حتی Coverage صددرصدی هم تضمین نمی‌کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تمام خروجی‌ها صحیح باشند.</li>
+<li>- تمام شرایط مرزی پوشش داده شده باشند.</li>
+<li>- تمام Integrationها درست کار کنند.</li>
+<li>- رابط کاربری تجربه مناسبی داشته باشد.</li>
+<li>- تمام سناریوهای واقعی کاربر بررسی شده باشند.</li>
+</ul>
+<p>Coverage نشان می‌دهد کد تا چه اندازه اجرا شده است، نه اینکه کیفیت تست‌ها به همان میزان است.</p>
+<h3 id="۱۲-۸-coverage-threshold-103">۱۲.۸. Coverage Threshold</h3>
+<p>Coverage Threshold حداقل پوشش موردانتظار تیم است.</p>
+<p>برای مثال، تیم ممکن است برای یک پروژه حداقل Branch Coverage یا Function Coverage مشخصی تعیین کند.</p>
+<p>این آستانه‌ها می‌توانند در CI بررسی شوند تا کاهش شدید Coverage باعث شکست Pipeline شود.</p>
+<p>اما نباید صرفاً برای رسیدن به درصد مشخص، تست‌های بی‌ارزش نوشته شوند.</p>
+<h3 id="۱۲-۹-coverage-در-jest-و-vitest-104">۱۲.۹. Coverage در Jest و Vitest</h3>
+<p>Jest امکان جمع‌آوری Coverage و تعیین فایل‌های هدف را دارد.</p>
+<p>Vitest نیز از Providerهای V8 و Istanbul پشتیبانی می‌کند.</p>
+<p>هر دو ابزار می‌توانند گزارش‌هایی مانند Line، Function، Statement و Branch Coverage ارائه دهند. در مستندات هر ابزار، تنظیمات و جزئیات Providerها توضیح داده شده است. Jest+1</p>
+<h3 id="۱۲-۱۰-coverage-چگونه-باید-تفسیر-شود-105">۱۲.۱۰. Coverage چگونه باید تفسیر شود؟</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">وضعیت</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>برداشت درست</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Coverage پایین</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ممکن است بخش‌های مهم تست نشده باشند.</td>
+</tr>
+<tr>
+<th scope="row">Coverage بالا</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کد زیادی اجرا شده؛ اما کیفیت Assertionها باید بررسی شود.</td>
+</tr>
+<tr>
+<th scope="row">Line بالا، Branch پایین</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مسیرهای شرطی به‌اندازه کافی آزمایش نشده‌اند.</td>
+</tr>
+<tr>
+<th scope="row">Function بالا، Assertion ضعیف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>توابع اجرا شده‌اند، اما نتیجه آن‌ها ممکن است بررسی نشده باشد.</td>
+</tr>
+<tr>
+<th scope="row">Coverage پایین در کد پرریسک</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>احتمال ریسک Regression بالاتر است.</td>
+</tr>
+</tbody></table>
+<p>در اولویت‌بندی Coverage، منطق مالی، احراز هویت، دسترسی‌ها، ثبت سفارش و عملیات حساس باید توجه بیشتری دریافت کنند.</p>
+<h2 id="۱۳-debugging-106">۱۳. Debugging</h2>
+<h3 id="۱۳-۱-debugging-چیست-107">۱۳.۱. Debugging چیست؟</h3>
+<p>Debugging فرآیند پیدا کردن علت یک خطا یا رفتار غیرمنتظره و اصلاح آن است.</p>
+<p>Debugging فقط رفع پیام Error نیست.</p>
+<p>گاهی برنامه هیچ Errorی نشان نمی‌دهد، اما رفتار اشتباهی دارد.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- قیمت سفارش اشتباه محاسبه می‌شود.</li>
+<li>- کاربر پس از ورود به صفحه نامناسب هدایت می‌شود.</li>
+<li>- اطلاعات قدیمی نمایش داده می‌شوند.</li>
+<li>- یک دکمه هیچ واکنشی ندارد.</li>
+<li>- فرم با وجود اطلاعات معتبر ارسال نمی‌شود.</li>
+<li>- یک Component بی‌دلیل چندین بار Render می‌شود.</li>
+</ul>
+<p>همه این موارد می‌توانند نیازمند Debugging باشند.</p>
+<h3 id="۱۳-۲-انواع-خطاها-108">۱۳.۲. انواع خطاها</h3>
+<p>الف) Syntax Error
+خطاهای مربوط به ساختار نادرست زبان برنامه‌نویسی.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- پرانتز ناقص</li>
+<li>- ساختار نامعتبر</li>
+<li>- اشتباه در تعریف Syntax</li>
+<li>- عبارت غیرمجاز</li>
+</ul>
+<p>این خطاها معمولاً در زمان Parse یا Build شناسایی می‌شوند.
+ب) Runtime Error
+خطایی که هنگام اجرای برنامه اتفاق می‌افتد.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- دسترسی به Property یک مقدار نامعتبر</li>
+<li>- فراخوانی یک تابع غیرقابل‌فراخوانی</li>
+<li>- عملیات نامعتبر روی داده</li>
+<li>- خطای زمان اجرا در یک Dependency</li>
+</ul>
+<p>ج) Logical Error
+برنامه بدون خطای فنی اجرا می‌شود، اما نتیجه اشتباه است.</p>
+<p>مثلاً تخفیف به‌جای ۱۰ درصد، ۱۰ واحد از قیمت کم می‌کند.
+د) Network Error
+مشکل مربوط به ارتباط شبکه یا سرویس خارجی.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- قطع اتصال</li>
+<li>- Timeout</li>
+<li>- خطای سرور</li>
+<li>- CORS</li>
+<li>- پاسخ نامعتبر</li>
+</ul>
+<p>هـ) Rendering Error
+خطایی که در جریان Render کردن رابط کاربری یا اجرای منطق مربوط به Component رخ می‌دهد.</p>
+<p>این نوع خطا می‌تواند باعث شود بخشی از UI از دسترس خارج شود.
+و) State Management Error
+مشکل ناشی از مدیریت نامناسب State.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- State قدیمی</li>
+<li>- به‌روزرسانی اشتباه</li>
+<li>- Race Condition</li>
+<li>- داده‌های همگام‌نشده</li>
+<li>- Mutation ناخواسته</li>
+</ul>
+<h3 id="۱۳-۳-روش-استاندارد-debugging-109">۱۳.۳. روش استاندارد Debugging</h3>
+<p>یک فرآیند حرفه‌ای Debugging می‌تواند چنین مراحلی داشته باشد:</p>
+<h2 id="1-بازسازی-مشکل-110">1. بازسازی مشکل</h2>
+<p>   مشخص کن چه کاری باعث بروز خطا می‌شود.</p>
+<h2 id="2-تعیین-expected-و-actual-111">2. تعیین Expected و Actual</h2>
+<p>   رفتار موردانتظار را با رفتار واقعی مقایسه کن.</p>
+<h2 id="3-بررسی-پیام-خطا-112">3. بررسی پیام خطا</h2>
+<p>   Console، Stack Trace و Network را بررسی کن.</p>
+<h2 id="4-محدود-کردن-محدوده-مشکل-113">4. محدود کردن محدوده مشکل</h2>
+<p>   مشخص کن مشکل در UI، State، API یا منطق کسب‌وکار است.</p>
+<h2 id="5-پیدا-کردن-علت-اصلی-114">5. پیدا کردن علت اصلی</h2>
+<p>   از Breakpoint، Watch و بررسی داده‌ها استفاده کن.</p>
+<h2 id="6-اعمال-اصلاح-115">6. اعمال اصلاح</h2>
+<p>   علت را اصلاح کن، نه صرفاً علامت خطا را.</p>
+<h2 id="7-اجرای-مجدد-سناریو-و-تست-ها-116">7. اجرای مجدد سناریو و تست‌ها</h2>
+<p>   مطمئن شو مشکل رفع شده و Regression ایجاد نشده است.</p>
+<h3 id="۱۳-۴-root-cause-analysis-117">۱۳.۴. Root Cause Analysis</h3>
+<p>Root Cause Analysis یعنی بررسی علت ریشه‌ای مشکل.</p>
+<p>فرض کن دکمه ثبت سفارش هیچ واکنشی نشان نمی‌دهد.</p>
+<p>ممکن است توسعه‌دهنده فوراً دکمه را دوباره طراحی کند یا یک Handler جدید اضافه کند.</p>
+<p>اما علت واقعی شاید یکی از این موارد باشد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- فرم به‌درستی Submit نمی‌شود.</li>
+<li>- اعتبارسنجی مانع ارسال است.</li>
+<li>- Handler خطا دارد.</li>
+<li>- درخواست شبکه ارسال نمی‌شود.</li>
+<li>- پاسخ سرور به‌درستی مدیریت نمی‌شود.</li>
+<li>- یک Overlay روی دکمه قرار گرفته است.</li>
+</ul>
+<p>اصلاح حرفه‌ای باید بر اساس علت اصلی انجام شود.</p>
+<h3 id="۱۳-۵-breakpoint-چیست-118">۱۳.۵. Breakpoint چیست؟</h3>
+<p>Breakpoint نقطه‌ای از اجرای برنامه است که Debugger در آن متوقف می‌شود.</p>
+<p>پس از توقف می‌توانیم وضعیت اجرای برنامه را بررسی کنیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- مقدار متغیرها</li>
+<li>- Call Stack</li>
+<li>- Scope</li>
+<li>- آرگومان‌ها</li>
+<li>- مسیر اجرای کد</li>
+<li>- نتیجه عملیات قبلی</li>
+</ul>
+<p>Breakpoint یکی از مهم‌ترین ابزارهای Debugging است.</p>
+<h3 id="۱۳-۶-انواع-breakpoint-119">۱۳.۶. انواع Breakpoint</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">نوع</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>کاربرد</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Line Breakpoint</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>توقف در خط مشخص</td>
+</tr>
+<tr>
+<th scope="row">Conditional Breakpoint</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>توقف فقط در صورت برقرار بودن شرط</td>
+</tr>
+<tr>
+<th scope="row">Logpoint</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ثبت پیام بدون توقف اجرای برنامه</td>
+</tr>
+<tr>
+<th scope="row">Exception Breakpoint</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>توقف هنگام وقوع Exception</td>
+</tr>
+<tr>
+<th scope="row">DOM Breakpoint</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>توقف هنگام تغییر DOM</td>
+</tr>
+<tr>
+<th scope="row">XHR/Fetch Breakpoint</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>توقف در زمان درخواست‌های شبکه مطابق شرط</td>
+</tr>
+<tr>
+<th scope="row">Event Listener Breakpoint</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>توقف هنگام وقوع Event مشخص</td>
+</tr>
+</tbody></table>
+<p>Chrome DevTools امکان استفاده از Breakpointها و بررسی Scope، Watch و Call Stack را در بخش Sources فراهم می‌کند. Chrome for Developers</p>
+<h3 id="۱۳-۷-step-over-step-into-و-step-out-120">۱۳.۷. Step Over، Step Into و Step Out</h3>
+<p>این سه عملیات در Debugging اهمیت زیادی دارند.</p>
+<p>Step Over</p>
+<p>خط فعلی را اجرا می‌کند و به خط بعدی می‌رود، بدون اینکه وارد جزئیات فراخوانی تابع شود.</p>
+<p>Step Into</p>
+<p>وارد تابعی می‌شود که در خط فعلی فراخوانی شده است.</p>
+<p>Step Out</p>
+<p>اجرای تابع جاری را تا پایان ادامه می‌دهد و به محل فراخوانی برمی‌گردد.</p>
+<p>این قابلیت‌ها برای دنبال کردن مسیر اجرای برنامه بسیار مفید هستند.</p>
+<h3 id="۱۳-۸-چرا-console-log-به-تنهایی-کافی-نیست-121">۱۳.۸. چرا console.log به‌تنهایی کافی نیست؟</h3>
+<p>ثبت پیام در Console روش ساده و مفیدی است، اما محدودیت دارد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- وضعیت دقیق متغیر در زمان اجرا همیشه مشخص نیست.</li>
+<li>- دنبال کردن جریان توابع سخت‌تر است.</li>
+<li>- ممکن است خروجی‌های زیادی ایجاد کند.</li>
+<li>- گاهی آبجکت نمایش‌داده‌شده در Console بعداً تغییر کند و وضعیت اولیه را به‌درستی نشان ندهد.</li>
+<li>- اطلاعات مهم مانند مسیر Call Stack به‌صورت محدود قابل‌مشاهده است.</li>
+</ul>
+<p>برای بررسی عمیق‌تر باید از Breakpoint و Debugger استفاده کنیم.</p>
+<h2 id="۱۴-browser-developer-tools-122">۱۴. Browser Developer Tools</h2>
+<h3 id="۱۴-۱-browser-developer-tools-چیست-123">۱۴.۱. Browser Developer Tools چیست؟</h3>
+<p>Browser Developer Tools مجموعه ابزارهای داخلی مرورگر است که برای بررسی، تحلیل و Debug کردن برنامه‌های وب استفاده می‌شود.</p>
+<p>در مرورگر Chrome این مجموعه با نام Chrome DevTools شناخته می‌شود.</p>
+<p>برای یک توسعه‌دهنده React، DevTools یکی از مهم‌ترین ابزارهای روزمره است؛ چون بسیاری از مشکلات Frontend را می‌توان با آن بررسی کرد.</p>
+<h3 id="۱۴-۲-تب-های-مهم-chrome-devtools-124">۱۴.۲. تب‌های مهم Chrome DevTools</h3>
+<p>Elements</p>
+<p>بررسی و تغییر DOM و CSS در مرورگر؛ مناسب برای پیدا کردن مشکلات Layout، Style، Selector و ساختار HTML.
+Console</p>
+<p>مشاهده خطاها، هشدارها، پیام‌های برنامه و اجرای دستورات JavaScript در محیط مرورگر.
+Sources</p>
+<p>بررسی فایل‌های JavaScript و Source Mapها، استفاده از Breakpoint و دنبال کردن جریان اجرای برنامه.
+Network</p>
+<p>بررسی درخواست‌های HTTP، پاسخ Backend، Status Code، Header، Payload، زمان دریافت و منابع شبکه.
+Application</p>
+<p>بررسی Cookieها، Local Storage، Session Storage، IndexedDB، Cache و Service Worker.
+Performance</p>
+<p>تحلیل فعالیت Main Thread، JavaScript، Rendering، Layout، Paint و عملکرد زمانی صفحه.
+Memory</p>
+<p>بررسی Heap، تخصیص حافظه، Objectهای باقی‌مانده و مشکلات احتمالی Memory Leak.
+Chrome DevTools علاوه بر این‌ها امکاناتی مانند Issues، Rendering، Animations و Recorder نیز دارد. Chrome for Developers+1</p>
+<h3 id="۱۴-۳-debugging-با-network-125">۱۴.۳. Debugging با Network</h3>
+<p>بسیاری از مشکلات React در ظاهر مربوط به Component هستند، درحالی‌که ریشه آن‌ها در Backend یا Network است.</p>
+<p>مثلاً کاربر روی دکمه ورود کلیک می‌کند، اما وارد حساب نمی‌شود.</p>
+<p>در Network باید بررسی کنیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- آیا درخواست ارسال شده است؟</li>
+<li>- Request URL درست است؟</li>
+<li>- Method صحیح است؟</li>
+<li>- Request Payload چه اطلاعاتی دارد؟</li>
+<li>- Status Code چیست؟</li>
+<li>- Response Body چه محتوایی دارد؟</li>
+<li>- آیا خطای CORS وجود دارد؟</li>
+<li>- آیا درخواست به دلیل Authentication رد شده است؟</li>
+<li>- آیا زمان پاسخ سرور غیرعادی است؟</li>
+</ul>
+<p>نکته مصاحبه: قبل از تغییر منطق React باید مشخص کنی درخواست واقعاً ارسال شده است یا نه. این کار از Debugging اشتباه جلوگیری می‌کند.</p>
+<h3 id="۱۴-۴-debugging-با-network-و-preserve-log-126">۱۴.۴. Debugging با Network و Preserve Log</h3>
+<p>گاهی کاربر پس از انجام عملیات به صفحه دیگری هدایت می‌شود و اطلاعات درخواست‌های قبلی از دید مستقیم خارج می‌شوند.</p>
+<p>فعال کردن Preserve Log می‌تواند ثبت اطلاعات شبکه را هنگام Navigation حفظ کند.</p>
+<p>این قابلیت برای بررسی فرآیند ورود، Logout و Redirect مفید است.</p>
+<h3 id="۱۴-۵-debugging-با-sources-127">۱۴.۵. Debugging با Sources</h3>
+<p>بخش Sources برای بررسی جریان اجرای JavaScript استفاده می‌شود.</p>
+<p>امکانات مهم آن:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Breakpoint</li>
+<li>- Conditional Breakpoint</li>
+<li>- Call Stack</li>
+<li>- Scope</li>
+<li>- Watch</li>
+<li>- Step Over</li>
+<li>- Step Into</li>
+<li>- Step Out</li>
+<li>- بررسی Source Map</li>
+</ul>
+<p>Source Map کمک می‌کند در فایل‌های Minified یا Transpiled، محل خطا را به فایل اصلی توسعه نزدیک کنیم.</p>
+<p>این موضوع برای Debugging نسخه Production بسیار مهم است.</p>
+<h2 id="۱۵-react-developer-tools-128">۱۵. React Developer Tools</h2>
+<h3 id="۱۵-۱-react-developer-tools-چیست-129">۱۵.۱. React Developer Tools چیست؟</h3>
+<p>React Developer Tools افزونه‌ای برای مرورگر است که امکان بررسی ساختار Componentهای React و تحلیل رفتار آن‌ها را فراهم می‌کند.</p>
+<p>این ابزار برای برنامه‌هایی که از React استفاده می‌کنند، امکانات تخصصی‌تری از DevTools معمولی مرورگر دارد.</p>
+<h3 id="۱۵-۲-دو-پنل-اصلی-react-devtools-130">۱۵.۲. دو پنل اصلی React DevTools</h3>
+<p>Components</p>
+<p>بررسی Component Tree و اطلاعات Componentها.
+Profiler</p>
+<p>تحلیل Renderها و شناسایی بخش‌های پرهزینه.</p>
+<h3 id="۱۵-۳-components-panel-131">۱۵.۳. Components Panel</h3>
+<p>در این پنل می‌توانیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Component Tree را مشاهده کنیم.</li>
+<li>- Props را بررسی کنیم.</li>
+<li>- State را ببینیم.</li>
+<li>- Hookهای Component را مشاهده کنیم.</li>
+<li>- Contextهای مورد استفاده را بررسی کنیم.</li>
+<li>- Component را در DOM پیدا کنیم.</li>
+<li>- اطلاعات Componentها را در زمان اجرا تحلیل کنیم.</li>
+</ul>
+<p>مثلاً فرض کن مقدار تعداد سبد خرید اشتباه نمایش داده می‌شود.</p>
+<p>با Components Panel می‌توانیم بررسی کنیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Component مربوط به سبد خرید کدام است؟</li>
+<li>- Props چه مقادیری دریافت کرده‌اند؟</li>
+<li>- State چه مقداری دارد؟</li>
+<li>- آیا Context مناسب دریافت شده است؟</li>
+<li>- کدام Component مسئول نمایش تعداد است؟</li>
+</ul>
+<h3 id="۱۵-۴-profiler-panel-132">۱۵.۴. Profiler Panel</h3>
+<p>این پنل برای تحلیل Performance در سطح React استفاده می‌شود.</p>
+<p>امکانات مهم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- مشاهده Commitها</li>
+<li>- بررسی Renderهای Component</li>
+<li>- مشاهده زمان صرف‌شده در Render</li>
+<li>- شناسایی Componentهای پرهزینه</li>
+<li>- بررسی علت‌های احتمالی Render مجدد</li>
+<li>- مقایسه رفتار قبل و بعد از بهینه‌سازی</li>
+</ul>
+<p>برای مثال، اگر با تغییر یک فیلتر تمام کارت‌های محصول دوباره Render شوند، می‌توان با Profiler محدوده درگیر را بررسی کرد.</p>
+<h3 id="۱۵-۵-تفاوت-react-devtools-و-chrome-devtools-133">۱۵.۵. تفاوت React DevTools و Chrome DevTools</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>React DevTools</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Chrome DevTools</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">تمرکز</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ساختار و عملکرد React</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کل برنامه وب و مرورگر</td>
+</tr>
+<tr>
+<th scope="row">Component Tree</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>به‌صورت تخصصی ندارد</td>
+</tr>
+<tr>
+<th scope="row">Props و Hookها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ندارد</td>
+</tr>
+<tr>
+<th scope="row">React Profiling</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ابزارهای عمومی عملکرد دارد</td>
+</tr>
+<tr>
+<th scope="row">Network</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ابزار اصلی آن نیست</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">DOM و CSS</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>امکانات محدودتر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کامل</td>
+</tr>
+<tr>
+<th scope="row">Memory</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ابزار اصلی آن نیست</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">JavaScript Debugger</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ابزار اصلی آن نیست</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+</tbody></table>
+<p>در پروژه‌های React معمولاً هر دو ابزار لازم هستند.</p>
+<p>مستندات رسمی React Developer Tools نیز استفاده از پنل‌های Components و Profiler را برای بررسی Props، State و مشکلات Performance معرفی می‌کند. React</p>
+<h2 id="۱۶-error-tracking-134">۱۶. Error Tracking</h2>
+<h3 id="۱۶-۱-error-tracking-چیست-135">۱۶.۱. Error Tracking چیست؟</h3>
+<p>Error Tracking به معنی جمع‌آوری، ثبت، دسته‌بندی و تحلیل خطاهایی است که در محیط واقعی نرم‌افزار اتفاق می‌افتند.</p>
+<p>در محیط Development می‌توان خطاها را مشاهده و اصلاح کرد؛ اما بعد از انتشار برنامه، شرایط کاربران متفاوت است.</p>
+<p>ممکن است کاربران:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- از دستگاه‌های مختلف استفاده کنند.</li>
+<li>- مرورگر متفاوت داشته باشند.</li>
+<li>- اینترنت کند داشته باشند.</li>
+<li>- داده‌های غیرمنتظره دریافت کنند.</li>
+<li>- در شرایطی قرار بگیرند که در تست‌های توسعه دیده نشده‌اند.</li>
+</ul>
+<p>به همین دلیل Error Tracking در Production اهمیت زیادی دارد.</p>
+<h3 id="۱۶-۲-چرا-error-tracking-ضروری-است-136">۱۶.۲. چرا Error Tracking ضروری است؟</h3>
+<p>فرض کن بعد از انتشار نسخه جدید فروشگاه، گروهی از کاربران هنگام مشاهده جزئیات محصول با خطا مواجه می‌شوند.</p>
+<p>اگر Error Tracking نداشته باشیم، شاید فقط از طریق شکایت کاربر متوجه شویم.</p>
+<p>اما با ابزار Error Tracking می‌توانیم اطلاعات بیشتری دریافت کنیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نوع خطا</li>
+<li>- تعداد وقوع</li>
+<li>- زمان رخداد</li>
+<li>- نسخه برنامه</li>
+<li>- محیط اجرا</li>
+<li>- مرورگر و سیستم‌عامل</li>
+<li>- Stack Trace</li>
+<li>- مسیر کاربر پیش از خطا</li>
+<li>- بخش Component درگیر، در صورت پشتیبانی ابزار</li>
+</ul>
+<h3 id="۱۶-۳-error-tracking-چه-اطلاعاتی-جمع-آوری-می-ک-137">۱۶.۳. Error Tracking چه اطلاعاتی جمع‌آوری می‌کند؟</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">داده</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>کاربرد</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Error Message</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>توضیح اولیه خطا</td>
+</tr>
+<tr>
+<th scope="row">Stack Trace</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مسیر اجرای منتهی به خطا</td>
+</tr>
+<tr>
+<th scope="row">Component Stack</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ساختار Componentهای React مرتبط</td>
+</tr>
+<tr>
+<th scope="row">Timestamp</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>زمان وقوع</td>
+</tr>
+<tr>
+<th scope="row">Release</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نسخه برنامه</td>
+</tr>
+<tr>
+<th scope="row">Environment</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Production یا Staging</td>
+</tr>
+<tr>
+<th scope="row">Breadcrumbs</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>رویدادهای منتهی به خطا</td>
+</tr>
+<tr>
+<th scope="row">User Context</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اطلاعات مجاز و غیرحساس مرتبط با کاربر</td>
+</tr>
+<tr>
+<th scope="row">Browser Context</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مرورگر و محیط دستگاه</td>
+</tr>
+</tbody></table>
+<h3 id="۱۶-۴-breadcrumbs-چیست-138">۱۶.۴. Breadcrumbs چیست؟</h3>
+<p>Breadcrumbs مجموعه‌ای از رویدادهای قبلی است که به درک شرایط وقوع خطا کمک می‌کنند.</p>
+<p>مثلاً قبل از وقوع یک خطا، کاربر:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. وارد حساب شده است.</li>
+<li>2. صفحه سفارش‌ها را باز کرده است.</li>
+<li>3. یک فیلتر انتخاب کرده است.</li>
+<li>4. روی جزئیات سفارش کلیک کرده است.</li>
+<li>5. هنگام دریافت اطلاعات خطا رخ داده است.</li>
+</ol>
+<p>ثبت این زنجیره رویدادها می‌تواند پیدا کردن علت خطا را ساده‌تر کند.</p>
+<h3 id="۱۶-۵-ابزارهای-error-tracking-139">۱۶.۵. ابزارهای Error Tracking</h3>
+<p>نمونه‌هایی از ابزارهای شناخته‌شده:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Sentry</li>
+<li>- Bugsnag</li>
+<li>- Datadog</li>
+<li>- Rollbar</li>
+</ul>
+<p>برای مثال، Sentry امکانات ثبت خطا، Stack Trace، اطلاعات Release و زمینه رویداد را ارائه می‌دهد.</p>
+<h3 id="۱۶-۶-source-maps-در-error-tracking-140">۱۶.۶. Source Maps در Error Tracking</h3>
+<p>در Production معمولاً فایل‌های JavaScript Minify می‌شوند.</p>
+<p>در نتیجه Stack Trace ممکن است به فایل‌های فشرده و دشوارخوان اشاره کند.</p>
+<p>Source Map کمک می‌کند محل خطا از فایل تولیدی به فایل اصلی پروژه نگاشت شود.</p>
+<p>این قابلیت برای پیدا کردن خطا در کدهای React، TypeScript و JavaScript تبدیل‌شده بسیار مهم است.</p>
+<p>در صورت استفاده از ابزارهایی مانند Sentry، باید Source Mapهای متناظر با همان نسخه منتشرشده در دسترس ابزار باشند؛ در غیر این صورت ممکن است Stack Trace به شکل Minified باقی بماند. Sentry Help Center+1</p>
+<h3 id="۱۶-۷-error-grouping-141">۱۶.۷. Error Grouping</h3>
+<p>فرض کن یک خطا هزار بار برای کاربران مختلف اتفاق می‌افتد.</p>
+<p>به‌جای اینکه هر بار به‌عنوان یک مشکل کاملاً مستقل بررسی شود، ابزارهای Error Tracking می‌توانند خطاهای مشابه را در یک Issue گروه‌بندی کنند.</p>
+<p>این قابلیت کمک می‌کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تعداد خطاهای تکراری مدیریت شود.</li>
+<li>- مشکلات پرتکرار شناسایی شوند.</li>
+<li>- اولویت‌بندی ساده‌تر شود.</li>
+<li>- اثر یک Release بر خطاها مشخص شود.</li>
+</ul>
+<h3 id="۱۶-۸-release-tracking-142">۱۶.۸. Release Tracking</h3>
+<p>گاهی یک خطا فقط بعد از انتشار نسخه جدید ظاهر می‌شود.</p>
+<p>با ثبت Version یا Release می‌توانیم بررسی کنیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- خطا در کدام نسخه شروع شده است؟</li>
+<li>- آیا پس از اصلاح همچنان وجود دارد؟</li>
+<li>- آیا نسخه جدید خطاهای بیشتری ایجاد کرده است؟</li>
+<li>- آیا خطا فقط روی یک محیط خاص رخ می‌دهد؟</li>
+</ul>
+<h3 id="۱۶-۹-امنیت-و-حریم-خصوصی-در-error-tracking-143">۱۶.۹. امنیت و حریم خصوصی در Error Tracking</h3>
+<p>اطلاعات خطا ممکن است شامل داده‌های حساس باشد.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- اطلاعات احراز هویت</li>
+<li>- Tokenها</li>
+<li>- اطلاعات شخصی</li>
+<li>- داده‌های فرم</li>
+<li>- Request Payload</li>
+<li>- اطلاعات مالی</li>
+</ul>
+<p>بنابراین نباید هر اطلاعاتی را بدون بررسی به سرویس Error Tracking ارسال کنیم.</p>
+<p>باید داده‌های حساس حذف یا Mask شوند و میزان اطلاعات ثبت‌شده با سیاست حریم خصوصی پروژه هماهنگ باشد.</p>
+<p>نکته مصاحبه: Error Tracking جایگزین Debugging نیست؛ بلکه به ما کمک می‌کند خطاهای محیط واقعی را پیدا و تحلیل کنیم.</p>
+<h2 id="۱۷-error-boundaries-144">۱۷. Error Boundaries</h2>
+<h3 id="۱۷-۱-error-boundary-چیست-145">۱۷.۱. Error Boundary چیست؟</h3>
+<p>Error Boundary یک مکانیزم در React برای مدیریت خطاهای مشخصی است که هنگام Render شدن بخش‌های فرزند Component Tree اتفاق می‌افتند.</p>
+<p>به کمک Error Boundary می‌توانیم از خارج شدن کل رابط کاربری از دسترس جلوگیری کنیم و به‌جای بخش خراب‌شده، یک رابط جایگزین نمایش دهیم.</p>
+<p>برای مثال، فرض کن Dashboard دارای چند بخش مستقل است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- اطلاعات کاربر</li>
+<li>- نمودار فروش</li>
+<li>- فهرست سفارش‌ها</li>
+<li>- گزارش مالی</li>
+</ul>
+<p>اگر Component نمودار فروش هنگام Render خطا ایجاد کند، بهتر است فقط همان بخش از UI با پیام خطا جایگزین شود و سایر بخش‌های سالم همچنان قابل‌استفاده باشند.</p>
+<h3 id="۱۷-۲-چرا-error-boundary-مهم-است-146">۱۷.۲. چرا Error Boundary مهم است؟</h3>
+<p>بدون مدیریت مناسب خطاهای Render، ممکن است خطا باعث از بین رفتن رابط کاربری بخش بزرگی از برنامه شود.</p>
+<p>Error Boundary کمک می‌کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- خطا محدود به محدوده مشخصی شود.</li>
+<li>- UI جایگزین نمایش داده شود.</li>
+<li>- امکان تلاش مجدد فراهم شود.</li>
+<li>- اطلاعات خطا ثبت شوند.</li>
+<li>- تجربه کاربر بهتر حفظ شود.</li>
+</ul>
+<h3 id="۱۷-۳-error-boundary-چگونه-کار-می-کند-147">۱۷.۳. Error Boundary چگونه کار می‌کند؟</h3>
+<p>در React، پیاده‌سازی داخلی Error Boundary با دو Lifecycle API مرتبط است:
+الف) getDerivedStateFromError
+این متد زمانی اجرا می‌شود که یک خطای قابل‌گرفتن در Componentهای فرزند رخ دهد.</p>
+<p>کار آن تعیین State لازم برای نمایش رابط جایگزین است.</p>
+<p>این متد باید Pure باشد و برای انجام Side Effect استفاده نشود.
+ب) componentDidCatch
+این متد اطلاعات مربوط به خطا را دریافت می‌کند و برای کارهایی مانند ثبت گزارش و ارسال خطا به سرویس Error Tracking کاربرد دارد.</p>
+<p>در اطلاعات دریافتی، Component Stack نیز می‌تواند به شناسایی محل وقوع خطا کمک کند.</p>
+<p>React این دو API را برای ساخت Error Boundary معرفی می‌کند. React+1</p>
+<h3 id="۱۷-۴-آیا-error-boundary-را-می-توان-با-functio-148">۱۷.۴. آیا Error Boundary را می‌توان با Function Component ساخت؟</h3>
+<p>این سؤال در مصاحبه‌ها مطرح می‌شود.</p>
+<p>در API داخلی React، در حال حاضر معادل مستقیمی برای getDerivedStateFromError و componentDidCatch در یک Function Component معمولی وجود ندارد.</p>
+<p>به همین دلیل Error Boundary کلاسیک به‌صورت Class Component پیاده‌سازی می‌شود.</p>
+<p>البته می‌توان از کتابخانه‌هایی مانند react-error-boundary استفاده کرد تا مدیریت Error Boundary در ساختارهای Function Component راحت‌تر شود. React+1</p>
+<h3 id="۱۷-۵-چه-خطاهایی-توسط-error-boundary-گرفته-نمی-149">۱۷.۵. چه خطاهایی توسط Error Boundary گرفته نمی‌شوند؟</h3>
+<p>این بخش بسیار مهم است.</p>
+<p>Error Boundary همه خطاهای JavaScript برنامه را مدیریت نمی‌کند.</p>
+<p>به‌طور معمول خطاهای زیر را نمی‌گیرد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- خطاهای Event Handlerها</li>
+<li>- خطاهای داخل Callbackهای Async مانند Timeout</li>
+<li>- خطاهای رخ‌داده خارج از محدوده فرزند آن</li>
+<li>- خطاهای خود Error Boundary</li>
+<li>- خطاهای Server-Side Rendering</li>
+</ul>
+<p>React در مستندات خود این محدودیت‌ها را مشخص کرده است. یک استثنای جدیدتر نیز در رفتار React وجود دارد: خطاهای داخل تابعی که از startTransition برمی‌گردد، می‌توانند توسط Error Boundary دریافت شوند. React</p>
+<h3 id="۱۷-۶-error-boundary-در-برابر-try-catch-150">۱۷.۶. Error Boundary در برابر try/catch</h3>
+<p>این تفاوت را دقیق به خاطر بسپار:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>try/catch</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Error Boundary</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت خطای اجرای یک عملیات</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت خطاهای Render فرزندان React</td>
+</tr>
+<tr>
+<th scope="row">Event Handler</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مناسب</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>به‌طور مستقیم مناسب نیست</td>
+</tr>
+<tr>
+<th scope="row">عملیات Async</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>با الگوی مناسب قابل‌استفاده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>به‌طور پیش‌فرض نمی‌گیرد</td>
+</tr>
+<tr>
+<th scope="row">خطای Render فرزند</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مناسب نیست</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مناسب است</td>
+</tr>
+<tr>
+<th scope="row">جایگزینی UI</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>باید خودمان مدیریت کنیم</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>با Fallback UI</td>
+</tr>
+<tr>
+<th scope="row">محدوده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بلوک اجرایی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بخشی از Component Tree</td>
+</tr>
+</tbody></table>
+<p>نکته مهم: قرار دادن عملیات Render یک Component در try/catch معمولی، راهی برای گرفتن خطاهای Render فرزندان React نیست. برای این نوع خطا باید از Error Boundary استفاده شود. React</p>
+<h3 id="۱۷-۷-error-boundary-و-suspense-چه-تفاوتی-دارن-151">۱۷.۷. Error Boundary و Suspense چه تفاوتی دارند؟</h3>
+<p>هر دو می‌توانند باعث نمایش UI جایگزین شوند، اما برای شرایط متفاوتی طراحی شده‌اند.</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Error Boundary</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Suspense</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت خطا</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت حالت انتظار</td>
+</tr>
+<tr>
+<th scope="row">سناریو</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Render Error</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>داده یا ماژول در وضعیت Pending</td>
+</tr>
+<tr>
+<th scope="row">UI جایگزین</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Error Fallback</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Loading Fallback</td>
+</tr>
+<tr>
+<th scope="row">رفتار پس از موفقیت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند بازیابی یا Reset در صورت لزوم</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>محتوای آماده نمایش داده می‌شود</td>
+</tr>
+</tbody></table>
+<p>یک نکته مدرن در React: اگر Promise استفاده‌شده توسط Hook مربوط به use رد شود، خطا می‌تواند به نزدیک‌ترین Error Boundary منتقل شود؛ درحالی‌که Promise در حالت Pending توسط Suspense مدیریت می‌شود. React+1</p>
+<h3 id="۱۷-۸-محل-مناسب-قرار-دادن-error-boundary-152">۱۷.۸. محل مناسب قرار دادن Error Boundary</h3>
+<p>لازم نیست کل برنامه را فقط با یک Error Boundary پوشش دهیم یا برای هر Component یک Boundary مستقل بسازیم.</p>
+<p>باید مرزها را بر اساس محدوده‌ای طراحی کنیم که در صورت بروز خطا، چه بخشی از رابط کاربری باید جایگزین شود.</p>
+<p>برای مثال:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">محدوده</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>رفتار مناسب</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">کل برنامه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Fallback سطح اصلی در صورت خرابی بزرگ</td>
+</tr>
+<tr>
+<th scope="row">صفحه گزارش‌ها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پیام خطا در همان صفحه</td>
+</tr>
+<tr>
+<th scope="row">نمودار فروش</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>جایگزین کردن فقط نمودار</td>
+</tr>
+<tr>
+<th scope="row">پنل اطلاعات کاربر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش خطای محدود به همان بخش</td>
+</tr>
+<tr>
+<th scope="row">فهرست سفارش‌ها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>امکان تلاش مجدد برای بارگذاری بخش</td>
+</tr>
+</tbody></table>
+<h3 id="۱۷-۹-error-boundary-و-retry-153">۱۷.۹. Error Boundary و Retry</h3>
+<p>نمایش پیام خطا به‌تنهایی همیشه کافی نیست.</p>
+<p>در بعضی شرایط می‌توان امکان تلاش مجدد را فراهم کرد.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- کاربر دوباره بارگذاری کند.</li>
+<li>- State خطای Boundary Reset شود.</li>
+<li>- داده‌های جدید دریافت شوند.</li>
+<li>- یک بخش از صفحه دوباره Render شود.</li>
+</ul>
+<p>اما Retry باید متناسب با علت خطا باشد.</p>
+<p>اگر مشکل از داده نامعتبر یا خطای دائمی برنامه است، Retry مکرر فقط خطا را تکرار می‌کند.</p>
+<h3 id="۱۷-۱۰-error-boundary-در-معماری-پروژه-154">۱۷.۱۰. Error Boundary در معماری پروژه</h3>
+<p>در یک پروژه بزرگ فروشگاهی، می‌توان مرزهای خطا را در چند سطح طراحی کرد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Application Boundary</li>
+<li>- Route Boundary</li>
+<li>- Feature Boundary</li>
+<li>- Widget Boundary</li>
+</ul>
+<p>این ساختار کمک می‌کند خرابی یک قابلیت، بخش‌های سالم سیستم را بی‌دلیل از کار نیندازد.</p>
+<h2 id="۱۸-استراتژی-تست-در-یک-پروژه-واقعی-react-155">۱۸. استراتژی تست در یک پروژه واقعی React</h2>
+<p>برای درک ارتباط موضوعات، فرض کنیم یک سامانه فروشگاهی با سه بخش فروشگاه، سیم‌کارت و تعمیرات داریم.</p>
+<p>نباید همه چیز را فقط با یک ابزار یا یک نوع تست بررسی کنیم.</p>
+<h3 id="۱۸-۱-توزیع-تست-بر-اساس-قابلیت-ها-156">۱۸.۱. توزیع تست بر اساس قابلیت‌ها</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">قابلیت</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>تست مناسب</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">محاسبه قیمت سفارش</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Unit</td>
+</tr>
+<tr>
+<th scope="row">محاسبه تخفیف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Unit</td>
+</tr>
+<tr>
+<th scope="row">اعتبارسنجی فرم ورود</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Unit</td>
+</tr>
+<tr>
+<th scope="row">فرم ثبت‌نام</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Component</td>
+</tr>
+<tr>
+<th scope="row">فرم ثبت درخواست تعمیر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Component</td>
+</tr>
+<tr>
+<th scope="row">جدول سفارش‌ها و Pagination</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Integration</td>
+</tr>
+<tr>
+<th scope="row">Context و Hook مدیریت دسترسی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Integration</td>
+</tr>
+<tr>
+<th scope="row">نمایش خطای API</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Component / Integration</td>
+</tr>
+<tr>
+<th scope="row">فرآیند کامل خرید</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>E2E</td>
+</tr>
+<tr>
+<th scope="row">فرآیند ورود و خروج</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>E2E</td>
+</tr>
+<tr>
+<th scope="row">ثبت سفارش تعمیر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>E2E</td>
+</tr>
+<tr>
+<th scope="row">گردش انتقال مالکیت سیم‌کارت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>E2E</td>
+</tr>
+</tbody></table>
+<h3 id="۱۸-۲-نمونه-test-strategy-157">۱۸.۲. نمونه Test Strategy</h3>
+<p>یک استراتژی مناسب می‌تواند چنین اولویت‌هایی داشته باشد:</p>
+<p>لایه اول: Unit Testing</p>
+<p>برای منطق‌هایی که خروجی مشخص دارند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- قیمت نهایی</li>
+<li>- تخفیف</li>
+<li>- اعتبارسنجی</li>
+<li>- مجوزهای دسترسی</li>
+<li>- محاسبه موجودی</li>
+<li>- Reducerها و Selectorها</li>
+</ul>
+<p>لایه دوم: Component و Integration Testing</p>
+<p>برای رفتار رابط کاربری و همکاری اجزای مرتبط:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- فرم‌ها</li>
+<li>- جدول‌ها</li>
+<li>- Modalها</li>
+<li>- Providerها</li>
+<li>- Loading و Error</li>
+<li>- اتصال داده به Componentها</li>
+</ul>
+<p>لایه سوم: E2E Testing</p>
+<p>برای جریان‌های حساس:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ورود و احراز هویت</li>
+<li>- افزودن محصول به سبد</li>
+<li>- ثبت سفارش</li>
+<li>- پیگیری سفارش</li>
+<li>- ثبت درخواست تعمیر</li>
+<li>- فرآیند انتقال سیم‌کارت</li>
+</ul>
+<h3 id="۱۸-۳-ci-و-اجرای-خودکار-تست-ها-158">۱۸.۳. CI و اجرای خودکار تست‌ها</h3>
+<p>در پروژه حرفه‌ای، تست‌ها نباید فقط روی دستگاه توسعه‌دهنده اجرا شوند.</p>
+<p>می‌توان آن‌ها را در CI/CD قرار داد.</p>
+<p>مثلاً پس از Push شدن کد یا ایجاد Pull Request:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. نصب وابستگی‌ها</li>
+<li>2. اجرای Lint</li>
+<li>3. اجرای Type Checking</li>
+<li>4. اجرای Unit Testها</li>
+<li>5. اجرای Component و Integration Testها</li>
+<li>6. بررسی Coverage</li>
+<li>7. اجرای تست‌های E2E منتخب</li>
+<li>8. Build کردن پروژه</li>
+</ol>
+<h2 id="9-بررسی-موفقیت-pipeline-159">9. بررسی موفقیت Pipeline</h2>
+<p>اگر تست‌های ضروری شکست بخورند، تیم می‌تواند از انتشار نسخه معیوب جلوگیری کند.</p>
+<h3 id="۱۸-۴-flaky-test-و-test-isolation-160">۱۸.۴. Flaky Test و Test Isolation</h3>
+<p>یکی از مشکلات مهم در پروژه‌های تست‌شده، Flaky Test است.</p>
+<p>برای کاهش آن:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تست‌ها را مستقل نگه داریم.</li>
+<li>- از وضعیت مشترک نامطمئن پرهیز کنیم.</li>
+<li>- داده‌های تست را کنترل کنیم.</li>
+<li>- به Timing ثابت متکی نباشیم.</li>
+<li>- از Auto-waiting و Assertion مناسب استفاده کنیم.</li>
+<li>- بعد از هر تست وضعیت لازم را پاک‌سازی کنیم.</li>
+<li>- ترتیب اجرای تست‌ها نباید نتیجه را تغییر دهد.</li>
+</ul>
+<p>Playwright تست‌ها را در Browser Contextهای مستقل اجرا می‌کند و مستندات آن بر اهمیت Isolation برای جلوگیری از انتقال خطا بین تست‌ها تأکید دارد. Playwright+1</p>
+<h2 id="۱۹-اشتباهات-رایج-در-testing-و-debugging-161">۱۹. اشتباهات رایج در Testing و Debugging</h2>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">اشتباه</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>چرا مشکل‌ساز است؟</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>راهکار</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">تست نکردن شرایط مرزی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خطاهای پنهان باقی می‌مانند.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Positive و Negative Testing</td>
+</tr>
+<tr>
+<th scope="row">تست فقط در محیط توسعه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تفاوت Production دیده نمی‌شود.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تست Build و Environment واقعی</td>
+</tr>
+<tr>
+<th scope="row">Mocking بیش‌ازحد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تست از رفتار واقعی فاصله می‌گیرد.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Mocking هدفمند</td>
+</tr>
+<tr>
+<th scope="row">وابستگی به جزئیات داخلی Component</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تست با Refactorهای بی‌خطر می‌شکند.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تست رفتار قابل‌مشاهده</td>
+</tr>
+<tr>
+<th scope="row">E2E برای تمام موارد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تست‌ها کند و پرهزینه می‌شوند.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ترکیب سطوح تست</td>
+</tr>
+<tr>
+<th scope="row">تعقیب درصد Coverage</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ممکن است تست‌های بی‌ارزش تولید شود.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تمرکز بر Risk و Assertion</td>
+</tr>
+<tr>
+<th scope="row">استفاده بیش‌ازحد از Test ID</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تست از Accessibility و رفتار کاربر فاصله می‌گیرد.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>اولویت دادن به Role و Label</td>
+</tr>
+<tr>
+<th scope="row">انتظار ثابت در تست Async</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>باعث Flaky Test می‌شود.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>انتظار شرطی و قابل‌تکرار</td>
+</tr>
+<tr>
+<th scope="row">نداشتن Test Isolation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نتایج تست‌ها به هم وابسته می‌شوند.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت داده و محیط مستقل</td>
+</tr>
+<tr>
+<th scope="row">نداشتن Error Tracking</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خطاهای Production دیر شناسایی می‌شوند.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Error Monitoring</td>
+</tr>
+<tr>
+<th scope="row">ثبت اطلاعات حساس در لاگ</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خطر افشای داده ایجاد می‌شود.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Mask و حذف داده حساس</td>
+</tr>
+<tr>
+<th scope="row">استفاده از try/catch برای خطای Render</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خطاهای Render فرزندان را نمی‌گیرد.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Error Boundary</td>
+</tr>
+</tbody></table>
+<h2 id="۲۰-سؤالات-مصاحبه-فصل-۱۷-همراه-پاسخ-پیشنهادی-162">۲۰. سؤالات مصاحبه فصل ۱۷ همراه پاسخ پیشنهادی</h2>
+<h3 id="سؤال-۱-software-testing-چیست-163">سؤال ۱: Software Testing چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Software Testing فرآیند ارزیابی رفتار نرم‌افزار برای اطمینان از صحت عملکرد، شناسایی خطا و بررسی انطباق رفتار واقعی با انتظارات است. این فرآیند می‌تواند دستی یا خودکار باشد و در سطح واحد، Integration و End-to-End انجام شود.</p>
+<h3 id="سؤال-۲-تفاوت-unit-و-integration-testing-چیست-164">سؤال ۲: تفاوت Unit و Integration Testing چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Unit Testing یک واحد مستقل را آزمایش می‌کند، درحالی‌که Integration Testing ارتباط و همکاری چند بخش را بررسی می‌کند. Unit معمولاً سریع‌تر و محدودتر است، اما Integration می‌تواند مشکلات انتقال داده و ناسازگاری میان اجزا را آشکار کند.</p>
+<h3 id="سؤال-۳-e2e-testing-چیست-165">سؤال ۳: E2E Testing چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>در E2E یک جریان کامل کاربر از طریق محیط نزدیک به واقعیت بررسی می‌شود. مثلاً ورود به سایت، جست‌وجوی محصول، افزودن به سبد خرید و ثبت سفارش.</p>
+<h3 id="سؤال-۴-component-testing-چیست-166">سؤال ۴: Component Testing چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Component Testing رفتار یک Component را در شرایط مختلف Props، State و تعاملات کاربر بررسی می‌کند. در این نوع تست، تمرکز روی خروجی قابل‌مشاهده و رفتار Component است.</p>
+<h3 id="سؤال-۵-تفاوت-jest-و-vitest-چیست-167">سؤال ۵: تفاوت Jest و Vitest چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>هر دو ابزار Testing Framework هستند و امکاناتی مانند Test Runner، Assertion و Mocking دارند. Vitest یکپارچگی بیشتری با Vite دارد و از تنظیمات و زیرساخت آن استفاده می‌کند؛ Jest ابزار قدیمی‌تر و دارای اکوسیستم گسترده‌ای است. انتخاب نهایی به ساختار پروژه و نیاز تیم بستگی دارد.
+سؤال ۶: React Testing Library چه مشکلی را حل می‌کند؟
+پاسخ پیشنهادی:</p>
+<p>این کتابخانه تست Componentها را با تمرکز بر تعامل و تجربه قابل‌مشاهده کاربر آسان می‌کند. هدف آن کاهش وابستگی تست‌ها به جزئیات پیاده‌سازی داخلی است.
+سؤال ۷: چرا نباید Componentها را فقط بر اساس State داخلی تست کنیم؟
+پاسخ پیشنهادی:</p>
+<p>چون State داخلی جزئیات پیاده‌سازی است و ممکن است در Refactoring تغییر کند. بهتر است رفتار و نتیجه‌ای را بررسی کنیم که کاربر مشاهده می‌کند.</p>
+<h3 id="سؤال-۸-mocking-چیست-168">سؤال ۸: Mocking چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Mocking جایگزین کردن یک وابستگی واقعی با نمونه کنترل‌شده است. با این کار می‌توانیم پاسخ‌ها، خطاها، فراخوانی‌ها و شرایط خاص را بدون وابستگی به سرویس واقعی بررسی کنیم.</p>
+<h3 id="سؤال-۹-تفاوت-mock-و-spy-چیست-169">سؤال ۹: تفاوت Mock و Spy چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Spy معمولاً برای مشاهده نحوه فراخوانی یک تابع یا رفتار آن استفاده می‌شود. Mock علاوه بر امکان مشاهده تعامل، می‌تواند رفتار و انتظارهای وابستگی را نیز کنترل کند. البته در بعضی ابزارها این اصطلاحات هم‌پوشانی دارند.</p>
+<h3 id="سؤال-۱۰-test-coverage-چیست-170">سؤال ۱۰: Test Coverage چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Coverage نشان می‌دهد تست‌ها چه میزان از خطوط، دستورات، توابع و Branchهای کد را اجرا کرده‌اند. اما Coverage بالا لزوماً نشان‌دهنده کیفیت بالای تست یا نبود خطا نیست.</p>
+<h3 id="سؤال-۱۱-تفاوت-line-coverage-و-branch-coverage-171">سؤال ۱۱: تفاوت Line Coverage و Branch Coverage چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Line Coverage میزان اجرای خطوط کد را اندازه می‌گیرد، اما Branch Coverage بررسی می‌کند مسیرهای مختلف تصمیم‌گیری و شرط‌ها تا چه میزان اجرا شده‌اند.
+سؤال ۱۲: چرا Coverage صددرصدی کافی نیست؟
+پاسخ پیشنهادی:</p>
+<p>چون اجرای تمام خطوط لزوماً به معنی بررسی صحیح خروجی‌ها نیست. ممکن است تمام کد اجرا شود اما Assertion مناسبی برای کشف خروجی اشتباه وجود نداشته باشد.</p>
+<h3 id="سؤال-۱۳-debugging-چیست-172">سؤال ۱۳: Debugging چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Debugging فرآیند بازسازی، تحلیل و شناسایی علت ریشه‌ای خطا و اصلاح آن است. توسعه‌دهنده باید تفاوت رفتار موردانتظار و واقعی را تشخیص دهد و با ابزارهایی مانند Console، Breakpoint و Network علت را پیدا کند.</p>
+<h3 id="سؤال-۱۴-breakpoint-چیست-173">سؤال ۱۴: Breakpoint چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Breakpoint نقطه‌ای است که اجرای برنامه در آن متوقف می‌شود تا بتوان وضعیت متغیرها، Scope و Call Stack را بررسی کرد.</p>
+<h3 id="سؤال-۱۵-تفاوت-step-over-و-step-into-چیست-174">سؤال ۱۵: تفاوت Step Over و Step Into چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Step Over خط فعلی را اجرا می‌کند و به خط بعد می‌رود، بدون اینکه وارد تابع فراخوانی‌شده شود. Step Into وارد تابع می‌شود تا اجرای داخلی آن را بررسی کنیم.
+سؤال ۱۶: React Developer Tools چه کاربردی دارد؟
+پاسخ پیشنهادی:</p>
+<p>برای بررسی Component Tree، Props، State و Hookها از Components Panel استفاده می‌کنیم و برای تحلیل Renderها و مشکلات Performance از Profiler بهره می‌بریم.
+سؤال ۱۷: Error Tracking چه تفاوتی با Debugging دارد؟
+پاسخ پیشنهادی:</p>
+<p>Debugging فرآیند تحلیل و رفع خطا است. Error Tracking ابزار و فرآیندی برای جمع‌آوری، دسته‌بندی و مشاهده خطاهای واقعی کاربران در Production محسوب می‌شود.</p>
+<h3 id="سؤال-۱۸-error-boundary-چیست-175">سؤال ۱۸: Error Boundary چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Error Boundary یک Component ویژه است که خطاهای مشخصی را در Render فرزندان خود دریافت می‌کند و به‌جای بخش خراب‌شده، UI جایگزین نمایش می‌دهد. برای پیاده‌سازی داخلی آن از getDerivedStateFromError و componentDidCatch استفاده می‌شود.
+سؤال ۱۹: آیا Error Boundary تمام خطاهای برنامه را می‌گیرد؟
+پاسخ پیشنهادی:</p>
+<p>خیر. خطاهای Event Handlerها، عملیات Async معمولی، Server-Side Rendering و خطاهای خود Boundary به‌طور معمول توسط آن گرفته نمی‌شوند.
+سؤال ۲۰: آیا می‌توان Error Boundary را با Function Component نوشت؟
+پاسخ پیشنهادی:</p>
+<p>React در حال حاضر API معادل مستقیمی برای Lifecycleهای لازم Error Boundary در Function Component ندارد. معمولاً یک Class Component یا کتابخانه‌ای مانند react-error-boundary برای این هدف استفاده می‌شود.</p>
+<h3 id="سؤال-۲۱-تفاوت-error-boundary-و-suspense-چیست-176">سؤال ۲۱: تفاوت Error Boundary و Suspense چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Error Boundary برای مدیریت خطاست و Suspense برای مدیریت حالت انتظار. یکی UI جایگزین خطا و دیگری UI جایگزین Loading یا Pending را نمایش می‌دهد.
+سؤال ۲۲: چرا E2E Testing را برای تمام تست‌ها استفاده نمی‌کنیم؟
+پاسخ پیشنهادی:</p>
+<p>چون E2E معمولاً کندتر، پرهزینه‌تر و حساس‌تر به محیط اجرا است. بهتر است منطق‌های مستقل با Unit Testing، رفتار Componentها با Component Testing و جریان‌های کلیدی با E2E بررسی شوند.</p>
+<h3 id="سؤال-۲۳-flaky-test-چیست-177">سؤال ۲۳: Flaky Test چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>تستی است که بدون تغییر واقعی در برنامه یا شرایط موردانتظار، گاهی موفق و گاهی ناموفق می‌شود. معمولاً Timing، Race Condition، وابستگی به داده مشترک و Isolation ضعیف در ایجاد آن نقش دارند.
+سؤال ۲۴: برای تست یک فرم ثبت سفارش چه استراتژی‌ای انتخاب می‌کنی؟
+پاسخ پیشنهادی:</p>
+<p>ابتدا منطق‌های مستقل مانند محاسبه قیمت و اعتبارسنجی را Unit Test می‌کنم. سپس رفتار فرم، Loading و Error را در Component Test بررسی می‌کنم. بعد ارتباط فرم، State و API را در Integration Test و در نهایت مسیر کامل خرید را با E2E آزمایش می‌کنم.
+سؤال ۲۵: چگونه خطای یک کاربر در Production را بررسی می‌کنی؟
+پاسخ پیشنهادی:</p>
+<p>ابتدا Error Tracking را بررسی می‌کنم تا Stack Trace، Release، محیط و رویدادهای قبل از خطا را پیدا کنم. سپس Source Map مناسب همان Release را بررسی می‌کنم، مشکل را بازسازی می‌کنم و بعد از رفع آن، تست Regression مناسب می‌نویسم.</p>
+<h2 id="۲۱-چک-لیست-تسلط-بر-فصل-۱۷-178">۲۱. چک‌لیست تسلط بر فصل ۱۷</h2>
+<p>برای ارزیابی میزان تسلط خودت، موارد زیر را مرور کن:</p><p>پیشرفت یادگیری</p><p>0٪</p>
+<h2 id="0-از-21-مورد-تکمیل-شده-179">0 از 21 مورد تکمیل شده</h2>
+<ul class="source-list" role="list">
+<li>[ ] مبانی تست</li>
+</ul>
+<h3 id="تفاوت-verification-و-validation-را-توضیح-می-د-180">تفاوت Verification و Validation را توضیح می‌دهم.</h3>
+<ul class="source-list" role="list">
+<li>[ ] مبانی تست</li>
+</ul>
+<p>Test Case، Test Suite و Assertion را می‌شناسم.</p>
+<ul class="source-list" role="list">
+<li>[ ] مبانی تست</li>
+</ul>
+<p>تفاوت Manual Testing و Automated Testing را می‌دانم.</p>
+<ul class="source-list" role="list">
+<li>[ ] انواع تست</li>
+</ul>
+<p>Unit، Integration و E2E را از هم تفکیک می‌کنم.</p>
+<ul class="source-list" role="list">
+<li>[ ] انواع تست</li>
+</ul>
+<p>تفاوت Component Testing و Integration Testing را توضیح می‌دهم.</p>
+<ul class="source-list" role="list">
+<li>[ ] ابزارها</li>
+</ul>
+<h3 id="نقش-jest-و-vitest-را-می-شناسم-181">نقش Jest و Vitest را می‌شناسم.</h3>
+<ul class="source-list" role="list">
+<li>[ ] ابزارها</li>
+</ul>
+<p>React Testing Library را در جایگاه درست استفاده می‌کنم.</p>
+<ul class="source-list" role="list">
+<li>[ ] ابزارها</li>
+</ul>
+<h3 id="تفاوت-cypress-و-playwright-را-توضیح-می-دهم-182">تفاوت Cypress و Playwright را توضیح می‌دهم.</h3>
+<ul class="source-list" role="list">
+<li>[ ] Mocking</li>
+</ul>
+<h3 id="تفاوت-mock-stub-spy-و-fake-را-می-دانم-183">تفاوت Mock، Stub، Spy و Fake را می‌دانم.</h3>
+<ul class="source-list" role="list">
+<li>[ ] Coverage</li>
+</ul>
+<p>Line، Statement، Function و Branch Coverage را می‌شناسم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Coverage</li>
+</ul>
+<p>می‌دانم Coverage صددرصدی تضمین کیفیت نیست.</p>
+<ul class="source-list" role="list">
+<li>[ ] Debugging</li>
+</ul>
+<p>خطاهای Syntax، Runtime، Logical و Network را تشخیص می‌دهم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Debugging</li>
+</ul>
+<p>از Breakpoint و Call Stack استفاده می‌کنم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Debugging</li>
+</ul>
+<p>Step Over، Step Into و Step Out را می‌شناسم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Browser DevTools</li>
+</ul>
+<p>تب‌های Console، Network، Sources و Application را می‌شناسم.</p>
+<ul class="source-list" role="list">
+<li>[ ] React DevTools</li>
+</ul>
+<p>از Components و Profiler استفاده می‌کنم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Error Tracking</li>
+</ul>
+<p>مفهوم Breadcrumb و Release Tracking را می‌دانم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Error Tracking</li>
+</ul>
+<p>نقش Source Map در خطاهای Production را توضیح می‌دهم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Error Boundary</li>
+</ul>
+<p>محدودیت‌های Error Boundary را می‌دانم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Error Boundary</li>
+</ul>
+<h3 id="تفاوت-error-boundary-و-suspense-را-توضیح-می-د-184">تفاوت Error Boundary و Suspense را توضیح می‌دهم.</h3>
+<ul class="source-list" role="list">
+<li>[ ] Architecture</li>
+</ul>
+<p>برای یک قابلیت، استراتژی تست چندلایه طراحی می‌کنم.
+شروع دوباره</p>
+<h2 id="۲۲-منابع-رسمی-برای-مطالعه-بیشتر-185">۲۲. منابع رسمی برای مطالعه بیشتر</h2>
+<p>برای مطالعه عمیق‌تر، این مستندات و منابع اصلی پیشنهاد می‌شوند:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">منبع</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>موضوع</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">React Developer Tools</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بررسی Componentها و Profiler</td>
+</tr>
+<tr>
+<th scope="row">React Component API</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Error Boundaries</td>
+</tr>
+<tr>
+<th scope="row">React Testing Library</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تست رفتار Componentها</td>
+</tr>
+<tr>
+<th scope="row">Testing Library Guiding Principles</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>فلسفه تست مبتنی بر رفتار کاربر</td>
+</tr>
+<tr>
+<th scope="row">Jest Documentation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Jest و ساختار تست</td>
+</tr>
+<tr>
+<th scope="row">Jest Mock Functions</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Mocking</td>
+</tr>
+<tr>
+<th scope="row">Vitest Documentation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تست در پروژه‌های Vite</td>
+</tr>
+<tr>
+<th scope="row">Vitest Coverage</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>گزارش پوشش کد</td>
+</tr>
+<tr>
+<th scope="row">Cypress Documentation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Component و E2E Testing</td>
+</tr>
+<tr>
+<th scope="row">Playwright Documentation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تست مرورگر</td>
+</tr>
+<tr>
+<th scope="row">Playwright Debugging</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Debugging و Trace</td>
+</tr>
+<tr>
+<th scope="row">Chrome DevTools</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ابزارهای Debug مرورگر</td>
+</tr>
+<tr>
+<th scope="row">Sentry Documentation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Error Tracking و Monitoring</td>
+</tr>
+</tbody></table>
+<h2 id="جمع-بندی-فصل-186">جمع‌بندی فصل</h2>
+<p>در این فصل یاد گرفتیم Testing و Debugging دو بخش مکمل از فرآیند توسعه نرم‌افزار هستند.</p>
+<p>Testing کمک می‌کند رفتار موردانتظار را از قبل تعریف و بررسی کنیم. Debugging کمک می‌کند وقتی رفتار واقعی با انتظار ما متفاوت است، علت مشکل را پیدا کنیم.</p>
+<p>برای توسعه حرفه‌ای React باید بتوانیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- منطق‌های مستقل را با Unit Test بررسی کنیم.</li>
+<li>- ارتباط بخش‌ها را با Integration Test بسنجیم.</li>
+<li>- Componentها را از دید کاربر آزمایش کنیم.</li>
+<li>- جریان‌های اصلی کاربر را با E2E Test پوشش دهیم.</li>
+<li>- از Jest یا Vitest برای اجرای تست‌ها استفاده کنیم.</li>
+<li>- با React Testing Library تست‌های رفتاری بنویسیم.</li>
+<li>- برای تست مرورگر از Cypress یا Playwright استفاده کنیم.</li>
+<li>- وابستگی‌ها را با Mocking به شکل هدفمند کنترل کنیم.</li>
+<li>- Coverage را به‌عنوان معیار کمکی کیفیت بررسی کنیم.</li>
+<li>- با Browser DevTools و React DevTools خطاها را تحلیل کنیم.</li>
+<li>- خطاهای Production را با Error Tracking پایش کنیم.</li>
+<li>- با Error Boundary از خراب شدن بخش‌های سالم رابط کاربری جلوگیری کنیم.</li>
+</ul>
+<p>مهم‌ترین نکته این فصل: توسعه‌دهنده حرفه‌ای فقط کسی نیست که قابلیت را پیاده‌سازی می‌کند؛ بلکه باید بتواند صحت آن را ثابت کند، خطاهای آن را پیدا کند و در برابر تغییرات آینده از عملکرد صحیح آن محافظت کند.</p>
+<p>فصل بعدی پیشنهادی: فصل ۱۸. TypeScript در React؛ شامل TypeScript Basics، Type Annotation، Interface و Type، Generics، Union و Intersection، Type Props، Type State، Typing Hooks، Eventها، API Responseها و الگوهای پیشرفته TypeScript در React.</p></article>
+<details class="page-outline sticky rounded-2xl border" id="pageOutline" open="">
+<summary>در این صفحه</summary>
+<nav aria-label="پرش به سرفصل‌های این فصل"><ol class="heading-list" id="headingToc"></ol></nav>
+</details>
+</div>
+<section class="chapter-test-cta" aria-labelledby="chapterTestTitle">
+  <div class="chapter-test-copy">
+    <span class="chapter-test-kicker">MR · KNOWLEDGE CHECK</span>
+    <h2 id="chapterTestTitle">آمادگی خودت را در این فصل بسنج</h2>
+    <p>به پرسش‌های مرتبط با همین فصل پاسخ بده و بعد از فکر کردن، پاسخ تشریحی هر سؤال را بررسی کن.</p>
+  </div>
+  <a class="chapter-test-button" href="questions.html?chapter=17" aria-label="شروع آزمون فصل 17: Testing و Debugging">
+    <span class="chapter-test-button-icon" aria-hidden="true">✓</span>
+    <span><strong>آزمون و تست این فصل</strong><small>مشاهده سؤال‌های مرتبط با فصل ۱۷</small></span>
+    <span class="chapter-test-arrow" aria-hidden="true">←</span>
+  </a>
+</section>
+
+<nav aria-label="ناوبری فصل‌ها" class="reader-footer-nav">
+<a aria-label="فصل قبلی" class="footer-card next flex items-center" href="index.html#toc" id="prevChapterFooter">
+<span aria-hidden="true" class="footer-arrow">→</span>
+<span class="footer-meta"><span class="footer-kicker">فصل قبلی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+</a>
+<a class="footer-card home-card flex items-center" href="index.html#toc" id="homeChapterFooter"><span aria-hidden="true">⌂</span><span class="footer-name">فهرست</span></a>
+<a aria-label="فصل بعدی" class="footer-card prev flex items-center" href="index.html#toc" id="nextChapterFooter">
+<span class="footer-meta"><span class="footer-kicker">فصل بعدی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+<span aria-hidden="true" class="footer-arrow">←</span>
+</a>
+</nav>
+</div>
+</main>
+<dialog aria-labelledby="globalSearchTitle" class="global-search-dialog" id="globalSearchDialog">
+<div class="global-search-panel" dir="rtl">
+<div class="global-search-heading">
+<div><span class="search-eyebrow">MR · جست‌وجوی هوشمند جزوه</span><h2 id="globalSearchTitle">دنبال چه موضوعی می‌گردی؟</h2></div>
+<button aria-label="بستن جست‌وجو" class="tool-btn search-close" data-search-close="" type="button">✕</button>
+</div>
+<label class="global-search-field">
+<span class="sr-only">عبارت جست‌وجو</span>
+<span aria-hidden="true">⌕</span>
+<input autocomplete="off" id="globalSearchInput" placeholder="نام فصل، سرفصل، مفهوم یا سؤال را بنویس…" type="search"/>
+<kbd>ESC</kbd>
+</label>
+<div class="global-search-meta"><span aria-live="polite" id="globalSearchCount">جست‌وجو در فصل‌ها، سرفصل‌ها و بانک سؤال</span><span class="search-shortcut-hint">Ctrl / ⌘ + K</span></div>
+<div aria-label="نتایج جست‌وجو" class="global-search-results" id="globalSearchResults" role="listbox"></div>
+<div class="global-search-empty" id="globalSearchEmpty">برای شروع، نام یک مفهوم یا بخشی از عنوان را وارد کن.</div>
+</div>
+</dialog></body>
+</html>

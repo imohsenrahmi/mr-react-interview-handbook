@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#faf8f3" name="theme-color"/>
+<meta content="جزوه فارسی آمادگی مصاحبه React در قالب کتاب‌خوان دیجیتال." name="description"/>
+<title>چرخه حیات و فرآیند رندرینگ</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="preload"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.tailwindcss.com"></script>
+<script defer="True" src="assets/js/search-index.js"></script><script defer="" src="assets/js/main.js"></script>
+<script defer="" src="assets/js/reader-enhancements.js"></script><script defer="True" src="assets/js/search.js"></script>
+</head>
+<body data-chapter-id="6" data-page="chapter">
+<a class="skip-link" href="#mainContent">رفتن به محتوای اصلی</a>
+<div aria-label="پیشرفت مطالعه" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="reading-progress fixed top-0 inset-x-0 h-[3px]" id="readingProgressBar" role="progressbar"><span id="progressFill"></span></div>
+<header class="reader-topbar" role="banner">
+  <div class="topbar-brand-group">
+    <button aria-controls="readerSidebar" aria-expanded="true" aria-label="باز کردن فهرست فصل‌ها" class="tool-btn topbar-menu-toggle" id="menuToggle" type="button">
+      <span aria-hidden="true" class="tool-icon">☰</span><span class="tool-label">فهرست</span>
+    </button>
+    <a aria-label="MR — صفحه اصلی کتاب‌خوان React" class="topbar-brand" href="index.html">
+      <span aria-hidden="true" class="brand-mark">MR</span>
+      <span class="brand-name"><strong>MR</strong><small>React E-Reader</small></span>
+    </a>
+  </div>
+  <div class="topbar-context">
+    <span class="topbar-eyebrow">MR · READING SPACE</span>
+    <span class="topbar-title" id="currentChapterTitle">کتابخانه مطالعه</span>
+  </div>
+  <nav aria-label="ابزارهای مطالعه" class="topbar-tools">
+    <button aria-controls="globalSearchDialog" aria-haspopup="dialog" aria-label="جست‌وجوی سراسری فصل‌ها و سرفصل‌ها" class="tool-btn search-trigger" id="globalSearchToggle" type="button"><span aria-hidden="true" class="tool-icon">⌕</span><span class="tool-label">جست‌وجو</span></button>
+    <a aria-label="بانک مستقل سؤالات مصاحبه" class="tool-btn questions-nav-link" href="questions.html"><span aria-hidden="true" class="tool-icon">؟</span><span class="tool-label">بانک سؤال</span></a>
+    <div aria-label="تنظیم اندازه متن" class="toolbar-group font-tools">
+      <button aria-label="کوچک‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontDecrease" title="کوچک‌تر کردن قلم" type="button">A−</button>
+      <button aria-label="بزرگ‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontIncrease" title="بزرگ‌تر کردن قلم" type="button">A+</button>
+    </div>
+    <button aria-label="فعال‌کردن پوسته تاریک" aria-pressed="false" class="tool-btn theme-toggle" id="themeToggle" title="تغییر پوسته" type="button"><span aria-hidden="true" class="tool-icon" data-theme-icon="">☾</span></button>
+    <a aria-label="بازگشت به صفحه اصلی" class="tool-btn topbar-home-link" href="index.html"><span aria-hidden="true" class="tool-icon">⌂</span><span class="tool-label">خانه</span></a>
+    <div aria-label="جابجایی میان فصل‌ها" class="chapter-top-nav">
+      <a aria-label="فصل قبلی" class="tool-btn" href="index.html#toc" id="prevChapterTop"><span aria-hidden="true">→</span></a>
+      <a aria-label="فصل بعدی" class="tool-btn" href="index.html#toc" id="nextChapterTop"><span aria-hidden="true">←</span></a>
+    </div>
+  </nav>
+</header>
+<button aria-label="بستن فهرست فصل‌ها" class="drawer-backdrop" id="drawerBackdrop" type="button"></button>
+<aside aria-hidden="false" aria-label="فهرست فصل‌ها" class="reader-sidebar fixed right-0 z-50" id="readerSidebar">
+<div class="sidebar-heading">
+<div><h2>فهرست فصل‌ها</h2><div class="sidebar-subtitle" id="progressLabel">۲۰ فصل</div></div>
+<button aria-label="بستن فهرست" class="tool-btn sidebar-close" id="sidebarClose" type="button">✕</button>
+</div>
+<nav aria-label="ناوبری فصل‌ها"><ol class="toc-list" id="sidebarToc"></ol></nav>
+</aside>
+<main class="reader-main min-h-screen" id="mainContent" role="main">
+<div class="reader-shell mx-auto w-full">
+<div class="reader-layout grid items-start">
+<article aria-labelledby="chapterHeading" class="reader-article w-full" id="chapterArticle"><h1 class="chapter-title" id="chapterHeading">فصل ششم: چرخه حیات و فرآیند رندرینگ در React</h1>
+<p>جزوه جامع آمادگی مصاحبه React | سطح Mid-Level تا Advanced | آموزش مفهومی بدون کدنویسی</p>
+<p>این فصل یکی از مهم‌ترین فصل‌های React برای مصاحبه شغلی است؛ چون تقریباً تمام رفتارهای مربوط به State، Props، Hooks، Effectها، Performance و مدیریت Componentها به چرخه حیات و فرآیند رندرینگ ارتباط دارند.</p>
+<p>در این فصل باید بتوانی به این سؤالات پاسخ بدهی:</p>
+<p>یک Component از چه زمانی وارد React Tree می‌شود؟</p>
+<p>Mount شدن و Update شدن چه تفاوتی دارند؟</p>
+<p>چه عواملی باعث Re-render شدن Component می‌شوند؟</p>
+<p>آیا هر بار Render شدن به معنای تغییر DOM است؟</p>
+<h3 id="تفاوت-render-phase-و-commit-phase-چیست-1">تفاوت Render Phase و Commit Phase چیست؟</h3>
+<p>چرا State در هر Render یک Snapshot محسوب می‌شود؟</p>
+<p>React چگونه چندین به‌روزرسانی State را Batch می‌کند؟</p>
+<p>چرا در Strict Mode بعضی عملیات‌ها در محیط توسعه بیشتر از انتظار اجرا می‌شوند؟</p>
+<p>React چگونه تشخیص می‌دهد State یک Component باید حفظ شود یا Reset شود؟</p>
+<h3 id="تفاوت-render-و-re-render-دقیقا-چیست-2">تفاوت Render و Re-render دقیقاً چیست؟</h3>
+<p>نکته کلیدی این فصل: برای فهم درست React باید سه موضوع را از هم جدا کنی:</p>
+<ol class="source-list" role="list">
+<li>1. چرخه حضور یک Component در React Tree.</li>
+<li>2. فرآیند محاسبه و اعمال تغییرات رابط کاربری.</li>
+<li>3. نحوه نگهداری State و هویت Component در رندرهای مختلف.</li>
+</ol>
+<p>این سه موضوع به یکدیگر مرتبط‌اند، اما یک مفهوم واحد نیستند.</p>
+<h2 id="بخش-اول-component-lifecycle-3">بخش اول: Component Lifecycle</h2>
+<h2 id="۱-component-lifecycle-چیست-4">۱. Component Lifecycle چیست؟</h2>
+<p>Lifecycle یا چرخه حیات Component به مجموعه مراحل و اتفاقاتی گفته می‌شود که یک Component از زمان ورود به درخت React تا زمان خارج‌شدن از آن تجربه می‌کند.</p>
+<p>یک Component را مانند یک موجودیت در نظر بگیر که در طول اجرای برنامه مراحل مختلفی را طی می‌کند:</p>
+<p>ایجاد و ورود به ساختار UI</p>
+<p>نمایش در رابط کاربری</p>
+<p>دریافت اطلاعات جدید</p>
+<p>به‌روزرسانی بر اساس تغییرات</p>
+<p>حذف از ساختار رابط کاربری</p>
+<p>به این فرآیند چرخه حیات Component گفته می‌شود.</p>
+<h3 id="۱-۱-سه-مرحله-اصلی-lifecycle-5">۱.۱. سه مرحله اصلی Lifecycle</h3>
+<p>در مدل کلاسیک React سه مرحله اصلی برای چرخه حیات Component در نظر گرفته می‌شود:</p>
+<p>Mounting</p>
+<p>اولین ورود Component به درخت React و آماده‌شدن برای نمایش.</p>
+<p>Updating</p>
+<p>به‌روزرسانی Component در اثر تغییر Props، State یا شرایط مرتبط.</p>
+<p>Unmounting</p>
+<p>خارج‌شدن Component از درخت React و پایان حضور آن در ساختار UI.</p>
+<p>این تقسیم‌بندی برای درک رفتار Componentها بسیار مفید است؛ اما یک نکته مهم دارد:</p>
+<p>در Functional Componentها ما معمولاً با متدهای Lifecycle کلاس‌ها کار نمی‌کنیم. در عوض از Hooks مانند useEffect و سازوکارهای مربوط به Render و Cleanup استفاده می‌کنیم.</p>
+<h3 id="۱-۲-چرا-lifecycle-اهمیت-دارد-6">۱.۲. چرا Lifecycle اهمیت دارد؟</h3>
+<p>فرض کن یک Component برای نمایش اطلاعات آب‌وهوا طراحی کرده‌ای.</p>
+<p>این Component ممکن است:</p>
+<p>هنگام ورود به صفحه درخواست API ارسال کند.</p>
+<p>نتیجه درخواست را نمایش دهد.</p>
+<p>با تغییر شهر، اطلاعات جدید دریافت کند.</p>
+<p>هنگام خروج کاربر از صفحه، Subscription یا Timer خود را پاک‌سازی کند.</p>
+<p>برای مدیریت درست این رفتارها باید بدانیم Component در چه مرحله‌ای از چرخه حیات قرار دارد.</p>
+<p>درک Lifecycle کمک می‌کند:</p>
+<p>عملیات جانبی در زمان مناسب اجرا شوند.</p>
+<p>منابع غیرضروری آزاد شوند.</p>
+<p>State به‌درستی حفظ شود.</p>
+<p>از درخواست‌های تکراری غیرضروری جلوگیری شود.</p>
+<p>خطاهای مربوط به Mount و Unmount کاهش پیدا کنند.</p>
+<p>عملکرد برنامه قابل‌پیش‌بینی‌تر شود.</p>
+<h3 id="۱-۳-lifecycle-در-class-component-و-functional-7">۱.۳. Lifecycle در Class Component و Functional Component</h3>
+<p>در Class Componentها Lifecycle از طریق متدهای اختصاصی مدیریت می‌شد.</p>
+<p>در Functional Componentها Hooks امکان مدیریت رفتارهای مشابه را فراهم می‌کنند؛ اما نباید تصور کرد Hookها صرفاً جایگزین یک‌به‌یک متدهای قدیمی هستند.</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">مفهوم</th><th scope="col">Class Component</th><th scope="col">Functional Component</th></tr></thead><tbody><tr><th scope="row">اولین Mount</th><td>componentDidMount</td><td>Effect با وابستگی خالی، پس از Commit</td></tr><tr><th scope="row">به‌روزرسانی</th><td>componentDidUpdate</td><td>Effect با وابستگی‌ها</td></tr><tr><th scope="row">پاک‌سازی</th><td>componentWillUnmount</td><td>Cleanup Function</td></tr><tr><th scope="row">مدیریت وضعیت</th><td>this.state</td><td>State Hooks</td></tr><tr><th scope="row">دسترسی به Props</th><td>this.props</td><td>Props ورودی تابع</td></tr></tbody></table>
+<p>نکته مهم: Effect در Functional Component دقیقاً معادل Lifecycle Method نیست. Effect برای همگام‌سازی Component با سیستم‌های خارجی طراحی شده است و زمان‌بندی آن نیز با Lifecycle Methodهای کلاس تفاوت‌هایی دارد.</p>
+<h3 id="سؤال-مصاحبه-ای-8">سؤال مصاحبه‌ای</h3>
+<h3 id="lifecycle-در-react-چیست-9">Lifecycle در React چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Lifecycle به مراحل حضور Component در React Tree اشاره دارد؛ از Mount شدن تا به‌روزرسانی و در نهایت Unmount شدن. شناخت این مراحل برای مدیریت Effectها، منابع خارجی، State و پاک‌سازی عملیات‌های جانبی اهمیت دارد.</p>
+<h2 id="۲-mounting-10">۲. Mounting</h2>
+<h3 id="۲-۱-mounting-چیست-11">۲.۱. Mounting چیست؟</h3>
+<p>Mounting مرحله‌ای است که Component برای نخستین بار وارد React Tree می‌شود.</p>
+<p>یعنی React تصمیم می‌گیرد Component را به‌عنوان بخشی از رابط کاربری مدیریت کند.</p>
+<p>برای مثال، کاربر وارد صفحه محصولات می‌شود و Component مربوط به فهرست محصولات برای اولین بار در ساختار برنامه قرار می‌گیرد.</p>
+<p>این Component وارد مرحله Mount می‌شود.</p>
+<h3 id="۲-۲-در-mount-چه-اتفاقی-می-افتد-12">۲.۲. در Mount چه اتفاقی می‌افتد؟</h3>
+<p>در یک مدل مفهومی از Functional Component:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. React قرار می‌دهد که Component در ساختار UI حضور داشته باشد.</li>
+<li>2. Component برای محاسبه خروجی اولیه Render می‌شود.</li>
+<li>3. React خروجی آن را بررسی و با ساختار موردنیاز هماهنگ می‌کند.</li>
+<li>4. تغییرات لازم در مرحله Commit اعمال می‌شوند.</li>
+<li>5. Effectهای مربوط به Commit و بعد از آن، طبق نوع Effect، اجرا می‌شوند.</li>
+<li>6. Component در ساختار UI حضور پیدا می‌کند و می‌تواند به تعاملات کاربر پاسخ دهد.</li>
+</ol>
+<p>نکته: در اینجا نباید Render و Mount را مترادف در نظر بگیری. Render بخشی از فرآیند محاسبه UI است؛ Mount به ورود Component به ساختار React اشاره دارد.</p>
+<h3 id="۲-۳-mounting-در-class-component-13">۲.۳. Mounting در Class Component</h3>
+<p>در Class Componentها متدهای مهم این مرحله عبارت‌اند از:</p>
+<p>Constructor</p>
+<p>برای مقداردهی اولیه Instance و State اولیه کاربرد دارد.</p>
+<p>Render</p>
+<p>خروجی موردنظر UI را توصیف می‌کند.</p>
+<p>ComponentDidMount</p>
+<p>بعد از اینکه Component در DOM قرار گرفت و Commit انجام شد، اجرا می‌شود.</p>
+<p>این متد در Class Component محل متداول اجرای بعضی عملیات‌های جانبی مانند دریافت داده یا اتصال به منابع خارجی بود.</p>
+<h3 id="۲-۴-mounting-در-functional-component-14">۲.۴. Mounting در Functional Component</h3>
+<p>در Functional Componentها پس از اولین Commit، Effectهای مربوطه اجرا می‌شوند.</p>
+<p>مثلاً اگر یک Effect با وابستگی خالی داشته باشیم، در حالت عادی پس از Mount شدن Component اجرا می‌شود.</p>
+<p>البته در React Strict Mode محیط توسعه، ممکن است چرخه اضافی Setup و Cleanup برای بررسی صحیح‌بودن Effect اجرا شود.</p>
+<h3 id="۲-۵-چه-چیزهایی-باعث-mount-شدن-یک-component-می-15">۲.۵. چه چیزهایی باعث Mount شدن یک Component می‌شوند؟</h3>
+<p>نمونه‌های رایج:</p>
+<p>اولین نمایش Component در صفحه</p>
+<p>نمایش شرطی یک Component</p>
+<p>اضافه‌شدن یک Component به لیست</p>
+<p>تغییر ساختار UI به شکلی که Component جدیدی ایجاد شود</p>
+<p>تغییر Type یا Key در موقعیتی که باعث ایجاد هویت جدید شود</p>
+<h3 id="۲-۶-آیا-re-render-باعث-mount-مجدد-می-شود-16">۲.۶. آیا Re-render باعث Mount مجدد می‌شود؟</h3>
+<p>خیر.</p>
+<p>این یکی از مهم‌ترین تفاوت‌هایی است که باید یاد بگیری.</p>
+<p>اگر یک Component با همان هویت قبلی دوباره Render شود، معمولاً Update اتفاق افتاده است، نه Mount مجدد.</p>
+<p>اما اگر هویت Component تغییر کند، ممکن است React Component قبلی را حذف کند و Component جدیدی ایجاد کند.</p>
+<p>این موضوع در بخش Component Identity با جزئیات بررسی می‌شود.</p>
+<h3 id="سؤال-مصاحبه-ای-17">سؤال مصاحبه‌ای</h3>
+<p>آیا هر بار که تابع Functional Component اجرا می‌شود، Component دوباره Mount شده است؟</p>
+<p>خیر. اجرای مجدد تابع معمولاً به معنی Re-render است. Mount فقط زمانی اتفاق می‌افتد که Component برای نخستین بار با هویت مشخص وارد React Tree شود.</p>
+<h2 id="۳-updating-18">۳. Updating</h2>
+<h3 id="۳-۱-updating-چیست-19">۳.۱. Updating چیست؟</h3>
+<p>Updating مرحله‌ای از چرخه حیات است که Component پس از Mount شدن، به دلیل تغییرات جدید، مجدداً به‌روزرسانی می‌شود.</p>
+<p>این تغییرات معمولاً می‌توانند از موارد زیر ناشی شوند:</p>
+<p>تغییر State</p>
+<p>دریافت Props جدید</p>
+<p>تغییر Context مورد استفاده</p>
+<p>به‌روزرسانی ساختار والد</p>
+<p>تغییرات مرتبط با هویت و موقعیت Component</p>
+<h3 id="۳-۲-مثال-مفهومی-20">۳.۲. مثال مفهومی</h3>
+<p>فرض کن یک Component برای نمایش تعداد محصولات سبد خرید داریم.</p>
+<p>در ابتدا تعداد محصولات برابر سه است.</p>
+<p>کاربر یک محصول جدید اضافه می‌کند.</p>
+<p>اکنون تعداد به چهار تغییر می‌کند.</p>
+<p>React وضعیت جدید را در نظر می‌گیرد و Componentهای مربوطه را برای محاسبه UI جدید وارد فرآیند Render می‌کند.</p>
+<p>اگر ساختار نهایی تغییر کرده باشد، تغییرات لازم در مرحله Commit روی DOM اعمال می‌شوند.</p>
+<h3 id="۳-۳-updating-در-class-component-21">۳.۳. Updating در Class Component</h3>
+<p>در Class Componentها متدهای مهم عبارت‌اند از:</p>
+<p>ComponentDidUpdate</p>
+<p>بعد از Update و Commit مربوطه اجرا می‌شود.</p>
+<p>این متد می‌تواند برای واکنش به تغییر Props یا State مورد استفاده قرار بگیرد.</p>
+<p>اما باید دقت کرد که نباید بدون کنترل مناسب باعث Update بی‌نهایت شود.</p>
+<p>ShouldComponentUpdate</p>
+<p>برای مشخص‌کردن اینکه آیا Component باید در شرایط خاص دوباره Render شود یا خیر استفاده می‌شد.</p>
+<p>این متد امکان بهینه‌سازی دستی فرآیند Re-render را فراهم می‌کرد.</p>
+<p>GetDerivedStateFromProps</p>
+<p>برای محاسبه State مشتق‌شده از Props کاربرد داشت؛ البته استفاده غیرضروری از State مشتق‌شده می‌تواند پیچیدگی ایجاد کند.</p>
+<h3 id="۳-۴-updating-در-functional-component-22">۳.۴. Updating در Functional Component</h3>
+<p>در Functional Componentها با تغییر وابستگی‌های Effect می‌توان عملیات همگام‌سازی مرتبط را مجدداً اجرا کرد.</p>
+<p>برای مثال:</p>
+<p>یک Component اطلاعات مربوط به یک محصول را دریافت می‌کند.</p>
+<p>وقتی شناسه محصول تغییر می‌کند، Effect مربوط به دریافت اطلاعات باید با شناسه جدید دوباره اجرا شود.</p>
+<p>در این حالت React ابتدا Cleanup Effect قبلی را اجرا می‌کند و سپس Setup جدید را اجرا خواهد کرد.</p>
+<p>البته زمان‌بندی دقیق Cleanup و Setup به نوع Effect و نحوه Commit وابسته است.</p>
+<h3 id="۳-۵-تفاوت-updating-و-re-rendering-23">۳.۵. تفاوت Updating و Re-rendering</h3>
+<p>Updating یک مفهوم مرتبط با تغییرات در Component موجود است.</p>
+<p>Re-rendering به اجرای مجدد فرآیند محاسبه خروجی Component اشاره دارد.</p>
+<p>این دو بسیار به هم مرتبط هستند؛ اما برای تحلیل دقیق باید تفکیک شوند.</p>
+<h3 id="سؤال-مصاحبه-ای-24">سؤال مصاحبه‌ای</h3>
+<p>چه زمانی یک Component Update می‌شود؟</p>
+<p>پاسخ:</p>
+<p>وقتی Component با همان هویت در React Tree باقی بماند اما اطلاعات یا وضعیت موردنیاز آن تغییر کند، React می‌تواند آن را وارد فرآیند Re-render کند. تغییر State، Props یا Context از دلایل رایج آن هستند.</p>
+<h2 id="۴-unmounting-25">۴. Unmounting</h2>
+<h3 id="۴-۱-unmounting-چیست-26">۴.۱. Unmounting چیست؟</h3>
+<p>Unmounting زمانی اتفاق می‌افتد که یک Component از React Tree خارج شود.</p>
+<p>در این حالت Component دیگر بخشی از ساختار فعال رابط کاربری نیست.</p>
+<p>برای مثال:</p>
+<p>کاربر وارد صفحه جست‌وجو می‌شود.</p>
+<p>Component جست‌وجو Mount می‌شود.</p>
+<p>کاربر از صفحه خارج می‌شود و Component جست‌وجو دیگر لازم نیست.</p>
+<p>React آن را Unmount می‌کند.</p>
+<h3 id="۴-۲-هنگام-unmount-چه-اتفاقی-می-افتد-27">۴.۲. هنگام Unmount چه اتفاقی می‌افتد؟</h3>
+<p>در مدل Functional Component:</p>
+<p>Component از درخت فعال React خارج می‌شود.</p>
+<p>State مربوط به آن در آن جایگاه دیگر حفظ نمی‌شود.</p>
+<p>Cleanup مربوط به Effectهای فعال اجرا می‌شود.</p>
+<p>منابع جانبی ایجادشده توسط Component باید مدیریت و آزاد شوند.</p>
+<p>Refهای مرتبط با DOM می‌توانند پاک‌سازی شوند.</p>
+<h3 id="۴-۳-cleanup-function-چیست-28">۴.۳. Cleanup Function چیست؟</h3>
+<p>Cleanup Function تابعی است که از Effect برگردانده می‌شود و برای پاک‌سازی یا پایان‌دادن به یک عملیات جانبی استفاده می‌شود.</p>
+<p>کاربردهای مهم:</p>
+<p>حذف Event Listener</p>
+<p>توقف Timer و Interval</p>
+<p>لغو Subscription</p>
+<p>آزادسازی اتصال WebSocket</p>
+<p>لغو درخواست Fetch در صورت امکان</p>
+<p>پاک‌سازی منابع خارجی</p>
+<h3 id="۴-۴-cleanup-فقط-هنگام-unmount-اجرا-می-شود-29">۴.۴. Cleanup فقط هنگام Unmount اجرا می‌شود؟</h3>
+<p>خیر.</p>
+<p>این نکته بسیار مهم است.</p>
+<p>در Effectهایی که Dependency دارند، وقتی وابستگی‌ها تغییر کنند، React ابتدا Cleanup مربوط به اجرای قبلی را انجام می‌دهد و سپس Effect جدید را اجرا می‌کند.</p>
+<p>پس Cleanup می‌تواند در دو وضعیت اتفاق بیفتد:</p>
+<ol class="source-list" role="list">
+<li>1. قبل از اجرای مجدد Effect به دلیل تغییر Dependency.</li>
+<li>2. هنگام حذف Component از React Tree.</li>
+</ol>
+<h3 id="۴-۵-تفاوت-cleanup-و-unmount-30">۴.۵. تفاوت Cleanup و Unmount</h3>
+<p>Cleanup بخشی از مدیریت Effect است.</p>
+<p>Unmount مرحله‌ای از Lifecycle Component است.</p>
+<p>بنابراین Cleanup می‌تواند بدون Unmount نیز رخ دهد.</p>
+<p>مثلاً Component همچنان در صفحه باقی مانده، اما مقدار شناسه محصول تغییر کرده است.</p>
+<p>React می‌تواند Effect قبلی را پاک‌سازی و Effect جدید را اجرا کند؛ بدون اینکه Component Unmount شود.</p>
+<h3 id="۴-۶-چرا-unmount-مهم-است-31">۴.۶. چرا Unmount مهم است؟</h3>
+<p>اگر Component عملیات‌های جانبی را بدون پاک‌سازی مناسب باقی بگذارد، ممکن است:</p>
+<p>Event Listenerهای اضافی ایجاد شوند.</p>
+<p>Timerها همچنان فعال باشند.</p>
+<p>Subscriptionها ادامه پیدا کنند.</p>
+<p>اطلاعات غیرضروری در حافظه نگهداری شوند.</p>
+<p>رفتار برنامه پس از جابه‌جایی میان صفحات غیرقابل‌پیش‌بینی شود.</p>
+<h3 id="سؤال-مصاحبه-ای-32">سؤال مصاحبه‌ای</h3>
+<h3 id="تفاوت-cleanup-قبل-از-اجرای-مجدد-effect-و-clea-33">تفاوت Cleanup قبل از اجرای مجدد Effect و Cleanup هنگام Unmount چیست؟</h3>
+<p>پاسخ:</p>
+<p>در هر دو حالت Cleanup وظیفه آزادسازی منابع اجرای قبلی Effect را دارد. تفاوت این است که در حالت اول Component همچنان Mount است و Effect جدیدی با Dependencyهای جدید اجرا می‌شود؛ در حالت دوم Component از React Tree خارج می‌شود و دیگر Effect جدیدی برای آن جایگاه اجرا نخواهد شد.</p>
+<h2 id="بخش-دوم-فرآیند-رندرینگ-در-react-34">بخش دوم: فرآیند رندرینگ در React</h2>
+<h2 id="۵-render-phase-35">۵. Render Phase</h2>
+<h3 id="۵-۱-render-phase-چیست-36">۵.۱. Render Phase چیست؟</h3>
+<p>Render Phase مرحله‌ای از فرآیند رندرینگ React است که در آن React Componentها را فراخوانی می‌کند و خروجی جدید رابط کاربری را محاسبه می‌کند.</p>
+<p>به زبان ساده:</p>
+<p>React باید بفهمد با Props و State فعلی، رابط کاربری باید چه شکلی باشد.</p>
+<p>برای رسیدن به این نتیجه، Componentها اجرا می‌شوند و خروجی آن‌ها بررسی می‌شود.</p>
+<p>در این مرحله React مشخص می‌کند:</p>
+<p>چه Elementهایی باید وجود داشته باشند؟</p>
+<p>چه Componentهایی باید نمایش داده شوند؟</p>
+<p>چه محتوایی باید تغییر کند؟</p>
+<p>کدام بخش‌ها باید اضافه یا حذف شوند؟</p>
+<p>چه تغییراتی برای Commit لازم است؟</p>
+<h3 id="۵-۲-چه-اتفاقی-در-render-phase-می-افتد-37">۵.۲. چه اتفاقی در Render Phase می‌افتد؟</h3>
+<h3 id="فرآیند-مفهومی-38">فرآیند مفهومی:</h3>
+<ol class="source-list visual-steps" role="list">
+<li>1. یک Update برای React ایجاد می‌شود.</li>
+<li>2. React Component مربوطه را برای محاسبه خروجی فراخوانی می‌کند.</li>
+<li>3. Component براساس Props و State فعلی، خروجی جدید تولید می‌کند.</li>
+<li>4. React فرزندان و ساختارهای تو در تو را نیز بررسی می‌کند.</li>
+<li>5. React خروجی جدید را با ساختار قبلی تطبیق می‌دهد.</li>
+<li>6. تغییرات لازم برای مرحله Commit آماده می‌شوند.</li>
+</ol>
+<p>نکته مهم: در Render Phase هنوز DOM واقعی الزاماً تغییر نکرده است.</p>
+<h3 id="۵-۳-آیا-render-phase-می-تواند-چند-بار-اجرا-شو-39">۵.۳. آیا Render Phase می‌تواند چند بار اجرا شود؟</h3>
+<p>بله.</p>
+<p>یکی از ویژگی‌های مهم React این است که ممکن است Render Phase را چندین بار اجرا کند.</p>
+<p>دلایل احتمالی:</p>
+<p>تغییرات متعدد State</p>
+<p>به‌روزرسانی Parent</p>
+<p>تغییرات Concurrent Rendering</p>
+<p>بررسی‌های Strict Mode در توسعه</p>
+<p>کنارگذاشتن یک Render و شروع مجدد آن</p>
+<p>به‌روزرسانی‌های مرتبط با Suspense</p>
+<p>به همین دلیل نباید در Render Phase عملیات جانبی غیرقابل‌کنترل انجام دهیم.</p>
+<h3 id="۵-۴-چرا-render-باید-pure-باشد-40">۵.۴. چرا Render باید Pure باشد؟</h3>
+<p>فرض کن هنگام Render یک Component، علاوه بر محاسبه UI، اطلاعات یک متغیر Global را نیز تغییر بدهیم.</p>
+<p>اگر React همان Component را دوباره Render کند، ممکن است آن تغییر چند بار اتفاق بیفتد.</p>
+<p>یا فرض کن هنگام Render یک درخواست API ارسال کنیم.</p>
+<p>اگر React به دلایلی Render را تکرار کند، ممکن است درخواست‌های اضافی ایجاد شوند.</p>
+<p>این موضوع باعث رفتارهای غیرقابل‌پیش‌بینی می‌شود.</p>
+<p>بنابراین اصل مهم این است:</p>
+<p>Render باید یک محاسبه Pure براساس Props، State و Context باشد.</p>
+<p>در Render نباید:</p>
+<p>درخواست API ارسال شود.</p>
+<p>اطلاعات Global تغییر کند.</p>
+<p>State بیرونی دست‌کاری شود.</p>
+<p>عملیات DOM غیرضروری انجام شود.</p>
+<p>اطلاعات ورودی تغییر داده شوند.</p>
+<p>Timer یا Subscription جدید بدون سازوکار مناسب ایجاد شود.</p>
+<p>این عملیات‌ها باید در بخش‌های مناسب مانند Event Handlerها یا Effectها انجام شوند.</p>
+<h3 id="۵-۵-آیا-render-phase-قابل-توقف-است-41">۵.۵. آیا Render Phase قابل توقف است؟</h3>
+<p>بله، در معماری مدرن React و با استفاده از سازوکارهای Concurrent، بعضی کارهای Render می‌توانند متوقف، به تعویق انداخته یا از نو آغاز شوند.</p>
+<p>اما این موضوع درباره Render است، نه Commit.</p>
+<p>این تفاوت یکی از دلایل مهم وجود Fiber Architecture است.</p>
+<h3 id="۵-۶-ارتباط-render-phase-با-performance-42">۵.۶. ارتباط Render Phase با Performance</h3>
+<p>اگر Componentها محاسبات سنگین انجام دهند، Render Phase می‌تواند هزینه‌بر شود.</p>
+<p>مثلاً فرض کن یک جدول با ده‌هزار ردیف داریم و هر بار تغییر کوچک State باعث اجرای محاسبات سنگین در تعداد زیادی Component می‌شود.</p>
+<p>در این شرایط ممکن است UI کند شود.</p>
+<p>راهکارهای احتمالی:</p>
+<p>بهبود ساختار Component Tree</p>
+<p>قراردادن State در نزدیک‌ترین سطح مناسب</p>
+<p>جلوگیری از محاسبات غیرضروری</p>
+<p>استفاده درست از Memoization</p>
+<p>Virtualization برای فهرست‌های بزرگ</p>
+<p>تقسیم کارهای سنگین</p>
+<p>مدیریت مناسب اولویت‌های به‌روزرسانی</p>
+<p>نکته مهم: اولین راهکار همیشه استفاده از useMemo و useCallback نیست. ابتدا باید علت واقعی کندی را شناسایی کنیم.</p>
+<h2 id="۶-commit-phase-43">۶. Commit Phase</h2>
+<h3 id="۶-۱-commit-phase-چیست-44">۶.۱. Commit Phase چیست؟</h3>
+<p>Commit Phase مرحله‌ای است که React تغییرات محاسبه‌شده در Render Phase را روی محیط نمایش اعمال می‌کند.</p>
+<p>در برنامه‌های معمول وب، این محیط DOM مرورگر است.</p>
+<p>به زبان ساده:</p>
+<p>در Render Phase React تصمیم می‌گیرد UI جدید چگونه باشد؛ در Commit Phase تغییرات لازم را اعمال می‌کند.</p>
+<h3 id="۶-۲-در-commit-phase-چه-اتفاقی-می-افتد-45">۶.۲. در Commit Phase چه اتفاقی می‌افتد؟</h3>
+<p>مهم‌ترین عملیات‌ها:</p>
+<h2 id="۱-dom-mutation-46">۱. DOM Mutation</h2>
+<p>تغییرات موردنیاز روی DOM اعمال می‌شوند.</p>
+<p>این تغییرات ممکن است شامل موارد زیر باشند:</p>
+<p>ایجاد Element جدید</p>
+<p>حذف Element</p>
+<p>تغییر Attribute</p>
+<p>تغییر متن</p>
+<p>اصلاح ساختار عناصر</p>
+<p>به‌روزرسانی ویژگی‌های DOM</p>
+<h2 id="۲-مدیریت-refها-47">۲. مدیریت Refها</h2>
+<p>Refهای مرتبط با DOM و Componentها متناسب با تغییرات Attach یا Detach می‌شوند.</p>
+<h2 id="۳-اجرای-عملیات-layout-effect-48">۳. اجرای عملیات Layout Effect</h2>
+<p>Effectهای مربوط به Layout در زمان مشخصی از فرآیند Commit اجرا می‌شوند.</p>
+<p>برای مثال، زمانی که لازم است ابعاد عنصر اندازه‌گیری شود و قبل از نمایش Frame جدید، موقعیت آن اصلاح شود.</p>
+<h2 id="۴-تکمیل-عملیات-commit-49">۴. تکمیل عملیات Commit</h2>
+<p>React تغییرات مربوط به به‌روزرسانی UI را تکمیل می‌کند.</p>
+<h2 id="۵-اجرای-effectهای-معمولی-50">۵. اجرای Effectهای معمولی</h2>
+<p>Effectهای مبتنی بر useEffect طبق زمان‌بندی React اجرا می‌شوند.</p>
+<p>در بسیاری از شرایط، پس از Paint مرورگر اجرا می‌شوند؛ اما زمان‌بندی آن‌ها در همه سناریوها الزاماً یکسان نیست.</p>
+<h3 id="۶-۳-تفاوت-render-و-commit-51">۶.۳. تفاوت Render و Commit</h3>
+<p>Render Phase</p>
+<p>Commit Phase</p>
+<p>محاسبه UI</p>
+<p>اعمال تغییرات UI</p>
+<p>اجرای Componentها</p>
+<p>تغییر DOM</p>
+<p>تعیین تغییرات موردنیاز</p>
+<p>اجرای تغییرات لازم</p>
+<p>امکان توقف و ازسرگیری</p>
+<p>مرحله Commit باید به‌صورت کنترل‌شده انجام شود</p>
+<p>باید Pure باشد</p>
+<p>می‌تواند تغییرات محیط نمایش را اعمال کند</p>
+<h3 id="۶-۴-browser-paint-چیست-52">۶.۴. Browser Paint چیست؟</h3>
+<p>یک اشتباه رایج این است که تصور کنیم Commit همان Paint است.</p>
+<p>این دو متفاوت‌اند.</p>
+<p>Commit: React تغییرات موردنیاز را روی DOM اعمال می‌کند.</p>
+<p>Paint: مرورگر ظاهر نهایی صفحه را رسم می‌کند.</p>
+<p>پس ترتیب مفهومی معمول:</p>
+<p>Render → Commit → Browser Paint</p>
+<p>البته Rendering مرورگر و اجرای Effectها دارای جزئیات زمانی بیشتری هستند.</p>
+<h3 id="۶-۵-تفاوت-useeffect-و-uselayouteffect-از-نظر--53">۶.۵. تفاوت useEffect و useLayoutEffect از نظر Commit</h3>
+<p>این سؤال برای مصاحبه بسیار مهم است.</p>
+<p>useEffect</p>
+<p>برای همگام‌سازی Component با سیستم‌های خارجی استفاده می‌شود.</p>
+<p>اجرای آن بعد از Commit است و معمولاً به شکلی زمان‌بندی می‌شود که مانع Paint غیرضروری صفحه نشود.</p>
+<p>مثال‌ها:</p>
+<p>ارتباط با APIها</p>
+<p>Subscription</p>
+<p>Event Listener</p>
+<p>همگام‌سازی با سیستم خارجی</p>
+<p>useLayoutEffect</p>
+<p>در ارتباط نزدیک‌تری با Commit اجرا می‌شود و قبل از Paint مرورگر در شرایط معمول فرصت اجرای خود را دارد.</p>
+<p>مثال:</p>
+<p>اندازه‌گیری ابعاد عنصر</p>
+<p>اصلاح موقعیت Tooltip</p>
+<p>جلوگیری از نمایش یک Frame با موقعیت اشتباه</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">useEffect</th><th scope="col">useLayoutEffect</th></tr></thead><tbody><tr><th scope="row">زمان اجرا</th><td>پس از Commit</td><td>پس از تغییر DOM و پیش از Paint در حالت معمول</td></tr><tr><th scope="row">جلوگیری از Flicker</th><td>معمولاً برای این هدف نیست</td><td>مناسب‌تر</td></tr><tr><th scope="row">هزینه مسدودسازی Paint</th><td>معمولاً کمتر</td><td>ممکن است بیشتر باشد</td></tr><tr><th scope="row">کاربرد</th><td>Side Effectهای معمول</td><td>عملیات وابسته به Layout</td></tr></tbody></table>
+<p>نکته: استفاده بی‌رویه از useLayoutEffect می‌تواند باعث کندشدن نمایش صفحه شود؛ بنابراین باید فقط در شرایطی استفاده شود که زمان‌بندی قبل از Paint واقعاً ضرورت دارد.</p>
+<h3 id="۶-۶-آیا-commit-همیشه-باعث-paint-می-شود-54">۶.۶. آیا Commit همیشه باعث Paint می‌شود؟</h3>
+<p>نه لزوماً.</p>
+<p>ممکن است React تغییر DOM انجام دهد، اما مرورگر در آن لحظه Paint قابل‌مشاهده‌ای انجام ندهد؛ مثلاً به دلیل شرایط نمایش یا تغییرات نامرئی.</p>
+<p>بنابراین Commit و Paint را دو مرحله مستقل در نظر بگیر.</p>
+<p>سؤال‌های مصاحبه‌ای</p>
+<h2 id="۱-تفاوت-render-و-commit-چیست-55">۱. تفاوت Render و Commit چیست؟</h2>
+<p>Render برای محاسبه ساختار UI است و Commit برای اعمال تغییرات محاسبه‌شده در DOM انجام می‌شود.</p>
+<h2 id="۲-چرا-render-phase-باید-pure-باشد-56">۲. چرا Render Phase باید Pure باشد؟</h2>
+<p>چون React ممکن است آن را چند بار اجرا کند یا نتیجه یک Render را کنار بگذارد. اگر در این مرحله Side Effect انجام دهیم، ممکن است عملیات تکراری یا ناخواسته اتفاق بیفتد.</p>
+<h2 id="۳-تفاوت-useeffect-و-uselayouteffect-چیست-57">۳. تفاوت useEffect و useLayoutEffect چیست؟</h2>
+<p>useEffect برای همگام‌سازی معمول با سیستم‌های خارجی مناسب است؛ useLayoutEffect برای کارهایی که باید بعد از تغییر DOM و پیش از Paint انجام شوند.</p>
+<p>منابع: React – Render and Commit و React – useEffect.</p>
+<h2 id="بخش-سوم-re-rendering-و-دلایل-آن-58">بخش سوم: Re-rendering و دلایل آن</h2>
+<h2 id="۷-re-rendering-59">۷. Re-rendering</h2>
+<h3 id="۷-۱-re-rendering-چیست-60">۷.۱. Re-rendering چیست؟</h3>
+<p>Re-rendering به اجرای مجدد فرآیند Render یک Component گفته می‌شود؛ یعنی React دوباره تابع Component را فراخوانی می‌کند تا خروجی جدید UI را محاسبه کند.</p>
+<p>به زبان ساده:</p>
+<p>Component قبلاً Render شده است؛ اما به دلیلی React نیاز دارد خروجی جدید آن را محاسبه کند.</p>
+<p>این اتفاق می‌تواند ناشی از تغییر اطلاعات یا وضعیت Component باشد.</p>
+<h3 id="۷-۲-آیا-re-render-به-معنای-تغییر-dom-است-61">۷.۲. آیا Re-render به معنای تغییر DOM است؟</h3>
+<p>خیر.</p>
+<p>این یکی از مهم‌ترین نکات فصل است.</p>
+<p>فرض کن Component یک عنوان و یک دکمه نمایش می‌دهد.</p>
+<p>با تغییر یک State، Component دوباره Render می‌شود.</p>
+<p>اما اگر خروجی JSX نسبت به قبل تغییری نکرده باشد، ممکن است React هیچ DOM Updateای انجام ندهد.</p>
+<p>پس سه مفهوم متفاوت داریم:</p>
+<p>Re-render: اجرای مجدد Component برای محاسبه UI.</p>
+<p>Reconciliation: بررسی تغییرات خروجی جدید.</p>
+<p>DOM Update: اعمال تغییرات واقعی روی DOM.</p>
+<h3 id="۷-۳-آیا-re-render-اتفاق-بدی-است-62">۷.۳. آیا Re-render اتفاق بدی است؟</h3>
+<p>خیر.</p>
+<p>Re-render بخشی طبیعی از مدل کار React است.</p>
+<p>React برای حفظ هماهنگی UI با State و Props، بارها Componentها را Render می‌کند.</p>
+<p>مشکل زمانی ایجاد می‌شود که Re-renderهای غیرضروری یا محاسبات پرهزینه باعث کاهش Performance شوند.</p>
+<p>هدف یک برنامه‌نویس حرفه‌ای حذف تمام Re-renderها نیست؛ بلکه مدیریت درست هزینه و تعداد آن‌هاست.</p>
+<h2 id="۸-دلایل-re-render-شدن-یک-component-63">۸. دلایل Re-render شدن یک Component</h2>
+<p>این بخش یکی از مهم‌ترین قسمت‌های مصاحبه React است.</p>
+<p>برای پاسخ‌گویی دقیق باید چند علت را بشناسی.</p>
+<h3 id="۸-۱-تغییر-state-داخلی-64">۸.۱. تغییر State داخلی</h3>
+<p>یکی از رایج‌ترین دلایل Re-render، به‌روزرسانی State است.</p>
+<p>فرض کن یک Component مسئول نگهداری تعداد محصولات سبد خرید است.</p>
+<p>وقتی کاربر تعداد را افزایش می‌دهد، State تغییر می‌کند.</p>
+<p>React یک Render جدید برای Component زمان‌بندی می‌کند.</p>
+<p>نکته مهم:</p>
+<p>اگر مقدار جدید با مقدار قبلی از نظر Object.is برابر باشد، React می‌تواند از انجام Update صرف‌نظر کند.</p>
+<p>البته ممکن است در بعضی شرایط تابع Component برای بررسی فراخوانی شود و سپس کار فرزندان متوقف شود؛ بنابراین تعداد دقیق فراخوانی را نباید فقط از روی Setter نتیجه گرفت.</p>
+<h3 id="۸-۲-re-render-شدن-parent-component-65">۸.۲. Re-render شدن Parent Component</h3>
+<p>این مورد بسیار مهم است.</p>
+<p>در رفتار پیش‌فرض React، وقتی یک Parent دوباره Render می‌شود، React معمولاً Componentهای فرزند آن را نیز برای محاسبه خروجی جدید فراخوانی می‌کند.</p>
+<p>حتی اگر Props فرزند از نظر مقدار ظاهری تغییر نکرده باشند.</p>
+<p>برای مثال:</p>
+<p>App دارای Header، Sidebar و Main است.</p>
+<p>با تغییر State در App، خود App دوباره Render می‌شود.</p>
+<p>در حالت معمول، فرزندان نیز می‌توانند دوباره Render شوند.</p>
+<p>نکته مهم:</p>
+<p>این رفتار را می‌توان در شرایط مناسب با Memoization کنترل کرد؛ اما باید علت و سود واقعی این کار بررسی شود.</p>
+<h3 id="۸-۳-تغییر-props-66">۸.۳. تغییر Props</h3>
+<p>وقتی Parent اطلاعات جدیدی برای Child ارسال می‌کند، ممکن است Child دوباره Render شود.</p>
+<p>مثلاً:</p>
+<p>عنوان Component تغییر کند.</p>
+<p>اطلاعات محصول تغییر کند.</p>
+<p>وضعیت فعال یا غیرفعال تغییر کند.</p>
+<p>تابع Callback جدید ارسال شود.</p>
+<p>یک Object جدید به‌عنوان Prop منتقل شود.</p>
+<p>نکته دقیق:</p>
+<p>React به‌صورت پیش‌فرض یک سیستم مستقل برای مقایسه تمام Propsهای Child و جلوگیری از Render ندارد.</p>
+<p>وقتی Parent Render می‌شود، فرزندان معمولاً مجدداً Render می‌شوند؛ حتی اگر Props ظاهراً برابر باشند.</p>
+<p>اما با React.memo می‌توان برخی از این رندرها را براساس مقایسه Props کنترل کرد.</p>
+<h3 id="۸-۴-تغییر-context-67">۸.۴. تغییر Context</h3>
+<p>اگر Component از Context استفاده کند و مقدار Context تغییر کند، مصرف‌کنندگان آن Context می‌توانند Re-render شوند.</p>
+<p>نکته مهم:</p>
+<p>حتی React.memo نیز مانع Re-render شدن Component به دلیل تغییر Context مورد استفاده آن نمی‌شود.</p>
+<p>این موضوع در پروژه‌هایی که Context بزرگی دارند اهمیت زیادی دارد.</p>
+<p>مثلاً اگر کل اطلاعات کاربر، Theme، تنظیمات، دسترسی‌ها و وضعیت برنامه را داخل یک Context قرار دهیم، تغییر یک بخش از آن می‌تواند تعداد زیادی از مصرف‌کنندگان را تحت تأثیر قرار دهد.</p>
+<h3 id="۸-۵-به-روزرسانی-root-68">۸.۵. به‌روزرسانی Root</h3>
+<p>اگر React Root یک به‌روزرسانی جدید دریافت کند، فرآیند رندرینگ در محدوده مربوط به آن Root ممکن است دوباره آغاز شود.</p>
+<h3 id="۸-۶-subscription-و-external-store-69">۸.۶. Subscription و External Store</h3>
+<p>Componentهایی که به منابع خارجی متصل هستند، ممکن است با تغییر آن منابع دوباره Render شوند.</p>
+<p>مثلاً:</p>
+<p>External State Store</p>
+<p>داده‌های اشتراکی</p>
+<p>Subscriptionها</p>
+<p>وضعیت‌های مدیریت‌شده خارج از React</p>
+<p>در این سناریوها می‌توان از سازوکارهایی مانند useSyncExternalStore استفاده کرد.</p>
+<h3 id="۸-۷-strict-mode-70">۸.۷. Strict Mode</h3>
+<p>در محیط توسعه، Strict Mode می‌تواند برای شناسایی مشکلات Render، Componentها را بیشتر از انتظار فراخوانی کند.</p>
+<p>این رفتار برای تشخیص Renderهای غیرPure است و در Production اعمال نمی‌شود.</p>
+<p>جدول خلاصه دلایل Re-render</p><p>عامل</p>
+<p>توضیح</p>
+<p>State Update</p>
+<p>تغییر State داخلی</p>
+<p>Parent Render</p>
+<p>رندر مجدد والد و فرزندان</p>
+<p>Props Changes</p>
+<p>دریافت مقادیر جدید</p>
+<p>Context Changes</p>
+<p>تغییر Context مورد استفاده</p>
+<p>External Store</p>
+<p>تغییر منبع اطلاعات خارجی</p>
+<p>Root Update</p>
+<p>به‌روزرسانی در سطح Root</p>
+<p>Strict Mode</p>
+<p>بررسی‌های اضافی محیط توسعه</p>
+<h3 id="۸-۸-آیا-تغییر-props-همیشه-باعث-re-render-می-ش-71">۸.۸. آیا تغییر Props همیشه باعث Re-render می‌شود؟</h3>
+<p>پاسخ دقیق کمی ظریف‌تر است.</p>
+<p>اگر Parent دوباره Render شود، Child به‌طور پیش‌فرض معمولاً دوباره Render می‌شود.</p>
+<p>اما اگر Component از React.memo استفاده کند، React می‌تواند Props را مقایسه کند و در صورت برابر بودن، Re-render ناشی از Parent را نادیده بگیرد.</p>
+<p>البته تغییر State داخلی یا Context همچنان می‌تواند Component را Render کند.</p>
+<h3 id="۸-۹-چه-زمانی-react-memo-مفید-است-72">۸.۹. چه زمانی React.memo مفید است؟</h3>
+<p>React.memo یک قابلیت برای بهینه‌سازی Componentهاست.</p>
+<p>اگر Componentی به‌دفعات توسط Parent Render می‌شود، درحالی‌که Props آن تغییری نکرده‌اند، React.memo ممکن است از اجرای مجدد غیرضروری آن جلوگیری کند.</p>
+<p>اما باید توجه کرد:</p>
+<p>React.memo تضمین نمی‌کند Component هیچ‌وقت Render نشود.</p>
+<p>تغییر State داخلی همچنان می‌تواند Render ایجاد کند.</p>
+<p>تغییر Context همچنان می‌تواند Render ایجاد کند.</p>
+<p>اگر Props شامل Object یا Function جدید در هر Render باشند، مقایسه پیش‌فرض ممکن است آن‌ها را متفاوت تشخیص دهد.</p>
+<p>Memoization خودش نیز هزینه و پیچیدگی دارد.</p>
+<p>پس نباید از آن به‌صورت بی‌هدف استفاده کرد.</p>
+<h3 id="۸-۱۰-چه-زمانی-re-render-مشکل-ساز-می-شود-73">۸.۱۰. چه زمانی Re-render مشکل‌ساز می‌شود؟</h3>
+<p>مثلاً در یک صفحه Dashboard:</p>
+<p>تعداد زیادی Component وجود دارد.</p>
+<p>تغییر یک State در والد باعث اجرای بخش بزرگی از درخت می‌شود.</p>
+<p>Componentها محاسبات سنگینی انجام می‌دهند.</p>
+<p>رابط کاربری با تأخیر پاسخ می‌دهد.</p>
+<p>در این وضعیت باید با React DevTools Profiler بررسی کنیم:</p>
+<p>کدام Componentها Render شده‌اند؟</p>
+<p>چه مقدار زمان صرف رندر شده است؟</p>
+<p>کدام تغییر باعث Render شده است؟</p>
+<p>آیا Render واقعاً پرهزینه است؟</p>
+<p>آیا Memoization یا تغییر معماری State مفید است؟</p>
+<p>سؤال‌های مصاحبه‌ای</p>
+<h2 id="۱-مهم-ترین-دلایل-re-render-در-react-چیست-74">۱. مهم‌ترین دلایل Re-render در React چیست؟</h2>
+<p>تغییر State داخلی، رندر مجدد Parent، تغییر Context مورد استفاده و به‌روزرسانی منابع خارجی از دلایل اصلی هستند.</p>
+<h2 id="۲-آیا-re-render-شدن-parent-همیشه-باعث-re-rend-75">۲. آیا Re-render شدن Parent همیشه باعث Re-render شدن Child می‌شود؟</h2>
+<p>در رفتار پیش‌فرض معمولاً بله؛ مگر اینکه ابزارهای بهینه‌سازی مناسب مانند React.memo مانع رندر غیرضروری شوند.</p>
+<h2 id="۳-آیا-react-memo-تمام-re-renderها-را-متوقف-می-76">۳. آیا React.memo تمام Re-renderها را متوقف می‌کند؟</h2>
+<p>خیر. React.memo فقط می‌تواند برخی رندرهای ناشی از Parent و Props برابر را نادیده بگیرد. تغییر State و Context همچنان می‌تواند باعث Render شود.</p>
+<h2 id="۴-آیا-re-render-به-معنی-dom-mutation-است-77">۴. آیا Re-render به معنی DOM Mutation است؟</h2>
+<p>خیر. ممکن است Component دوباره Render شود اما خروجی جدید با خروجی قبلی یکسان باشد و DOM تغییری نکند.</p>
+<p>منبع: React – Render and Commit.</p>
+<h2 id="بخش-چهارم-state-snapshot-و-مدیریت-به-روزرسانی-78">بخش چهارم: State Snapshot و مدیریت به‌روزرسانی‌ها</h2>
+<h2 id="۹-state-snapshot-79">۹. State Snapshot</h2>
+<p>این مبحث از مهم‌ترین مفاهیم React است و اگر به‌خوبی درکش کنی، بسیاری از رفتارهای عجیب State و Event Handlerها برایت قابل‌فهم می‌شوند.</p>
+<h3 id="۹-۱-state-snapshot-چیست-80">۹.۱. State Snapshot چیست؟</h3>
+<p>در React، State در هر Render مانند یک Snapshot یا تصویر از وضعیت همان لحظه در نظر گرفته می‌شود.</p>
+<p>یعنی هر بار که Component Render می‌شود، React مقادیر State همان Render را در اختیار Component قرار می‌دهد.</p>
+<p>نکته بسیار مهم:</p>
+<p>با فراخوانی تابع به‌روزرسانی State، متغیر State در Render فعلی به‌صورت مستقیم تغییر نمی‌کند.</p>
+<p>بلکه React یک Update جدید را در صف قرار می‌دهد تا در رندر بعدی مقدار جدید محاسبه و استفاده شود.</p>
+<h3 id="۹-۲-چرا-state-یک-snapshot-محسوب-می-شود-81">۹.۲. چرا State یک Snapshot محسوب می‌شود؟</h3>
+<p>فرض کن یک Component تعداد کلیک‌ها را نگهداری می‌کند.</p>
+<p>در اولین Render مقدار شمارنده صفر است.</p>
+<p>کاربر روی دکمه کلیک می‌کند و تابع به‌روزرسانی State فراخوانی می‌شود.</p>
+<p>در این لحظه:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. درخواست تغییر State ثبت می‌شود.</li>
+<li>2. React یک Render جدید را زمان‌بندی می‌کند.</li>
+<li>3. اجرای Event Handler فعلی همچنان با مقادیر Render قبلی ادامه پیدا می‌کند.</li>
+<li>4. بعد از پایان Event Handler، React می‌تواند Updateها را پردازش کند.</li>
+<li>5. Component با مقدار جدید Render می‌شود.</li>
+</ol>
+<p>بنابراین اگر بلافاصله پس از درخواست تغییر State، همان متغیر را در همان Event Handler بخوانی، مقدار مربوط به Render فعلی را می‌بینی، نه مقدار آینده.</p>
+<h3 id="۹-۳-تفاوت-state-snapshot-و-متغیر-معمولی-javas-82">۹.۳. تفاوت State Snapshot و متغیر معمولی JavaScript</h3>
+<p>در JavaScript یک متغیر معمولی می‌تواند با مقداردهی مجدد، مقدار جدیدی دریافت کند.</p>
+<p>اما State در React توسط خود React مدیریت می‌شود.</p>
+<p>متغیر State در یک Render نماینده Snapshot مشخصی از وضعیت برنامه است.</p>
+<p>با درخواست Update، Snapshot بعدی تولید می‌شود؛ نه اینکه متغیر قبلی در همان Render به شکل ناگهانی تغییر کند.</p>
+<p>متغیر معمولی</p>
+<p>React State</p>
+<p>با مقداردهی تغییر می‌کند</p>
+<p>از طریق Setter به‌روزرسانی می‌شود</p>
+<p>متعلق به اجرای فعلی تابع است</p>
+<p>توسط React نگهداری می‌شود</p>
+<p>تغییر مقدار لزوماً Render ایجاد نمی‌کند</p>
+<p>Update معتبر می‌تواند Render ایجاد کند</p>
+<p>مقدار در اجرای مجدد تابع از نو مقداردهی می‌شود</p>
+<p>مقدار میان Renderها حفظ می‌شود</p>
+<h3 id="۹-۴-event-handler-و-state-snapshot-83">۹.۴. Event Handler و State Snapshot</h3>
+<p>یکی از نکات مهم این است که Event Handlerها به Snapshot زمان ساخته‌شدن خود وابسته‌اند.</p>
+<p>فرض کن در اولین Render، مقدار State برابر پنج است.</p>
+<p>یک Event Handler در همان Render ساخته شده است.</p>
+<p>وقتی کاربر دکمه را کلیک می‌کند، Handler با همان Snapshot کار می‌کند.</p>
+<p>اگر در همان Handler مقدار State را تغییر دهیم، این کار باعث نمی‌شود سایر قسمت‌های همان Handler ناگهان Snapshot جدیدی دریافت کنند.</p>
+<p>این موضوع پایه بسیاری از رفتارهای Closure و Stale State در React است.</p>
+<h3 id="۹-۵-stale-closure-چیست-84">۹.۵. Stale Closure چیست؟</h3>
+<p>Stale Closure زمانی اتفاق می‌افتد که یک تابع به مقادیر قدیمی State یا Props دسترسی داشته باشد، چون در یک Render قبلی ساخته شده است.</p>
+<p>مثلاً:</p>
+<p>فرض کن یک Timer در Component ایجاد کرده‌ای.</p>
+<p>این Timer یک Callback دارد که قرار است مقدار شمارنده را نمایش دهد.</p>
+<p>اگر Callback همچنان به Snapshot قدیمی وابسته باشد، ممکن است بعداً مقدار قدیمی را مشاهده کند.</p>
+<p>این مسئله در موارد زیر رایج است:</p>
+<p>Timerها</p>
+<p>Intervalها</p>
+<p>Event Listenerها</p>
+<p>Callbackهای Async</p>
+<p>Effectها</p>
+<p>توابعی که مدت زیادی نگهداری می‌شوند</p>
+<p>راهکار به شرایط مسئله بستگی دارد:</p>
+<p>استفاده از Functional State Update</p>
+<p>اصلاح Dependencyهای Effect</p>
+<p>استفاده از Ref برای نگهداری مقدار به‌روز در سناریوهای مناسب</p>
+<p>بازطراحی منطق Callback</p>
+<h3 id="۹-۶-چرا-state-setter-مقدار-جدید-را-برنمی-گردا-85">۹.۶. چرا State Setter مقدار جدید را برنمی‌گرداند؟</h3>
+<p>Setterهای React برای درخواست تغییر State طراحی شده‌اند.</p>
+<p>آن‌ها مقدار جدید را به‌عنوان خروجی عملیات در اختیار قرار نمی‌دهند.</p>
+<p>چون فرآیند Update و Render تحت کنترل React است و ممکن است به دلایل مختلف دسته‌بندی یا زمان‌بندی شود.</p>
+<p>بنابراین باید مقدار جدید را در Render بعدی از State دریافت کنیم.</p>
+<h3 id="۹-۷-state-در-هر-render-چه-رابطه-ای-با-props-د-86">۹.۷. State در هر Render چه رابطه‌ای با Props دارد؟</h3>
+<p>Props و State هر دو در تعیین خروجی Render مؤثر هستند.</p>
+<p>در هر Render، Component یک Snapshot از Props و State در همان لحظه دریافت می‌کند.</p>
+<p>Handlerها و محاسبات مربوط به همان Render نیز بر اساس همین مقادیر ساخته می‌شوند.</p>
+<p>سؤال‌های مصاحبه‌ای
+سؤال ۱: چرا بعد از Setter، مقدار State فوراً تغییر نمی‌کند؟</p>
+<p>پاسخ:</p>
+<p>چون Setter فقط درخواست Update را به React اعلام می‌کند. متغیر State در Render فعلی یک Snapshot است و مقدار جدید در Render بعدی در دسترس قرار می‌گیرد.</p>
+<h3 id="سؤال-۲-stale-closure-چیست-87">سؤال ۲: Stale Closure چیست؟</h3>
+<p>پاسخ:</p>
+<p>زمانی اتفاق می‌افتد که یک Callback به مقادیر قدیمی State یا Props وابسته باشد؛ چون در Render قبلی ساخته شده و همچنان همان Closure را نگه داشته است.</p>
+<p>سؤال ۳: آیا Event Handler بعد از تغییر State به مقدار جدید دسترسی پیدا می‌کند؟</p>
+<p>در همان اجرای Event Handler، خیر. Handler به Snapshot مربوط به Render فعلی دسترسی دارد. مقدار جدید در Render بعدی قابل دریافت است.</p>
+<p>منبع: React – State as a Snapshot.</p>
+<h2 id="۱۰-batching-updates-88">۱۰. Batching Updates</h2>
+<h3 id="۱۰-۱-batching-چیست-89">۱۰.۱. Batching چیست؟</h3>
+<p>Batching به فرآیندی گفته می‌شود که React چندین درخواست به‌روزرسانی State را گروه‌بندی می‌کند تا به‌جای چندین Render جداگانه، تا حد امکان یک Render برای پردازش آن‌ها انجام شود.</p>
+<p>به زبان ساده:</p>
+<p>فرض کن یک عملیات کاربر باعث تغییر سه State مختلف شود.</p>
+<p>بدون Batching ممکن است React چند بار Component را Render کند.</p>
+<p>اما با Batching می‌تواند این تغییرات را در یک فرآیند گروه‌بندی کند.</p>
+<h3 id="۱۰-۲-چرا-batching-به-وجود-آمد-90">۱۰.۲. چرا Batching به وجود آمد؟</h3>
+<p>هدف اصلی کاهش Renderهای غیرضروری و جلوگیری از نمایش وضعیت‌های ناقص رابط کاربری است.</p>
+<p>فرض کن در یک فرم سفارش قرار است:</p>
+<p>وضعیت ارسال تغییر کند.</p>
+<p>وضعیت Loading تغییر کند.</p>
+<p>پیام نتیجه ذخیره شود.</p>
+<p>اگر این تغییرات جداگانه و بدون هماهنگی انجام شوند، ممکن است UI چند بار بین وضعیت‌های میانی Render شود.</p>
+<p>Batching کمک می‌کند React چند Update مرتبط را هماهنگ کند.</p>
+<h3 id="۱۰-۳-batching-چگونه-کار-می-کند-91">۱۰.۳. Batching چگونه کار می‌کند؟</h3>
+<p>به‌صورت مفهومی:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. چند Setter در یک رویداد یا محدوده اجرایی فراخوانی می‌شوند.</li>
+<li>2. React درخواست‌های Update را ثبت می‌کند.</li>
+<li>3. React اجازه می‌دهد عملیات جاری کامل شود.</li>
+<li>4. Updateها را پردازش می‌کند.</li>
+<li>5. Render را انجام می‌دهد.</li>
+<li>6. تغییرات نهایی را Commit می‌کند.</li>
+</ol>
+<h3 id="۱۰-۴-آیا-batching-فقط-برای-یک-state-است-92">۱۰.۴. آیا Batching فقط برای یک State است؟</h3>
+<p>خیر.</p>
+<p>React می‌تواند به‌روزرسانی چند State مختلف، حتی در چند Component، را در یک Batch هماهنگ کند.</p>
+<h3 id="۱۰-۵-آیا-batching-بین-رویدادهای-مستقل-انجام-م-93">۱۰.۵. آیا Batching بین رویدادهای مستقل انجام می‌شود؟</h3>
+<p>React معمولاً Updateهای مرتبط با یک رویداد مشخص را Batch می‌کند.</p>
+<p>اما میان رویدادهای مستقل کاربر، مانند دو کلیک جداگانه، الزاماً یک Batch مشترک ایجاد نمی‌شود.</p>
+<p>این موضوع برای حفظ رفتار قابل‌پیش‌بینی رابط کاربری اهمیت دارد.</p>
+<p>مثلاً اگر اولین کلیک باعث غیرفعال‌شدن دکمه ارسال شود، React باید بتواند وضعیت جدید را قبل از پردازش رویداد مستقل بعدی اعمال کند.</p>
+<h3 id="۱۰-۶-تفاوت-state-update-و-render-در-batching-94">۱۰.۶. تفاوت State Update و Render در Batching</h3>
+<p>نکته مهم:</p>
+<p>Batching به معنای حذف درخواست‌های State Update نیست.</p>
+<p>همه Updateها باید براساس قواعد React پردازش شوند.</p>
+<p>اما React تلاش می‌کند تعداد Renderهای لازم را کاهش دهد.</p>
+<h3 id="سؤال-مصاحبه-ای-95">سؤال مصاحبه‌ای</h3>
+<p>Batching چیست و چرا استفاده می‌شود؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>Batching فرآیندی است که طی آن React چند State Update را گروه‌بندی می‌کند تا تعداد Renderهای غیرضروری کاهش یابد. هدف آن بهبود Performance و جلوگیری از نمایش وضعیت‌های میانی و ناسازگار رابط کاربری است.</p>
+<h2 id="۱۱-automatic-batching-96">۱۱. Automatic Batching</h2>
+<h3 id="۱۱-۱-automatic-batching-چیست-97">۱۱.۱. Automatic Batching چیست؟</h3>
+<p>Automatic Batching قابلیتی است که React به‌صورت خودکار درخواست‌های متعدد به‌روزرسانی State را در موقعیت‌های بیشتری گروه‌بندی می‌کند.</p>
+<p>این قابلیت از React 18، همراه با API جدید Root یعنی createRoot، به‌صورت گسترده معرفی شد.</p>
+<h3 id="۱۱-۲-تفاوت-batching-قدیمی-و-automatic-batchin-98">۱۱.۲. تفاوت Batching قدیمی و Automatic Batching</h3>
+<p>در نسخه‌های قدیمی‌تر React، Batching عمدتاً در Event Handlerهای تحت مدیریت React انجام می‌شد.</p>
+<p>اما Updateهایی که خارج از این محدوده اتفاق می‌افتادند، لزوماً در یک Batch قرار نمی‌گرفتند.</p>
+<p>برای مثال:</p>
+<p>Promise Callback</p>
+<p>setTimeout</p>
+<p>Native Event Listener</p>
+<p>عملیات Async دیگر</p>
+<p>در React 18 به بعد، با استفاده از createRoot، این Updateها نیز به‌صورت خودکار Batch می‌شوند.</p>
+<p>مقایسه Batching قبل و بعد از React 18</p><p>قبل از React 18</p><p>Automatic Batching محدودتر</p>
+<p>React Event Handler</p>
+<p>Batch می‌شد</p><p>Promise Callback</p>
+<p>معمولاً جدا</p><p>setTimeout</p>
+<p>معمولاً جدا</p><p>Native Event</p>
+<p>معمولاً جدا</p><p>React 18 به بعد با createRoot</p><p>Automatic Batching گسترده‌تر</p>
+<p>React Event Handler</p>
+<p>Batch می‌شود</p><p>Promise Callback</p>
+<p>Batch می‌شود</p><p>setTimeout</p>
+<p>Batch می‌شود</p><p>Native Event</p>
+<p>Batch می‌شود
+نکته: در React 18 اگر از Root API قدیمی استفاده شود، رفتار قدیمی Batching حفظ می‌شود. در پروژه‌های مدرن از createRoot استفاده می‌شود.</p>
+<h3 id="۱۱-۳-چرا-automatic-batching-مهم-است-99">۱۱.۳. چرا Automatic Batching مهم است؟</h3>
+<p>سه مزیت اصلی:</p>
+<h2 id="۱-کاهش-تعداد-renderها-100">۱. کاهش تعداد Renderها</h2>
+<p>چندین State Update می‌توانند با یک Render پردازش شوند.</p>
+<h2 id="۲-بهبود-performance-101">۲. بهبود Performance</h2>
+<p>هزینه محاسبه مجدد Componentها می‌تواند کاهش یابد.</p>
+<h2 id="۳-جلوگیری-از-وضعیت-های-میانی-102">۳. جلوگیری از وضعیت‌های میانی</h2>
+<p>UI کمتر در معرض نمایش وضعیت‌های ناقص قرار می‌گیرد.</p>
+<h3 id="۱۱-۴-آیا-automatic-batching-تمام-updateها-را--103">۱۱.۴. آیا Automatic Batching تمام Updateها را یکی می‌کند؟</h3>
+<p>خیر.</p>
+<p>Automatic Batching به این معنا نیست که تمام Updateهای یک برنامه در یک Render قرار می‌گیرند.</p>
+<p>React همچنان براساس مرزهای رویدادها، اولویت‌ها و شرایط اجرای برنامه تصمیم می‌گیرد.</p>
+<p>همچنین دو کلیک مستقل کاربر نباید به‌عنوان یک Batch واحد در نظر گرفته شوند.</p>
+<h3 id="۱۱-۵-flushsync-چیست-104">۱۱.۵. flushSync چیست؟</h3>
+<p>flushSync یک API از React DOM است که در شرایط خاص اجازه می‌دهد React Update مربوطه را به‌صورت هم‌زمان Flush کند.</p>
+<p>یعنی برخلاف رفتار معمول Batching، نیاز داریم تغییر DOM پیش از ادامه کد مشخصی اعمال شده باشد.</p>
+<p>مثلاً:</p>
+<p>هماهنگی با یک کتابخانه خارجی</p>
+<p>نیاز به خواندن مقدار DOM بلافاصله پس از Update</p>
+<p>سناریوهای خاص Integration</p>
+<p>اما استفاده زیاد از آن توصیه نمی‌شود، چون می‌تواند Batching و بهینه‌سازی‌های React را محدود کند.</p>
+<h3 id="۱۱-۶-تفاوت-batching-و-memoization-105">۱۱.۶. تفاوت Batching و Memoization</h3>
+<p>این دو مفهوم را نباید اشتباه بگیری.</p>
+<p>Batching: تعداد Renderهایی را که برای چند Update انجام می‌شوند مدیریت می‌کند.</p>
+<p>Memoization: از محاسبات یا رندرهای تکراری خاص در صورت ثابت‌بودن ورودی‌ها جلوگیری می‌کند.</p>
+<p>Batching</p>
+<p>Memoization</p>
+<p>گروه‌بندی Updateها</p>
+<p>ذخیره و استفاده مجدد از نتیجه</p>
+<p>مدیریت تعداد Renderها</p>
+<p>کاهش محاسبات یا Renderهای غیرضروری</p>
+<p>مرتبط با زمان‌بندی Update</p>
+<p>مرتبط با بهینه‌سازی</p>
+<p>Automatic Batching در React 18</p>
+<p>ابزارهایی مانند memo و useMemo و useCallback</p>
+<p>سؤال‌های مصاحبه‌ای</p>
+<h3 id="سؤال-۱-تفاوت-batching-و-automatic-batching-چی-106">سؤال ۱: تفاوت Batching و Automatic Batching چیست؟</h3>
+<p>پاسخ:</p>
+<p>Batching مفهوم گروه‌بندی State Updateهاست. Automatic Batching قابلیتی است که React 18 به بعد، در محیط جدید createRoot، برای گروه‌بندی خودکار Updateها در موقعیت‌های بیشتری فراهم کرده است.</p>
+<p>سؤال ۲: آیا Promise و setTimeout نیز در React 18 به‌صورت خودکار Batch می‌شوند؟</p>
+<p>بله، با Root API جدید createRoot، Updateهای داخل Promise، Timer و Native Eventها نیز در شرایط معمول Automatic Batching می‌شوند.</p>
+<p>سؤال ۳: آیا می‌توان Batching را غیرفعال کرد؟</p>
+<p>در شرایط خاص از flushSync استفاده می‌شود تا React تغییرات را به‌صورت فوری اعمال کند؛ اما این API باید با احتیاط استفاده شود.</p>
+<p>منابع: React 18 Upgrade Guide و Queueing State Updates.</p>
+<h2 id="بخش-پنجم-strict-mode-و-رفتارهای-توسعه-107">بخش پنجم: Strict Mode و رفتارهای توسعه</h2>
+<h2 id="۱۲-strict-mode-108">۱۲. Strict Mode</h2>
+<h3 id="۱۲-۱-strict-mode-چیست-109">۱۲.۱. Strict Mode چیست؟</h3>
+<p>Strict Mode یک قابلیت توسعه‌ای در React است که به شناسایی مشکلات احتمالی در Componentها کمک می‌کند.</p>
+<p>این قابلیت برخی رفتارهای اضافی را در محیط Development فعال می‌کند تا مشکلاتی مانند موارد زیر زودتر مشخص شوند:</p>
+<p>Render غیرPure</p>
+<p>Effect بدون Cleanup مناسب</p>
+<p>Callback Refهای دارای مشکل</p>
+<p>استفاده از APIهای منسوخ‌شده</p>
+<p>نکته بسیار مهم:</p>
+<p>Strict Mode ابزار Debugging و بررسی کیفیت کد است، نه قابلیتی برای بهینه‌سازی Performance در Production.</p>
+<h3 id="۱۲-۲-strict-mode-چه-کارهایی-انجام-می-دهد-110">۱۲.۲. Strict Mode چه کارهایی انجام می‌دهد؟</h3>
+<p>در محیط توسعه، Strict Mode می‌تواند:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. Componentها را یک بار اضافی Render کند تا Side Effectهای ناخواسته مشخص شوند.</li>
+<li>2. Effectها را با یک چرخه Setup و Cleanup اضافی بررسی کند.</li>
+<li>3. Callback Refها را یک بار اضافی Setup و Cleanup کند.</li>
+<li>4. استفاده از APIهای منسوخ‌شده را شناسایی کند.</li>
+</ol>
+<p>این رفتارها در Production اعمال نمی‌شوند. </p>
+<p>React</p>
+<h3 id="۱۲-۳-چرا-react-component-را-دوبار-render-می-ک-111">۱۲.۳. چرا React Component را دوبار Render می‌کند؟</h3>
+<p>فرض کن در Render یک Component، متغیری خارج از Component را تغییر می‌دهیم.</p>
+<p>اگر React Component را دوباره اجرا کند، مقدار آن متغیر باز هم تغییر خواهد کرد.</p>
+<p>این یعنی Render ما Pure نیست.</p>
+<p>React با اجرای اضافی در Strict Mode می‌تواند چنین مشکلاتی را آشکار کند.</p>
+<p>هدف این نیست که Component در Production دوبار Render شود.</p>
+<p>هدف این است که کد در برابر Renderهای تکراری و شرایط پیچیده‌تر مقاوم باشد.</p>
+<h3 id="۱۲-۴-چرا-effectها-دوبار-اجرا-می-شوند-112">۱۲.۴. چرا Effectها دوبار اجرا می‌شوند؟</h3>
+<p>در حالت معمول، چرخه یک Effect به این صورت است:</p>
+<p>اجرای Setup</p>
+<p>اجرای Cleanup در زمان نیاز</p>
+<p>اما Strict Mode در Development یک چرخه آزمایشی اضافه انجام می‌دهد:</p>
+<p>چرخه Effect در Strict Mode</p><p>Setup اول</p>
+<p>اتصال یا راه‌اندازی منبع خارجی</p>
+<p>Cleanup آزمایشی</p>
+<p>پاک‌سازی منابع مرحله اول</p>
+<p>Setup دوم</p>
+<p>راه‌اندازی مجدد برای ادامه فعالیت</p>
+<p>این چرخه اضافه مخصوص Development و برای بررسی صحت Cleanup است.</p>
+<p>اگر Cleanup ناقص باشد، ممکن است شاهد مشکلاتی باشیم:</p>
+<p>دو اتصال هم‌زمان</p>
+<p>ثبت دو Event Listener</p>
+<p>اجرای دوباره Timer</p>
+<p>باقی‌ماندن Subscription قبلی</p>
+<p>درخواست‌های اضافی</p>
+<h3 id="۱۲-۵-آیا-strict-mode-باعث-دوبار-اجراشدن-تمام--113">۱۲.۵. آیا Strict Mode باعث دوبار اجراشدن تمام عملیات‌ها می‌شود؟</h3>
+<p>خیر.</p>
+<p>Strict Mode رفتارهای مشخصی را برای بررسی کد اضافه می‌کند.</p>
+<p>نباید تصور کرد تمام Event Handlerها، درخواست‌ها یا تمام عملیات برنامه الزاماً دوبار اجرا می‌شوند.</p>
+<p>مثلاً Event Handler یک دکمه صرفاً به دلیل وجود Strict Mode دوبار اجرا نمی‌شود.</p>
+<p>همچنین Effectهای دارای Dependency تغییرکرده ممکن است به دلیل تغییر واقعی Dependency دوباره اجرا شوند که موضوعی جدا از چرخه آزمایشی Strict Mode است.</p>
+<h3 id="۱۲-۶-آیا-strict-mode-در-production-نیز-فعال-ا-114">۱۲.۶. آیا Strict Mode در Production نیز فعال است؟</h3>
+<p>نه.</p>
+<p>بررسی‌های اضافی Strict Mode مخصوص Development هستند و روی Build نهایی Production اعمال نمی‌شوند.</p>
+<h3 id="۱۲-۷-آیا-می-توان-strict-mode-را-حذف-کرد-تا-مش-115">۱۲.۷. آیا می‌توان Strict Mode را حذف کرد تا مشکل اجرای دوباره Effect حل شود؟</h3>
+<p>ممکن است با حذف Strict Mode اجرای اضافی Development متوقف شود؛ اما این کار راهکار اصولی نیست.</p>
+<p>اگر Effect در چرخه Setup و Cleanup درست کار نمی‌کند، بهتر است علت را پیدا و Cleanup مناسب را پیاده‌سازی کنیم.</p>
+<h3 id="۱۲-۸-strict-mode-در-زیرمجموعه-componentها-116">۱۲.۸. Strict Mode در زیرمجموعه Componentها</h3>
+<p>می‌توان Strict Mode را برای کل برنامه یا بخش مشخصی از درخت فعال کرد.</p>
+<p>نکته ظریف:</p>
+<p>اگر Strict Mode فقط روی یک زیرشاخه قرار بگیرد و در Root اصلی فعال نباشد، React بعضی از بررسی‌های مربوط به Effect هنگام Mount اولیه را به همان شکل Root-level انجام نمی‌دهد؛ زیرا چنین ترتیبی می‌تواند رفتاری ایجاد کند که در Production ممکن نیست.</p>
+<p>سؤال‌های مصاحبه‌ای
+سؤال ۱: چرا useEffect در Strict Mode دو بار اجرا می‌شود؟</p>
+<p>پاسخ:</p>
+<p>در محیط Development، React یک چرخه Setup و Cleanup اضافی انجام می‌دهد تا بررسی کند Effect به‌درستی منابع خود را پاک‌سازی می‌کند یا خیر.</p>
+<p>سؤال ۲: آیا Strict Mode در Production باعث دوبار Render شدن Component می‌شود؟</p>
+<p>خیر. رفتارهای اضافی Strict Mode فقط در Development فعال هستند.</p>
+<p>سؤال ۳: اگر Effect من در Strict Mode دوبار اجرا شود، آیا React مشکل دارد؟</p>
+<p>خیر. معمولاً باید بررسی کرد که آیا Effect دارای Cleanup مناسب است یا اینکه عملیات جانبی در محل درستی قرار گرفته است.</p>
+<h3 id="سؤال-۴-تفاوت-اجرای-دوباره-component-و-effect--117">سؤال ۴: تفاوت اجرای دوباره Component و Effect چیست؟</h3>
+<p>اجرای دوباره Component به بررسی Pure بودن Render کمک می‌کند؛ اجرای دوباره Setup و Cleanup Effect به بررسی صحیح‌بودن مدیریت منابع خارجی مربوط است.</p>
+<p>منبع: React – StrictMode.</p>
+<h2 id="بخش-ششم-هویت-component-و-مدیریت-حفظ-state-118">بخش ششم: هویت Component و مدیریت حفظ State</h2>
+<p>این قسمت از فصل برای فهم عمیق React بسیار مهم است.</p>
+<p>بسیاری از مشکلاتی که توسعه‌دهندگان React در فرم‌ها، لیست‌ها، تب‌ها و صفحات مختلف تجربه می‌کنند، به درک نادرست از هویت Component و نحوه حفظ State مربوط هستند.</p>
+<h2 id="۱۳-component-identity-119">۱۳. Component Identity</h2>
+<h3 id="۱۳-۱-component-identity-چیست-120">۱۳.۱. Component Identity چیست؟</h3>
+<p>Component Identity یا هویت Component به معیاری گفته می‌شود که React با استفاده از آن تشخیص می‌دهد یک Component در رندر جدید، همان Component قبلی است یا یک Component جدید محسوب می‌شود.</p>
+<p>به زبان ساده:</p>
+<p>React باید بتواند تشخیص دهد:</p>
+<p>آیا این همان Component قبلی است؟</p>
+<p>آیا باید State قبلی را حفظ کند؟</p>
+<p>آیا باید Component قبلی را حذف کند؟</p>
+<p>آیا باید یک Component جدید بسازد؟</p>
+<p>آیا Effectهای قبلی باید پاک‌سازی شوند؟</p>
+<p>برای پاسخ به این سؤالات، React به ساختار درخت UI و هویت عناصر توجه می‌کند.</p>
+<h3 id="۱۳-۲-چه-عواملی-هویت-component-را-مشخص-می-کنند-121">۱۳.۲. چه عواملی هویت Component را مشخص می‌کنند؟</h3>
+<p>سه عامل بسیار مهم:</p>
+<h2 id="۱-component-type-122">۱. Component Type</h2>
+<p>نوع Component باید با Component قبلی هماهنگ باشد.</p>
+<p>مثلاً اگر در یک موقعیت مشخص قبلاً یک ProductCard وجود داشته و اکنون Component دیگری با Type متفاوت در همان موقعیت قرار بگیرد، React آن را هویت متفاوتی در نظر می‌گیرد.</p>
+<h2 id="۲-position-123">۲. Position</h2>
+<p>محل Component در درخت Render اهمیت دارد.</p>
+<p>React State را به جایگاهی که Component در ساختار UI اشغال کرده است مرتبط می‌کند.</p>
+<h2 id="۳-key-124">۳. Key</h2>
+<p>Key به React کمک می‌کند هویت فرزندان را به‌خصوص در فهرست‌های پویا مشخص کند.</p>
+<p>در واقع Key بخشی از هویت و موقعیت منطقی Component محسوب می‌شود.</p>
+<h3 id="۱۳-۳-چرا-component-identity-اهمیت-دارد-125">۱۳.۳. چرا Component Identity اهمیت دارد؟</h3>
+<p>فرض کن یک فرم ویرایش پروفایل داری که اطلاعات کاربر در آن وارد می‌شود.</p>
+<p>کاربر اطلاعات را تغییر می‌دهد، اما هنوز آن‌ها را ذخیره نکرده است.</p>
+<p>حالا Parent Component به دلایلی دوباره Render می‌شود.</p>
+<p>اگر React همان Component را با همان Type، Position و Key تشخیص دهد، State محلی فرم حفظ می‌شود.</p>
+<p>اما اگر هویت Component تغییر کند، ممکن است فرم از نو Mount شود و اطلاعات واردشده از بین بروند.</p>
+<h3 id="۱۳-۴-تغییر-component-type-چه-تأثیری-دارد-126">۱۳.۴. تغییر Component Type چه تأثیری دارد؟</h3>
+<p>فرض کن در یک موقعیت از درخت React، Componentی از نوع Profile نمایش داده می‌شود.</p>
+<p>بعد در همان موقعیت Componentی از نوع Settings نمایش داده می‌شود.</p>
+<p>با وجود اینکه هر دو ممکن است ساختار HTML مشابهی تولید کنند، از نظر React دو Component متفاوت هستند.</p>
+<p>بنابراین React معمولاً Component قبلی را Unmount می‌کند و Component جدید را Mount می‌کند.</p>
+<p>در نتیجه State قبلی در آن جایگاه حفظ نمی‌شود.</p>
+<h3 id="۱۳-۵-nested-component-definition-چیست-127">۱۳.۵. Nested Component Definition چیست؟</h3>
+<p>یکی از اشتباهات رایج در معماری React این است که تعریف یک Functional Component را داخل تابع Component دیگری قرار دهیم.</p>
+<p>این کار می‌تواند باعث تغییر هویت Component در هر Render شود.</p>
+<p>چرا؟</p>
+<p>چون با هر بار اجرای تابع والد، یک تابع جدید برای Component داخلی ساخته می‌شود.</p>
+<p>از دید React، Type آن Component داخلی می‌تواند متفاوت باشد.</p>
+<p>در نتیجه React ممکن است آن را Component جدیدی در نظر بگیرد.</p>
+<p>پیامدهای احتمالی:</p>
+<p>Unmount و Mount غیرضروری</p>
+<p>از بین رفتن State داخلی</p>
+<p>پاک‌سازی و اجرای مجدد Effectها</p>
+<p>از بین رفتن مقدار Inputها</p>
+<p>مشکلات Performance</p>
+<p>بنابراین تعریف Componentهای مستقل معمولاً باید در سطح بالای Module انجام شود، نه داخل Render یک Component دیگر.</p>
+<h3 id="۱۳-۶-component-identity-و-react-memo-128">۱۳.۶. Component Identity و React.memo</h3>
+<p>React.memo نیز هویت Component را تغییر نمی‌دهد.</p>
+<p>این ابزار فقط می‌تواند در شرایط مناسب از بعضی رندرهای غیرضروری جلوگیری کند.</p>
+<p>اگر Type، Position و Key ثابت باشند، React می‌تواند همان Component قبلی را با State قبلی حفظ کند، حتی اگر Parent دوباره Render شده باشد.</p>
+<p>Memoization بیشتر به محاسبه خروجی و جلوگیری از اجرای غیرضروری Component مربوط است؛ نه تعریف هویت آن.</p>
+<p>سؤال‌های مصاحبه‌ای
+سؤال: React چگونه هویت یک Component را تشخیص می‌دهد؟</p>
+<p>پاسخ:</p>
+<p>React به Type، موقعیت Component در درخت Render و Key آن توجه می‌کند. بر اساس این عوامل تصمیم می‌گیرد Component قبلی را حفظ کند یا نمونه جدیدی ایجاد کند.</p>
+<p>سؤال: چرا تعریف Component داخل Component دیگر می‌تواند مشکل ایجاد کند؟</p>
+<p>پاسخ:</p>
+<p>چون در هر Render والد، یک تابع جدید ساخته می‌شود و React ممکن است آن را Type جدیدی در نظر بگیرد. در نتیجه Component قبلی Unmount و Component جدید Mount می‌شود و State آن از بین می‌رود.</p>
+<h2 id="۱۴-state-preservation-و-reset-129">۱۴. State Preservation و Reset</h2>
+<h3 id="۱۴-۱-state-preservation-چیست-130">۱۴.۱. State Preservation چیست؟</h3>
+<p>State Preservation یعنی React وضعیت قبلی یک Component را در رندرهای بعدی حفظ کند.</p>
+<p>مثلاً:</p>
+<p>فرض کن کاربر در یک فرم ثبت اطلاعات، نام و شماره تلفن خود را وارد کرده است.</p>
+<p>Parent Component دوباره Render می‌شود.</p>
+<p>اگر هویت فرم در React Tree حفظ شده باشد، مقدارهای واردشده نیز باقی می‌مانند.</p>
+<p>این رفتار State Preservation نام دارد.</p>
+<h3 id="۱۴-۲-react-state-را-کجا-نگهداری-می-کند-131">۱۴.۲. React State را کجا نگهداری می‌کند؟</h3>
+<p>یکی از مهم‌ترین نکات این بخش:</p>
+<p>State صرفاً داخل متغیر Component ذخیره نمی‌شود.</p>
+<p>React State را در ساختار داخلی خودش مدیریت می‌کند و آن را به موقعیت Component در Render Tree مرتبط می‌کند.</p>
+<p>به همین دلیل با اجرای دوباره تابع Component، State از بین نمی‌رود.</p>
+<h3 id="۱۴-۳-چه-زمانی-state-حفظ-می-شود-132">۱۴.۳. چه زمانی State حفظ می‌شود؟</h3>
+<p>معمولاً زمانی State حفظ می‌شود که:</p>
+<p>Component از React Tree حذف نشده باشد.</p>
+<p>Type آن تغییر نکرده باشد.</p>
+<p>موقعیت آن در ساختار حفظ شده باشد.</p>
+<p>Key آن تغییر نکرده باشد.</p>
+<p>البته State مربوط به هر Hook نیز براساس ترتیب و جایگاه Hookها مدیریت می‌شود؛ به همین دلیل رعایت Rules of Hooks اهمیت دارد.</p>
+<h3 id="۱۴-۴-چه-زمانی-state-reset-می-شود-133">۱۴.۴. چه زمانی State Reset می‌شود؟</h3>
+<p>چند حالت مهم وجود دارد:</p>
+<h2 id="۱-حذف-component-از-react-tree-134">۱. حذف Component از React Tree</h2>
+<p>اگر Component به‌طور کامل Unmount شود، State مربوط به آن جایگاه از بین می‌رود.</p>
+<h2 id="۲-تغییر-component-type-135">۲. تغییر Component Type</h2>
+<p>اگر Component دیگری در همان موقعیت قرار بگیرد، React State مربوط به هویت قبلی را حفظ نمی‌کند.</p>
+<h2 id="۳-تغییر-key-136">۳. تغییر Key</h2>
+<p>اگر Key تغییر کند، React می‌تواند Component را به‌عنوان هویت جدید در نظر بگیرد.</p>
+<h2 id="۴-تغییر-ساختار-درخت-137">۴. تغییر ساختار درخت</h2>
+<p>تغییرات ساختاری ممکن است باعث جابه‌جایی یا حذف Componentها شوند و State آن‌ها را Reset کنند.</p>
+<h3 id="۱۴-۵-تأثیر-position-در-حفظ-state-138">۱۴.۵. تأثیر Position در حفظ State</h3>
+<p>فرض کن دو Tab داریم:</p>
+<p>Tab اطلاعات شخصی</p>
+<p>Tab اطلاعات مالی</p>
+<p>هر Tab یک Component مستقل دارد و State داخلی خودش را نگهداری می‌کند.</p>
+<p>اگر Component فعال را در یک جایگاه ثابت با Type و Key متفاوت نمایش دهیم، React ممکن است هنگام تغییر Tab، Component قبلی را Unmount و Component جدید را Mount کند.</p>
+<p>در نتیجه State فرم قبلی از دست می‌رود.</p>
+<p>اما اگر ساختار طوری طراحی شود که هر دو Component همچنان در React Tree حضور داشته باشند، می‌توان State هر دو را حفظ کرد؛ حتی اگر یکی با CSS مخفی شده باشد.</p>
+<p>این راهکار البته هزینه‌هایی مانند باقی‌ماندن DOM و منابع Componentهای مخفی را دارد.</p>
+<h3 id="۱۴-۶-استفاده-از-key-برای-reset-کردن-state-139">۱۴.۶. استفاده از Key برای Reset کردن State</h3>
+<p>یکی از کاربردهای بسیار مهم Key، کنترل هویت Component و Reset کردن State است.</p>
+<p>فرض کن یک صفحه Chat داریم.</p>
+<p>کاربر وارد گفت‌وگوی شخص اول می‌شود و متنی را در Input می‌نویسد.</p>
+<p>سپس وارد گفت‌وگوی شخص دوم می‌شود.</p>
+<p>اگر محتوای Chat تغییر کند اما Component هویت قبلی خود را حفظ کند، ممکن است State مربوط به پیام قبلی نیز باقی بماند.</p>
+<p>اما اگر هویت Chat براساس شناسه شخص تغییر کند، React می‌تواند آن را Component جدیدی در نظر بگیرد و State قبلی را Reset کند.</p>
+<p>این الگو در موارد زیر بسیار مفید است:</p>
+<p>فرم‌های ویرایش</p>
+<p>پنل جزئیات کاربر</p>
+<p>گفت‌وگوها</p>
+<p>فرم ثبت سفارش</p>
+<p>تعویض پروفایل</p>
+<p>تعویض حساب کاربری فعال</p>
+<h3 id="۱۴-۷-تفاوت-hiding-و-unmount-برای-state-preser-140">۱۴.۷. تفاوت Hiding و Unmount برای State Preservation</h3>
+<p>این موضوع را قبلاً هم مطرح کردیم، اما از منظر State Preservation اهمیت بیشتری پیدا می‌کند.</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">موضوع</th><th scope="col">مخفی‌کردن با CSS</th><th scope="col">Conditional Unmount</th></tr></thead><tbody><tr><th scope="row">حضور در React Tree</th><td>باقی می‌ماند</td><td>حذف می‌شود</td></tr><tr><th scope="row">State محلی</th><td>حفظ می‌شود</td><td>از بین می‌رود</td></tr><tr><th scope="row">Effect</th><td>ممکن است فعال بماند</td><td>Cleanup اجرا می‌شود</td></tr><tr><th scope="row">DOM</th><td>معمولاً باقی می‌ماند</td><td>حذف می‌شود</td></tr><tr><th scope="row">مصرف منابع</th><td>ممکن است ادامه داشته باشد</td><td>منابع Effect آزاد می‌شوند</td></tr></tbody></table>
+<h3 id="۱۴-۸-چطور-state-را-هنگام-unmount-شدن-حفظ-کنیم-141">۱۴.۸. چطور State را هنگام Unmount شدن حفظ کنیم؟</h3>
+<p>فرض کن یک صفحه Chat داری و می‌خواهی با خروج از گفتگو، متن پیش‌نویس پیام از بین نرود.</p>
+<p>چند راهکار وجود دارد:</p>
+<h2 id="۱-lifting-state-up-142">۱. Lifting State Up</h2>
+<p>State را به Component والد منتقل می‌کنیم تا حتی با حذف فرزند، اطلاعات باقی بمانند.</p>
+<h2 id="۲-context-یا-global-state-143">۲. Context یا Global State</h2>
+<p>اگر اطلاعات باید در بخش‌های مختلف برنامه قابل دسترسی باشند، می‌توان آن‌ها را در یک State Store مشترک نگهداری کرد.</p>
+<h2 id="۳-browser-storage-144">۳. Browser Storage</h2>
+<p>اگر اطلاعات باید حتی بعد از Refresh یا بسته‌شدن مرورگر باقی بمانند، می‌توان از LocalStorage یا IndexedDB استفاده کرد.</p>
+<h2 id="۴-حفظ-component-در-tree-145">۴. حفظ Component در Tree</h2>
+<p>می‌توان Component را حذف نکرد و صرفاً مخفی کرد؛ البته باید هزینه نگهداری Componentهای مخفی را در نظر گرفت.</p>
+<h3 id="۱۴-۹-تفاوت-component-identity-و-state-preserv-146">۱۴.۹. تفاوت Component Identity و State Preservation</h3>
+<p>Component Identity</p>
+<p>State Preservation</p>
+<p>تشخیص هویت Component</p>
+<p>حفظ وضعیت آن</p>
+<p>وابسته به Type، Position و Key</p>
+<p>وابسته به هویت و حضور Component</p>
+<p>تعیین می‌کند Component قبلی است یا جدید</p>
+<p>تعیین می‌کند State قبلی حفظ شود یا Reset شود</p>
+<p>مفهوم شناسایی</p>
+<p>مفهوم نگهداری وضعیت</p>
+<p>سؤال‌های مصاحبه‌ای
+سؤال ۱: React State را کجا نگهداری می‌کند؟</p>
+<p>پاسخ:</p>
+<p>State توسط React مدیریت می‌شود و به جایگاه Component در درخت Render مرتبط است، نه اینکه صرفاً یک متغیر محلی داخل تابع باشد.</p>
+<p>سؤال ۲: چرا گاهی با تغییر Key اطلاعات فرم پاک می‌شوند؟</p>
+<p>پاسخ:</p>
+<p>چون React تغییر Key را به‌عنوان تغییر هویت Component در نظر می‌گیرد و Component قبلی را حذف و نمونه جدیدی ایجاد می‌کند. در نتیجه State مربوط به نمونه قبلی Reset می‌شود.</p>
+<p>سؤال ۳: چطور State یک Component را هنگام مخفی‌شدن حفظ کنیم؟</p>
+<p>پاسخ:</p>
+<p>می‌توان Component را در React Tree نگه داشت و فقط از نظر بصری مخفی کرد؛ یا State را به سطح بالاتر منتقل کرد تا مستقل از Mount و Unmount فرزند حفظ شود.</p>
+<p>سؤال ۴: آیا تغییر Props باعث Reset شدن State می‌شود؟</p>
+<p>خیر، تغییر Props به‌تنهایی State را Reset نمی‌کند. اگر هویت Component ثابت باقی بماند، React معمولاً State را حفظ می‌کند. البته اگر منطق برنامه State را وابسته به Props طراحی کرده باشد، باید آن وضعیت را جداگانه مدیریت کرد.</p>
+<p>منبع: React – Preserving and Resetting State.</p>
+<h2 id="بخش-هفتم-تفاوت-render-و-re-render-147">بخش هفتم: تفاوت Render و Re-render</h2>
+<h2 id="۱۵-render-چیست-148">۱۵. Render چیست؟</h2>
+<p>Render اصطلاح عمومی فرآیند محاسبه رابط کاربری در React است.</p>
+<p>وقتی React می‌خواهد UI را نمایش دهد یا به‌روزرسانی کند، Componentها را فراخوانی می‌کند و خروجی آن‌ها را محاسبه می‌کند.</p>
+<p>Render می‌تواند مربوط به نمایش اولیه یا به‌روزرسانی‌های بعدی باشد.</p>
+<h3 id="۱۵-۱-re-render-چیست-149">۱۵.۱. Re-render چیست؟</h3>
+<p>Re-render به Render مجدد Component بعد از Render اولیه گفته می‌شود.</p>
+<p>این اتفاق معمولاً به دلیل تغییر State، رندر مجدد Parent، تغییر Context یا سایر Updateهای مربوطه رخ می‌دهد.</p>
+<h3 id="۱۵-۲-تفاوت-initial-render-و-re-render-150">۱۵.۲. تفاوت Initial Render و Re-render</h3>
+<p>Initial Render</p><p>اولین نمایش</p>
+<p>React برای اولین بار Component را پردازش می‌کند و ساختار DOM اولیه را ایجاد یا با محیط نمایش هماهنگ می‌کند.</p>
+<p>Re-render</p><p>نمایش مجدد</p>
+<p>React خروجی Component موجود را مجدداً محاسبه می‌کند تا در صورت نیاز UI را به‌روزرسانی کند.</p>
+<p>Reconciliation و Commit</p>
+<p>تغییرات لازم بررسی و روی DOM اعمال می‌شوند؛ ممکن است هیچ DOM Updateای لازم نباشد.</p>
+<h3 id="۱۵-۳-مقایسه-render-و-re-render-151">۱۵.۳. مقایسه Render و Re-render</h3>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">Render اولیه</th><th scope="col">Re-render</th></tr></thead><tbody><tr><th scope="row">زمان وقوع</th><td>اولین ورود Component</td><td>بعد از Render اولیه</td></tr><tr><th scope="row">هدف</th><td>ایجاد UI اولیه</td><td>محاسبه UI جدید</td></tr><tr><th scope="row">Mount</th><td>بله، در صورت ورود به Tree</td><td>معمولاً خیر</td></tr><tr><th scope="row">State</th><td>مقدار اولیه</td><td>مقدار به‌روزشده</td></tr><tr><th scope="row">DOM</th><td>ایجاد Nodeهای لازم</td><td>فقط تغییرات ضروری</td></tr><tr><th scope="row">Effect</th><td>Setup اولیه پس از Commit</td><td>در صورت تغییر Dependency، Cleanup و Setup مجدد</td></tr></tbody></table>
+<h3 id="۱۵-۴-آیا-render-و-re-render-همیشه-قابل-تشخیص--152">۱۵.۴. آیا Render و Re-render همیشه قابل تشخیص از ظاهر صفحه هستند؟</h3>
+<p>خیر.</p>
+<p>ممکن است Component چند بار Re-render شود اما ظاهر صفحه هیچ تغییری نکند.</p>
+<p>چون Re-render در اصل محاسبه دوباره خروجی Component است و تغییر واقعی DOM یا Paint الزاماً رخ نمی‌دهد.</p>
+<h3 id="سؤال-مصاحبه-ای-153">سؤال مصاحبه‌ای</h3>
+<h3 id="تفاوت-render-و-re-render-چیست-154">تفاوت Render و Re-render چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Render اصطلاح عمومی فرآیند محاسبه UI است. Initial Render اولین بار انجام می‌شود و Re-render به اجرای مجدد Component برای محاسبه خروجی جدید بعد از Update مربوط است. هر دو می‌توانند بخشی از فرآیند Render باشند، اما Re-render به اجرای مجدد Component اشاره می‌کند.</p>
+<h2 id="بخش-هشتم-ارتباط-چرخه-حیات-component-با-چرخه-ح-155">بخش هشتم: ارتباط چرخه حیات Component با چرخه حیات Effect</h2>
+<p>این قسمت را به‌عنوان یک نکته تکمیلی مهم در نظر بگیر؛ چون در مصاحبه‌های جدید React گاهی از تو می‌خواهند تفاوت Lifecycle و Effect را توضیح بدهی.</p>
+<h2 id="۱۶-آیا-lifecycle-یک-component-و-lifecycle-یک--156">۱۶. آیا Lifecycle یک Component و Lifecycle یک Effect یکسان هستند؟</h2>
+<p>خیر.</p>
+<p>این دو مفهوم مرتبط‌اند اما مستقل هستند.</p>
+<p>Component چرخه حیات خودش را دارد:</p>
+<p>Mount</p>
+<p>Update</p>
+<p>Unmount</p>
+<p>اما Effect چرخه‌ای شامل دو عملیات اصلی دارد:</p>
+<p>Start Synchronizing</p>
+<p>Stop Synchronizing</p>
+<p>به زبان ساده، Effect برای اتصال و همگام‌سازی Component با یک سیستم خارجی استفاده می‌شود.</p>
+<p>مثلاً:</p>
+<p>یک Component به اتاق گفت‌وگوی مشخصی متصل است.</p>
+<p>Effect اتصال را برقرار می‌کند.</p>
+<p>وقتی شناسه اتاق تغییر می‌کند، Effect اتصال قبلی را قطع می‌کند و به اتاق جدید وصل می‌شود.</p>
+<p>Component همچنان همان Component است و لزوماً Unmount نشده است.</p>
+<p>چرخه Component</p>
+<p>Mount</p>
+<p>Update</p>
+<p>Unmount</p>
+<p>چرخه Effect</p>
+<p>Setup</p>
+<p>شروع همگام‌سازی با سیستم خارجی</p>
+<p>با تغییر Dependencyها</p>
+<p>Cleanup</p>
+<p>متوقف‌کردن همگام‌سازی قبلی</p>
+<p>Setup جدید</p>
+<p>شروع همگام‌سازی با مقادیر جدید</p>
+<h3 id="۱۶-۱-چرا-این-تفاوت-مهم-است-157">۱۶.۱. چرا این تفاوت مهم است؟</h3>
+<p>فرض کن Component اتصال WebSocket دارد.</p>
+<p>کاربر شناسه اتاق را تغییر می‌دهد.</p>
+<p>در این شرایط:</p>
+<p>Component همچنان Mount است.</p>
+<p>Props یا State مربوط به شناسه تغییر کرده است.</p>
+<p>Effect قبلی باید Cleanup شود.</p>
+<p>Effect جدید باید اتصال جدید را برقرار کند.</p>
+<p>پس تغییر Dependency الزاماً به معنی Unmount و Mount شدن Component نیست.</p>
+<h3 id="۱۶-۲-dependency-array-چه-نقشی-دارد-158">۱۶.۲. Dependency Array چه نقشی دارد؟</h3>
+<p>Dependency Array مشخص می‌کند Effect با تغییر کدام مقادیر باید دوباره همگام‌سازی شود.</p>
+<p>سه حالت مفهومی:</p>
+<p>بدون Dependency Array</p>
+<p>Effect پس از هر Commit مربوط به Component اجرا می‌شود.</p>
+<p>Dependency Array خالی</p>
+<p>Effect پس از اولین Commit اجرا می‌شود و Cleanup آن هنگام Unmount انجام می‌شود؛ البته بررسی اضافی Strict Mode در Development نیز باید در نظر گرفته شود.</p>
+<p>Dependencyهای مشخص</p>
+<p>Effect پس از Commit اولیه و سپس Commitهایی که در آن‌ها وابستگی‌ها تغییر کرده‌اند اجرا می‌شود.</p>
+<p>نکته: React مقایسه Dependencyها را با Object.is انجام می‌دهد.</p>
+<h3 id="۱۶-۳-اشتباه-رایج-در-استفاده-از-useeffect-159">۱۶.۳. اشتباه رایج در استفاده از useEffect</h3>
+<p>بعضی توسعه‌دهندگان تلاش می‌کنند تمام منطق برنامه را با Effect مدیریت کنند.</p>
+<p>اما Effect برای همگام‌سازی با سیستم‌های خارجی طراحی شده است، نه اینکه هر نوع محاسبه یا تغییر State را به آن منتقل کنیم.</p>
+<p>مثلاً اگر یک مقدار صرفاً از روی دو State دیگر محاسبه می‌شود، معمولاً نیازی به نگهداری آن در State جداگانه و به‌روزرسانی آن از طریق Effect نیست.</p>
+<p>این کار می‌تواند Renderهای اضافی و پیچیدگی ایجاد کند.</p>
+<h3 id="سؤال-مصاحبه-ای-160">سؤال مصاحبه‌ای</h3>
+<h3 id="تفاوت-lifecycle-component-و-lifecycle-effect--161">تفاوت Lifecycle Component و Lifecycle Effect چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Component از نظر حضور در React Tree دارای Mount، Update و Unmount است؛ اما Effect چرخه‌ای مستقل برای شروع و توقف همگام‌سازی با سیستم خارجی دارد. یک Effect می‌تواند در طول عمر یک Component چندین بار Cleanup و Setup شود، بدون اینکه Component Unmount شود.</p>
+<p>منبع: React – Lifecycle of Reactive Effects.</p>
+<h2 id="بخش-نهم-سؤالات-جامع-مصاحبه-از-فصل-ششم-162">بخش نهم: سؤالات جامع مصاحبه از فصل ششم</h2>
+<p>این بخش برای تمرین مصاحبه‌های فنی بسیار مهم است. سؤالات از مفاهیم پایه تا سناریوهای چالشی انتخاب شده‌اند.</p>
+<ol class="source-list" role="list">
+<li>۱۷. سؤالات مفهومی</li>
+</ol>
+<h2 id="۱-lifecycle-در-react-چیست-163">۱. Lifecycle در React چیست؟</h2>
+<p>مجموعه مراحل حضور یک Component در React Tree است که شامل Mount، Update و Unmount می‌شود.</p>
+<h2 id="۲-تفاوت-mount-و-re-render-چیست-164">۲. تفاوت Mount و Re-render چیست؟</h2>
+<p>Mount یعنی Component برای اولین بار وارد React Tree شود؛ Re-render یعنی Component موجود دوباره برای محاسبه UI فراخوانی شود.</p>
+<h2 id="۳-آیا-هر-re-render-باعث-unmount-و-mount-مجدد--165">۳. آیا هر Re-render باعث Unmount و Mount مجدد می‌شود؟</h2>
+<p>خیر. اگر هویت Component حفظ شود، معمولاً فقط Update اتفاق می‌افتد.</p>
+<h2 id="۴-render-phase-چیست-166">۴. Render Phase چیست؟</h2>
+<p>مرحله‌ای که React Componentها را فراخوانی می‌کند و خروجی جدید UI را محاسبه می‌کند.</p>
+<h2 id="۵-commit-phase-چیست-167">۵. Commit Phase چیست؟</h2>
+<p>مرحله‌ای که React تغییرات محاسبه‌شده را در محیط نمایش، مانند DOM، اعمال می‌کند.</p>
+<h2 id="۶-آیا-هر-render-به-commit-منجر-می-شود-168">۶. آیا هر Render به Commit منجر می‌شود؟</h2>
+<p>خیر. ممکن است Render انجام شود ولی تغییر قابل‌اعمالی در DOM وجود نداشته باشد.</p>
+<h2 id="۷-چرا-render-باید-pure-باشد-169">۷. چرا Render باید Pure باشد؟</h2>
+<p>چون React ممکن است Render را چندین بار اجرا کند یا نتیجه آن را کنار بگذارد. بنابراین نباید در این مرحله Side Effect غیرقابل‌کنترل ایجاد کنیم.</p>
+<h2 id="۸-چرا-useeffect-بعد-از-commit-اجرا-می-شود-170">۸. چرا useEffect بعد از Commit اجرا می‌شود؟</h2>
+<p>چون Effect برای همگام‌سازی Component با سیستم‌های خارجی است و باید بعد از اعمال تغییرات UI به اجرا درآید.</p>
+<h2 id="۹-تفاوت-useeffect-و-uselayouteffect-چیست-171">۹. تفاوت useEffect و useLayoutEffect چیست؟</h2>
+<p>useEffect برای Side Effectهای معمول مناسب است؛ useLayoutEffect برای عملیات‌هایی که باید بعد از تغییر DOM و پیش از Paint انجام شوند.</p>
+<ol class="source-list" role="list">
+<li>۱۸. سؤالات Re-render</li>
+</ol>
+<h2 id="۱۰-چه-عواملی-باعث-re-render-می-شوند-172">۱۰. چه عواملی باعث Re-render می‌شوند؟</h2>
+<p>تغییر State، رندر مجدد Parent، تغییر Context مورد استفاده، به‌روزرسانی منابع خارجی و درخواست Render در سطح Root از عوامل مهم هستند.</p>
+<h2 id="۱۱-آیا-تغییر-props-همیشه-باعث-re-render-می-شو-173">۱۱. آیا تغییر Props همیشه باعث Re-render می‌شود؟</h2>
+<p>در حالت عادی، Parent که Render شود، Child نیز معمولاً Render می‌شود. اما React.memo می‌تواند با مقایسه Props از بعضی رندرهای غیرضروری جلوگیری کند.</p>
+<h2 id="۱۲-آیا-react-memo-از-تمام-re-renderها-جلوگیری-174">۱۲. آیا React.memo از تمام Re-renderها جلوگیری می‌کند؟</h2>
+<p>خیر. State داخلی و Context همچنان می‌توانند باعث Re-render شوند.</p>
+<h2 id="۱۳-چرا-re-render-همیشه-بد-نیست-175">۱۳. چرا Re-render همیشه بد نیست؟</h2>
+<p>چون بخش طبیعی مدل Declarative React است. مشکل زمانی است که رندرها یا محاسبات پرهزینه و غیرضروری باشند.</p>
+<h2 id="۱۴-چطور-علت-re-render-یک-component-را-پیدا-می-176">۱۴. چطور علت Re-render یک Component را پیدا می‌کنی؟</h2>
+<p>با استفاده از React DevTools Profiler، بررسی State، Props، Context و رفتار Parent Componentها.</p>
+<ol class="source-list" role="list">
+<li>۱۹. سؤالات State و Batching</li>
+</ol>
+<h2 id="۱۵-state-snapshot-چیست-177">۱۵. State Snapshot چیست؟</h2>
+<p>هر Render یک تصویر از مقادیر State و Props همان لحظه است. تغییر State مقدار Snapshot فعلی را عوض نمی‌کند، بلکه Render جدیدی را درخواست می‌کند.</p>
+<h2 id="۱۶-چرا-بعد-از-فراخوانی-setter-مقدار-state-قبل-178">۱۶. چرا بعد از فراخوانی Setter مقدار State قبلی دیده می‌شود؟</h2>
+<p>چون Handler فعلی به Snapshot مربوط به Render فعلی دسترسی دارد و مقدار جدید در Render بعدی قابل مشاهده است.</p>
+<h2 id="۱۷-batching-چیست-179">۱۷. Batching چیست؟</h2>
+<p>گروه‌بندی چند State Update برای کاهش تعداد Renderها.</p>
+<h2 id="۱۸-automatic-batching-از-چه-نسخه-ای-معرفی-شد-180">۱۸. Automatic Batching از چه نسخه‌ای معرفی شد؟</h2>
+<p>در React 18، همراه با Root API جدید یعنی createRoot، Batching به Promiseها، Timerها و Native Eventها نیز گسترش یافت.</p>
+<h2 id="۱۹-آیا-batching-به-معنای-یکی-شدن-تمام-stateها-181">۱۹. آیا Batching به معنای یکی‌شدن تمام Stateهاست؟</h2>
+<p>خیر. فقط درخواست‌های Update با هم گروه‌بندی می‌شوند؛ هر State همچنان هویت و مقدار مستقل خود را دارد.</p>
+<h2 id="۲۰-تفاوت-batching-و-memoization-چیست-182">۲۰. تفاوت Batching و Memoization چیست؟</h2>
+<p>Batching تعداد Renderهای ناشی از چند Update را مدیریت می‌کند؛ Memoization از محاسبه یا رندر مجدد برخی بخش‌ها با ورودی‌های مشابه جلوگیری می‌کند.</p>
+<ol class="source-list" role="list">
+<li>۲۰. سؤالات Strict Mode و Identity</li>
+</ol>
+<h2 id="۲۱-strict-mode-چیست-183">۲۱. Strict Mode چیست؟</h2>
+<p>قابلیتی برای شناسایی مشکلات بالقوه Componentها در محیط Development.</p>
+<h2 id="۲۲-چرا-در-strict-mode-component-دوبار-render--184">۲۲. چرا در Strict Mode Component دوبار Render می‌شود؟</h2>
+<p>برای شناسایی Side Effectهای ناخواسته در Render.</p>
+<h2 id="۲۳-آیا-strict-mode-در-production-نیز-componen-185">۲۳. آیا Strict Mode در Production نیز Componentها را دوبار Render می‌کند؟</h2>
+<p>خیر. بررسی‌های اضافی Strict Mode مخصوص Development هستند.</p>
+<h2 id="۲۴-آیا-strict-mode-باعث-دوبار-اجراشدن-تمام-ev-186">۲۴. آیا Strict Mode باعث دوبار اجراشدن تمام Event Handlerها می‌شود؟</h2>
+<p>خیر. چنین رفتاری برای تمام Event Handlerها اعمال نمی‌شود.</p>
+<h2 id="۲۵-component-identity-چیست-187">۲۵. Component Identity چیست؟</h2>
+<p>هویتی است که React براساس Type، Position و Key برای تشخیص Componentها در رندرهای مختلف مدیریت می‌کند.</p>
+<h2 id="۲۶-چه-عواملی-باعث-reset-شدن-state-می-شوند-188">۲۶. چه عواملی باعث Reset شدن State می‌شوند؟</h2>
+<p>Unmount شدن Component، تغییر Type یا تغییر Key و تغییر ساختار جایگاه آن در درخت UI می‌توانند باعث Reset شدن State شوند.</p>
+<h2 id="۲۷-آیا-تغییر-props-باعث-reset-شدن-state-می-شو-189">۲۷. آیا تغییر Props باعث Reset شدن State می‌شود؟</h2>
+<p>خیر. تغییر Props به‌تنهایی State را Reset نمی‌کند.</p>
+<h2 id="۲۸-تفاوت-lifecycle-و-effect-lifecycle-چیست-190">۲۸. تفاوت Lifecycle و Effect Lifecycle چیست؟</h2>
+<p>Lifecycle مربوط به حضور Component در درخت است؛ Effect Lifecycle مربوط به شروع و توقف همگام‌سازی با سیستم‌های خارجی است.</p>
+<h2 id="بخش-دهم-سناریوهای-واقعی-مصاحبه-mid-level-191">بخش دهم: سناریوهای واقعی مصاحبه Mid-Level</h2>
+<p>این سؤالات نشان می‌دهند تا چه اندازه می‌توانی مفاهیم چرخه حیات و رندرینگ را در پروژه واقعی به‌کار ببری.</p>
+<p>سناریو ۱: یک Component بارها Re-render می‌شود؛ ولی هیچ تغییری در ظاهر صفحه مشاهده نمی‌کنی.
+تحلیل:</p>
+<p>ممکن است Parent Component مرتب Render شود یا State و Context مورد استفاده تغییر کنند.</p>
+<p>اما React پس از بررسی خروجی جدید به این نتیجه برسد که هیچ تغییر DOM لازم نیست.</p>
+<p>بنابراین Re-render رخ داده، اما DOM Update اتفاق نیفتاده است.</p>
+<p>سناریو ۲: یک فرم در React هنگام بازگشت به صفحه، اطلاعات قبلی خود را از دست می‌دهد.
+تحلیل:</p>
+<p>احتمالاً Component در زمان تغییر صفحه Unmount شده است.</p>
+<p>راهکار بسته به نیاز:</p>
+<p>انتقال State به Parent</p>
+<p>استفاده از Context یا Store</p>
+<p>نگهداری اطلاعات در Browser Storage</p>
+<p>حفظ Component در React Tree</p>
+<p>سناریو ۳: یک Effect با تغییر Props چندین بار درخواست API ارسال می‌کند.
+تحلیل:</p>
+<p>باید موارد زیر بررسی شوند:</p>
+<p>Dependencyهای Effect</p>
+<p>تغییر هویت Objectها و Functionها</p>
+<p>وجود Dependencyهای غیرضروری</p>
+<p>رفتار Strict Mode</p>
+<p>اجرای Cleanup</p>
+<p>احتمال ایجاد حلقه Update</p>
+<p>راهکار باید براساس علت واقعی انتخاب شود؛ نه صرفاً حذف Dependencyها یا غیرفعال‌کردن Strict Mode.</p>
+<p>سناریو ۴: یک Component در Strict Mode دو بار اتصال WebSocket ایجاد می‌کند.
+تحلیل:</p>
+<p>احتمالاً Cleanup مناسب وجود ندارد.</p>
+<p>در چرخه آزمایشی Strict Mode، اتصال اولیه ایجاد می‌شود، Cleanup اجرا می‌شود و سپس اتصال جدید برقرار می‌شود.</p>
+<p>باید اطمینان حاصل کنیم اتصال قبلی به‌درستی قطع می‌شود.</p>
+<p>سناریو ۵: پس از تغییر تب، اطلاعات Input پاک می‌شود.
+تحلیل:</p>
+<p>باید بررسی کنیم که آیا Component قبلی Unmount شده است یا Key آن تغییر کرده است.</p>
+<p>همچنین باید ساختار Component Tree و نحوه استفاده از Conditional Rendering بررسی شود.</p>
+<p>سناریو ۶: پس از تغییر یک State در Parent، تعداد زیادی Child دوباره Render می‌شوند.
+تحلیل:</p>
+<p>ابتدا باید مشخص کنیم آیا واقعاً Performance مشکل دارد یا خیر.</p>
+<p>سپس:</p>
+<p>محل نگهداری State را بررسی می‌کنیم.</p>
+<p>احتمال انتقال State به سطح پایین‌تر را می‌سنجیم.</p>
+<p>از React.memo در شرایط مناسب استفاده می‌کنیم.</p>
+<p>هویت Props و Functionها را بررسی می‌کنیم.</p>
+<p>با Profiler هزینه واقعی رندرها را اندازه می‌گیریم.</p>
+<p>سناریو ۷: یک Component بعد از Unmount شدن همچنان Timer فعال دارد.
+تحلیل:</p>
+<p>Cleanup مناسب وجود ندارد.</p>
+<p>Timer باید هنگام تغییر Dependency یا Unmount شدن Component متوقف شود.</p>
+<p>سناریو ۸: با وجود اینکه مقدار State به همان مقدار قبلی تنظیم شده، رفتار Render غیرمنتظره است.
+تحلیل:</p>
+<p>باید بررسی کنیم React بر اساس Object.is مقدار جدید را برابر مقدار قبلی تشخیص داده یا خیر.</p>
+<p>اگر State یک Object یا Array باشد، باید Reference آن را نیز بررسی کنیم.</p>
+<p>همچنین باید میان فراخوانی تابع Component و Commit شدن تغییرات تفاوت قائل شویم.</p>
+<p>سناریو ۹: مقدارهای قدیمی در یک Timer نمایش داده می‌شوند.
+تحلیل:</p>
+<p>احتمالاً با Stale Closure مواجه هستیم.</p>
+<p>Callback به Snapshot قدیمی State وابسته است.</p>
+<p>راهکار می‌تواند استفاده از Functional State Update، Ref یا اصلاح وابستگی‌های Effect باشد.</p>
+<p>سناریو ۱۰: Componentی که ظاهراً مخفی شده، همچنان درخواست API ارسال می‌کند.
+تحلیل:</p>
+<p>احتمالاً فقط با CSS مخفی شده و هنوز Mount است.</p>
+<p>در نتیجه Effectها و Subscriptionهای آن می‌توانند فعال باقی بمانند.</p>
+<p>باید درباره نیاز به حفظ Component یا Unmount کردن آن تصمیم بگیریم.</p>
+<p>بخش یازدهم: چک‌لیست تسلط بر فصل ششم
+این چک‌لیست را برای ارزیابی آمادگی مصاحبه در نظر بگیر.</p>
+<p>ارزیابی تسلط بر فصل</p>
+<p>0/42</p>
+<h2 id="1-component-lifecycle-192">1. Component Lifecycle</h2>
+<p>مفهوم Lifecycle</p>
+<p>Mounting</p>
+<p>Updating</p>
+<p>Unmounting</p>
+<h3 id="تفاوت-lifecycle-کلاس-و-function-component-193">تفاوت Lifecycle کلاس و Function Component</h3>
+<p>Cleanup Function</p>
+<h3 id="تفاوت-cleanup-و-unmount-194">تفاوت Cleanup و Unmount</h3>
+<h3 id="تفاوت-lifecycle-component-و-effect-195">تفاوت Lifecycle Component و Effect</h3>
+<h2 id="2-rendering-process-196">2. Rendering Process</h2>
+<p>Render Phase</p>
+<p>Commit Phase</p>
+<p>Browser Paint</p>
+<h3 id="تفاوت-render-و-commit-197">تفاوت Render و Commit</h3>
+<p>Pure Rendering</p>
+<p>قابلیت توقف و شروع مجدد Render</p>
+<h3 id="تفاوت-useeffect-و-uselayouteffect-198">تفاوت useEffect و useLayoutEffect</h3>
+<h2 id="3-re-rendering-199">3. Re-rendering</h2>
+<p>مفهوم Re-render</p>
+<p>دلایل Re-render شدن Component</p>
+<p>تأثیر Parent Render روی Child</p>
+<p>تأثیر State روی Re-render</p>
+<p>تأثیر Context روی Re-render</p>
+<p>تأثیر External Store</p>
+<p>React.memo و محدودیت‌های آن</p>
+<p>تشخیص Re-render با Profiler</p>
+<h2 id="4-state-و-batching-200">4. State و Batching</h2>
+<p>State Snapshot</p>
+<p>ارتباط Event Handler و Snapshot</p>
+<p>Stale Closure</p>
+<p>صف State Updates</p>
+<p>Batching Updates</p>
+<p>Automatic Batching</p>
+<p>تغییرات Batching در React 18</p>
+<p>flushSync</p>
+<h3 id="تفاوت-batching-و-memoization-201">تفاوت Batching و Memoization</h3>
+<h2 id="5-strict-mode-و-identity-202">5. Strict Mode و Identity</h2>
+<p>مفهوم Strict Mode</p>
+<p>Render اضافی در Development</p>
+<p>چرخه اضافی Effect</p>
+<p>Callback Refها در Strict Mode</p>
+<p>محدودیت Strict Mode در Production</p>
+<p>Component Identity</p>
+<p>Type و Position و Key</p>
+<p>State Preservation</p>
+<p>State Reset</p>
+<p>Nested Component Definitions</p>
+<h2 id="منابع-رسمی-برای-مطالعه-بیشتر-203">منابع رسمی برای مطالعه بیشتر</h2>
+<p>این مستندات، مرجع اصلی مطالب این فصل هستند:</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table reference-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">موضوع</th><th scope="col">منبع</th></tr></thead><tbody><tr><th scope="row">چرخه رندرینگ</th><td>Render and Commit</td></tr><tr><th scope="row">State Snapshot</th><td>State as a Snapshot</td></tr><tr><th scope="row">Batching</th><td>Queueing State Updates</td></tr><tr><th scope="row">Automatic Batching</th><td>React 18 Upgrade Guide</td></tr><tr><th scope="row">Strict Mode</th><td>StrictMode</td></tr><tr><th scope="row">حفظ و Reset شدن State</th><td>Preserving and Resetting State</td></tr><tr><th scope="row">چرخه حیات Effect</th><td>Lifecycle of Reactive Effects</td></tr><tr><th scope="row">useEffect و Cleanup</th><td>useEffect Reference</td></tr><tr><th scope="row">Component Lifecycle کلاس</th><td>Component Reference</td></tr></tbody></table>
+<h2 id="اولویت-بندی-مطالعه-برای-مصاحبه-mid-level-204">اولویت‌بندی مطالعه برای مصاحبه Mid-Level</h2>
+<p>اولویت بسیار بالا</p><p>تسلط کامل ضروری</p>
+<p>Render و Commit Phase</p>
+<p>دلایل Re-render</p>
+<p>State Snapshot</p>
+<p>Batching و Automatic Batching</p>
+<p>Strict Mode</p>
+<p>State Preservation و Reset</p>
+<p>Component Identity</p>
+<p>اولویت بالا</p><p>درک عمیق و کاربردی</p>
+<h2 id="۸-mounting-و-updating-و-unmounting-205">۸. Mounting و Updating و Unmounting</h2>
+<p>Cleanup Function</p>
+<p>Stale Closure</p>
+<p>Parent Re-render و Child Re-render</p>
+<p>React.memo</p>
+<h3 id="تفاوت-component-lifecycle-و-effect-lifecycle-206">تفاوت Component Lifecycle و Effect Lifecycle</h3>
+<p>اولویت تکمیلی</p><p>تکمیل درک معماری</p>
+<h2 id="۱۴-component-identity-در-ساختارهای-پیچیده-207">۱۴. Component Identity در ساختارهای پیچیده</h2>
+<p>Concurrent Rendering</p>
+<p>زمان‌بندی Effectها</p>
+<p>flushSync</p>
+<h2 id="جمع-بندی-نهایی-فصل-ششم-208">جمع‌بندی نهایی فصل ششم</h2>
+<p>اگر بخواهم مهم‌ترین نکات این فصل را در چند جمله خلاصه کنم:</p>
+<p>Mount یعنی ورود Component به React Tree.</p>
+<p>Update یعنی تغییرات یک Component با حفظ هویت آن.</p>
+<p>Unmount یعنی خروج Component از React Tree.</p>
+<p>Render یعنی محاسبه خروجی رابط کاربری.</p>
+<p>Commit یعنی اعمال تغییرات محاسبه‌شده روی DOM.</p>
+<p>Re-render یعنی محاسبه مجدد خروجی Component.</p>
+<p>State Snapshot یعنی هر Render مقادیر متعلق به همان لحظه را دریافت می‌کند.</p>
+<p>Batching یعنی گروه‌بندی State Updateها.</p>
+<p>Strict Mode یعنی شناسایی مشکلات احتمالی در Development.</p>
+<p>Component Identity تعیین می‌کند React یک Component را قبلی یا جدید بداند.</p>
+<p>State Preservation و Reset به هویت و جایگاه Component وابسته‌اند.</p>
+<p>مهم‌ترین معیار تسلط تو بر این فصل: باید بتوانی بدون کدنویسی، مسیر کامل تغییر یک State را از لحظه درخواست Update تا Render، Reconciliation، Commit و نمایش نهایی در مرورگر توضیح بدهی.</p>
+<p>این درک پایه ورود به مباحث بعدی مانند Hooks، useEffect، useMemo، useCallback، Performance Optimization و مدیریت State در React است.</p></article>
+<details class="page-outline sticky rounded-2xl border" id="pageOutline" open="">
+<summary>در این صفحه</summary>
+<nav aria-label="پرش به سرفصل‌های این فصل"><ol class="heading-list" id="headingToc"></ol></nav>
+</details>
+</div>
+<section class="chapter-test-cta" aria-labelledby="chapterTestTitle">
+  <div class="chapter-test-copy">
+    <span class="chapter-test-kicker">MR · KNOWLEDGE CHECK</span>
+    <h2 id="chapterTestTitle">آمادگی خودت را در این فصل بسنج</h2>
+    <p>به پرسش‌های مرتبط با همین فصل پاسخ بده و بعد از فکر کردن، پاسخ تشریحی هر سؤال را بررسی کن.</p>
+  </div>
+  <a class="chapter-test-button" href="questions.html?chapter=6" aria-label="شروع آزمون فصل 6: چرخه حیات و فرآیند رندرینگ">
+    <span class="chapter-test-button-icon" aria-hidden="true">✓</span>
+    <span><strong>آزمون و تست این فصل</strong><small>مشاهده سؤال‌های مرتبط با فصل ۶</small></span>
+    <span class="chapter-test-arrow" aria-hidden="true">←</span>
+  </a>
+</section>
+
+<nav aria-label="ناوبری فصل‌ها" class="reader-footer-nav">
+<a aria-label="فصل قبلی" class="footer-card next flex items-center" href="index.html#toc" id="prevChapterFooter">
+<span aria-hidden="true" class="footer-arrow">→</span>
+<span class="footer-meta"><span class="footer-kicker">فصل قبلی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+</a>
+<a class="footer-card home-card flex items-center" href="index.html#toc" id="homeChapterFooter"><span aria-hidden="true">⌂</span><span class="footer-name">فهرست</span></a>
+<a aria-label="فصل بعدی" class="footer-card prev flex items-center" href="index.html#toc" id="nextChapterFooter">
+<span class="footer-meta"><span class="footer-kicker">فصل بعدی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+<span aria-hidden="true" class="footer-arrow">←</span>
+</a>
+</nav>
+</div>
+</main>
+<dialog aria-labelledby="globalSearchTitle" class="global-search-dialog" id="globalSearchDialog">
+<div class="global-search-panel" dir="rtl">
+<div class="global-search-heading">
+<div><span class="search-eyebrow">MR · جست‌وجوی هوشمند جزوه</span><h2 id="globalSearchTitle">دنبال چه موضوعی می‌گردی؟</h2></div>
+<button aria-label="بستن جست‌وجو" class="tool-btn search-close" data-search-close="" type="button">✕</button>
+</div>
+<label class="global-search-field">
+<span class="sr-only">عبارت جست‌وجو</span>
+<span aria-hidden="true">⌕</span>
+<input autocomplete="off" id="globalSearchInput" placeholder="نام فصل، سرفصل، مفهوم یا سؤال را بنویس…" type="search"/>
+<kbd>ESC</kbd>
+</label>
+<div class="global-search-meta"><span aria-live="polite" id="globalSearchCount">جست‌وجو در فصل‌ها، سرفصل‌ها و بانک سؤال</span><span class="search-shortcut-hint">Ctrl / ⌘ + K</span></div>
+<div aria-label="نتایج جست‌وجو" class="global-search-results" id="globalSearchResults" role="listbox"></div>
+<div class="global-search-empty" id="globalSearchEmpty">برای شروع، نام یک مفهوم یا بخشی از عنوان را وارد کن.</div>
+</div>
+</dialog></body>
+</html>

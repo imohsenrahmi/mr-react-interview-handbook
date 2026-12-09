@@ -1,0 +1,3156 @@
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#faf8f3" name="theme-color"/>
+<meta content="جزوه فارسی آمادگی مصاحبه React در قالب کتاب‌خوان دیجیتال." name="description"/>
+<title>ابزارهای توسعه و اکوسیستم</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="preload"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.tailwindcss.com"></script>
+<script defer="True" src="assets/js/search-index.js"></script><script defer="" src="assets/js/main.js"></script>
+<script defer="" src="assets/js/reader-enhancements.js"></script><script defer="True" src="assets/js/search.js"></script>
+</head>
+<body data-chapter-id="19" data-page="chapter">
+<a class="skip-link" href="#mainContent">رفتن به محتوای اصلی</a>
+<div aria-label="پیشرفت مطالعه" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="reading-progress fixed top-0 inset-x-0 h-[3px]" id="readingProgressBar" role="progressbar"><span id="progressFill"></span></div>
+<header class="reader-topbar" role="banner">
+  <div class="topbar-brand-group">
+    <button aria-controls="readerSidebar" aria-expanded="true" aria-label="باز کردن فهرست فصل‌ها" class="tool-btn topbar-menu-toggle" id="menuToggle" type="button">
+      <span aria-hidden="true" class="tool-icon">☰</span><span class="tool-label">فهرست</span>
+    </button>
+    <a aria-label="MR — صفحه اصلی کتاب‌خوان React" class="topbar-brand" href="index.html">
+      <span aria-hidden="true" class="brand-mark">MR</span>
+      <span class="brand-name"><strong>MR</strong><small>React E-Reader</small></span>
+    </a>
+  </div>
+  <div class="topbar-context">
+    <span class="topbar-eyebrow">MR · READING SPACE</span>
+    <span class="topbar-title" id="currentChapterTitle">کتابخانه مطالعه</span>
+  </div>
+  <nav aria-label="ابزارهای مطالعه" class="topbar-tools">
+    <button aria-controls="globalSearchDialog" aria-haspopup="dialog" aria-label="جست‌وجوی سراسری فصل‌ها و سرفصل‌ها" class="tool-btn search-trigger" id="globalSearchToggle" type="button"><span aria-hidden="true" class="tool-icon">⌕</span><span class="tool-label">جست‌وجو</span></button>
+    <a aria-label="بانک مستقل سؤالات مصاحبه" class="tool-btn questions-nav-link" href="questions.html"><span aria-hidden="true" class="tool-icon">؟</span><span class="tool-label">بانک سؤال</span></a>
+    <div aria-label="تنظیم اندازه متن" class="toolbar-group font-tools">
+      <button aria-label="کوچک‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontDecrease" title="کوچک‌تر کردن قلم" type="button">A−</button>
+      <button aria-label="بزرگ‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontIncrease" title="بزرگ‌تر کردن قلم" type="button">A+</button>
+    </div>
+    <button aria-label="فعال‌کردن پوسته تاریک" aria-pressed="false" class="tool-btn theme-toggle" id="themeToggle" title="تغییر پوسته" type="button"><span aria-hidden="true" class="tool-icon" data-theme-icon="">☾</span></button>
+    <a aria-label="بازگشت به صفحه اصلی" class="tool-btn topbar-home-link" href="index.html"><span aria-hidden="true" class="tool-icon">⌂</span><span class="tool-label">خانه</span></a>
+    <div aria-label="جابجایی میان فصل‌ها" class="chapter-top-nav">
+      <a aria-label="فصل قبلی" class="tool-btn" href="index.html#toc" id="prevChapterTop"><span aria-hidden="true">→</span></a>
+      <a aria-label="فصل بعدی" class="tool-btn" href="index.html#toc" id="nextChapterTop"><span aria-hidden="true">←</span></a>
+    </div>
+  </nav>
+</header>
+<button aria-label="بستن فهرست فصل‌ها" class="drawer-backdrop" id="drawerBackdrop" type="button"></button>
+<aside aria-hidden="false" aria-label="فهرست فصل‌ها" class="reader-sidebar fixed right-0 z-50" id="readerSidebar">
+<div class="sidebar-heading">
+<div><h2>فهرست فصل‌ها</h2><div class="sidebar-subtitle" id="progressLabel">۲۰ فصل</div></div>
+<button aria-label="بستن فهرست" class="tool-btn sidebar-close" id="sidebarClose" type="button">✕</button>
+</div>
+<nav aria-label="ناوبری فصل‌ها"><ol class="toc-list" id="sidebarToc"></ol></nav>
+</aside>
+<main class="reader-main min-h-screen" id="mainContent" role="main">
+<div class="reader-shell mx-auto w-full">
+<div class="reader-layout grid items-start">
+<article aria-labelledby="chapterHeading" class="reader-article w-full" id="chapterArticle"><h1 class="chapter-title" id="chapterHeading">فصل ۱۹: ابزارهای توسعه و اکوسیستم</h1>
+<p>React به‌تنهایی تمام ابزارهای موردنیاز برای توسعه، نگهداری، تست و انتشار یک برنامه وب را فراهم نمی‌کند. در یک پروژه واقعی، توسعه‌دهنده با مجموعه‌ای از ابزارها و فناوری‌ها کار می‌کند که در کنار React، چرخه کامل تولید نرم‌افزار را شکل می‌دهند.</p>
+<p>برای مثال، در توسعه یک فروشگاه اینترنتی ممکن است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- با Node.js محیط اجرای ابزارهای توسعه را فراهم کنیم.</li>
+<li>- با npm یا pnpm کتابخانه‌ها را مدیریت کنیم.</li>
+<li>- از Vite برای اجرای محیط Development و ساخت خروجی Production استفاده کنیم.</li>
+<li>- با TypeScript خطاهای مرتبط با نوع داده را پیش از اجرا شناسایی کنیم.</li>
+<li>- با ESLint مشکلات احتمالی و الگوهای نامناسب کد را پیدا کنیم.</li>
+<li>- با Prettier قالب کد را یکپارچه نگه داریم.</li>
+<li>- با Git تاریخچه تغییرات را مدیریت کنیم.</li>
+<li>- با GitHub تغییرات را با اعضای تیم به اشتراک بگذاریم.</li>
+<li>- با CI/CD تست و Build را خودکار کنیم.</li>
+<li>- با Storybook Componentها را مستقل توسعه و مستندسازی کنیم.</li>
+<li>- با Tailwind CSS یا یک Component Library رابط کاربری را بسازیم.</li>
+<li>- با Docker محیط ساخت و اجرای پروژه را قابل‌تکرار کنیم.</li>
+</ul>
+<p>در این فصل، هر ابزار را از نظر مفهوم، نقش، مزایا، محدودیت‌ها و جایگاه آن در پروژه React بررسی می‌کنیم.</p>
+<h2 id="نقشه-مفهومی-فصل-1">نقشه مفهومی فصل</h2>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">حوزه</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>ابزارها و مفاهیم</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">محیط توسعه JavaScript</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Node.js و npm</td>
+</tr>
+<tr>
+<th scope="row">مدیریت وابستگی‌ها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>npm، Yarn و pnpm</td>
+</tr>
+<tr>
+<th scope="row">ساختار پروژه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>package.json و Lockfile</td>
+</tr>
+<tr>
+<th scope="row">Build و Bundling</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Vite، Webpack و Babel</td>
+</tr>
+<tr>
+<th scope="row">کیفیت کد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ESLint و Prettier</td>
+</tr>
+<tr>
+<th scope="row">توسعه نوع‌امن</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>TypeScript</td>
+</tr>
+<tr>
+<th scope="row">کنترل نسخه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Git، GitHub، Branch، Merge و Rebase</td>
+</tr>
+<tr>
+<th scope="row">پیکربندی محیط</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Environment Variables</td>
+</tr>
+<tr>
+<th scope="row">انتشار</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Build، Deployment و CI/CD</td>
+</tr>
+<tr>
+<th scope="row">زیرساخت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Docker</td>
+</tr>
+<tr>
+<th scope="row">معماری چندپروژه‌ای</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Monorepo و Micro Frontends</td>
+</tr>
+<tr>
+<th scope="row">توسعه UI</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Component Libraries و Storybook</td>
+</tr>
+<tr>
+<th scope="row">طراحی رابط</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Tailwind CSS، Material UI و Ant Design</td>
+</tr>
+</tbody></table>
+<h2 id="۱-node-js-و-npm-2">۱. Node.js و NPM</h2>
+<p>این دو فناوری ارتباط نزدیکی با هم دارند، اما یکسان نیستند.</p>
+<h3 id="۱-۱-node-js-چیست-3">۱.۱. Node.js چیست؟</h3>
+<p>Node.js یک محیط اجرای JavaScript است که به توسعه‌دهندگان اجازه می‌دهد JavaScript را خارج از مرورگر اجرا کنند.</p>
+<p>JavaScript ابتدا بیشتر به‌عنوان زبان برنامه‌نویسی مرورگر شناخته می‌شد؛ اما Node.js امکان اجرای آن را در محیط سرور، ابزارهای خط فرمان و ابزارهای توسعه فراهم کرد.</p>
+<p>Node.js بر پایه موتور JavaScript V8 ساخته شده است و امکاناتی برای کار با سیستم فایل، شبکه، Processها و سایر قابلیت‌های سیستم‌عامل ارائه می‌دهد.</p>
+<h3 id="۱-۲-node-js-در-پروژه-react-چه-کاربردی-دارد-4">۱.۲. Node.js در پروژه React چه کاربردی دارد؟</h3>
+<p>ممکن است React در مرورگر کاربر اجرا شود، اما بسیاری از ابزارهایی که برای توسعه React استفاده می‌کنیم به Node.js نیاز دارند.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- اجرای Vite</li>
+<li>- اجرای Webpack</li>
+<li>- اجرای ESLint</li>
+<li>- اجرای Prettier</li>
+<li>- اجرای TypeScript Compiler</li>
+<li>- اجرای Jest و Vitest</li>
+<li>- نصب و مدیریت وابستگی‌ها</li>
+<li>- ساخت نسخه Production</li>
+<li>- اجرای بعضی ابزارهای تست و Deployment</li>
+</ul>
+<p>بنابراین، حتی اگر برنامه React فقط در مرورگر اجرا شود، محیط توسعه آن معمولاً به Node.js نیاز دارد.</p>
+<h3 id="۱-۳-آیا-node-js-همان-backend-است-5">۱.۳. آیا Node.js همان Backend است؟</h3>
+<p>خیر.</p>
+<p>Node.js یک Runtime است، نه یک معماری یا نوع خاصی از برنامه.</p>
+<p>می‌توان از Node.js برای ساخت Backend استفاده کرد؛ اما می‌توان فقط برای اجرای ابزارهای توسعه Frontend نیز از آن بهره برد.</p>
+<p>به‌عنوان مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- React: کتابخانه ساخت رابط کاربری</li>
+<li>- Node.js: محیط اجرای JavaScript</li>
+<li>- Express: چارچوبی برای ساخت Backend مبتنی بر Node.js</li>
+<li>- Vite: ابزار توسعه و Build</li>
+<li>- npm: ابزار مدیریت Packageها</li>
+</ul>
+<h3 id="۱-۴-npm-چیست-6">۱.۴. npm چیست؟</h3>
+<p>npm مخفف Node Package Manager است و Package Manager استاندارد اکوسیستم Node.js محسوب می‌شود.</p>
+<p>npm دو مفهوم مرتبط دارد:</p>
+<p>npm CLI: ابزار خط فرمان برای نصب، حذف، به‌روزرسانی و مدیریت وابستگی‌های پروژه.</p>
+<p>npm Registry: مخزن آنلاین Packageهای JavaScript که توسعه‌دهندگان می‌توانند کتابخانه‌ها و ابزارهای خود را در آن منتشر کنند و دیگران آن‌ها را دریافت کنند.</p>
+<p>مثلاً وقتی می‌خواهیم یک کتابخانه رابط کاربری یا ابزار تست به پروژه اضافه کنیم، npm می‌تواند آن را از Registry دریافت و در پروژه نصب کند.</p>
+<h3 id="۱-۵-تفاوت-node-js-و-npm-7">۱.۵. تفاوت Node.js و npm</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Node.js</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>npm</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">ماهیت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Runtime</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Package Manager</td>
+</tr>
+<tr>
+<th scope="row">وظیفه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اجرای JavaScript خارج از مرورگر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت Packageها</td>
+</tr>
+<tr>
+<th scope="row">کاربرد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اجرای برنامه‌ها و ابزارها</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نصب و مدیریت وابستگی‌ها</td>
+</tr>
+<tr>
+<th scope="row">مثال</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اجرای ابزار Build</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نصب React یا Vitest</td>
+</tr>
+<tr>
+<th scope="row">ارتباط</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محیط اجرای بسیاری از ابزارها را فراهم می‌کند.</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً همراه توزیع Node.js ارائه می‌شود.</td>
+</tr>
+</tbody></table>
+<p>Node.js مستندات رسمی خود npm را به‌عنوان Package Manager استاندارد این محیط معرفی می‌کند. Node.js Learn+1</p>
+<h3 id="۱-۶-node-js-lts-و-current-8">۱.۶. Node.js LTS و Current</h3>
+<p>نسخه‌های Node.js در کانال‌های انتشار مختلف ارائه می‌شوند.</p>
+<p>Current: نسخه‌ای که جدیدترین قابلیت‌ها را دریافت می‌کند و برای ارزیابی و استفاده زودهنگام مناسب است.</p>
+<p>LTS — Long Term Support: نسخه‌ای که دوره پشتیبانی بلندمدت دارد و برای پروژه‌های پایدار و Production انتخاب مناسب‌تری است.</p>
+<p>در تاریخ ۹ دسامبر ۲۰۲۶، شاخه‌های ۲۲، ۲۴ و ۲۶ Node.js در وضعیت LTS قرار دارند؛ شاخه ۲۷ در مرحله Alpha است. طبق سیاست رسمی Node.js، برنامه‌های Production باید از نسخه‌های Active LTS یا Maintenance LTS استفاده کنند. Node.js Releases+1</p>
+<p>نکته مصاحبه: پیش از انتخاب نسخه Node.js باید سازگاری ابزارهای پروژه را نیز بررسی کنیم. برای مثال، نسخه‌های جدید Vite و ESLint ممکن است حداقل نسخه مشخصی از Node.js را نیاز داشته باشند.</p>
+<h2 id="۲-package-managerها-npm-yarn-و-pnpm-9">۲. Package Managerها: npm، Yarn و pnpm</h2>
+<h3 id="۲-۱-package-manager-چیست-10">۲.۱. Package Manager چیست؟</h3>
+<p>Package Manager ابزاری است برای مدیریت کتابخانه‌ها و وابستگی‌های یک پروژه نرم‌افزاری.</p>
+<p>در پروژه React، ممکن است به کتابخانه‌هایی برای این موارد نیاز داشته باشیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- رابط کاربری</li>
+<li>- Routing</li>
+<li>- مدیریت State</li>
+<li>- ارسال درخواست API</li>
+<li>- تست</li>
+<li>- TypeScript</li>
+<li>- Styling</li>
+<li>- Animation</li>
+<li>- نمودارها</li>
+<li>- ابزارهای Build</li>
+</ul>
+<p>Package Manager نصب و مدیریت این وابستگی‌ها را انجام می‌دهد و نسخه‌های موردنیاز آن‌ها را بر اساس قواعد پروژه حل می‌کند.</p>
+<h3 id="۲-۲-npm-11">۲.۲. npm</h3>
+<p>npm ابزار پیش‌فرض مدیریت Package در اکوسیستم Node.js است.</p>
+<p>قابلیت‌های مهم آن:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نصب وابستگی‌ها</li>
+<li>- حذف Packageها</li>
+<li>- به‌روزرسانی</li>
+<li>- مدیریت نسخه‌ها</li>
+<li>- اجرای Scriptهای پروژه</li>
+<li>- مدیریت Workspaces</li>
+<li>- تولید Lockfile</li>
+<li>- انتشار Package در Registry</li>
+<li>- بررسی آسیب‌پذیری‌های شناخته‌شده وابستگی‌ها</li>
+</ul>
+<p>مزیت مهم npm این است که در توزیع معمول Node.js همراه آن ارائه می‌شود و برای بسیاری از پروژه‌ها به تنظیمات خاصی نیاز ندارد.</p>
+<h3 id="۲-۳-yarn-12">۲.۳. Yarn</h3>
+<p>Yarn یک Package Manager مستقل در اکوسیستم JavaScript است.</p>
+<p>Yarn با هدف مدیریت سریع و قابل‌اعتماد وابستگی‌ها طراحی شده و امکاناتی مانند Cache، نصب موازی، Workspaces و روش‌های مختلف مدیریت Packageها را ارائه می‌دهد.</p>
+<p>یکی از تفاوت‌های مهم نسخه‌های جدید Yarn با نسخه‌های قدیمی آن، معماری مدرن Yarn Berry است.</p>
+<p>در نسخه‌های مدرن Yarn، روش Plug'n'Play به‌صورت پیش‌فرض مورد استفاده قرار می‌گیرد؛ البته امکان استفاده از روش‌های مبتنی بر node_modules نیز وجود دارد. Yarn+1</p>
+<h3 id="yarn-plug-n-play-چیست-13">Yarn Plug'n'Play چیست؟</h3>
+<p>در روش سنتی، Packageها معمولاً در پوشه node_modules نگهداری می‌شوند.</p>
+<p>اما در Plug'n'Play، Yarn با استفاده از اطلاعات وابستگی‌ها و Loader مخصوص، مکان Packageها را مدیریت می‌کند و الزاماً نیازی به ساختار معمول node_modules ندارد.</p>
+<h3 id="مزایای-آن-14">مزایای آن:</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- حل وابستگی‌ها با ساختار مشخص</li>
+<li>- شناسایی بعضی وابستگی‌های تعریف‌نشده</li>
+<li>- کاهش نیاز به ساختار تکراری Packageها</li>
+<li>- کنترل دقیق‌تر Dependency Resolution</li>
+</ul>
+<p>بااین‌حال، بعضی ابزارهای قدیمی یا Packageهایی که فرض می‌کنند حتماً node_modules وجود دارد، ممکن است به تنظیمات یا سازگارسازی بیشتری نیاز داشته باشند.</p>
+<h3 id="۲-۴-pnpm-15">۲.۴. pnpm</h3>
+<p>pnpm یک Package Manager در اکوسیستم Node.js است که روی استفاده بهینه از فضای ذخیره‌سازی، مدیریت دقیق وابستگی‌ها و پشتیبانی از Monorepo تمرکز دارد.</p>
+<p>یکی از ویژگی‌های مهم pnpm، استفاده از Content-addressable Store است.</p>
+<p>در این معماری:</p>
+<ul class="source-list" role="list">
+<li>- نسخه‌های Packageها در Store مشترک نگهداری می‌شوند.</li>
+<li>- فایل‌ها در پروژه‌ها با سازوکار Link مورد استفاده قرار می‌گیرند.</li>
+<li>- از نگهداری نسخه‌های کاملاً تکراری یک Package در چند پروژه تا حد زیادی جلوگیری می‌شود.</li>
+</ul>
+<p>pnpm همچنین ساختار وابستگی‌ها را محدودتر مدیریت می‌کند تا پروژه به Packageهایی که مستقیماً تعریف نکرده است، ناخواسته وابسته نشود.</p>
+<h3 id="۲-۵-مقایسه-npm-yarn-و-pnpm-16">۲.۵. مقایسه npm، Yarn و pnpm</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>npm</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Yarn</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>pnpm</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">نوع</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Package Manager</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Package Manager</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Package Manager</td>
+</tr>
+<tr>
+<th scope="row">Lockfile</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>package-lock.json</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>yarn.lock</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>pnpm-lock.yaml</td>
+</tr>
+<tr>
+<th scope="row">Workspaces</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">Cache</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">Plug'n'Play</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ندارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پشتیبانی می‌کند</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ندارد</td>
+</tr>
+<tr>
+<th scope="row">مدیریت Store مشترک</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Cache و ساختار نصب خودش</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Cache و ساختار نصب خودش</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Content-addressable Store</td>
+</tr>
+<tr>
+<th scope="row">مدیریت وابستگی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>روش‌های مختلف نصب</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>روش‌های مختلف نصب</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ساختار نسبتاً Strict</td>
+</tr>
+<tr>
+<th scope="row">کاربرد در پروژه‌های بزرگ</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مناسب</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مناسب</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مناسب، به‌ویژه با Workspace</td>
+</tr>
+</tbody></table>
+<p>این ابزارها از نظر هدف کلی مشابه‌اند، اما روش ذخیره‌سازی، حل وابستگی و سازگاری آن‌ها با ابزارهای دیگر متفاوت است. Node.js Learn+2</p>
+<h3 id="۲-۶-lockfile-چیست-17">۲.۶. Lockfile چیست؟</h3>
+<p>Lockfile فایلی است که نسخه دقیق وابستگی‌های نصب‌شده و ساختار حل‌شده Dependencyها را ثبت می‌کند.</p>
+<p>مثلاً ممکن است در Package.json یک محدوده نسخه برای کتابخانه تعریف شده باشد؛ اما Lockfile نسخه دقیق انتخاب‌شده و وابستگی‌های ترانزیتی را ثبت کند.</p>
+<p>مزایا:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نصب مشابه روی دستگاه اعضای تیم</li>
+<li>- کاهش اختلاف محیط توسعه و CI</li>
+<li>- تکرارپذیری Build</li>
+<li>- مدیریت بهتر تغییر نسخه وابستگی‌ها</li>
+<li>- مشاهده تغییرات Dependencyها در Git</li>
+</ul>
+<p>نمونه نام Lockfileها:</p>
+<ul class="source-list" role="list">
+<li>- npm: package-lock.json</li>
+<li>- Yarn: yarn.lock</li>
+<li>- pnpm: pnpm-lock.yaml</li>
+</ul>
+<p>Lockfile معمولاً باید در Git نگهداری شود؛ اما پوشه node_modules معمولاً نباید در Repository Commit شود.</p>
+<h3 id="۲-۷-چرا-نباید-package-managerها-را-در-یک-پروژ-18">۲.۷. چرا نباید Package Managerها را در یک پروژه بدون برنامه مخلوط کنیم؟</h3>
+<p>فرض کن یک پروژه هم‌زمان از npm و pnpm برای نصب وابستگی‌ها استفاده کند.</p>
+<p>این کار ممکن است باعث شود:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- چند Lockfile متفاوت ایجاد شود.</li>
+<li>- ساختار نصب وابستگی‌ها تغییر کند.</li>
+<li>- نسخه‌های نصب‌شده میان محیط‌ها متفاوت شوند.</li>
+<li>- رفتار CI با محیط توسعه هماهنگ نباشد.</li>
+<li>- مشکلات Dependency Resolution به وجود بیاید.</li>
+</ul>
+<p>بهتر است Package Manager و نسخه آن در سطح پروژه مشخص شود.</p>
+<p>در پروژه‌های جدید، مشخص کردن Package Manager در متادیتای پروژه به یکپارچگی محیط توسعه کمک می‌کند. pnpm+1</p>
+<h2 id="۳-package-json-19">۳. Package.json</h2>
+<h3 id="۳-۱-package-json-چیست-20">۳.۱. Package.json چیست؟</h3>
+<p>package.json فایل اصلی توصیف و پیکربندی یک Package در اکوسیستم JavaScript و Node.js است.</p>
+<p>این فایل مشخص می‌کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نام پروژه چیست؟</li>
+<li>- نسخه آن کدام است؟</li>
+<li>- وابستگی‌های موردنیاز چیست؟</li>
+<li>- ابزارهای توسعه کدام‌اند؟</li>
+<li>- چه Scriptهایی قابل‌اجرا هستند؟</li>
+<li>- چه نسخه‌ای از محیط اجرا موردنیاز است؟</li>
+<li>- چه فایل‌ها و Entry Pointهایی برای Package تعریف شده‌اند؟</li>
+<li>- پروژه از چه Package Manager یا ساختار Workspace استفاده می‌کند؟</li>
+</ul>
+<p>در واقع، package.json شناسنامه و Manifest پروژه است.</p>
+<h3 id="۳-۲-بخش-های-مهم-package-json-21">۳.۲. بخش‌های مهم Package.json</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">فیلد</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>کاربرد</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">name</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نام Package</td>
+</tr>
+<tr>
+<th scope="row">version</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نسخه Package</td>
+</tr>
+<tr>
+<th scope="row">description</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>توضیح مختصر</td>
+</tr>
+<tr>
+<th scope="row">private</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>جلوگیری از انتشار ناخواسته Package در Registry</td>
+</tr>
+<tr>
+<th scope="row">scripts</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعریف عملیات قابل‌اجرا</td>
+</tr>
+<tr>
+<th scope="row">dependencies</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>وابستگی‌های لازم در Production</td>
+</tr>
+<tr>
+<th scope="row">devDependencies</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ابزارهای توسعه و تست</td>
+</tr>
+<tr>
+<th scope="row">peerDependencies</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>وابستگی‌هایی که باید توسط مصرف‌کننده یا Host فراهم شوند</td>
+</tr>
+<tr>
+<th scope="row">optionalDependencies</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>وابستگی‌های اختیاری</td>
+</tr>
+<tr>
+<th scope="row">engines</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محدوده نسخه محیط اجرا</td>
+</tr>
+<tr>
+<th scope="row">type</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعیین نحوه تفسیر فایل‌های JavaScript در Node.js</td>
+</tr>
+<tr>
+<th scope="row">exports</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعریف مسیرهای عمومی قابل‌استفاده از Package</td>
+</tr>
+<tr>
+<th scope="row">main</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Entry Point سنتی Package</td>
+</tr>
+<tr>
+<th scope="row">workspaces</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعریف Packageهای داخلی یک Workspace</td>
+</tr>
+</tbody></table>
+<p>مستندات npm جزئیات این فیلدها، وابستگی‌ها و محدوده‌های نسخه را توضیح می‌دهد. npm Docs+1</p>
+<h3 id="۳-۳-dependencies-22">۳.۳. dependencies</h3>
+<p>این بخش شامل Packageهایی است که برنامه برای اجرای قابلیت‌های خود به آن‌ها نیاز دارد.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- React</li>
+<li>- React DOM</li>
+<li>- React Router</li>
+<li>- کتابخانه درخواست API</li>
+<li>- کتابخانه UI</li>
+</ul>
+<p>این وابستگی‌ها با منطق یا قابلیت‌های برنامه ارتباط دارند.</p>
+<h3 id="۳-۴-devdependencies-23">۳.۴. devDependencies</h3>
+<p>این بخش شامل ابزارهایی است که بیشتر در توسعه، Build، تست و کنترل کیفیت موردنیاز هستند.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Vite</li>
+<li>- TypeScript</li>
+<li>- ESLint</li>
+<li>- Prettier</li>
+<li>- Vitest</li>
+<li>- Testing Library</li>
+<li>- ابزارهای تحلیل Bundle</li>
+</ul>
+<p>اینکه یک Package در devDependencies باشد به معنای غیرضروری بودن آن برای Build نیست؛ ابزار Build ممکن است در زمان ساخت Production کاملاً ضروری باشد، اما برای اجرای خروجی ساخته‌شده دیگر لازم نباشد.</p>
+<p>npm نیز وابستگی‌های Production را از ابزارهای توسعه و تست تفکیک می‌کند. npm Docs</p>
+<h3 id="۳-۵-peerdependencies-24">۳.۵. peerDependencies</h3>
+<p>این مفهوم برای توسعه‌دهندگان کتابخانه و Component Library اهمیت زیادی دارد.</p>
+<p>فرض کن یک کتابخانه React Component ساخته‌ایم.</p>
+<p>این کتابخانه به React وابسته است، اما قرار نیست نسخه مستقل و جداگانه‌ای از React را برای خودش وارد برنامه مصرف‌کننده کند.</p>
+<p>در چنین شرایطی می‌توان React را به‌عنوان Peer Dependency تعریف کرد تا مشخص شود کتابخانه با چه نسخه‌هایی از React سازگار است.</p>
+<p>مثال‌های کاربردی:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- کتابخانه Component</li>
+<li>- Plugin</li>
+<li>- Extension</li>
+<li>- کتابخانه‌های مبتنی بر یک Framework</li>
+</ul>
+<h3 id="۳-۶-optionaldependencies-25">۳.۶. optionalDependencies</h3>
+<p>این بخش برای Packageهایی استفاده می‌شود که وجود آن‌ها مفید است اما نبودشان نباید الزاماً باعث شکست کل فرآیند نصب شود.</p>
+<p>البته برنامه باید بتواند عدم وجود این وابستگی را مدیریت کند.</p>
+<h3 id="۳-۷-semantic-versioning-در-package-json-26">۳.۷. Semantic Versioning در Package.json</h3>
+<p>Semantic Versioning یا SemVer یک الگوی متداول برای شماره‌گذاری نسخه نرم‌افزار است.</p>
+<h3 id="ساختار-معمول-آن-سه-بخش-دارد-27">ساختار معمول آن سه بخش دارد:</h3>
+<p>MAJOR . MINOR . PATCH</p><table aria-label="اجزای Semantic Versioning" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><tbody><tr><th scope="row">Major</th><td>تغییر ناسازگار با نسخه‌های قبلی</td></tr><tr><th scope="row">Minor</th><td>افزودن قابلیت سازگار با قبل</td></tr><tr><th scope="row">Patch</th><td>اصلاح خطا بدون تغییر ناسازگار
+مثلاً تغییر از نسخه ۲٫۳٫۱ به ۳٫۰٫۰ می‌تواند نشان‌دهنده تغییر ناسازگار باشد؛ درحالی‌که تغییر ۲٫۳٫۱ به ۲٫۴٫۰ برای افزودن قابلیت سازگار استفاده می‌شود.</td></tr></tbody></table>
+<h3 id="۳-۸-علامت-های-نسخه-28">۳.۸. علامت‌های نسخه</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">علامت</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مفهوم متداول</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">^</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اجازه به‌روزرسانی سازگار در همان Major</td>
+</tr>
+<tr>
+<th scope="row">~</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اجازه به‌روزرسانی در محدوده Patch همان Minor</td>
+</tr>
+<tr>
+<th scope="row">نسخه دقیق</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محدود کردن به همان نسخه مشخص</td>
+</tr>
+</tbody></table>
+<p>رفتار دقیق این علامت‌ها به نسخه و قواعد SemVer وابسته است.</p>
+<h3 id="۳-۹-scripts-29">۳.۹. Scripts</h3>
+<p>بخش Scripts امکان تعریف عملیات متداول پروژه را فراهم می‌کند.</p>
+<p>مثلاً پروژه React می‌تواند عملیات زیر را داشته باشد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- اجرای Development Server</li>
+<li>- ساخت Production Build</li>
+<li>- اجرای تست‌ها</li>
+<li>- اجرای ESLint</li>
+<li>- اجرای TypeScript Check</li>
+<li>- نمایش Preview خروجی Build</li>
+<li>- اجرای ابزار تحلیل Bundle</li>
+</ul>
+<p>به این ترتیب همه اعضای تیم از یک نام‌گذاری یکسان برای عملیات پروژه استفاده می‌کنند.</p>
+<h3 id="۳-۱۰-package-lock-و-npm-ci-30">۳.۱۰. package-lock و npm ci</h3>
+<p>در محیط‌های خودکار مانند CI، استفاده از نصب تمیز و تکرارپذیر اهمیت دارد.</p>
+<p>npm ci برای نصب بر اساس Lockfile طراحی شده است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- باید Lockfile موجود باشد.</li>
+<li>- ناسازگاری Lockfile با package.json باعث شکست نصب می‌شود.</li>
+<li>- پوشه node_modules قبلی را حذف می‌کند.</li>
+<li>- Lockfile و package.json را تغییر نمی‌دهد.</li>
+</ul>
+<p>به همین دلیل برای نصب وابستگی‌ها در بسیاری از Pipelineهای CI انتخاب مناسبی است. npm Docs+1</p>
+<h2 id="۴-vite-31">۴. Vite</h2>
+<h3 id="۴-۱-vite-چیست-32">۴.۱. Vite چیست؟</h3>
+<p>Vite یک ابزار توسعه و Build برای پروژه‌های مدرن Frontend است.</p>
+<p>Vite با هدف ایجاد محیط توسعه سریع و ساده طراحی شده و دو مسئولیت اصلی دارد:</p>
+<table aria-label="دو مسئولیت اصلی Vite" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><tbody><tr><th scope="row">Development Server:</th><td>اجرای پروژه در محیط توسعه، مدیریت Moduleها و فراهم کردن Hot Module Replacement.</td></tr><tr><th scope="row">Production Build:</th><td>تولید فایل‌های بهینه‌شده و آماده انتشار.</td></tr></tbody></table>
+<p>Vite به‌خصوص در پروژه‌های React کاربرد زیادی دارد و می‌تواند با JavaScript یا TypeScript استفاده شود.</p>
+<h3 id="۴-۲-چرا-vite-سریع-است-33">۴.۲. چرا Vite سریع است؟</h3>
+<p>یکی از دلایل سرعت محیط توسعه Vite، استفاده از Native ES Modules مرورگر است.</p>
+<p>در ابزارهای قدیمی‌تر ممکن بود برای راه‌اندازی محیط توسعه نیاز باشد بخش بزرگی از پروژه ابتدا Bundle شود.</p>
+<p>اما Vite در Development ماژول‌ها را در قالبی ارائه می‌کند که مرورگرهای مدرن می‌توانند مستقیماً از آن استفاده کنند.</p>
+<p>در نتیجه، شروع محیط توسعه و به‌روزرسانی بخش‌های تغییرکرده می‌تواند سریع‌تر باشد.</p>
+<h3 id="۴-۳-hmr-چیست-34">۴.۳. HMR چیست؟</h3>
+<p>HMR مخفف Hot Module Replacement است.</p>
+<p>این قابلیت به ابزار توسعه اجازه می‌دهد بخش‌های تغییرکرده برنامه را در محیط توسعه به‌روزرسانی کند، بدون اینکه الزاماً کل صفحه از ابتدا بارگذاری شود.</p>
+<p>مثلاً فرض کن ظاهر یک کارت محصول را تغییر می‌دهیم.</p>
+<p>با HMR، ابزار می‌تواند تغییر مربوط به ماژول را به مرورگر منتقل کند تا نتیجه سریع‌تر دیده شود.</p>
+<p>در بعضی شرایط، وضعیت برنامه نیز حفظ می‌شود؛ البته این رفتار به نوع تغییر و سازگاری ماژول‌ها بستگی دارد.</p>
+<h3 id="۴-۴-vite-در-production-چگونه-کار-می-کند-35">۴.۴. Vite در Production چگونه کار می‌کند؟</h3>
+<p>در محیط Production، Vite کد و منابع پروژه را تحلیل و Build می‌کند.</p>
+<p>خروجی شامل منابعی مانند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- JavaScript</li>
+<li>- CSS</li>
+<li>- تصاویر و Assetها</li>
+<li>- فایل HTML</li>
+<li>- Chunkهای موردنیاز</li>
+</ul>
+<p>است.</p>
+<p>نکته نسخه‌ای مهم: معماری جدید Vite در مستندات فعلی از Rolldown به‌عنوان موتور Bundling استفاده می‌کند. آموزش‌های قدیمی‌تر ممکن است Rollup را به‌عنوان موتور اصلی Build معرفی کنند. بنابراین هنگام مطالعه آموزش‌های Vite باید تفاوت نسخه‌ها و نسل ابزار را در نظر گرفت. Vite+1</p>
+<h3 id="۴-۵-قابلیت-های-مهم-vite-36">۴.۵. قابلیت‌های مهم Vite</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- Development Server</li>
+<li>- HMR</li>
+<li>- Production Build</li>
+<li>- Code Splitting</li>
+<li>- Asset Handling</li>
+<li>- TypeScript Support</li>
+<li>- CSS Processing</li>
+<li>- Plugin System</li>
+<li>- Environment Modes</li>
+<li>- Static Asset Optimization</li>
+<li>- Multi-page Application Support</li>
+</ul>
+<h3 id="۴-۶-plugin-در-vite-چیست-37">۴.۶. Plugin در Vite چیست؟</h3>
+<p>Plugin راهی برای توسعه و تغییر رفتار Vite است.</p>
+<p>برای مثال، یک Plugin می‌تواند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- فایل خاصی را پردازش کند.</li>
+<li>- رفتار Build را تغییر دهد.</li>
+<li>- کد را Transform کند.</li>
+<li>- منابع جدیدی به Build اضافه کند.</li>
+<li>- قابلیت‌های اختصاصی یک Framework را فراهم کند.</li>
+</ul>
+<p>سیستم Plugin در Vite از مدل Pluginهای Rollup نیز استفاده می‌کند و در نسخه‌های جدید، سازگاری‌ها و تفاوت‌های مربوط به موتور Build باید بررسی شوند. Vite</p>
+<h3 id="۴-۷-چه-زمانی-vite-انتخاب-مناسبی-است-38">۴.۷. چه زمانی Vite انتخاب مناسبی است؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- پروژه‌های جدید React</li>
+<li>- پروژه‌های Single Page Application</li>
+<li>- ابزارهای داخلی و Dashboard</li>
+<li>- پروژه‌هایی که Development Server سریع می‌خواهند</li>
+<li>- پروژه‌های مدرن JavaScript و TypeScript</li>
+<li>- کتابخانه‌های UI و Componentها</li>
+</ul>
+<h2 id="۵-webpack-39">۵. Webpack</h2>
+<h3 id="۵-۱-webpack-چیست-40">۵.۱. Webpack چیست؟</h3>
+<p>Webpack یک Module Bundler است.</p>
+<p>وظیفه اصلی آن این است که وابستگی‌های پروژه را تحلیل کند، Dependency Graph بسازد و منابع موردنیاز را به Bundleهای قابل‌ارائه تبدیل کند.</p>
+<p>برای مثال، یک پروژه React ممکن است شامل این موارد باشد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- فایل‌های JavaScript</li>
+<li>- JSX</li>
+<li>- TypeScript</li>
+<li>- CSS</li>
+<li>- تصاویر</li>
+<li>- Fontها</li>
+<li>- کتابخانه‌های خارجی</li>
+</ul>
+<p>Webpack می‌تواند این منابع را با استفاده از تنظیمات و ابزارهای پردازش مناسب مدیریت کند.</p>
+<h3 id="۵-۲-dependency-graph-چیست-41">۵.۲. Dependency Graph چیست؟</h3>
+<p>Dependency Graph یا گراف وابستگی، ساختاری است که رابطه میان فایل‌ها و ماژول‌های پروژه را نشان می‌دهد.</p>
+<p>فرض کن یک صفحه React از چند Component استفاده می‌کند و هر Component نیز به Hook، Utility و کتابخانه‌های دیگری وابسته است.</p>
+<p>Webpack از Entry Point شروع می‌کند و وابستگی‌ها را دنبال می‌کند تا مشخص کند چه منابعی باید وارد فرآیند Build شوند.</p>
+<h3 id="۵-۳-مفاهیم-اصلی-webpack-42">۵.۳. مفاهیم اصلی Webpack</h3>
+<p>چهار مفهوم اصلی آن عبارت‌اند از:
+الف) Entry
+Entry نقطه شروع تحلیل وابستگی‌هاست.</p>
+<p>مثلاً فایل اصلی ورود برنامه می‌تواند Entry باشد.
+ب) Output
+Output مشخص می‌کند فایل‌های نهایی Bundle کجا و با چه ساختاری تولید شوند.
+ج) Loaders
+Loaderها مسئول تبدیل فایل‌هایی هستند که Webpack به‌صورت پیش‌فرض نمی‌تواند به شکل موردنیاز پردازش کند.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تبدیل JSX</li>
+<li>- پردازش TypeScript</li>
+<li>- پردازش CSS</li>
+<li>- مدیریت تصاویر</li>
+<li>- تبدیل منابع خاص به Module</li>
+</ul>
+<p>د) Plugins
+Pluginها امکانات گسترده‌تری در فرآیند Build ارائه می‌کنند.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- بهینه‌سازی Bundle</li>
+<li>- مدیریت Assetها</li>
+<li>- تولید HTML</li>
+<li>- تعریف Environment</li>
+<li>- تحلیل و تغییر فرآیند Build</li>
+</ul>
+<p>Webpack در مستندات رسمی خود Entry، Output، Loaders، Plugins، Mode و Browser Compatibility را از مفاهیم اصلی معرفی می‌کند. webpack</p>
+<h3 id="۵-۴-تفاوت-loader-و-plugin-43">۵.۴. تفاوت Loader و Plugin</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Loader</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Plugin</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پردازش و تبدیل ماژول‌ها</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>توسعه چرخه Build</td>
+</tr>
+<tr>
+<th scope="row">سطح فعالیت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً مرتبط با فایل و Module</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>گسترده‌تر و مرتبط با مراحل Build</td>
+</tr>
+<tr>
+<th scope="row">مثال</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تبدیل JSX یا پردازش CSS</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تولید HTML یا بهینه‌سازی خروجی</td>
+</tr>
+<tr>
+<th scope="row">مسئولیت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تبدیل ورودی به فرمت قابل‌استفاده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>اجرای قابلیت‌های عمومی‌تر</td>
+</tr>
+</tbody></table>
+<h3 id="۵-۵-code-splitting-در-webpack-44">۵.۵. Code Splitting در Webpack</h3>
+<p>Webpack می‌تواند پروژه را به Bundleها و Chunkهای جداگانه تقسیم کند.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- بخش ورود</li>
+<li>- پنل مدیریت</li>
+<li>- گزارش‌های مالی</li>
+<li>- صفحات عمومی</li>
+<li>- ویرایشگر تصاویر</li>
+</ul>
+<p>این قابلیت به کاهش حجم منابع اولیه و بارگذاری تدریجی بخش‌های غیرضروری کمک می‌کند.</p>
+<h3 id="۵-۶-چرا-هنوز-webpack-مهم-است-45">۵.۶. چرا هنوز Webpack مهم است؟</h3>
+<p>با وجود محبوبیت Vite، Webpack همچنان در بسیاری از پروژه‌های بزرگ و قدیمی وجود دارد.</p>
+<p>دلایل:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- زیرساخت Build موجود</li>
+<li>- تنظیمات سفارشی پیچیده</li>
+<li>- اکوسیستم گسترده Loader و Plugin</li>
+<li>- نیازهای خاص سازمانی</li>
+<li>- وابستگی Frameworkها و ابزارهای موجود</li>
+<li>- هزینه مهاجرت</li>
+</ul>
+<h3 id="۵-۷-vite-در-برابر-webpack-46">۵.۷. Vite در برابر Webpack</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Vite</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Webpack</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">تمرکز</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تجربه توسعه سریع و ساده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Bundling قابل‌تنظیم</td>
+</tr>
+<tr>
+<th scope="row">Development</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>استفاده از ESM و HMR</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً مبتنی بر Dev Bundling</td>
+</tr>
+<tr>
+<th scope="row">Production</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Build با موتور فعلی Vite</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Bundling با Webpack</td>
+</tr>
+<tr>
+<th scope="row">تنظیمات اولیه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>عموماً ساده‌تر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً جزئی‌تر و گسترده‌تر</td>
+</tr>
+<tr>
+<th scope="row">Plugin System</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">انعطاف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بالا</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بسیار بالا</td>
+</tr>
+<tr>
+<th scope="row">پروژه‌های جدید</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>انتخاب رایج</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>همچنان قابل‌استفاده</td>
+</tr>
+<tr>
+<th scope="row">پروژه‌های Legacy</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند بررسی مهاجرت</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ممکن است از قبل مستقر باشد</td>
+</tr>
+</tbody></table>
+<p>نکته مصاحبه: Vite و Webpack رقیب در حوزه ابزار توسعه و Build هستند، اما نباید تصور کنیم تمام جزئیات معماری آن‌ها یکسان است. انتخاب بین آن‌ها باید براساس نیاز پروژه، اکوسیستم و هزینه نگهداری انجام شود.</p>
+<h2 id="۶-babel-47">۶. Babel</h2>
+<h3 id="۶-۱-babel-چیست-48">۶.۱. Babel چیست؟</h3>
+<p>Babel یک ابزار Compiler و Transformation برای JavaScript است.</p>
+<p>Babel می‌تواند Syntax جدید JavaScript را به Syntax سازگارتر با محیط‌های هدف تبدیل کند.</p>
+<p>همچنین می‌تواند JSX را به ساختاری تبدیل کند که Runtime جاوااسکریپت بتواند آن را اجرا کند و Transformهای دیگری روی کد انجام دهد.</p>
+<h3 id="۶-۲-چرا-babel-در-پروژه-react-اهمیت-دارد-49">۶.۲. چرا Babel در پروژه React اهمیت دارد؟</h3>
+<p>کدی که توسعه‌دهنده React می‌نویسد ممکن است شامل امکاناتی باشد که مرورگر یا محیط اجرای هدف، به همان شکل از آن پشتیبانی نکند.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- JSX</li>
+<li>- Syntaxهای جدید JavaScript</li>
+<li>- ویژگی‌های آزمایشی یا Transformهای خاص</li>
+<li>- بعضی ساختارهای TypeScript</li>
+</ul>
+<p>Babel می‌تواند بسیاری از این Syntaxها را به شکل مناسب‌تر تبدیل کند.</p>
+<h3 id="۶-۳-babel-چه-کارهایی-انجام-می-دهد-50">۶.۳. Babel چه کارهایی انجام می‌دهد؟</h3>
+<table aria-label="وظایف Babel" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><tbody><tr><th scope="row">Syntax Transformation</th><td>تبدیل Syntax جدید به Syntax سازگارتر.</td></tr><tr><th scope="row">JSX Transformation</th><td>تبدیل JSX به فراخوانی‌های مربوط به React JSX Runtime.</td></tr><tr><th scope="row">Polyfill Integration</th><td>کمک به پشتیبانی از بعضی قابلیت‌های زبان که در Runtime هدف وجود ندارند؛ معمولاً با استفاده از ابزارهایی مانند core-js.</td></tr><tr><th scope="row">Code Transformation</th><td>تبدیل برنامه‌ها برای اهداف خاص، مانند Codemodها یا تغییر ساختار کد.</td></tr></tbody></table>
+<p>مستندات Babel این موارد را در حوزه وظایف اصلی ابزار معرفی می‌کند. Babel+1</p>
+<h3 id="۶-۴-babel-و-jsx-51">۶.۴. Babel و JSX</h3>
+<p>JSX به‌صورت مستقیم Syntax استاندارد JavaScript نیست.</p>
+<p>بنابراین در فرآیند توسعه React باید JSX به شکل قابل‌اجرا تبدیل شود.</p>
+<p>Babel با استفاده از Preset مربوط به React می‌تواند این تبدیل را انجام دهد.</p>
+<h3 id="۶-۵-preset-در-babel-چیست-52">۶.۵. Preset در Babel چیست؟</h3>
+<p>Preset مجموعه‌ای از Pluginهای آماده است که برای انجام Transformهای مرتبط استفاده می‌شود.</p>
+<p>برای مثال:</p>
+<ul class="source-list" role="list">
+<li>- Preset مربوط به JavaScript جدید</li>
+<li>- Preset مربوط به React</li>
+<li>- Preset مربوط به TypeScript</li>
+</ul>
+<p>این موضوع مدیریت قابلیت‌های تبدیل کد را ساده‌تر می‌کند.</p>
+<h3 id="۶-۶-آیا-babel-وظیفه-type-checking-را-انجام-می-53">۶.۶. آیا Babel وظیفه Type Checking را انجام می‌دهد؟</h3>
+<p>خیر.</p>
+<p>این تفاوت بسیار مهم است.</p>
+<p>Babel می‌تواند Syntax مربوط به TypeScript را حذف و کد را Transform کند، اما به‌صورت معمول بررسی کامل Typeها را انجام نمی‌دهد.</p>
+<p>برای Type Checking باید از TypeScript Compiler یا ابزار مناسب دیگری استفاده شود.</p>
+<h3 id="۶-۷-تفاوت-babel-و-typescript-54">۶.۷. تفاوت Babel و TypeScript</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Babel</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>TypeScript</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">هدف اصلی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Transform کد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Type Checking و توسعه نوع‌امن</td>
+</tr>
+<tr>
+<th scope="row">بررسی Type</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>به‌صورت کامل انجام نمی‌دهد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>انجام می‌دهد</td>
+</tr>
+<tr>
+<th scope="row">تبدیل JSX</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">تبدیل Syntax JavaScript</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">حذف Annotationهای TypeScript</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>با Preset مربوطه</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>در فرآیند Emit</td>
+</tr>
+<tr>
+<th scope="row">اجرا</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>برای تولید کد قابل‌اجرا</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Typeها در Runtime وجود ندارند</td>
+</tr>
+<tr>
+<th scope="row">نقش در Build</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Transform</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Type Analysis و در صورت نیاز Emit</td>
+</tr>
+</tbody></table>
+<h3 id="۶-۸-آیا-هر-پروژه-react-به-babel-نیاز-دارد-55">۶.۸. آیا هر پروژه React به Babel نیاز دارد؟</h3>
+<p>خیر.</p>
+<p>بسیاری از ابزارهای مدرن Build می‌توانند تبدیل JSX و TypeScript را با ابزارهای دیگری انجام دهند.</p>
+<p>برای همین ممکن است در پروژه Vite جدید، توسعه‌دهنده مستقیماً با Babel کار نکند؛ اما همچنان باید مفهوم آن را بشناسد و بداند در زنجیره Build چه نقشی دارد.</p>
+<h2 id="۷-eslint-56">۷. ESLint</h2>
+<h3 id="۷-۱-eslint-چیست-57">۷.۱. ESLint چیست؟</h3>
+<p>ESLint یک Linter برای JavaScript و اکوسیستم آن است.</p>
+<p>وظیفه آن تحلیل کد و شناسایی الگوهایی است که ممکن است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- باعث خطا شوند.</li>
+<li>- کد را دشوارتر کنند.</li>
+<li>- نگهداری را سخت کنند.</li>
+<li>- با استانداردهای تیم ناسازگار باشند.</li>
+<li>- مشکلات رایج توسعه را ایجاد کنند.</li>
+</ul>
+<h3 id="۷-۲-linting-چیست-58">۷.۲. Linting چیست؟</h3>
+<p>Linting فرآیند تحلیل ایستای کد برای پیدا کردن خطاها و الگوهای نامناسب است.</p>
+<p>در این فرآیند معمولاً لازم نیست برنامه اجرا شود.</p>
+<p>برای مثال، ESLint می‌تواند بعضی مشکلات را شناسایی کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- متغیر تعریف‌شده اما استفاده‌نشده</li>
+<li>- Import غیرضروری</li>
+<li>- متغیر تعریف‌نشده</li>
+<li>- بعضی خطاهای منطقی قابل‌شناسایی</li>
+<li>- استفاده نادرست از بعضی APIها</li>
+<li>- Dependencyهای ناقص در Hookهای React، با Plugin و Rule مناسب</li>
+</ul>
+<p>ESLint به‌صورت Plugin-based طراحی شده و Ruleها و Configurationهای آن قابل‌گسترش هستند. Pluggable JavaScript Linter+1</p>
+<h3 id="۷-۳-eslint-در-react-59">۷.۳. ESLint در React</h3>
+<p>ESLint می‌تواند با Pluginهای مخصوص React و Hookها، بعضی اشتباهات رایج را شناسایی کند.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- رعایت نکردن Rules of Hooks</li>
+<li>- Dependencyهای ناقص Effect</li>
+<li>- استفاده نامناسب از بعضی الگوهای JSX</li>
+<li>- برخی مشکلات مرتبط با Accessibility در صورت استفاده از Plugin مناسب</li>
+</ul>
+<p>البته ESLint نمی‌تواند تمام خطاهای Runtime یا تمام مشکلات منطق برنامه را پیدا کند.</p>
+<h3 id="۷-۴-eslint-flat-config-60">۷.۴. ESLint Flat Config</h3>
+<p>در نسخه‌های جدید ESLint، Flat Config به‌عنوان سیستم اصلی پیکربندی مطرح است.</p>
+<p>در این مدل، تنظیمات معمولاً در فایلی مانند eslint.config.js تعریف می‌شوند.</p>
+<h3 id="ساختار-آن-به-توسعه-دهنده-امکان-می-دهد-61">ساختار آن به توسعه‌دهنده امکان می‌دهد:</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- Ruleهای اصلی را فعال کند.</li>
+<li>- Plugin اضافه کند.</li>
+<li>- Configurationهای مشترک را ترکیب کند.</li>
+<li>- برای گروهی از فایل‌ها Ruleهای متفاوت تعریف کند.</li>
+</ul>
+<p>مستندات فعلی ESLint ساختار Flat Config را برای تنظیم Ruleها و Pluginها معرفی می‌کنند. Pluggable JavaScript Linter</p>
+<h3 id="۷-۵-eslint-چه-تفاوتی-با-compiler-دارد-62">۷.۵. ESLint چه تفاوتی با Compiler دارد؟</h3>
+<p>ESLint وظیفه اصلی‌اش تحلیل کد و گزارش الگوها و خطاهای مشخص است.</p>
+<p>Compiler یا Transpiler ممکن است Syntax و ساختار کد را تبدیل کند.</p>
+<p>برای مثال:</p>
+<ul class="source-list" role="list">
+<li>- ESLint: بررسی کیفیت و بعضی خطاهای کد</li>
+<li>- Babel: تبدیل Syntax</li>
+<li>- TypeScript: بررسی نوع داده و در صورت نیاز تولید JavaScript</li>
+</ul>
+<p>این ابزارها مکمل یکدیگرند.</p>
+<h2 id="۸-prettier-63">۸. Prettier</h2>
+<h3 id="۸-۱-prettier-چیست-64">۸.۱. Prettier چیست؟</h3>
+<p>Prettier یک Code Formatter است.</p>
+<p>هدف آن یکپارچه کردن ظاهر و قالب کد در پروژه است.</p>
+<p>Prettier می‌تواند مواردی مانند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- فاصله‌گذاری</li>
+<li>- تورفتگی</li>
+<li>- شکستن خطوط</li>
+<li>- قالب آرگومان‌ها</li>
+<li>- قالب Objectها</li>
+<li>- قالب JSX</li>
+<li>- مرتب‌سازی ظاهری ساختارها</li>
+</ul>
+<p>را طبق تنظیمات مشخص مدیریت کند.</p>
+<h3 id="۸-۲-چرا-prettier-مهم-است-65">۸.۲. چرا Prettier مهم است؟</h3>
+<p>فرض کن در یک تیم پنج نفره، هر توسعه‌دهنده سبک متفاوتی برای قالب‌بندی کد دارد.</p>
+<p>ممکن است هنگام بازبینی تغییرات، بخش زیادی از Diff مربوط به فاصله‌گذاری و شکل ظاهری کد باشد.</p>
+<p>Prettier باعث می‌شود تمام اعضای تیم از یک شیوه قالب‌بندی یکسان استفاده کنند.</p>
+<p>در نتیجه تمرکز Code Review روی منطق و کیفیت پیاده‌سازی بیشتر می‌شود.</p>
+<p>Prettier یک Formatter با رویکرد Opinionated است؛ یعنی به‌جای ارائه تعداد زیادی انتخاب ظاهری، تلاش می‌کند یک خروجی یکپارچه ارائه دهد. Prettier</p>
+<h3 id="۸-۳-تفاوت-eslint-و-prettier-66">۸.۳. تفاوت ESLint و Prettier</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>ESLint</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Prettier</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">ماهیت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Linter</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Formatter</td>
+</tr>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>شناسایی مشکلات و الگوهای نامناسب</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>یکپارچه‌سازی ظاهر کد</td>
+</tr>
+<tr>
+<th scope="row">تحلیل خطا</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله، براساس Ruleها</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>هدف اصلی نیست</td>
+</tr>
+<tr>
+<th scope="row">قالب‌بندی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بعضی قابلیت‌ها دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>هدف اصلی آن است</td>
+</tr>
+<tr>
+<th scope="row">کاربرد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کیفیت و سلامت کد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خوانایی و نظم ظاهری</td>
+</tr>
+<tr>
+<th scope="row">جایگاه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Static Analysis</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Code Formatting</td>
+</tr>
+</tbody></table>
+<h3 id="۸-۴-آیا-eslint-و-prettier-جایگزین-یکدیگرند-67">۸.۴. آیا ESLint و Prettier جایگزین یکدیگرند؟</h3>
+<p>خیر.</p>
+<p>می‌توان از هر دو در یک پروژه استفاده کرد.</p>
+<p>ESLint باید بیشتر روی کیفیت و Ruleهای کد تمرکز کند و Prettier مسئول قالب‌بندی باشد.</p>
+<p>برای جلوگیری از تعارض میان Ruleهای قالب‌بندی ESLint و Prettier، می‌توان از پیکربندی‌ها و Integrationهای مناسب استفاده کرد.</p>
+<h3 id="۸-۵-چه-زمانی-prettier-اجرا-شود-68">۸.۵. چه زمانی Prettier اجرا شود؟</h3>
+<p>در پروژه‌های حرفه‌ای معمولاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- هنگام ذخیره فایل</li>
+<li>- در مرحله Commit، با ابزارهای مناسب</li>
+<li>- هنگام اجرای اسکریپت Format</li>
+<li>- در CI برای بررسی یکپارچگی قالب‌بندی</li>
+</ul>
+<p>از Prettier استفاده می‌شود.</p>
+<p>نکته مصاحبه: ESLint برای تشخیص بعضی خطاها و الگوهای نامناسب است؛ Prettier برای یکسان کردن ظاهر کد. این دو ابزار مکمل‌اند.</p>
+<h2 id="۹-typescript-69">۹. TypeScript</h2>
+<h3 id="۹-۱-typescript-چیست-70">۹.۱. TypeScript چیست؟</h3>
+<p>TypeScript زبانی مبتنی بر JavaScript است که یک سیستم Type Static به آن اضافه می‌کند.</p>
+<p>هدف اصلی TypeScript این است که توسعه‌دهنده بتواند ساختار و نوع داده‌ها را تعریف کند و پیش از اجرای برنامه، بخش بزرگی از اشتباهات مرتبط با Type را شناسایی کند.</p>
+<p>TypeScript در نهایت به JavaScript تبدیل می‌شود و Typeهای آن در Runtime به‌صورت معمول وجود ندارند. The TypeScript Handbook</p>
+<h3 id="۹-۲-چرا-typescript-در-react-مهم-است-71">۹.۲. چرا TypeScript در React مهم است؟</h3>
+<p>در پروژه React اطلاعات از منابع مختلف وارد Componentها می‌شوند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Props</li>
+<li>- State</li>
+<li>- API Response</li>
+<li>- Context</li>
+<li>- Form Data</li>
+<li>- Eventها</li>
+<li>- Reducerها</li>
+<li>- Custom Hookها</li>
+</ul>
+<p>اگر ساختار این داده‌ها مشخص نباشد، احتمال اشتباه در استفاده از آن‌ها افزایش می‌یابد.</p>
+<p>TypeScript به ما کمک می‌کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نوع Props را مشخص کنیم.</li>
+<li>- نوع State را تعیین کنیم.</li>
+<li>- خروجی Hookها را کنترل کنیم.</li>
+<li>- ساختار API Response را تعریف کنیم.</li>
+<li>- Eventها را دقیق‌تر مدیریت کنیم.</li>
+<li>- قرارداد میان Componentها را شفاف کنیم.</li>
+<li>- خطاهای Type را پیش از Runtime شناسایی کنیم.</li>
+</ul>
+<h3 id="۹-۳-typescript-چه-چیزی-را-تضمین-نمی-کند-72">۹.۳. TypeScript چه چیزی را تضمین نمی‌کند؟</h3>
+<p>TypeScript به‌تنهایی تضمین نمی‌کند داده دریافتی از Backend معتبر باشد.</p>
+<p>مثلاً اگر یک API ادعا کند مقدار قیمت همیشه عدد است، اما در پاسخ واقعی مقدار نامعتبر ارسال شود، TypeScript به‌صورت خودکار داده Runtime را اعتبارسنجی نمی‌کند.</p>
+<p>برای داده خارجی، باید علاوه بر Type تعریف‌شده، Validation زمان اجرا نیز در نظر گرفته شود.</p>
+<h3 id="۹-۴-ابزارهای-typescript-در-پروژه-react-73">۹.۴. ابزارهای TypeScript در پروژه React</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">مفهوم</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>کاربرد</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Type Annotation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مشخص کردن نوع</td>
+</tr>
+<tr>
+<th scope="row">Interface</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعریف قرارداد ساختاری</td>
+</tr>
+<tr>
+<th scope="row">Type Alias</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعریف نام برای یک Type</td>
+</tr>
+<tr>
+<th scope="row">Union</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>امکان چند نوع مشخص</td>
+</tr>
+<tr>
+<th scope="row">Intersection</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ترکیب Typeها</td>
+</tr>
+<tr>
+<th scope="row">Generic</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعریف ساختارهای انعطاف‌پذیر</td>
+</tr>
+<tr>
+<th scope="row">Utility Types</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تبدیل و استخراج Typeهای موجود</td>
+</tr>
+<tr>
+<th scope="row">Type Narrowing</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محدود کردن نوع براساس شرط</td>
+</tr>
+<tr>
+<th scope="row">Type Inference</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تشخیص خودکار Type</td>
+</tr>
+<tr>
+<th scope="row">tsconfig</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پیکربندی TypeScript</td>
+</tr>
+</tbody></table>
+<h3 id="۹-۵-typescript-compiler-74">۹.۵. TypeScript Compiler</h3>
+<p>TypeScript Compiler یا tsc مسئول بررسی Typeها و در صورت پیکربندی مناسب، تولید JavaScript است.</p>
+<p>در بعضی ابزارهای Build مانند Vite، تبدیل TypeScript و Type Checking دو فرآیند جدا هستند.</p>
+<p>بنابراین ممکن است برنامه Build شود، اما Type Error داشته باشد؛ مگر اینکه Type Checking نیز در Pipeline اجرا شود.</p>
+<h3 id="۹-۶-typescript-و-react-75">۹.۶. TypeScript و React</h3>
+<p>TypeScript در React می‌تواند برای این موارد استفاده شود:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Props و Children</li>
+<li>- State</li>
+<li>- Eventها</li>
+<li>- Context</li>
+<li>- Reducer</li>
+<li>- Custom Hooks</li>
+<li>- Refها</li>
+<li>- API Response</li>
+<li>- Component Library</li>
+<li>- Form Data</li>
+</ul>
+<p>به‌ویژه در پروژه‌های بزرگ، تعریف Typeهای دقیق می‌تواند ارتباط میان ماژول‌ها و Componentها را روشن‌تر کند.</p>
+<h3 id="۹-۷-مزایای-typescript-76">۹.۷. مزایای TypeScript</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- کاهش خطاهای Type</li>
+<li>- Autocomplete بهتر</li>
+<li>- Refactoring امن‌تر</li>
+<li>- قرارداد مشخص میان Componentها</li>
+<li>- مستندسازی ساختاری</li>
+<li>- تشخیص ناسازگاری‌ها در زمان توسعه</li>
+<li>- نگهداری بهتر پروژه‌های بزرگ</li>
+</ul>
+<h3 id="۹-۸-محدودیت-های-typescript-77">۹.۸. محدودیت‌های TypeScript</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- نیاز به یادگیری سیستم Type</li>
+<li>- پیچیدگی بعضی Genericها</li>
+<li>- زمان بیشتر برای طراحی Typeها</li>
+<li>- امکان تعریف Typeهای نادرست</li>
+<li>- عدم اعتبارسنجی خودکار داده‌های Runtime</li>
+<li>- نیاز به نگهداری Typeها هنگام تغییر API</li>
+</ul>
+<p>نکته مصاحبه: TypeScript جایگزین JavaScript نیست؛ بلکه یک سیستم Type Static روی JavaScript است. همچنین TypeScript جایگزین Validation در زمان اجرا نمی‌شود.</p>
+<h2 id="۱۰-git-و-github-78">۱۰. Git و GitHub</h2>
+<h3 id="۱۰-۱-git-چیست-79">۱۰.۱. Git چیست؟</h3>
+<p>Git یک سیستم کنترل نسخه توزیع‌شده یا Distributed Version Control System است.</p>
+<p>Git به توسعه‌دهندگان اجازه می‌دهد تاریخچه تغییرات پروژه را ذخیره، بررسی و مدیریت کنند.</p>
+<p>در یک پروژه تیمی، ممکن است چند توسعه‌دهنده هم‌زمان روی بخش‌های مختلف برنامه کار کنند.</p>
+<p>بدون Version Control، مدیریت این تغییرات بسیار دشوار می‌شود.</p>
+<p>Git کمک می‌کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تاریخچه تغییرات حفظ شود.</li>
+<li>- تغییرات هر توسعه‌دهنده مشخص باشد.</li>
+<li>- بتوان به نسخه‌های قبلی بازگشت.</li>
+<li>- چند شاخه مستقل از پروژه ایجاد شود.</li>
+<li>- تغییرات تیم با یکدیگر ادغام شوند.</li>
+<li>- تعارض تغییرات شناسایی و رفع شود.</li>
+</ul>
+<h3 id="۱۰-۲-git-چگونه-کار-می-کند-80">۱۰.۲. Git چگونه کار می‌کند؟</h3>
+<p>Git تغییرات پروژه را در قالب Commit ثبت می‌کند.</p>
+<p>هر Commit یک Snapshot از وضعیت پروژه در یک نقطه از تاریخچه است که اطلاعاتی مانند شناسه، پیام، زمان و ارتباط با Commitهای قبلی دارد.</p>
+<p>مفاهیم مهم Git:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">مفهوم</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>توضیح</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Repository</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مخزن پروژه و تاریخچه تغییرات</td>
+</tr>
+<tr>
+<th scope="row">Working Directory</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>فایل‌هایی که در حال حاضر روی آن‌ها کار می‌کنیم</td>
+</tr>
+<tr>
+<th scope="row">Staging Area</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تغییراتی که برای Commit بعدی انتخاب شده‌اند</td>
+</tr>
+<tr>
+<th scope="row">Commit</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ثبت یک Snapshot در تاریخچه</td>
+</tr>
+<tr>
+<th scope="row">Branch</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اشاره‌گر مستقل به تاریخچه توسعه</td>
+</tr>
+<tr>
+<th scope="row">HEAD</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اشاره به موقعیت فعلی در تاریخچه</td>
+</tr>
+<tr>
+<th scope="row">Remote</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مخزن راه‌دور</td>
+</tr>
+<tr>
+<th scope="row">Merge</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ادغام تاریخچه شاخه‌ها</td>
+</tr>
+<tr>
+<th scope="row">Rebase</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بازاعمال Commitها روی مبنای جدید</td>
+</tr>
+</tbody></table>
+<h3 id="۱۰-۳-سه-محیط-اصلی-git-81">۱۰.۳. سه محیط اصلی Git</h3>
+<p>Working Directory</p>
+<p>فایل‌هایی که توسعه‌دهنده در حال ویرایش آن‌هاست.</p>
+<p>Staging Area</p>
+<p>تغییراتی که برای Commit بعدی انتخاب شده‌اند.</p>
+<p>Repository History</p>
+<p>تغییراتی که در قالب Commit ثبت شده‌اند.</p>
+<p>این تفکیک باعث می‌شود بتوانیم فقط بخشی از تغییرات را ثبت کنیم و تغییرات دیگر را برای بعد نگه داریم.</p>
+<h3 id="۱۰-۴-git-چه-تفاوتی-با-github-دارد-82">۱۰.۴. Git چه تفاوتی با GitHub دارد؟</h3>
+<p>GitHub یک پلتفرم برای میزبانی Repositoryهای Git و همکاری تیمی است.</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Git</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>GitHub</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">ماهیت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Version Control System</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پلتفرم میزبانی و همکاری</td>
+</tr>
+<tr>
+<th scope="row">اجرا</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>روی سیستم توسعه‌دهنده و سرورها</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>سرویس آنلاین و امکانات مرتبط</td>
+</tr>
+<tr>
+<th scope="row">تاریخچه تغییرات</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Repositoryهای Git را میزبانی می‌کند</td>
+</tr>
+<tr>
+<th scope="row">Branch</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش و مدیریت Branchها</td>
+</tr>
+<tr>
+<th scope="row">Merge</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Pull Request و ابزارهای ادغام</td>
+</tr>
+<tr>
+<th scope="row">همکاری تیمی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>از طریق Git و Remote</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ابزارهای Review، Issue و Project</td>
+</tr>
+<tr>
+<th scope="row">CI/CD</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>از طریق ابزارهای مختلف</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>GitHub Actions و Integrations</td>
+</tr>
+</tbody></table>
+<p>بنابراین Git بدون GitHub هم قابل‌استفاده است؛ اما GitHub استفاده تیمی از Git را آسان‌تر می‌کند.</p>
+<h2 id="۱۱-git-branching-83">۱۱. Git Branching</h2>
+<h3 id="۱۱-۱-branch-چیست-84">۱۱.۱. Branch چیست؟</h3>
+<p>Branch یا شاخه در Git یک مسیر مستقل برای توسعه تغییرات است.</p>
+<p>فرض کن پروژه فروشگاهی در وضعیت پایدار قرار دارد و می‌خواهیم قابلیت تخفیف محصولات را اضافه کنیم.</p>
+<p>به‌جای اینکه مستقیماً روی شاخه اصلی پروژه کار کنیم، یک Branch جدید ایجاد می‌کنیم.</p>
+<p>در این Branch می‌توانیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Component جدید بسازیم.</li>
+<li>- منطق تخفیف را توسعه دهیم.</li>
+<li>- تست‌ها را اضافه کنیم.</li>
+<li>- تغییرات را Commit کنیم.</li>
+<li>- قبل از ادغام، کد را بررسی کنیم.</li>
+</ul>
+<p>پس از تکمیل قابلیت، تغییرات به شاخه اصلی منتقل می‌شوند.</p>
+<p>Git Branching یکی از مهم‌ترین قابلیت‌های Git برای توسعه موازی و جداسازی تغییرات است. Basic Branching and Merging</p>
+<h3 id="۱۱-۲-چرا-branching-مهم-است-85">۱۱.۲. چرا Branching مهم است؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- جلوگیری از مخلوط شدن قابلیت‌های مستقل</li>
+<li>- امکان توسعه موازی</li>
+<li>- کاهش ریسک تغییرات روی نسخه پایدار</li>
+<li>- امکان Code Review</li>
+<li>- مدیریت Featureهای جدید</li>
+<li>- جداسازی Bug Fixها</li>
+<li>- پشتیبانی از Releaseهای مختلف</li>
+</ul>
+<h3 id="۱۱-۳-انواع-branch-در-پروژه-ها-86">۱۱.۳. انواع Branch در پروژه‌ها</h3>
+<p>نام‌گذاری Branchها به Workflow تیم بستگی دارد، اما الگوهای رایج عبارت‌اند از:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">Branch</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>هدف</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">main</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>شاخه اصلی و پایدار</td>
+</tr>
+<tr>
+<th scope="row">develop</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>شاخه یکپارچه‌سازی توسعه در بعضی Workflowها</td>
+</tr>
+<tr>
+<th scope="row">feature</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>توسعه قابلیت جدید</td>
+</tr>
+<tr>
+<th scope="row">fix</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>رفع خطا</td>
+</tr>
+<tr>
+<th scope="row">hotfix</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اصلاح فوری مشکل Production</td>
+</tr>
+<tr>
+<th scope="row">release</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>آماده‌سازی نسخه انتشار</td>
+</tr>
+</tbody></table>
+<p>استفاده از develop و release در تمام تیم‌ها الزامی نیست. بعضی تیم‌ها Workflow ساده‌تری مانند GitHub Flow دارند.</p>
+<h3 id="۱۱-۴-git-flow-87">۱۱.۴. Git Flow</h3>
+<p>Git Flow یک مدل Branching است که نقش‌های مشخصی برای شاخه‌های توسعه، انتشار و اصلاح فوری تعریف می‌کند.</p>
+<p>در این مدل معمولاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- main برای نسخه‌های Production</li>
+<li>- develop برای یکپارچه‌سازی توسعه</li>
+<li>- feature برای قابلیت‌های جدید</li>
+<li>- release برای آماده‌سازی انتشار</li>
+<li>- hotfix برای اصلاح فوری Production</li>
+</ul>
+<p>استفاده می‌شود.</p>
+<p>این مدل برای بعضی پروژه‌های دارای چرخه انتشار مشخص مناسب است؛ اما برای تیم‌های کوچک و محصولاتی که به‌طور پیوسته Deploy می‌شوند، ممکن است بیش‌ازحد پیچیده باشد.</p>
+<h3 id="۱۱-۵-github-flow-88">۱۱.۵. GitHub Flow</h3>
+<p>GitHub Flow الگوی ساده‌تری برای توسعه مبتنی بر Branch و Pull Request است.</p>
+<h3 id="مراحل-کلی-89">مراحل کلی:</h3>
+<ol class="source-list visual-steps" role="list">
+<li>1. از شاخه اصلی یک Branch ایجاد می‌شود.</li>
+<li>2. قابلیت در Branch جدید توسعه می‌یابد.</li>
+<li>3. تغییرات Commit و Push می‌شوند.</li>
+<li>4. Pull Request ایجاد می‌شود.</li>
+<li>5. تست‌ها و Code Review انجام می‌شوند.</li>
+<li>6. تغییرات به شاخه اصلی Merge می‌شوند.</li>
+<li>7. در صورت اتصال به Deployment Pipeline، نسخه جدید منتشر می‌شود.</li>
+</ol>
+<p>مستندات GitHub این Workflow را برای همکاری و ادغام پیوسته تغییرات معرفی می‌کند. GitHub Docs+1</p>
+<h3 id="۱۱-۶-نام-گذاری-branch-90">۱۱.۶. نام‌گذاری Branch</h3>
+<p>نام Branch بهتر است مفهوم تغییر را مشخص کند.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- feature/product-search</li>
+<li>- feature/order-tracking</li>
+<li>- fix/login-validation</li>
+<li>- hotfix/payment-error</li>
+<li>- refactor/dashboard-layout</li>
+</ul>
+<p>نام‌گذاری استاندارد کمک می‌کند اعضای تیم سریع‌تر متوجه هدف هر Branch شوند.</p>
+<h2 id="۱۲-merge-و-rebase-91">۱۲. Merge و Rebase</h2>
+<p>این دو مفهوم برای ادغام تغییرات در Git استفاده می‌شوند، اما نحوه مدیریت تاریخچه آن‌ها متفاوت است.</p>
+<h3 id="۱۲-۱-merge-چیست-92">۱۲.۱. Merge چیست؟</h3>
+<p>Merge یعنی ادغام تغییرات دو Branch در یک Branch دیگر.</p>
+<p>فرض کن توسعه‌دهنده اول روی قابلیت سبد خرید و توسعه‌دهنده دوم روی مدیریت سفارش‌ها کار می‌کنند.</p>
+<p>وقتی هر دو قابلیت آماده شدند، باید تغییراتشان در یک Branch مشترک ترکیب شود.</p>
+<p>Git تلاش می‌کند تغییرات را ادغام کند.</p>
+<p>اگر تاریخچه شاخه‌ها از یکدیگر منشعب شده باشد، ممکن است Merge Commit ایجاد شود.</p>
+<h3 id="۱۲-۲-fast-forward-merge-93">۱۲.۲. Fast-forward Merge</h3>
+<p>اگر Branch مقصد هیچ Commit مستقلی بعد از نقطه مشترک نداشته باشد و Branch دیگر مستقیماً جلوتر رفته باشد، Git می‌تواند فقط اشاره‌گر Branch را جلو ببرد.</p>
+<p>به این حالت Fast-forward Merge گفته می‌شود.</p>
+<h3 id="۱۲-۳-three-way-merge-94">۱۲.۳. Three-way Merge</h3>
+<p>اگر هر دو Branch بعد از نقطه مشترک تغییرات مستقلی داشته باشند، Git می‌تواند با استفاده از:</p>
+<ul class="source-list" role="list">
+<li>- Snapshot نقطه مشترک</li>
+<li>- Snapshot شاخه اول</li>
+<li>- Snapshot شاخه دوم</li>
+</ul>
+<p>تغییرات را مقایسه و ادغام کند.</p>
+<p>این فرآیند Three-way Merge نامیده می‌شود.</p>
+<p>اگر تغییرات در بخش‌های ناسازگار فایل اتفاق افتاده باشند، Conflict ایجاد می‌شود. Basic Branching and Merging</p>
+<h3 id="۱۲-۴-merge-conflict-چیست-95">۱۲.۴. Merge Conflict چیست؟</h3>
+<p>Merge Conflict زمانی رخ می‌دهد که Git نتواند به‌صورت خودکار تشخیص دهد کدام تغییر باید حفظ شود.</p>
+<p>مثلاً دو توسعه‌دهنده یک بخش از فایل مربوط به Checkout را به روش‌های متفاوت ویرایش کرده‌اند.</p>
+<p>Git نمی‌تواند بدون دخالت توسعه‌دهنده تصمیم بگیرد کدام نسخه درست است.</p>
+<p>توسعه‌دهنده باید:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- محل تعارض را بررسی کند.</li>
+<li>- تصمیم بگیرد کدام تغییر حفظ شود.</li>
+<li>- در صورت نیاز تغییرات دو طرف را ترکیب کند.</li>
+<li>- نتیجه را آزمایش کند.</li>
+<li>- فرآیند ادغام را نهایی کند.</li>
+</ul>
+<p>نکته مهم: رفع Conflict فقط حذف نشانه‌های تعارض نیست؛ باید منطق نهایی نیز درست باشد.</p>
+<h3 id="۱۲-۵-rebase-چیست-96">۱۲.۵. Rebase چیست؟</h3>
+<p>Rebase یعنی Commitهای یک Branch را روی نقطه مبنای جدیدی بازاعمال کنیم.</p>
+<p>فرض کن Branch قابلیت از نسخه قدیمی main ساخته شده است، اما در این مدت main تغییرات جدیدی دریافت کرده است.</p>
+<p>Rebase می‌تواند Commitهای Branch قابلیت را روی آخرین وضعیت main بازاعمال کند.</p>
+<p>نتیجه معمولاً تاریخچه خطی‌تر و ساده‌تری است.</p>
+<p>Git در مستندات خود توضیح می‌دهد که Rebase تغییرات Commitها را روی Commit پایه جدید بازاعمال می‌کند. Rebasing</p>
+<h3 id="۱۲-۶-تفاوت-merge-و-rebase-97">۱۲.۶. تفاوت Merge و Rebase</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Merge</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Rebase</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ادغام شاخه‌ها</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بازاعمال Commitها روی مبنای جدید</td>
+</tr>
+<tr>
+<th scope="row">تاریخچه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ممکن است Merge Commit ایجاد شود</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً خطی‌تر می‌شود</td>
+</tr>
+<tr>
+<th scope="row">Commitها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تاریخچه اصلی حفظ می‌شود</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Commitهای بازاعمال‌شده شناسه جدید می‌گیرند</td>
+</tr>
+<tr>
+<th scope="row">تغییر تاریخچه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً تاریخچه Commitهای قبلی را بازنویسی نمی‌کند</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تاریخچه شاخه بازنویسی می‌شود</td>
+</tr>
+<tr>
+<th scope="row">کاربرد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ادغام تغییرات تیم</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مرتب‌سازی تاریخچه Branch</td>
+</tr>
+<tr>
+<th scope="row">خطر اصلی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Conflict هنگام ادغام</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بازنویسی تاریخچه مشترک</td>
+</tr>
+</tbody></table>
+<h3 id="۱۲-۷-چه-زمانی-از-merge-استفاده-کنیم-98">۱۲.۷. چه زمانی از Merge استفاده کنیم؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- وقتی می‌خواهیم تاریخچه شاخه‌ها حفظ شود.</li>
+<li>- وقتی تغییرات Branch دیگر را وارد شاخه اصلی می‌کنیم.</li>
+<li>- وقتی تاریخچه اشتراک‌گذاری‌شده را نباید تغییر دهیم.</li>
+<li>- وقتی ثبت زمان و ساختار ادغام برای تیم اهمیت دارد.</li>
+</ul>
+<h3 id="۱۲-۸-چه-زمانی-از-rebase-استفاده-کنیم-99">۱۲.۸. چه زمانی از Rebase استفاده کنیم؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- برای به‌روز کردن Branch محلی با مبنای جدید</li>
+<li>- مرتب‌سازی Commitهای محلی</li>
+<li>- ترکیب Commitهای کوچک مرتبط</li>
+<li>- ایجاد تاریخچه خواناتر پیش از ارسال Pull Request</li>
+</ul>
+<h3 id="۱۲-۹-چرا-rebase-روی-branch-مشترک-خطرناک-است-100">۱۲.۹. چرا Rebase روی Branch مشترک خطرناک است؟</h3>
+<p>Rebase شناسه Commitها را تغییر می‌دهد.</p>
+<p>اگر Commitها قبلاً منتشر شده باشند و سایر اعضای تیم بر اساس آن‌ها کار کرده باشند، بازنویسی تاریخچه می‌تواند باعث تعارض و مشکلات هماهنگی شود.</p>
+<p>به همین دلیل معمولاً توصیه می‌شود Branchهایی را که دیگران بر اساس آن‌ها کار می‌کنند، بدون هماهنگی Rebase نکنیم. GitHub نیز درباره خطر Rebase کردن Commitهای Push شده هشدار می‌دهد. GitHub Docs</p>
+<h3 id="۱۲-۱۰-pull-request-چیست-101">۱۲.۱۰. Pull Request چیست؟</h3>
+<p>Pull Request یا PR در پلتفرم‌هایی مانند GitHub روشی برای پیشنهاد ادغام تغییرات یک Branch به Branch دیگر است.</p>
+<p>PR معمولاً امکان می‌دهد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تغییرات بررسی شوند.</li>
+<li>- فایل‌های تغییرکرده مشاهده شوند.</li>
+<li>- نظرهای Code Review ثبت شوند.</li>
+<li>- تست‌های خودکار اجرا شوند.</li>
+<li>- وضعیت CI بررسی شود.</li>
+<li>- تعارض‌ها مشخص شوند.</li>
+<li>- تصمیم ادغام ثبت شود.</li>
+</ul>
+<p>PR فقط یک دکمه Merge نیست؛ بلکه بخشی از فرآیند کنترل کیفیت و همکاری تیمی است.</p>
+<h2 id="۱۳-environment-variables-102">۱۳. Environment Variables</h2>
+<h3 id="۱۳-۱-environment-variable-چیست-103">۱۳.۱. Environment Variable چیست؟</h3>
+<p>Environment Variable مقداری پیکربندی است که از محیط اجرای برنامه دریافت می‌شود.</p>
+<p>این مقادیر کمک می‌کنند رفتار برنامه بدون تغییر مستقیم کد، متناسب با محیط مختلف تنظیم شود.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Development</li>
+<li>- Testing</li>
+<li>- Staging</li>
+<li>- Production</li>
+</ul>
+<p>هرکدام می‌توانند تنظیمات متفاوتی داشته باشند.</p>
+<h3 id="۱۳-۲-چرا-environment-variables-مهم-هستند-104">۱۳.۲. چرا Environment Variables مهم هستند؟</h3>
+<p>فرض کن پروژه React در Development به Backend محلی متصل است، اما در Production باید از آدرس API سرور اصلی استفاده کند.</p>
+<p>به‌جای تغییر کد در هر بار انتشار، می‌توان مقدار پیکربندی را براساس محیط تعیین کرد.</p>
+<p>نمونه اطلاعاتی که ممکن است از Environment Variables دریافت شوند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- آدرس API</li>
+<li>- عنوان برنامه</li>
+<li>- ویژگی‌های فعال یا غیرفعال</li>
+<li>- آدرس سرویس Analytics</li>
+<li>- شناسه عمومی سرویس خارجی</li>
+<li>- تنظیمات محیط Build</li>
+</ul>
+<h3 id="۱۳-۳-تفاوت-development-staging-و-production-105">۱۳.۳. تفاوت Development، Staging و Production</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">محیط</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>هدف</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Development</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>توسعه روزمره و Debug</td>
+</tr>
+<tr>
+<th scope="row">Testing</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اجرای تست‌های خودکار</td>
+</tr>
+<tr>
+<th scope="row">Staging</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>شبیه‌سازی محیط انتشار برای بررسی نهایی</td>
+</tr>
+<tr>
+<th scope="row">Production</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محیط واقعی کاربران</td>
+</tr>
+</tbody></table>
+<p>بهتر است هر محیط پیکربندی و دسترسی‌های متناسب خودش را داشته باشد.</p>
+<h3 id="۱۳-۴-environment-variables-در-vite-106">۱۳.۴. Environment Variables در Vite</h3>
+<p>در Vite، مقادیر محیطی از طریق import.meta.env در دسترس قرار می‌گیرند.</p>
+<p>متغیرهایی که با پیشوند VITE_ تعریف می‌شوند، در کد Client قابل‌دسترسی خواهند بود.</p>
+<p>مثلاً می‌توان آدرس API عمومی برنامه را در این دسته قرار داد.</p>
+<p>اما یک نکته امنیتی بسیار مهم وجود دارد:</p>
+<p>مقادیر با پیشوند VITE_ محرمانه نیستند.</p>
+<p>این مقادیر در زمان Build وارد خروجی Frontend می‌شوند و کاربر می‌تواند آن‌ها را در فایل‌های نهایی مشاهده کند.</p>
+<p>بنابراین موارد زیر نباید به‌عنوان متغیر Client در پروژه Vite قرار بگیرند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Database Password</li>
+<li>- Private API Key</li>
+<li>- Secret Token</li>
+<li>- کلید خصوصی سرویس</li>
+<li>- اعتبارنامه Backend</li>
+</ul>
+<p>مستندات رسمی Vite به‌صراحت هشدار می‌دهند که متغیرهای دارای پیشوند VITE_ در کد Client قرار می‌گیرند. Vite+1</p>
+<h3 id="۱۳-۵-تفاوت-build-time-و-runtime-configuration-107">۱۳.۵. تفاوت Build-time و Runtime Configuration</h3>
+<table aria-label="مقایسه Build-time و Runtime Configuration" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><tbody><tr><th scope="row">Build-time Configuration</th><td>مقادیر هنگام ساخت خروجی وارد کد یا فایل‌های Build می‌شوند.<br/>در پروژه Vite، بسیاری از Environment Variableهای Client در همین زمان جایگزین می‌شوند.</td></tr><tr><th scope="row">Runtime Configuration</th><td>مقادیر هنگام اجرای برنامه یا ارائه آن از سرور دریافت می‌شوند.<br/>این مدل به‌ویژه زمانی اهمیت دارد که بخواهیم یک Build یکسان را در چند محیط مختلف اجرا کنیم، بدون اینکه برای هر محیط دوباره Build بگیریم.<br/>برای Frontendهای Static باید معماری مناسبی برای ارائه تنظیمات Runtime در نظر گرفته شود؛ چون فایل JavaScript نهایی به‌تنهایی به متغیرهای محرمانه سرور دسترسی ندارد.</td></tr></tbody></table>
+<h3 id="۱۳-۶-فایل-های-env-108">۱۳.۶. فایل‌های Env</h3>
+<p>در پروژه‌های Vite ممکن است فایل‌های مختلفی برای محیط‌ها وجود داشته باشند:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">فایل</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>کاربرد</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">.env</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مقادیر عمومی محیط‌ها</td>
+</tr>
+<tr>
+<th scope="row">.env.local</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مقادیر محلی</td>
+</tr>
+<tr>
+<th scope="row">.env.development</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تنظیمات Development</td>
+</tr>
+<tr>
+<th scope="row">.env.production</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تنظیمات Production</td>
+</tr>
+<tr>
+<th scope="row">.env.staging</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تنظیمات Staging</td>
+</tr>
+<tr>
+<th scope="row">.env.production.local</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مقادیر محلی مخصوص Production</td>
+</tr>
+</tbody></table>
+<p>فایل‌های Local که حاوی اطلاعات شخصی یا پیکربندی محلی‌اند، معمولاً باید در .gitignore قرار بگیرند.</p>
+<h3 id="۱۳-۷-node_env-و-vite-mode-109">۱۳.۷. NODE_ENV و Vite Mode</h3>
+<p>این دو مفهوم یکی نیستند.</p>
+<p>NODE_ENV بیشتر محیط اجرای Node.js یا وضعیت Development/Production را مشخص می‌کند.</p>
+<p>اما Mode در Vite مشخص می‌کند کدام پیکربندی Environment مربوط به آن حالت بارگذاری شود.</p>
+<p>مثلاً ممکن است Vite در Production Build اجرا شود، اما Mode سفارشی مانند Staging داشته باشد.</p>
+<p>این تفاوت برای طراحی Pipelineهای انتشار مهم است. Vite+1</p>
+<h2 id="۱۴-build-و-deployment-110">۱۴. Build و Deployment</h2>
+<h3 id="۱۴-۱-build-چیست-111">۱۴.۱. Build چیست؟</h3>
+<p>Build فرآیندی است که طی آن کد منبع پروژه و منابع وابسته به آن به خروجی مناسب برای اجرا یا انتشار تبدیل می‌شوند.</p>
+<p>کدی که توسعه‌دهنده می‌نویسد ممکن است شامل موارد زیر باشد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- JSX</li>
+<li>- TypeScript</li>
+<li>- JavaScript مدرن</li>
+<li>- CSS</li>
+<li>- تصاویر</li>
+<li>- Fontها</li>
+<li>- کتابخانه‌های خارجی</li>
+</ul>
+<p>اما مرورگر برای اجرای برنامه به منابع نهایی قابل‌استفاده نیاز دارد.</p>
+<p>Build Toolها این منابع را تحلیل، پردازش و در قالب فایل‌های خروجی آماده می‌کنند.</p>
+<h3 id="۱۴-۲-مراحل-کلی-build-در-react-112">۱۴.۲. مراحل کلی Build در React</h3>
+<h2 id="1-source-code-113">1. Source Code</h2>
+<p>   فایل‌های React، JavaScript، TypeScript، CSS و Assetها.</p>
+<h2 id="2-transform-و-compile-114">2. Transform و Compile</h2>
+<p>   تبدیل JSX، TypeScript و Syntaxهای موردنیاز.</p>
+<h2 id="3-dependency-analysis-115">3. Dependency Analysis</h2>
+<p>   تحلیل وابستگی فایل‌ها و Packageها.</p>
+<h2 id="4-bundling-و-code-splitting-116">4. Bundling و Code Splitting</h2>
+<p>   ترکیب ماژول‌ها و تولید Chunkهای مناسب.</p>
+<h2 id="5-optimization-117">5. Optimization</h2>
+<p>   Tree Shaking، Minification و بهینه‌سازی Assetها.</p>
+<h2 id="6-output-118">6. Output</h2>
+<p>   تولید فایل‌های نهایی HTML، CSS، JavaScript و منابع استاتیک.
+این مراحل یک مدل مفهومی هستند؛ ترتیب دقیق بعضی عملیات و ابزارهای مورد استفاده به Bundler و پیکربندی پروژه بستگی دارد.</p>
+<h3 id="۱۴-۳-development-build-در-برابر-production-bu-119">۱۴.۳. Development Build در برابر Production Build</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Development</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Production</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>توسعه و Debug</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>اجرای برنامه برای کاربران</td>
+</tr>
+<tr>
+<th scope="row">خوانایی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بیشتر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ممکن است Minified باشد</td>
+</tr>
+<tr>
+<th scope="row">Debugging</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ابزارهای توسعه فعال‌تر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>متناسب با شرایط انتشار</td>
+</tr>
+<tr>
+<th scope="row">HMR</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً فعال</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً وجود ندارد</td>
+</tr>
+<tr>
+<th scope="row">Optimization</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تمرکز کمتر بر حجم خروجی نهایی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تمرکز بر حجم و عملکرد</td>
+</tr>
+<tr>
+<th scope="row">Source Map</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>برای توسعه</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>براساس سیاست انتشار</td>
+</tr>
+<tr>
+<th scope="row">خطاها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اطلاعات توسعه‌ای بیشتر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پیام‌های کنترل‌شده‌تر</td>
+</tr>
+</tbody></table>
+<h3 id="۱۴-۴-minification-120">۱۴.۴. Minification</h3>
+<p>Minification فرآیندی است که حجم فایل‌های خروجی را با حذف بخش‌های غیرضروری یا ساده‌سازی ساختار کاهش می‌دهد.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- حذف فاصله‌ها و خط‌های خالی غیرضروری</li>
+<li>- کوتاه‌سازی نام‌های قابل‌تغییر</li>
+<li>- ساده‌سازی عبارت‌ها</li>
+<li>- حذف بعضی کدهای غیرضروری</li>
+</ul>
+<p>هدف Minification بیشتر کاهش اندازه فایل و هزینه انتقال است.</p>
+<h3 id="۱۴-۵-tree-shaking-در-build-121">۱۴.۵. Tree Shaking در Build</h3>
+<p>در فرآیند Build، ابزار می‌تواند بخش‌هایی از کد را که استفاده نمی‌شوند و اثر جانبی لازم برای حفظشان ندارند حذف کند.</p>
+<p>این کار به کاهش حجم Bundle کمک می‌کند.</p>
+<h3 id="۱۴-۶-hashing-و-cache-busting-122">۱۴.۶. Hashing و Cache Busting</h3>
+<p>یکی از مسائل مهم هنگام انتشار، Cache مرورگر است.</p>
+<p>فرض کن کاربر نسخه قبلی JavaScript را در Cache دارد. پس از انتشار نسخه جدید، ممکن است همچنان فایل قبلی بارگذاری شود.</p>
+<p>برای حل این مسئله، فایل‌های Build معمولاً دارای نام‌های مبتنی بر Hash محتوا هستند.</p>
+<p>وقتی محتوای فایل تغییر کند، Hash نیز تغییر می‌کند و مرورگر می‌فهمد باید نسخه جدید را دریافت کند.</p>
+<p>این روش را Cache Busting می‌نامند.</p>
+<h3 id="۱۴-۷-خروجی-build-کجا-قرار-می-گیرد-123">۱۴.۷. خروجی Build کجا قرار می‌گیرد؟</h3>
+<p>در پروژه‌های Vite، خروجی Production به‌صورت پیش‌فرض در پوشه dist قرار می‌گیرد.</p>
+<p>این پوشه شامل منابع نهایی است و می‌تواند روی یک Static Hosting، CDN یا وب‌سرور قرار بگیرد.</p>
+<p>نکته مهم: انتشار پوشه dist به معنی انتشار Source Code کامل توسعه‌دهنده نیست؛ بلکه فایل‌های آماده اجرا منتشر می‌شوند.</p>
+<h3 id="۱۴-۸-deployment-چیست-124">۱۴.۸. Deployment چیست؟</h3>
+<p>Deployment یا استقرار، فرآیند قرار دادن نسخه ساخته‌شده نرم‌افزار در محیطی است که کاربران یا سیستم‌های دیگر بتوانند از آن استفاده کنند.</p>
+<p>برای یک پروژه React می‌توان از گزینه‌های مختلف استفاده کرد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Static Hosting</li>
+<li>- وب‌سرور مانند Nginx</li>
+<li>- CDN</li>
+<li>- Cloud Hosting</li>
+<li>- Container Platform</li>
+<li>- زیرساخت سازمانی</li>
+</ul>
+<h3 id="۱۴-۹-انواع-محیط-deployment-125">۱۴.۹. انواع محیط Deployment</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">محیط</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>هدف</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Development</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>توسعه محلی</td>
+</tr>
+<tr>
+<th scope="row">Testing</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اجرای تست و بررسی</td>
+</tr>
+<tr>
+<th scope="row">Staging</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بررسی نسخه نزدیک به Production</td>
+</tr>
+<tr>
+<th scope="row">Production</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ارائه سرویس به کاربران</td>
+</tr>
+</tbody></table>
+<p>بهتر است نسخه‌ای که به Staging می‌رود، از نظر فرآیند Build و پیکربندی تا حد امکان به نسخه Production نزدیک باشد.</p>
+<h3 id="۱۴-۱۰-deployment-پروژه-spa-126">۱۴.۱۰. Deployment پروژه SPA</h3>
+<p>در یک برنامه React از نوع SPA، ممکن است مسیرهایی مانند این وجود داشته باشند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- صفحه محصولات</li>
+<li>- جزئیات محصول</li>
+<li>- سفارش‌ها</li>
+<li>- پروفایل کاربر</li>
+</ul>
+<p>وقتی کاربر به یک Route مستقیم مراجعه می‌کند یا صفحه را Refresh می‌کند، سرور ممکن است به‌دنبال فایلی با همان مسیر بگردد.</p>
+<p>اما در معماری SPA، این مسیرها معمولاً توسط React Router در سمت Client مدیریت می‌شوند.</p>
+<p>بنابراین وب‌سرور باید برای مسیرهای برنامه، در صورت نبود فایل استاتیک متناظر، درخواست را به فایل اصلی HTML برنامه هدایت کند.</p>
+<p>به این رفتار معمولاً History API Fallback یا SPA Rewrite گفته می‌شود.</p>
+<p>اگر این تنظیم وجود نداشته باشد، ممکن است مسیر اصلی برنامه در Navigation داخلی کار کند، اما Refresh صفحه جزئیات محصول خطای 404 بدهد.</p>
+<h3 id="۱۴-۱۱-مراحل-کلی-انتشار-react-127">۱۴.۱۱. مراحل کلی انتشار React</h3>
+<ol class="source-list visual-steps" role="list">
+<li>1. دریافت کد از Repository</li>
+<li>2. نصب نسخه‌های مشخص وابستگی‌ها</li>
+<li>3. اجرای Type Check و Lint</li>
+<li>4. اجرای تست‌ها</li>
+<li>5. ساخت Production Build</li>
+<li>6. بررسی خروجی Build</li>
+<li>7. انتقال فایل‌ها به Hosting یا Server</li>
+<li>8. تنظیم Domain و HTTPS</li>
+<li>9. تنظیم Cache و CDN</li>
+<li>10. تست نسخه منتشرشده</li>
+</ol>
+<h2 id="11-پایش-خطاها-و-عملکرد-128">11. پایش خطاها و عملکرد</h2>
+<p>نکته مصاحبه: Build و Deployment دو مفهوم متفاوت‌اند. Build خروجی آماده اجرا تولید می‌کند؛ Deployment آن خروجی را در محیط موردنظر مستقر می‌کند.</p>
+<h2 id="۱۵-ci-cd-129">۱۵. CI/CD</h2>
+<h3 id="۱۵-۱-ci-چیست-130">۱۵.۱. CI چیست؟</h3>
+<p>CI مخفف Continuous Integration است.</p>
+<p>Continuous Integration یک روش توسعه نرم‌افزار است که در آن تغییرات کد به‌صورت مکرر وارد Repository مشترک می‌شوند و به شکل خودکار Build و Test می‌شوند.</p>
+<p>هدف این است که مشکلات زودتر شناسایی شوند و ادغام تغییرات تیمی دشوار و پرریسک نشود.</p>
+<h3 id="۱۵-۲-cd-چیست-131">۱۵.۲. CD چیست؟</h3>
+<p>CD می‌تواند به دو مفهوم اشاره کند:</p>
+<table aria-label="تفاوت Continuous Delivery و Continuous Deployment" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><tbody><tr><th scope="row">Continuous Delivery</th><td>نسخه نرم‌افزار به‌صورت خودکار ساخته و آماده انتشار می‌شود؛ اما انتشار به Production ممکن است به تأیید انسانی نیاز داشته باشد.</td></tr><tr><th scope="row">Continuous Deployment</th><td>هر تغییری که تمام مراحل کنترل کیفیت را با موفقیت پشت سر بگذارد، به‌صورت خودکار به Production منتشر می‌شود.</td></tr></tbody></table>
+<h3 id="تفاوت-اصلی-این-دو-در-مرحله-انتشار-نهایی-است-132">تفاوت اصلی این دو در مرحله انتشار نهایی است.</h3>
+<h3 id="۱۵-۳-ci-cd-چرا-اهمیت-دارد-133">۱۵.۳. CI/CD چرا اهمیت دارد؟</h3>
+<p>در یک تیم React ممکن است چندین Pull Request در روز ایجاد شود.</p>
+<p>اگر تست‌ها فقط به‌صورت دستی اجرا شوند، احتمال فراموش شدن بررسی‌ها یا ادغام تغییرات ناسازگار افزایش می‌یابد.</p>
+<p>CI/CD کمک می‌کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Build به‌صورت خودکار اجرا شود.</li>
+<li>- تست‌ها در هر تغییر بررسی شوند.</li>
+<li>- خطاهای Type و Lint زودتر شناسایی شوند.</li>
+<li>- انتشار نسخه تکرارپذیر باشد.</li>
+<li>- مراحل استقرار قابل‌ردیابی شوند.</li>
+<li>- دخالت دستی در کارهای تکراری کاهش پیدا کند.</li>
+</ul>
+<h3 id="۱۵-۴-مراحل-یک-pipeline-134">۱۵.۴. مراحل یک Pipeline</h3>
+<p>نمونه Pipeline برای React</p><figure aria-label="مراحل Pipeline نمونه برای React" class="process-flow cicd-pipeline" role="group"><div class="process-flow-track"><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><h2 class="process-flow-title" id="1-trigger-135">1. Trigger</h2><div class="process-flow-description"><p>   Push، Pull Request یا ایجاد Release.</p></div></div><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><h2 class="process-flow-title" id="2-checkout-136">2. Checkout</h2><div class="process-flow-description"><p>   دریافت کد Repository.</p></div></div><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><h2 class="process-flow-title" id="3-install-137">3. Install</h2><div class="process-flow-description"><p>   نصب وابستگی‌ها براساس Lockfile.</p></div></div><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><h2 class="process-flow-title" id="4-quality-checks-138">4. Quality Checks</h2><div class="process-flow-description"><p>   Lint، Type Checking و بررسی امنیتی.</p></div></div><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><h2 class="process-flow-title" id="5-test-139">5. Test</h2><div class="process-flow-description"><p>   اجرای Unit، Component و تست‌های منتخب E2E.</p></div></div><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><h2 class="process-flow-title" id="6-build-140">6. Build</h2><div class="process-flow-description"><p>   تولید خروجی Production.</p></div></div><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><h2 class="process-flow-title" id="7-deploy-141">7. Deploy</h2><div class="process-flow-description"><p>   انتقال خروجی به Staging یا Production.</p></div></div><div class="process-flow-step"><span aria-hidden="true" class="process-flow-index"></span><h2 class="process-flow-title" id="8-monitor-142">8. Monitor</h2><div class="process-flow-description"><p>   پایش خطا، Performance و سلامت نسخه منتشرشده.</p></div></div></div></figure>
+<h3 id="۱۵-۵-github-actions-143">۱۵.۵. GitHub Actions</h3>
+<p>GitHub Actions یکی از ابزارهای خودکارسازی فرآیندهای توسعه در GitHub است.</p>
+<p>با GitHub Actions می‌توان Workflowهایی تعریف کرد که در پاسخ به رویدادهای مختلف اجرا شوند.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Push شدن کد</li>
+<li>- ایجاد Pull Request</li>
+<li>- Merge شدن Branch</li>
+<li>- انتشار Tag</li>
+<li>- ایجاد Release</li>
+<li>- اجرای زمان‌بندی‌شده</li>
+</ul>
+<p>GitHub Actions برای Continuous Integration و Continuous Deployment امکانات رسمی ارائه می‌کند. GitHub Docs+1</p>
+<h3 id="۱۵-۶-workflow-job-و-step-چیست-144">۱۵.۶. Workflow، Job و Step چیست؟</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">مفهوم</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>توضیح</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Workflow</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مجموعه فرآیندهای خودکار</td>
+</tr>
+<tr>
+<th scope="row">Trigger</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>رویدادی که اجرای Workflow را آغاز می‌کند</td>
+</tr>
+<tr>
+<th scope="row">Job</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بخش مستقلی از Workflow</td>
+</tr>
+<tr>
+<th scope="row">Step</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>یک مرحله درون Job</td>
+</tr>
+<tr>
+<th scope="row">Runner</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محیطی که Job روی آن اجرا می‌شود</td>
+</tr>
+<tr>
+<th scope="row">Artifact</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>فایل یا خروجی نگهداری‌شده از اجرا</td>
+</tr>
+</tbody></table>
+<p>برای مثال، یک Workflow می‌تواند شامل دو Job باشد:</p>
+<ul class="source-list" role="list">
+<li>- Job تست</li>
+<li>- Job انتشار</li>
+</ul>
+<p>انتشار فقط در صورتی انجام شود که تست موفق باشد.</p>
+<h3 id="۱۵-۷-ci-cd-در-پروژه-react-145">۱۵.۷. CI/CD در پروژه React</h3>
+<p>یک Pipeline مناسب می‌تواند این بررسی‌ها را انجام دهد:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">کنترل</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>هدف</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Dependency Install</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نصب تکرارپذیر</td>
+</tr>
+<tr>
+<th scope="row">ESLint</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کیفیت کد</td>
+</tr>
+<tr>
+<th scope="row">Prettier Check</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>یکپارچگی قالب</td>
+</tr>
+<tr>
+<th scope="row">TypeScript Check</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>سلامت Typeها</td>
+</tr>
+<tr>
+<th scope="row">Unit Tests</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>صحت منطق مستقل</td>
+</tr>
+<tr>
+<th scope="row">Component Tests</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>صحت رفتار UI</td>
+</tr>
+<tr>
+<th scope="row">Build</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>امکان ساخت نسخه Production</td>
+</tr>
+<tr>
+<th scope="row">E2E</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بررسی جریان‌های اصلی</td>
+</tr>
+<tr>
+<th scope="row">Security Audit</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>شناسایی برخی ریسک‌های وابستگی</td>
+</tr>
+</tbody></table>
+<h3 id="۱۵-۸-secret-management-در-ci-cd-146">۱۵.۸. Secret Management در CI/CD</h3>
+<p>Pipeline ممکن است به اطلاعات حساسی نیاز داشته باشد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- کلید دسترسی Hosting</li>
+<li>- Credential مربوط به Registry</li>
+<li>- Token انتشار</li>
+<li>- اطلاعات اتصال سرویس‌ها</li>
+</ul>
+<p>این اطلاعات نباید داخل کد یا Repository ذخیره شوند.</p>
+<p>باید از Secret Management ابزار CI/CD استفاده شود و دسترسی به Secretها بر اساس اصل Least Privilege محدود شود.</p>
+<h3 id="۱۵-۹-rollback-چیست-147">۱۵.۹. Rollback چیست؟</h3>
+<p>Rollback یعنی بازگرداندن برنامه به نسخه پایدار قبلی، در صورتی که نسخه جدید دچار مشکل شده باشد.</p>
+<p>برای مثال، بعد از انتشار نسخه جدید ممکن است ثبت سفارش مختل شود.</p>
+<p>تیم باید بتواند نسخه قبلی را دوباره فعال کند یا انتشار مشکل‌دار را خنثی کند.</p>
+<p>در پروژه‌های حرفه‌ای، استراتژی Rollback بخشی از طراحی Deployment است.</p>
+<h2 id="۱۶-docker-در-حد-آشنایی-frontend-148">۱۶. Docker در حد آشنایی Frontend</h2>
+<h3 id="۱۶-۱-docker-چیست-149">۱۶.۱. Docker چیست؟</h3>
+<p>Docker یک پلتفرم برای ساخت، بسته‌بندی و اجرای نرم‌افزار در قالب Container است.</p>
+<p>Container محیطی نسبتاً ایزوله و قابل‌حمل فراهم می‌کند تا برنامه با وابستگی‌ها و پیکربندی مشخص در محیط‌های مختلف اجرا شود.</p>
+<h3 id="۱۶-۲-چرا-docker-در-frontend-استفاده-می-شود-150">۱۶.۲. چرا Docker در Frontend استفاده می‌شود؟</h3>
+<p>ممکن است توسعه‌دهنده روی سیستم خود پروژه را بدون مشکل اجرا کند، اما محیط سرور با محیط توسعه متفاوت باشد.</p>
+<p>Docker کمک می‌کند محیط ساخت و اجرای پروژه قابل‌تکرارتر شود.</p>
+<p>در پروژه React، Docker می‌تواند برای این موارد استفاده شود:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- یکسان‌سازی محیط Build</li>
+<li>- اجرای Static Web Server</li>
+<li>- اجرای Frontend در کنار Backend</li>
+<li>- ساخت محیط Staging</li>
+<li>- راه‌اندازی وابستگی‌های توسعه</li>
+<li>- اجرای پروژه در زیرساخت سازمانی</li>
+<li>- استقرار در Kubernetes یا سایر Container Platforms</li>
+</ul>
+<h3 id="۱۶-۳-مفاهیم-اصلی-docker-151">۱۶.۳. مفاهیم اصلی Docker</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">مفهوم</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>توضیح</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Image</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>قالب بسته‌بندی‌شده و آماده اجرای برنامه</td>
+</tr>
+<tr>
+<th scope="row">Container</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمونه در حال اجرای یک Image</td>
+</tr>
+<tr>
+<th scope="row">Dockerfile</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعریف مراحل ساخت Image</td>
+</tr>
+<tr>
+<th scope="row">Layer</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>لایه‌های تشکیل‌دهنده Image</td>
+</tr>
+<tr>
+<th scope="row">Registry</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مخزن نگهداری Imageها</td>
+</tr>
+<tr>
+<th scope="row">Volume</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>فضای نگهداری داده خارج از لایه موقت Container</td>
+</tr>
+<tr>
+<th scope="row">Port Mapping</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اتصال پورت Container به میزبان</td>
+</tr>
+<tr>
+<th scope="row">Network</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ارتباط میان Containerها</td>
+</tr>
+</tbody></table>
+<h3 id="۱۶-۴-docker-در-پروژه-react-چگونه-استفاده-می-ش-152">۱۶.۴. Docker در پروژه React چگونه استفاده می‌شود؟</h3>
+<p>در یک پروژه React مبتنی بر Vite، می‌توان فرآیند را به دو مرحله مفهومی تقسیم کرد.</p>
+<p>مرحله Build</p>
+<ul class="source-list topic-grid" role="list">
+<li>- محیط Node.js فراهم می‌شود.</li>
+<li>- وابستگی‌ها نصب می‌شوند.</li>
+<li>- پروژه Build می‌شود.</li>
+<li>- پوشه خروجی تولید می‌شود.</li>
+</ul>
+<p>مرحله Serve</p>
+<ul class="source-list" role="list">
+<li>- فایل‌های استاتیک خروجی در یک وب‌سرور قرار می‌گیرند.</li>
+<li>- کاربران از طریق HTTP و HTTPS به آن‌ها دسترسی پیدا می‌کنند.</li>
+</ul>
+<p>این روش معمولاً به‌صورت Multi-stage Docker Build طراحی می‌شود.</p>
+<h3 id="۱۶-۵-multi-stage-build-چیست-153">۱۶.۵. Multi-stage Build چیست؟</h3>
+<p>Multi-stage Build یعنی از چند مرحله مستقل در فرآیند ساخت Docker Image استفاده کنیم.</p>
+<p>مثلاً:</p>
+<ul class="source-list" role="list">
+<li>- Stage اول: محیط Build با Node.js</li>
+<li>- Stage دوم: محیط سبک‌تر برای سرو فایل‌ها</li>
+</ul>
+<p>در Stage نهایی فقط خروجی موردنیاز به آن منتقل می‌شود و ابزارهای توسعه و فایل‌های غیرضروری باقی نمی‌مانند.</p>
+<p>مزایا:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- کاهش حجم Image نهایی</li>
+<li>- تفکیک محیط Build از Runtime</li>
+<li>- کاهش ابزارهای غیرضروری در محیط اجرا</li>
+<li>- بهبود مدیریت امنیتی و نگهداری</li>
+</ul>
+<p>Docker این روش را برای تولید Imageهای کوچک‌تر و قابل‌نگهداری‌تر توصیه می‌کند. Docker Docs+1</p>
+<h3 id="۱۶-۶-آیا-هر-پروژه-react-به-docker-نیاز-دارد-154">۱۶.۶. آیا هر پروژه React به Docker نیاز دارد؟</h3>
+<p>خیر.</p>
+<p>یک پروژه React که فقط خروجی Static تولید می‌کند، ممکن است بدون Docker و با Static Hosting منتشر شود.</p>
+<p>Docker زمانی ارزشمندتر می‌شود که نیاز به محیط اجرای استاندارد، هماهنگی با زیرساخت Backend، کنترل دقیق محیط Deployment یا استقرار Container-based وجود داشته باشد.</p>
+<p>نکته مصاحبه: Docker جایگزین Vite یا Webpack نیست. Vite و Webpack ابزار Build هستند؛ Docker محیط بسته‌بندی و اجرای نرم‌افزار را فراهم می‌کند.</p>
+<h2 id="۱۷-monorepo-155">۱۷. Monorepo</h2>
+<h3 id="۱۷-۱-monorepo-چیست-156">۱۷.۱. Monorepo چیست؟</h3>
+<p>Monorepo یا Monolithic Repository یک رویکرد مدیریت کد است که در آن چند پروژه یا Package مستقل در یک Repository مشترک نگهداری می‌شوند.</p>
+<p>فرض کن یک سازمان چند محصول دارد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- فروشگاه اینترنتی</li>
+<li>- پنل مدیریت</li>
+<li>- پنل فروشندگان</li>
+<li>- کتابخانه UI مشترک</li>
+<li>- کتابخانه Utility مشترک</li>
+<li>- ابزارهای تست مشترک</li>
+</ul>
+<p>در معماری Monorepo می‌توان همه این پروژه‌ها را در یک Repository مدیریت کرد؛ درحالی‌که هرکدام ساختار، وابستگی‌ها و فرآیند Build مخصوص خود را دارند.</p>
+<h3 id="۱۷-۲-چرا-monorepo-استفاده-می-شود-157">۱۷.۲. چرا Monorepo استفاده می‌شود؟</h3>
+<p>فرض کن سه پروژه React داریم که همگی از Componentهای مشترکی مانند Button، Modal و Data Table استفاده می‌کنند.</p>
+<p>در معماری چند Repository ممکن است تغییر در کتابخانه مشترک نیازمند انتشار نسخه جدید، به‌روزرسانی وابستگی و هماهنگی میان چند مخزن باشد.</p>
+<p>اما در Monorepo می‌توان کد مشترک و پروژه‌های مصرف‌کننده را کنار یکدیگر مدیریت کرد.</p>
+<p>مزایا:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- اشتراک آسان‌تر کد</li>
+<li>- مدیریت متمرکز وابستگی‌ها</li>
+<li>- هماهنگی نسخه‌ها</li>
+<li>- تغییر هم‌زمان چند Package</li>
+<li>- امکان استانداردسازی ابزارها</li>
+<li>- یکپارچگی بهتر توسعه تیمی</li>
+</ul>
+<h3 id="۱۷-۳-ساختار-مفهومی-monorepo-158">۱۷.۳. ساختار مفهومی Monorepo</h3>
+<p>یک Monorepo ممکن است از دو دسته اصلی تشکیل شود:</p>
+<table aria-label="گروه‌های اصلی Monorepo" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><tbody><tr><th scope="row">Applications</th><td>برنامه‌هایی که خروجی مستقل دارند.</td></tr><tr><th scope="row">Packages</th><td>کتابخانه‌ها و ابزارهای مشترک.</td></tr></tbody></table>
+<p>برای مثال، در یک سامانه فروشگاهی:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">بخش</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مسئولیت</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Storefront</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>فروشگاه مشتریان</td>
+</tr>
+<tr>
+<th scope="row">Admin</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پنل مدیریت</td>
+</tr>
+<tr>
+<th scope="row">Wholesale</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پنل فروشندگان عمده</td>
+</tr>
+<tr>
+<th scope="row">Shared UI</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Componentهای مشترک</td>
+</tr>
+<tr>
+<th scope="row">Shared Types</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Typeهای مشترک</td>
+</tr>
+<tr>
+<th scope="row">Shared Utilities</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>توابع عمومی</td>
+</tr>
+<tr>
+<th scope="row">Design Tokens</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>رنگ، فاصله، تایپوگرافی و قواعد طراحی</td>
+</tr>
+</tbody></table>
+<p>این پروژه‌ها می‌توانند مستقل Build و Deploy شوند، ولی Repository و بخشی از زیرساخت توسعه مشترک خواهند داشت.</p>
+<h3 id="۱۷-۴-ابزارهای-monorepo-159">۱۷.۴. ابزارهای Monorepo</h3>
+<p>چند ابزار شناخته‌شده:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- pnpm Workspaces</li>
+<li>- npm Workspaces</li>
+<li>- Yarn Workspaces</li>
+<li>- Nx</li>
+<li>- Turborepo</li>
+</ul>
+<p>npm، pnpm و Yarn امکانات Workspace دارند. ابزارهایی مانند Nx و Turborepo علاوه بر مدیریت وظایف پروژه، قابلیت‌هایی برای اجرای هوشمند Taskها و Cache کردن نتایج ارائه می‌دهند. npm Docs+3</p>
+<h3 id="۱۷-۵-task-graph-چیست-160">۱۷.۵. Task Graph چیست؟</h3>
+<p>در Monorepo، پروژه‌ها ممکن است وابستگی‌های مختلفی داشته باشند.</p>
+<p>مثلاً:</p>
+<ul class="source-list" role="list">
+<li>- پروژه فروشگاه به Shared UI وابسته است.</li>
+<li>- پنل مدیریت به Shared UI و Shared Types وابسته است.</li>
+<li>- Storybook به Shared UI وابسته است.</li>
+</ul>
+<p>اگر Shared UI تغییر کند، ممکن است لازم باشد تست یا Build پروژه‌های وابسته نیز اجرا شود.</p>
+<p>Task Graph این وابستگی‌ها و ترتیب اجرای عملیات را مشخص می‌کند.</p>
+<p>ابزارهایی مانند Nx می‌توانند از Project Graph و Task Graph برای اجرای انتخابی، موازی و Cache کردن عملیات استفاده کنند. Nx+1</p>
+<h3 id="۱۷-۶-مزایای-monorepo-161">۱۷.۶. مزایای Monorepo</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- کد مشترک قابل‌استفاده مجدد</li>
+<li>- هماهنگی بیشتر میان پروژه‌ها</li>
+<li>- تغییرات یکپارچه</li>
+<li>- مدیریت متمرکز ابزارها</li>
+<li>- امکان اجرای تست‌ها براساس تغییرات</li>
+<li>- یکسان‌سازی استانداردهای توسعه</li>
+</ul>
+<h3 id="۱۷-۷-معایب-monorepo-162">۱۷.۷. معایب Monorepo</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- پیچیدگی بیشتر ساختار Repository</li>
+<li>- نیاز به مدیریت وابستگی‌های داخلی</li>
+<li>- نیاز به Build و Test هوشمند</li>
+<li>- احتمال کند شدن CI در صورت طراحی نامناسب</li>
+<li>- دشواری بیشتر کنترل دسترسی در بعضی سازمان‌ها</li>
+<li>- نیاز به قواعد مشخص برای مالکیت Packageها</li>
+<li>- احتمال وابستگی ناخواسته میان پروژه‌ها</li>
+</ul>
+<h3 id="۱۷-۸-monorepo-در-برابر-multirepo-163">۱۷.۸. Monorepo در برابر Multirepo</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Monorepo</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Multirepo</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">ساختار</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>چند پروژه در یک Repository</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>هر پروژه Repository مستقل</td>
+</tr>
+<tr>
+<th scope="row">اشتراک کد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً ساده‌تر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند Package یا روش تبادل کد</td>
+</tr>
+<tr>
+<th scope="row">مدیریت نسخه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>می‌تواند متمرکز باشد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً مستقل‌تر</td>
+</tr>
+<tr>
+<th scope="row">CI/CD</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند تشخیص پروژه‌های متأثر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً مستقل‌تر</td>
+</tr>
+<tr>
+<th scope="row">هماهنگی تغییرات</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ساده‌تر در یک Commit مشترک</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند هماهنگی میان Repositoryها</td>
+</tr>
+<tr>
+<th scope="row">کنترل دسترسی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً سطح Repository</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>می‌تواند برای هر پروژه مستقل باشد</td>
+</tr>
+<tr>
+<th scope="row">مناسب برای</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تیم‌ها و محصولات دارای کد مشترک</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تیم‌ها و محصولات مستقل‌تر</td>
+</tr>
+</tbody></table>
+<p>نکته مهم: Monorepo به معنی Monolith نیست. ممکن است چند برنامه کاملاً مستقل در یک Repository نگهداری و جداگانه Deploy شوند.</p>
+<h2 id="۱۸-micro-frontends-164">۱۸. Micro Frontends</h2>
+<h3 id="۱۸-۱-micro-frontends-چیست-165">۱۸.۱. Micro Frontends چیست؟</h3>
+<p>Micro Frontends یک الگوی معماری است که در آن یک برنامه بزرگ Frontend به بخش‌های کوچک‌تر و مستقل‌تر تقسیم می‌شود.</p>
+<p>هر بخش می‌تواند مالکیت، تیم توسعه، فرآیند Build و حتی چرخه انتشار مستقل داشته باشد.</p>
+<p>از دید کاربر، این بخش‌ها باید همچنان یک تجربه یکپارچه ایجاد کنند.</p>
+<p>مثلاً یک سامانه تجاری می‌تواند شامل این بخش‌ها باشد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- فروشگاه</li>
+<li>- مدیریت سفارش‌ها</li>
+<li>- پنل مالی</li>
+<li>- مدیریت تعمیرات</li>
+<li>- مدیریت سیم‌کارت‌ها</li>
+</ul>
+<p>هر بخش ممکن است توسط تیمی مستقل توسعه و منتشر شود.</p>
+<p>هدف اصلی Micro Frontends افزایش استقلال تیم‌ها و کاهش وابستگی فرآیند توسعه بخش‌های مختلف است. martinfowler.com</p>
+<h3 id="۱۸-۲-چرا-micro-frontends-به-وجود-آمد-166">۱۸.۲. چرا Micro Frontends به وجود آمد؟</h3>
+<p>در یک برنامه Frontend بسیار بزرگ، ممکن است مشکلات زیر ایجاد شوند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تیم‌های متعدد روی یک Codebase مشترک کار می‌کنند.</li>
+<li>- انتشار یک قابلیت به انتشار کل برنامه وابسته است.</li>
+<li>- تغییرات تیم‌ها دائماً با یکدیگر تعارض پیدا می‌کنند.</li>
+<li>- زمان Build و تست افزایش پیدا می‌کند.</li>
+<li>- مسئولیت بخش‌ها واضح نیست.</li>
+<li>- توسعه مستقل تیم‌ها دشوار می‌شود.</li>
+</ul>
+<p>Micro Frontends تلاش می‌کند بخشی از این مشکلات را با تفکیک مالکیت و چرخه توسعه حل کند.</p>
+<h3 id="۱۸-۳-روش-های-پیاده-سازی-micro-frontends-167">۱۸.۳. روش‌های پیاده‌سازی Micro Frontends</h3><figure aria-label="روش‌های پیاده‌سازی Micro Frontends" class="concept-cards-figure microfrontend-methods" role="group"><div class="concept-visual-intro"><p>چند رویکرد رایج:</p></div><div class="concept-cards-grid"><div class="concept-card visual-principle-card"><p class="visual-card-label">الف) Route-Based Composition</p><p>هر بخش از برنامه در مسیر یا گروهی از مسیرهای مستقل ارائه می‌شود.</p><p>مثلاً:</p><ul class="source-list" role="list">
+<li>- /shop برای فروشگاه</li>
+<li>- /admin برای پنل مدیریت</li>
+<li>- /repair برای تعمیرات</li>
+</ul><p>این بخش‌ها ممکن است Build و Deploy مستقل داشته باشند، اما یک تجربه کلی ارائه کنند.</p></div><div class="concept-card visual-principle-card"><p class="visual-card-label">ب) Build-Time Integration</p><p>بخش‌های مختلف به‌صورت Package یا وابستگی در زمان Build برنامه اصلی ترکیب می‌شوند.</p><p>در این مدل استقلال Runtime کمتر است، اما مدیریت مشترک می‌تواند ساده‌تر باشد.</p></div><div class="concept-card visual-principle-card"><p class="visual-card-label">ج) Runtime Integration</p><p>برنامه اصلی در زمان اجرا بخش‌های Frontend مستقلی را بارگذاری می‌کند.</p><p>این روش می‌تواند امکان انتشار مستقل‌تر را فراهم کند، اما پیچیدگی بیشتری در بارگذاری، ارتباط و نسخه‌بندی ایجاد می‌کند.</p></div><div class="concept-card visual-principle-card"><p class="visual-card-label">د) Web Components</p><p>بخش‌هایی از برنامه می‌توانند در قالب Custom Element ارائه شوند و از طریق قرارداد مشخص با برنامه میزبان ارتباط برقرار کنند.</p></div><div class="concept-card visual-principle-card"><p class="visual-card-label">هـ) Module Federation</p><p>Module Federation رویکردی برای بارگذاری و اشتراک ماژول‌ها میان Applicationهای مستقل در زمان اجراست.</p><p>این فناوری به برنامه‌ها اجازه می‌دهد بخشی از کد و قابلیت‌های خود را به‌صورت Remote ارائه کنند و برنامه‌های دیگر آن‌ها را مصرف کنند.</p><p>البته Module Federation تنها روش پیاده‌سازی Micro Frontends نیست.</p></div></div></figure>
+<h3 id="۱۸-۴-host-و-remote-168">۱۸.۴. Host و Remote</h3>
+<p>در بعضی معماری‌های Runtime Integration، دو مفهوم مهم وجود دارد:</p>
+<p>Host: برنامه اصلی که اجزای مختلف را به هم متصل می‌کند.</p>
+<p>Remote: برنامه یا ماژولی که قابلیت خود را مستقل ارائه می‌دهد.</p>
+<p>مثلاً پنل اصلی سامانه می‌تواند یک Host باشد و ماژول مدیریت تعمیرات یک Remote.</p>
+<h3 id="۱۸-۵-مزایای-micro-frontends-169">۱۸.۵. مزایای Micro Frontends</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- استقلال نسبی تیم‌ها</li>
+<li>- امکان انتشار مستقل</li>
+<li>- جداسازی دامنه‌های کسب‌وکار</li>
+<li>- امکان استفاده از چرخه توسعه متفاوت برای هر بخش</li>
+<li>- کاهش وابستگی مستقیم کدها در سطح تیم</li>
+<li>- امکان مهاجرت تدریجی بخش‌های Legacy</li>
+</ul>
+<h3 id="۱۸-۶-چالش-های-micro-frontends-170">۱۸.۶. چالش‌های Micro Frontends</h3>
+<p>این معماری رایگان نیست.</p>
+<p>چالش‌های مهم:</p>
+<h2 id="۱-هماهنگی-ui-و-design-system-171">۱. هماهنگی UI و Design System</h2>
+<p>ممکن است هر تیم ظاهر و رفتار متفاوتی تولید کند.</p>
+<h2 id="۲-مدیریت-authentication-172">۲. مدیریت Authentication</h2>
+<p>تمام بخش‌ها باید در مدیریت نشست و مجوز دسترسی هماهنگ باشند.</p>
+<h2 id="۳-routing-173">۳. Routing</h2>
+<p>Navigation میان بخش‌های مختلف باید تجربه یکسانی داشته باشد.</p>
+<h2 id="۴-performance-174">۴. Performance</h2>
+<p>بارگذاری چند برنامه مستقل می‌تواند JavaScript و منابع تکراری ایجاد کند.</p>
+<h2 id="۵-shared-dependencies-175">۵. Shared Dependencies</h2>
+<p>نسخه React یا کتابخانه‌های مشترک باید با دقت مدیریت شوند.</p>
+<h2 id="۶-ارتباط-میان-micro-frontends-176">۶. ارتباط میان Micro Frontends</h2>
+<p>باید مشخص شود داده و Eventها چگونه بین بخش‌ها منتقل می‌شوند.</p>
+<h2 id="۷-monitoring-177">۷. Monitoring</h2>
+<p>ردیابی خطا در چند برنامه مستقل دشوارتر می‌شود.</p>
+<h2 id="۸-deployment-178">۸. Deployment</h2>
+<p>نیاز به Versioning، Compatibility و مدیریت انتشار مستقل وجود دارد.</p>
+<h3 id="۱۸-۷-monorepo-در-برابر-micro-frontends-179">۱۸.۷. Monorepo در برابر Micro Frontends</h3>
+<p>این دو مفهوم رقیب مستقیم یکدیگر نیستند.</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Monorepo</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Micro Frontends</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">ماهیت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>استراتژی مدیریت Repository</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>الگوی معماری Frontend</td>
+</tr>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>سازمان‌دهی چند پروژه در یک مخزن</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تقسیم برنامه به بخش‌های مستقل</td>
+</tr>
+<tr>
+<th scope="row">محدوده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کد و ساختار توسعه</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معماری و اجرای محصول</td>
+</tr>
+<tr>
+<th scope="row">استقلال Deploy</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>الزاماً ندارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً یکی از اهداف مهم</td>
+</tr>
+<tr>
+<th scope="row">اشتراک کد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ساده‌تر در همان Repository</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند قرارداد و مدیریت وابستگی</td>
+</tr>
+<tr>
+<th scope="row">ترکیب</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>قابل‌استفاده در معماری چندبخشی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>می‌تواند داخل Monorepo یا Multirepo باشد</td>
+</tr>
+</tbody></table>
+<h3 id="۱۸-۸-آیا-هر-پروژه-react-به-micro-frontends-نی-180">۱۸.۸. آیا هر پروژه React به Micro Frontends نیاز دارد؟</h3>
+<p>خیر.</p>
+<p>برای پروژه‌های کوچک و متوسط، تقسیم مناسب Componentها، Feature-Based Architecture و حتی Monorepo ممکن است کافی باشد.</p>
+<p>Micro Frontends زمانی ارزشمندتر می‌شود که واقعاً نیاز به استقلال تیم‌ها، انتشار مستقل، مالکیت دامنه‌ای و توسعه موازی در مقیاس بزرگ وجود داشته باشد.</p>
+<p>نکته مصاحبه: Micro Frontends راهی برای حل مسائل سازمانی و معماری در مقیاس بزرگ است؛ نه صرفاً روشی برای تقسیم Componentهای بزرگ.</p>
+<h2 id="۱۹-component-libraries-181">۱۹. Component Libraries</h2>
+<h3 id="۱۹-۱-component-library-چیست-182">۱۹.۱. Component Library چیست؟</h3>
+<p>Component Library مجموعه‌ای از Componentهای قابل‌استفاده مجدد است که برای ساخت رابط کاربری ارائه می‌شود.</p>
+<p>به‌جای اینکه برای هر پروژه تمام عناصر رابط کاربری را از ابتدا طراحی و پیاده‌سازی کنیم، می‌توانیم از مجموعه‌ای از Componentهای آماده استفاده کنیم.</p>
+<p>مثلاً:</p>
+<ul class="source-list" role="list">
+<li>- Button</li>
+<li>- Input</li>
+<li>- Select</li>
+<li>- Checkbox</li>
+<li>- Radio</li>
+<li>- Modal</li>
+<li>- Dialog</li>
+<li>- Tooltip</li>
+<li>- Dropdown</li>
+<li>- Table</li>
+<li>- Date Picker</li>
+<li>- Tabs</li>
+<li>- Alert</li>
+<li>- Pagination</li>
+</ul>
+<h3 id="۱۹-۲-چرا-component-library-استفاده-می-کنیم-183">۱۹.۲. چرا Component Library استفاده می‌کنیم؟</h3>
+<p>فرض کن در یک سامانه فروشگاهی ۱۵ صفحه وجود دارد.</p>
+<p>تقریباً تمام صفحات به Button، Input، Modal و Table نیاز دارند.</p>
+<p>اگر هر صفحه این عناصر را جداگانه پیاده‌سازی کند، احتمال تفاوت ظاهری و رفتاری افزایش می‌یابد.</p>
+<p>Component Library کمک می‌کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ظاهر عناصر یکپارچه باشد.</li>
+<li>- رفتار Componentها قابل‌پیش‌بینی باشد.</li>
+<li>- زمان توسعه کاهش پیدا کند.</li>
+<li>- Accessibility در عناصر مشترک بهتر مدیریت شود.</li>
+<li>- تغییرات طراحی در یک نقطه اعمال شود.</li>
+<li>- تیم از Componentهای آزموده‌شده استفاده کند.</li>
+</ul>
+<h3 id="۱۹-۳-تفاوت-component-library-و-design-system-184">۱۹.۳. تفاوت Component Library و Design System</h3>
+<p>این دو مفهوم با هم ارتباط دارند، اما یکسان نیستند.</p>
+<p>Component Library</p>
+<p>مجموعه‌ای از Componentهای آماده و قابل‌استفاده مجدد است.</p>
+<p>Design System</p>
+<p>مجموعه‌ای گسترده‌تر از قواعد، اصول، قراردادها و منابع طراحی و توسعه است.</p>
+<p>Design System می‌تواند شامل موارد زیر باشد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- رنگ‌ها</li>
+<li>- تایپوگرافی</li>
+<li>- فاصله‌گذاری</li>
+<li>- Grid</li>
+<li>- آیکون‌ها</li>
+<li>- قواعد تعامل</li>
+<li>- الگوهای فرم</li>
+<li>- اصول دسترس‌پذیری</li>
+<li>- Componentها</li>
+<li>- مستندات طراحی</li>
+<li>- توکن‌های طراحی</li>
+</ul>
+<p>بنابراین Component Library ممکن است یکی از بخش‌های Design System باشد.</p>
+<h3 id="۱۹-۴-internal-component-library-185">۱۹.۴. Internal Component Library</h3>
+<p>در پروژه‌های سازمانی ممکن است تیم یک Component Library اختصاصی بسازد.</p>
+<p>مثلاً در سامانه‌ای با فروشگاه، تعمیرات و سیم‌کارت، می‌توان مجموعه‌ای مشترک داشت:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Button</li>
+<li>- Form Field</li>
+<li>- Persian Date Picker</li>
+<li>- Modal</li>
+<li>- Data Table</li>
+<li>- Page Header</li>
+<li>- Status Badge</li>
+<li>- Dashboard Card</li>
+</ul>
+<p>مزیت این رویکرد، هماهنگی رابط کاربری میان بخش‌های مختلف است.</p>
+<h3 id="۱۹-۵-component-library-خوب-چه-ویژگی-هایی-دارد-186">۱۹.۵. Component Library خوب چه ویژگی‌هایی دارد؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- API روشن و قابل‌فهم</li>
+<li>- Type Definition مناسب</li>
+<li>- قابلیت توسعه و سفارشی‌سازی</li>
+<li>- رفتار قابل‌پیش‌بینی</li>
+<li>- Accessibility مناسب</li>
+<li>- سازگاری با Responsive Design</li>
+<li>- مستندات کامل</li>
+<li>- تست‌های کافی</li>
+<li>- Versioning مشخص</li>
+<li>- سازگاری با نسخه‌های موردانتظار React</li>
+</ul>
+<h3 id="۱۹-۶-design-tokens-187">۱۹.۶. Design Tokens</h3>
+<p>Design Tokenها مقادیر پایه و مشترک طراحی هستند.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- رنگ Primary</li>
+<li>- رنگ Background</li>
+<li>- رنگ Border</li>
+<li>- اندازه Font</li>
+<li>- فاصله استاندارد</li>
+<li>- شعاع گوشه‌ها</li>
+<li>- Shadow</li>
+<li>- Breakpoint</li>
+</ul>
+<p>به‌جای تکرار مقادیر طراحی در تمام Componentها، می‌توان آن‌ها را در مجموعه‌ای از Tokenها مدیریت کرد.</p>
+<p>در نتیجه تغییر تم یا برند ساده‌تر می‌شود.</p>
+<p>مثلاً وقتی رنگ اصلی برند تغییر می‌کند، تغییر Token می‌تواند ظاهر مجموعه‌ای از Componentها را یکپارچه به‌روزرسانی کند.</p>
+<h2 id="۲۰-storybook-188">۲۰. Storybook</h2>
+<h3 id="۲۰-۱-storybook-چیست-189">۲۰.۱. Storybook چیست؟</h3>
+<p>Storybook محیطی برای توسعه، مشاهده، آزمایش و مستندسازی Componentها به‌صورت مستقل از کل برنامه است.</p>
+<p>فرض کن در پروژه فروشگاهی چندین Component پیچیده داریم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- کارت محصول</li>
+<li>- فرم ثبت سفارش</li>
+<li>- جدول مدیریت سفارش</li>
+<li>- وضعیت پرداخت</li>
+<li>- Modal تأیید حذف</li>
+<li>- نمودار فروش</li>
+</ul>
+<p>برای بررسی هرکدام، معمولاً نیازی نیست کل برنامه را اجرا کنیم و تمام فرآیندهای Backend را آماده داشته باشیم.</p>
+<p>Storybook این امکان را فراهم می‌کند که Componentها را در حالت‌های مختلف جداگانه مشاهده کنیم.</p>
+<h3 id="۲۰-۲-story-چیست-190">۲۰.۲. Story چیست؟</h3>
+<p>Story یک نمایش مشخص از یک Component در شرایط معین است.</p>
+<p>برای مثال، برای یک Button می‌توان Storyهای مختلفی تعریف کرد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- حالت اصلی</li>
+<li>- حالت غیرفعال</li>
+<li>- حالت Loading</li>
+<li>- حالت خطا</li>
+<li>- اندازه کوچک</li>
+<li>- اندازه بزرگ</li>
+<li>- تم روشن</li>
+<li>- تم تاریک</li>
+</ul>
+<p>به این ترتیب، تیم می‌تواند تمام حالت‌های یک Component را بدون ورود به جریان اصلی برنامه بررسی کند.</p>
+<h3 id="۲۰-۳-چرا-storybook-مفید-است-191">۲۰.۳. چرا Storybook مفید است؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- توسعه مستقل Component</li>
+<li>- نمایش حالت‌های مختلف UI</li>
+<li>- مستندسازی Componentها</li>
+<li>- همکاری میان طراح و توسعه‌دهنده</li>
+<li>- بررسی تغییرات ظاهری</li>
+<li>- تست بصری</li>
+<li>- بررسی Accessibility</li>
+<li>- ایجاد مرجع مشترک برای استفاده از Componentها</li>
+</ul>
+<p>Storybook خودش را به‌عنوان محیط مستقل توسعه و مستندسازی Componentها معرفی می‌کند و امکان کار با حالت‌های خاص و دشوار UI را بدون اجرای کل برنامه فراهم می‌سازد. Storybook docs+1</p>
+<h3 id="۲۰-۴-storybook-و-component-testing-192">۲۰.۴. Storybook و Component Testing</h3>
+<p>در Storybook می‌توان Component را با داده‌ها و شرایط مختلف نمایش داد.</p>
+<p>برای مثال، یک فرم سفارش ممکن است این حالت‌ها را داشته باشد:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">Story</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>شرایط</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Default</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>فرم آماده</td>
+</tr>
+<tr>
+<th scope="row">Loading</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>درخواست در حال ارسال</td>
+</tr>
+<tr>
+<th scope="row">Validation Error</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خطای ورودی</td>
+</tr>
+<tr>
+<th scope="row">Server Error</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خطای Backend</td>
+</tr>
+<tr>
+<th scope="row">Success</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ثبت موفق</td>
+</tr>
+<tr>
+<th scope="row">Disabled</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کنترل غیرفعال</td>
+</tr>
+<tr>
+<th scope="row">Empty</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نبود داده</td>
+</tr>
+</tbody></table>
+<p>این حالت‌ها به تیم کمک می‌کنند قبل از قرار گرفتن Component در صفحات واقعی، رفتار و ظاهر آن را بررسی کند.</p>
+<h3 id="۲۰-۵-storybook-و-visual-testing-193">۲۰.۵. Storybook و Visual Testing</h3>
+<p>Visual Testing یا تست بصری یعنی مقایسه نمایش UI در زمان‌های مختلف و شناسایی تغییرات ناخواسته ظاهری.</p>
+<p>فرض کن توسعه‌دهنده CSS مربوط به کارت محصول را تغییر می‌دهد.</p>
+<p>ممکن است تغییر ناخواسته باعث شود:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تصویر محصول کوچک شود.</li>
+<li>- فاصله عنوان و قیمت تغییر کند.</li>
+<li>- Button از محدوده کارت خارج شود.</li>
+<li>- حالت تاریک خراب شود.</li>
+</ul>
+<p>با Visual Testing می‌توان Screenshotهای جدید را با وضعیت مرجع مقایسه کرد.</p>
+<p>البته هر تفاوت تصویری الزاماً Bug نیست؛ ممکن است تغییر موردانتظار باشد و باید تأیید شود.</p>
+<h3 id="۲۰-۶-storybook-در-معماری-monorepo-194">۲۰.۶. Storybook در معماری Monorepo</h3>
+<p>در Monorepo، Storybook می‌تواند محیط مناسبی برای توسعه و مستندسازی Shared UI Package باشد.</p>
+<p>برای مثال، تیم می‌تواند Componentهای مشترک را مستقل توسعه دهد و تمام برنامه‌ها از یک مرجع واحد برای رفتار و ظاهر آن‌ها استفاده کنند.</p>
+<h3 id="۲۰-۷-آیا-storybook-جایگزین-برنامه-اصلی-است-195">۲۰.۷. آیا Storybook جایگزین برنامه اصلی است؟</h3>
+<p>خیر.</p>
+<p>Storybook محیط توسعه و نمایش Componentهاست، نه جایگزین Application Runtime یا ابزار Build اصلی محصول.</p>
+<p>همچنین تست Storybook به‌تنهایی جایگزین تست Integration و E2E برنامه نیست.</p>
+<h2 id="۲۱-tailwind-css-196">۲۱. Tailwind CSS</h2>
+<h3 id="۲۱-۱-tailwind-css-چیست-197">۲۱.۱. Tailwind CSS چیست؟</h3>
+<p>Tailwind CSS یک CSS Framework با رویکرد Utility-First است.</p>
+<p>در روش‌های سنتی CSS معمولاً برای عناصر Component کلاس‌های اختصاصی تعریف می‌کنیم.</p>
+<p>اما Tailwind مجموعه‌ای از Utility Classها ارائه می‌دهد که هرکدام معمولاً مسئولیت یک ویژگی ظاهری مشخص را دارند.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نمایش Flex</li>
+<li>- رنگ متن</li>
+<li>- رنگ پس‌زمینه</li>
+<li>- فاصله</li>
+<li>- Padding</li>
+<li>- Margin</li>
+<li>- اندازه فونت</li>
+<li>- Border Radius</li>
+<li>- Shadow</li>
+<li>- Responsive Breakpoint</li>
+<li>- Hover و Focus</li>
+</ul>
+<h3 id="۲۱-۲-utility-first-یعنی-چه-198">۲۱.۲. Utility-First یعنی چه؟</h3>
+<p>Utility-First یعنی طراحی رابط با ترکیب کلاس‌های کوچک و هدفمند انجام شود.</p>
+<p>به‌جای طراحی یک سیستم بزرگ از نام‌گذاری کلاس‌های CSS، از Utilityهایی استفاده می‌کنیم که ویژگی ظاهری مشخصی را تعریف می‌کنند.</p>
+<h3 id="۲۱-۳-مزایای-tailwind-css-199">۲۱.۳. مزایای Tailwind CSS</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- توسعه سریع UI</li>
+<li>- کاهش نیاز به نام‌گذاری کلاس‌های سفارشی</li>
+<li>- کنترل مستقیم روی عناصر</li>
+<li>- هماهنگی بهتر با Design Tokenها</li>
+<li>- Responsive Styling</li>
+<li>- پشتیبانی از Hover و Focus State</li>
+<li>- پشتیبانی از Dark Mode</li>
+<li>- امکان استفاده از مقادیر سفارشی</li>
+<li>- کاهش CSS استفاده‌نشده در خروجی نهایی، با توجه به اسکن منابع و ساخت CSS مصرف‌شده</li>
+</ul>
+<p>مستندات Tailwind این رویکرد را ترکیب Utility Classها در Markup معرفی می‌کنند و توضیح می‌دهند که CSS براساس کلاس‌های شناسایی‌شده در فایل‌های پروژه تولید می‌شود. Tailwind CSS+1</p>
+<h3 id="۲۱-۴-responsive-design-در-tailwind-200">۲۱.۴. Responsive Design در Tailwind</h3>
+<p>Tailwind امکان تعریف استایل‌های وابسته به Breakpoint را فراهم می‌کند.</p>
+<p>برای مثال، می‌توان ظاهر یک بخش را در موبایل، تبلت و دسکتاپ متفاوت کرد.</p>
+<p>این قابلیت با Prefixهای مربوط به Breakpoint انجام می‌شود و می‌تواند نیاز به نوشتن بسیاری از Media Queryهای دستی را کاهش دهد.</p>
+<h3 id="۲۱-۵-state-variants-201">۲۱.۵. State Variants</h3>
+<p>Tailwind برای استایل‌دهی بر اساس وضعیت عناصر Variant ارائه می‌کند.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Hover</li>
+<li>- Focus</li>
+<li>- Active</li>
+<li>- Disabled</li>
+<li>- Visited</li>
+<li>- Dark</li>
+<li>- Group</li>
+<li>- Peer</li>
+</ul>
+<p>این امکانات به توسعه‌دهنده اجازه می‌دهند حالت‌های مختلف یک Component را به شکل یکپارچه تعریف کند.</p>
+<h3 id="۲۱-۶-tailwind-css-و-dark-mode-202">۲۱.۶. Tailwind CSS و Dark Mode</h3>
+<p>Tailwind از طریق Dark Mode Variant امکان تعریف استایل جداگانه برای تم روشن و تاریک را فراهم می‌کند.</p>
+<p>این ویژگی برای برنامه‌هایی که Theme قابل‌تغییر دارند مفید است.</p>
+<p>اما صرفاً استفاده از Dark Variant کافی نیست؛ باید رنگ متن، پس‌زمینه، Border، Focus و کنتراست تمام Componentها بررسی شوند.</p>
+<h3 id="۲۱-۷-tailwind-و-css-سنتی-203">۲۱.۷. Tailwind و CSS سنتی</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Tailwind CSS</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>CSS سنتی</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">روش استایل‌دهی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Utility Class</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Selector و Class اختصاصی</td>
+</tr>
+<tr>
+<th scope="row">نام‌گذاری</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کمتر نیازمند نام‌گذاری اختصاصی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند طراحی Naming</td>
+</tr>
+<tr>
+<th scope="row">کنترل مستقیم</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نزدیک به Markup</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>در فایل CSS</td>
+</tr>
+<tr>
+<th scope="row">طراحی Responsive</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Variantهای آماده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Media Query</td>
+</tr>
+<tr>
+<th scope="row">سفارشی‌سازی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Theme و Arbitrary Values</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>امکانات کامل CSS</td>
+</tr>
+<tr>
+<th scope="row">سرعت نمونه‌سازی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً بالا</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>وابسته به ساختار پروژه</td>
+</tr>
+<tr>
+<th scope="row">خوانایی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ممکن است کلاس‌های طولانی ایجاد شوند</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ساختار CSS جداگانه قابل‌مرور است</td>
+</tr>
+</tbody></table>
+<h3 id="۲۱-۸-معایب-و-چالش-های-tailwind-204">۲۱.۸. معایب و چالش‌های Tailwind</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- طولانی شدن مجموعه Classها</li>
+<li>- پیچیدگی بعضی Componentهای بسیار بزرگ</li>
+<li>- نیاز به شناخت Utilityهای زیاد</li>
+<li>- دشواری بعضی الگوهای پویا</li>
+<li>- خطر ایجاد استایل‌های تکراری</li>
+<li>- تعارض احتمالی با Component Libraryهای دیگر</li>
+<li>- وابستگی ساختار Styling به ابزار Tailwind</li>
+</ul>
+<p>برای کنترل این چالش‌ها بهتر است Componentهای قابل‌استفاده مجدد طراحی شوند و Utilityها در قالب الگوهای مشترک مدیریت شوند.</p>
+<h3 id="۲۱-۹-tailwind-در-برابر-css-modules-205">۲۱.۹. Tailwind در برابر CSS Modules</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Tailwind</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>CSS Modules</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">رویکرد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Utility-First</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>CSS ماژولار</td>
+</tr>
+<tr>
+<th scope="row">محل تعریف استایل</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً در Classهای Markup</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>فایل CSS جداگانه</td>
+</tr>
+<tr>
+<th scope="row">Scope</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Utilityها و ساختار Class</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Scoped Class Names</td>
+</tr>
+<tr>
+<th scope="row">ساختار پروژه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نزدیک‌تر به Component</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تفکیک Style و Markup</td>
+</tr>
+<tr>
+<th scope="row">انعطاف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بالا</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بسیار بالا</td>
+</tr>
+<tr>
+<th scope="row">نیاز به ابزار</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Build Integration</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Build Integration</td>
+</tr>
+</tbody></table>
+<p>هیچ‌کدام برتری مطلق ندارند؛ انتخاب وابسته به سبک طراحی، اندازه پروژه و ترجیح تیم است.</p>
+<h2 id="۲۲-material-ui-mui-206">۲۲. Material UI — MUI</h2>
+<h3 id="۲۲-۱-material-ui-چیست-207">۲۲.۱. Material UI چیست؟</h3>
+<p>Material UI که با نام MUI نیز شناخته می‌شود، یک Component Library برای React است که از اصول طراحی Material Design استفاده می‌کند.</p>
+<p>این کتابخانه مجموعه‌ای از Componentهای آماده و قابل‌سفارشی‌سازی ارائه می‌دهد.</p>
+<p>مثلاً:</p>
+<ul class="source-list" role="list">
+<li>- Button</li>
+<li>- Text Field</li>
+<li>- Checkbox</li>
+<li>- Select</li>
+<li>- Dialog</li>
+<li>- Drawer</li>
+<li>- App Bar</li>
+<li>- Snackbar</li>
+<li>- Tooltip</li>
+<li>- Card</li>
+<li>- Table</li>
+<li>- Tabs</li>
+<li>- Pagination</li>
+</ul>
+<p>MUI برای ساخت سریع رابط‌های کاربری با ساختار منسجم و قابل‌توسعه مناسب است. mui.com+1</p>
+<h3 id="۲۲-۲-ویژگی-های-مهم-mui-208">۲۲.۲. ویژگی‌های مهم MUI</h3>
+<p>Componentهای آماده</p>
+<p>نیازی نیست تمام کنترل‌های متداول رابط کاربری را از ابتدا بسازیم.</p>
+<p>Theme System</p>
+<p>امکان تعریف رنگ‌ها، Typography، فاصله‌ها، Breakpointها و ویژگی‌های ظاهری مشترک.</p>
+<p>Dark Mode</p>
+<p>پشتیبانی از Theme روشن و تاریک.</p>
+<p>Responsive Design</p>
+<p>امکان طراحی رابط برای اندازه‌های مختلف صفحه‌نمایش.</p>
+<p>TypeScript Support</p>
+<p>پشتیبانی از Typeهای مناسب برای Componentها و تنظیمات.</p>
+<p>Customization</p>
+<p>امکان سفارشی‌سازی Componentها و ظاهر آن‌ها.</p>
+<h3 id="۲۲-۳-theme-در-mui-209">۲۲.۳. Theme در MUI</h3>
+<p>Theme یکی از قابلیت‌های مهم MUI است.</p>
+<p>به کمک Theme می‌توان سیاست‌های طراحی برنامه را متمرکز کرد.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- رنگ Primary</li>
+<li>- رنگ Secondary</li>
+<li>- رنگ متن</li>
+<li>- رنگ پس‌زمینه</li>
+<li>- Typography</li>
+<li>- Spacing</li>
+<li>- Breakpoint</li>
+<li>- Shadow</li>
+<li>- Border Radius</li>
+<li>- رفتار و ظاهر بعضی Componentها</li>
+</ul>
+<p>در نتیجه تمام بخش‌های برنامه می‌توانند از یک زبان طراحی مشترک استفاده کنند.</p>
+<p>MUI برای انتقال Theme به Componentها از Theme Provider استفاده می‌کند و امکان سفارشی‌سازی گسترده Theme و CSS Variables را نیز فراهم کرده است. Material UI</p>
+<h3 id="۲۲-۴-خانواده-محصولات-mui-210">۲۲.۴. خانواده محصولات MUI</h3>
+<p>MUI فقط به Componentهای عمومی محدود نیست.</p>
+<p>در اکوسیستم آن محصولات دیگری نیز وجود دارند، مانند:</p>
+<ul class="source-list" role="list">
+<li>- MUI Material: Componentهای عمومی بر پایه Material Design</li>
+<li>- MUI X: Componentهای پیشرفته‌تر، مانند Data Grid و Date/Time Picker در محصولات مربوط</li>
+<li>- MUI Base و ابزارهای مرتبط: راهکارهایی برای ساخت Componentهای سفارشی‌تر و کنترل بیشتر روی ظاهر</li>
+</ul>
+<p>قابلیت‌ها و مجوز استفاده از بخش‌های مختلف این خانواده یکسان نیستند؛ بنابراین پیش از انتخاب باید نیاز پروژه و مجوز هر Package بررسی شود.</p>
+<h3 id="۲۲-۵-مزایای-mui-211">۲۲.۵. مزایای MUI</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- مجموعه گسترده Componentها</li>
+<li>- سیستم Theme متمرکز</li>
+<li>- مستندات و مثال‌های فراوان</li>
+<li>- پشتیبانی از TypeScript</li>
+<li>- مناسب برای Dashboard و Applicationهای تجاری</li>
+<li>- امکان سفارشی‌سازی</li>
+<li>- پشتیبانی از حالت روشن و تاریک</li>
+</ul>
+<h3 id="۲۲-۶-معایب-و-چالش-های-mui-212">۲۲.۶. معایب و چالش‌های MUI</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- ممکن است طراحی پیش‌فرض آن در پروژه‌های خاص بیش‌ازحد شناخته‌شده باشد.</li>
+<li>- سفارشی‌سازی عمیق به شناخت Theme و ساختار Styling نیاز دارد.</li>
+<li>- استفاده زیاد از Componentهای سنگین ممکن است Bundle را افزایش دهد.</li>
+<li>- ممکن است هماهنگی آن با CSS و Design System اختصاصی نیازمند تنظیمات باشد.</li>
+<li>- نسخه‌ها و Peer Dependencyها باید با نسخه React پروژه هماهنگ باشند.</li>
+</ul>
+<h2 id="۲۳-ant-design-213">۲۳. Ant Design</h2>
+<h3 id="۲۳-۱-ant-design-چیست-214">۲۳.۱. Ant Design چیست؟</h3>
+<p>Ant Design یک Design System و Component Library برای React است که تمرکز ویژه‌ای بر Applicationهای تجاری و Enterprise دارد.</p>
+<p>Ant Design برای رابط‌هایی مانند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- پنل مدیریت</li>
+<li>- سامانه حسابداری</li>
+<li>- مدیریت سفارش‌ها</li>
+<li>- سامانه منابع انسانی</li>
+<li>- داشبوردهای تحلیلی</li>
+<li>- فرم‌های پیچیده</li>
+<li>- جدول‌های داده‌محور</li>
+</ul>
+<p>مناسب است.</p>
+<h3 id="۲۳-۲-componentهای-مهم-ant-design-215">۲۳.۲. Componentهای مهم Ant Design</h3>
+<ul class="source-list" role="list">
+<li>- Button</li>
+<li>- Input</li>
+<li>- Form</li>
+<li>- Select</li>
+<li>- DatePicker</li>
+<li>- Table</li>
+<li>- Modal</li>
+<li>- Drawer</li>
+<li>- Menu</li>
+<li>- Dropdown</li>
+<li>- Tabs</li>
+<li>- Pagination</li>
+<li>- Alert</li>
+<li>- Notification</li>
+<li>- Upload</li>
+<li>- Tree</li>
+<li>- Steps</li>
+</ul>
+<p>این کتابخانه به‌ویژه در فرم‌ها و جدول‌های پیچیده امکانات زیادی ارائه می‌کند. Ant Design+1</p>
+<h3 id="۲۳-۳-ویژگی-های-ant-design-216">۲۳.۳. ویژگی‌های Ant Design</h3>
+<p>Enterprise Design Language</p>
+<p>طراحی آن برای سامانه‌های کاری و تجاری مناسب است.</p>
+<p>Form Management</p>
+<p>امکانات مناسبی برای فرم‌های پیچیده و اعتبارسنجی فراهم می‌کند.</p>
+<p>Table</p>
+<p>جدول‌های دارای قابلیت‌هایی مانند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Sort</li>
+<li>- Filter</li>
+<li>- Pagination</li>
+<li>- Row Selection</li>
+<li>- Expandable Rows</li>
+</ul>
+<p>Internationalization</p>
+<p>پشتیبانی از زبان‌ها و Localeهای مختلف.</p>
+<p>Theme Customization</p>
+<p>سفارشی‌سازی ظاهر با Design Tokenها و تنظیمات Theme.</p>
+<p>TypeScript</p>
+<p>دارای Type Definition برای استفاده نوع‌امن‌تر است.</p>
+<h3 id="۲۳-۴-design-token-در-ant-design-217">۲۳.۴. Design Token در Ant Design</h3>
+<p>Ant Design از Design Token برای کنترل طراحی استفاده می‌کند.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- رنگ‌های اصلی</li>
+<li>- رنگ متن</li>
+<li>- اندازه و فاصله</li>
+<li>- Border Radius</li>
+<li>- سایه‌ها</li>
+<li>- Typography</li>
+<li>- ارتفاع Componentها</li>
+</ul>
+<p>این ساختار به تیم کمک می‌کند ظاهر Componentهای متعدد را با سیاست طراحی یکسان مدیریت کند.</p>
+<h3 id="۲۳-۵-نسخه-های-ant-design-218">۲۳.۵. نسخه‌های Ant Design</h3>
+<p>در مستندات فعلی Ant Design، نسخه ۶ معرفی شده و پشتیبانی آن برای React 18 به بالا اعلام شده است؛ بنابراین هنگام مهاجرت از نسخه‌های قدیمی باید سازگاری React، APIها، Theme و وابستگی‌ها بررسی شود. React UI Component Library for Developers+1</p>
+<h3 id="۲۳-۶-مزایای-ant-design-219">۲۳.۶. مزایای Ant Design</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- Componentهای تجاری آماده</li>
+<li>- فرم‌های قدرتمند</li>
+<li>- جدول‌های پیشرفته</li>
+<li>- طراحی یکپارچه</li>
+<li>- پشتیبانی بین‌المللی</li>
+<li>- امکانات مناسب Dashboard</li>
+<li>- Theme و Design Token</li>
+<li>- TypeScript Support</li>
+</ul>
+<h3 id="۲۳-۷-معایب-و-چالش-های-ant-design-220">۲۳.۷. معایب و چالش‌های Ant Design</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- ممکن است ظاهر پیش‌فرض آن برای بعضی برندها نیازمند سفارشی‌سازی زیادی باشد.</li>
+<li>- طراحی متراکم آن برای برخی محصولات مصرف‌کننده مناسب نیست.</li>
+<li>- شخصی‌سازی عمیق ممکن است نیازمند شناخت دقیق Design Tokenها باشد.</li>
+<li>- مهاجرت میان Major Versionها ممکن است به تغییرات کد نیاز داشته باشد.</li>
+<li>- استفاده از تمام قابلیت‌ها بدون توجه به حجم و نیاز پروژه توصیه نمی‌شود.</li>
+</ul>
+<h2 id="۲۴-مقایسه-tailwind-css-material-ui-و-ant-desi-221">۲۴. مقایسه Tailwind CSS، Material UI و Ant Design</h2>
+<p>این سه ابزار در یک دسته کاملاً یکسان قرار نمی‌گیرند.</p>
+<p>Tailwind CSS یک CSS Framework با رویکرد Utility-First است؛ اما MUI و Ant Design عمدتاً Component Library و Design System برای React محسوب می‌شوند.</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Tailwind CSS</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Material UI</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Ant Design</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">ماهیت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Utility-First CSS Framework</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>React Component Library</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>React Component Library</td>
+</tr>
+<tr>
+<th scope="row">تمرکز</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ساخت آزادانه UI</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Componentهای Material Design</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>رابط‌های تجاری و Enterprise</td>
+</tr>
+<tr>
+<th scope="row">Component آماده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>به‌صورت مستقیم تمرکز اصلی نیست</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">کنترل ظاهری</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بسیار بالا</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>از طریق Theme و Customization</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>از طریق Tokens و Customization</td>
+</tr>
+<tr>
+<th scope="row">فرم‌های آماده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>باید طراحی شوند یا از ابزار مکمل استفاده شود</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>امکانات گسترده</td>
+</tr>
+<tr>
+<th scope="row">جدول‌های پیشرفته</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>باید جداگانه انتخاب شوند</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>از طریق MUI X و گزینه‌های دیگر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">Design Token</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">TypeScript</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مستقل از Tailwind و قابل‌استفاده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پشتیبانی دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پشتیبانی دارد</td>
+</tr>
+<tr>
+<th scope="row">مناسب برای</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>طراحی اختصاصی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>محصولات عمومی و Dashboard</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>سیستم‌های داده‌محور و مدیریتی</td>
+</tr>
+</tbody></table>
+<h3 id="۲۴-۱-چه-زمانی-tailwind-مناسب-است-222">۲۴.۱. چه زمانی Tailwind مناسب است؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- وقتی طراحی اختصاصی و آزادی بالا مهم است.</li>
+<li>- وقتی می‌خواهیم ظاهر محصول از Design System یک کتابخانه آماده پیروی نکند.</li>
+<li>- وقتی تیم با Utility Class راحت است.</li>
+<li>- وقتی یک UI اختصاصی یا داخلی در حال توسعه است.</li>
+<li>- وقتی می‌خواهیم کنترل زیادی روی جزئیات Visual داشته باشیم.</li>
+</ul>
+<h3 id="۲۴-۲-چه-زمانی-mui-مناسب-است-223">۲۴.۲. چه زمانی MUI مناسب است؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- وقتی Componentهای آماده زیادی نیاز داریم.</li>
+<li>- وقتی Material Design با هویت محصول هماهنگ است.</li>
+<li>- وقتی Theme متمرکز اهمیت دارد.</li>
+<li>- وقتی قرار است Dashboard و صفحات استاندارد بسازیم.</li>
+<li>- وقتی توسعه سریع با Componentهای آماده هدف است.</li>
+</ul>
+<h3 id="۲۴-۳-چه-زمانی-ant-design-مناسب-است-224">۲۴.۳. چه زمانی Ant Design مناسب است؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- وقتی سامانه داده‌محور و مدیریتی است.</li>
+<li>- وقتی جدول‌ها و فرم‌های پیچیده زیادی داریم.</li>
+<li>- وقتی امکانات آماده Enterprise اهمیت دارند.</li>
+<li>- وقتی یک زبان طراحی مشخص برای ابزارهای کاری می‌خواهیم.</li>
+<li>- وقتی Internationalization و ابزارهای مدیریتی مهم‌اند.</li>
+</ul>
+<h3 id="۲۴-۴-آیا-می-توان-tailwind-را-با-mui-یا-ant-de-225">۲۴.۴. آیا می‌توان Tailwind را با MUI یا Ant Design ترکیب کرد؟</h3>
+<p>بله، اما باید قواعد مشخصی برای مدیریت Styling داشته باشیم.</p>
+<p>اگر Utilityهای Tailwind بدون برنامه روی Componentهای یک کتابخانه اعمال شوند، ممکن است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Styleها با یکدیگر تداخل کنند.</li>
+<li>- Specificity پیچیده شود.</li>
+<li>- Theme رفتار متفاوتی پیدا کند.</li>
+<li>- نگهداری Componentها دشوار شود.</li>
+</ul>
+<p>بهتر است مشخص کنیم هر بخش از UI مسئولیت Styling را بر عهده دارد و از چند سیستم طراحی ناسازگار به‌صورت هم‌زمان استفاده نکنیم.</p>
+<h3 id="۲۴-۵-انتخاب-کتابخانه-ui-براساس-نوع-محصول-226">۲۴.۵. انتخاب کتابخانه UI براساس نوع محصول</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">نوع پروژه</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>گزینه‌های قابل‌بررسی</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">فروشگاه عمومی با طراحی اختصاصی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Tailwind یا Component Library سفارشی</td>
+</tr>
+<tr>
+<th scope="row">پنل مدیریت داده‌محور</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Ant Design یا MUI</td>
+</tr>
+<tr>
+<th scope="row">داشبورد با هویت Material Design</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>MUI</td>
+</tr>
+<tr>
+<th scope="row">طراحی یکپارچه چند محصول سازمانی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Design System اختصاصی</td>
+</tr>
+<tr>
+<th scope="row">کتابخانه UI داخلی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Storybook همراه با TypeScript و ابزارهای تست</td>
+</tr>
+<tr>
+<th scope="row">محصولی با نیازهای بصری بسیار خاص</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Tailwind یا CSS Modules</td>
+</tr>
+</tbody></table>
+<p>در نهایت کیفیت طراحی، Performance، Accessibility، سازگاری با نیازهای محصول و توانایی نگهداری تیم از نام کتابخانه مهم‌تر است.</p>
+<h2 id="۲۵-ابزارها-چگونه-در-یک-پروژه-react-با-هم-همکا-227">۲۵. ابزارها چگونه در یک پروژه React با هم همکاری می‌کنند؟</h2>
+<p>برای جمع‌بندی فصل، فرض کنیم می‌خواهیم یک پروژه React را از ابتدا توسعه دهیم.</p>
+<p>هر ابزار در جایگاه مشخصی قرار می‌گیرد:</p><p>نقشه اکوسیستم React</p><table aria-label="نقشه ابزارهای اکوسیستم React" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><tbody><tr><th scope="row">Node.js</th><td>محیط اجرای ابزارهای توسعه</td></tr><tr><th scope="row">npm / Yarn / pnpm</th><td>مدیریت وابستگی‌ها</td></tr><tr><th scope="row">package.json</th><td>پیکربندی پروژه</td></tr><tr><th scope="row">Vite / Webpack</th><td>Development و Build</td></tr><tr><th scope="row">Babel / TypeScript</th><td>Transform و Type Checking</td></tr><tr><th scope="row">ESLint / Prettier</th><td>کیفیت و قالب کد</td></tr><tr><th scope="row">Tailwind / MUI / Ant</th><td>طراحی رابط کاربری</td></tr><tr><th scope="row">Storybook</th><td>توسعه مستقل Component</td></tr><tr><th scope="row">Git و GitHub</th><td>کنترل نسخه و همکاری تیمی</td></tr><tr><th scope="row">CI/CD</th><td>تست و انتشار خودکار</td></tr><tr><th scope="row">Docker</th><td>بسته‌بندی و اجرا</td></tr><tr><th scope="row">Hosting / CDN</th><td>انتشار برای کاربران</td></tr></tbody></table><p>این نقشه یک زنجیره مفهومی است و در پروژه واقعی تمام ابزارها الزاماً هم‌زمان استفاده نمی‌شوند.</p>
+<h2 id="۲۶-سؤالات-مصاحبه-فصل-۱۹-همراه-پاسخ-پیشنهادی-228">۲۶. سؤالات مصاحبه فصل ۱۹ همراه پاسخ پیشنهادی</h2>
+<p>سؤال ۱: Node.js چیست و چرا در پروژه React به آن نیاز داریم؟
+پاسخ پیشنهادی:</p>
+<p>Node.js محیط اجرای JavaScript خارج از مرورگر است. در پروژه React، ابزارهایی مانند Vite، ESLint، TypeScript و Test Runnerها معمولاً با Node.js اجرا می‌شوند؛ حتی اگر برنامه نهایی در مرورگر کاربر اجرا شود.</p>
+<h3 id="سؤال-۲-تفاوت-node-js-و-npm-چیست-229">سؤال ۲: تفاوت Node.js و npm چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Node.js Runtime اجرای JavaScript است، اما npm Package Manager برای مدیریت و نصب وابستگی‌هاست. npm معمولاً همراه Node.js ارائه می‌شود.</p>
+<h3 id="سؤال-۳-تفاوت-npm-yarn-و-pnpm-چیست-230">سؤال ۳: تفاوت npm، Yarn و pnpm چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>هر سه Package Manager هستند، اما در روش حل وابستگی، ذخیره‌سازی، Lockfile و Workspace تفاوت دارند. pnpm از Store مشترک و ساختار نصب نسبتاً Strict استفاده می‌کند، Yarn قابلیت Plug'n'Play دارد و npm ابزار استاندارد همراه Node.js است.
+سؤال ۴: package.json چه نقشی دارد؟
+پاسخ پیشنهادی:</p>
+<p>package.json فایل Manifest پروژه است و اطلاعاتی مانند نام، نسخه، وابستگی‌ها، Scriptها، شرایط محیط اجرا و تنظیمات Package را نگهداری می‌کند.</p>
+<h3 id="سؤال-۵-تفاوت-dependencies-و-devdependencies-چ-231">سؤال ۵: تفاوت dependencies و devDependencies چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>dependencies شامل Packageهایی است که برنامه برای اجرای قابلیت‌های خود در Production نیاز دارد. devDependencies شامل ابزارهای توسعه، تست و Build است که معمولاً در Runtime برنامه نهایی لازم نیستند.</p>
+<h3 id="سؤال-۶-peerdependencies-چیست-232">سؤال ۶: peerDependencies چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>برای کتابخانه‌هایی کاربرد دارد که به یک Host یا کتابخانه اصلی مانند React وابسته‌اند و انتظار دارند نسخه سازگار آن توسط محیط مصرف‌کننده فراهم شود.</p>
+<h3 id="سؤال-۷-lockfile-چیست-233">سؤال ۷: Lockfile چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Lockfile نسخه دقیق وابستگی‌های حل‌شده را ثبت می‌کند تا نصب روی دستگاه‌های مختلف و CI تکرارپذیر باشد.
+سؤال ۸: چرا در CI از npm ci استفاده می‌شود؟
+پاسخ پیشنهادی:</p>
+<p>چون npm ci وابستگی‌ها را بر اساس Lockfile نصب می‌کند، فایل‌های اصلی وابستگی را تغییر نمی‌دهد و در صورت ناسازگاری package.json و Lockfile شکست می‌خورد. برای نصب تمیز و قابل‌تکرار در CI مناسب است.</p>
+<h3 id="سؤال-۹-vite-چیست-234">سؤال ۹: Vite چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Vite ابزار توسعه و Build برای پروژه‌های مدرن Frontend است. Development Server مبتنی بر ESM، HMR و فرآیند Production Build را فراهم می‌کند.
+سؤال ۱۰: چرا Vite در Development سریع است؟
+پاسخ پیشنهادی:</p>
+<p>چون در محیط توسعه از Native ES Modules مرورگر استفاده می‌کند و لازم نیست همیشه کل برنامه پیش از شروع توسعه Bundle شود. همچنین HMR امکان به‌روزرسانی بخش‌های تغییرکرده را فراهم می‌کند.</p>
+<h3 id="سؤال-۱۱-webpack-چیست-235">سؤال ۱۱: Webpack چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Webpack یک Module Bundler است که وابستگی‌های پروژه را تحلیل می‌کند و آن‌ها را به Bundleها و Assetهای مناسب تبدیل می‌کند. Entry، Output، Loader و Plugin از مفاهیم اصلی آن هستند.</p>
+<h3 id="سؤال-۱۲-تفاوت-loader-و-plugin-در-webpack-چیست-236">سؤال ۱۲: تفاوت Loader و Plugin در Webpack چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Loader معمولاً مسئول پردازش و تبدیل نوع مشخصی از فایل یا Module است. Plugin می‌تواند مراحل گسترده‌تری از فرآیند Build مانند مدیریت منابع، تولید HTML و بهینه‌سازی خروجی را تغییر دهد.</p>
+<h3 id="سؤال-۱۳-تفاوت-vite-و-webpack-چیست-237">سؤال ۱۳: تفاوت Vite و Webpack چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Vite بر تجربه توسعه سریع با ESM و تنظیمات اولیه ساده تمرکز دارد؛ Webpack یک Bundler بسیار قابل‌تنظیم با اکوسیستم گسترده Loader و Plugin است. انتخاب به نیاز، معماری و زیرساخت پروژه بستگی دارد.
+سؤال ۱۴: Babel چه کاربردی دارد؟
+پاسخ پیشنهادی:</p>
+<p>Babel یک ابزار Transform است که می‌تواند Syntaxهای جدید JavaScript و JSX را به خروجی سازگارتر تبدیل کند. همچنین برای بعضی تبدیل‌های TypeScript و سایر تغییرات کد قابل‌استفاده است.</p>
+<h3 id="سؤال-۱۵-تفاوت-babel-و-typescript-چیست-238">سؤال ۱۵: تفاوت Babel و TypeScript چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Babel عمدتاً ابزار Transform کد است؛ TypeScript علاوه بر امکان تولید JavaScript، سیستم Type Checking و بررسی ایستای نوع داده را فراهم می‌کند. Babel به‌صورت معمول جایگزین Type Checker کامل نیست.
+سؤال ۱۶: ESLint چه کاری انجام می‌دهد؟
+پاسخ پیشنهادی:</p>
+<p>ESLint کد را به‌صورت ایستا تحلیل می‌کند و Ruleهای مختلفی برای پیدا کردن خطاها، الگوهای نامناسب و ناسازگاری با استانداردهای پروژه دارد.</p>
+<h3 id="سؤال-۱۷-تفاوت-eslint-و-prettier-چیست-239">سؤال ۱۷: تفاوت ESLint و Prettier چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>ESLint بیشتر بر تحلیل و شناسایی مشکلات کد تمرکز دارد، درحالی‌که Prettier برای یکپارچه کردن قالب و ظاهر کد استفاده می‌شود.
+سؤال ۱۸: Git چیست و چه تفاوتی با GitHub دارد؟
+پاسخ پیشنهادی:</p>
+<p>Git یک سیستم کنترل نسخه توزیع‌شده است. GitHub پلتفرمی برای میزبانی Repositoryهای Git و امکانات همکاری مانند Pull Request، Code Review و CI/CD است.
+سؤال ۱۹: Branch در Git چه کاربردی دارد؟
+پاسخ پیشنهادی:</p>
+<p>Branch یک مسیر مستقل برای توسعه تغییرات فراهم می‌کند تا چند قابلیت یا اصلاحیه بدون تأثیر مستقیم روی شاخه پایدار، به‌صورت موازی توسعه داده شوند.</p>
+<h3 id="سؤال-۲۰-تفاوت-merge-و-rebase-چیست-240">سؤال ۲۰: تفاوت Merge و Rebase چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Merge تغییرات شاخه‌ها را ادغام می‌کند و ممکن است Merge Commit ایجاد کند. Rebase Commitهای یک شاخه را روی مبنای جدید بازاعمال می‌کند و معمولاً تاریخچه خطی‌تری می‌سازد؛ اما تاریخچه Commitها را بازنویسی می‌کند.</p>
+<h3 id="سؤال-۲۱-pull-request-چیست-241">سؤال ۲۱: Pull Request چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Pull Request راهی برای پیشنهاد ادغام تغییرات یک Branch به Branch دیگر است که امکان Code Review، اجرای تست خودکار، بررسی Diff و تأیید ادغام را فراهم می‌کند.</p>
+<h3 id="سؤال-۲۲-environment-variable-چیست-242">سؤال ۲۲: Environment Variable چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>مقدار پیکربندی‌ای است که براساس محیط اجرا یا Build تعیین می‌شود. با آن می‌توان تنظیمات Development، Staging و Production را بدون تغییر مستقیم کد مدیریت کرد.
+سؤال ۲۳: چرا نباید Secret را در VITE_ ذخیره کنیم؟
+پاسخ پیشنهادی:</p>
+<p>چون متغیرهای دارای پیشوند VITE_ وارد کد Client می‌شوند و کاربر می‌تواند مقدار آن‌ها را در خروجی Build مشاهده کند. Secret باید در Backend یا محیط امن سرور نگهداری شود.</p>
+<h3 id="سؤال-۲۴-تفاوت-build-و-deployment-چیست-243">سؤال ۲۴: تفاوت Build و Deployment چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Build کد منبع و منابع پروژه را به خروجی آماده اجرا تبدیل می‌کند. Deployment آن خروجی را در محیطی قرار می‌دهد که کاربران بتوانند از آن استفاده کنند.
+سؤال ۲۵: CI و CD چه تفاوتی دارند؟
+پاسخ پیشنهادی:</p>
+<p>CI ادغام مکرر تغییرات و اجرای خودکار Build و Test است. CD به آماده‌سازی یا انتشار خودکار نسخه مربوط می‌شود؛ Continuous Delivery ممکن است تأیید نهایی انسانی داشته باشد، اما Continuous Deployment انتشار موفق را خودکار انجام می‌دهد.
+سؤال ۲۶: Docker در پروژه React چه کاربردی دارد؟
+پاسخ پیشنهادی:</p>
+<p>Docker می‌تواند محیط Build و اجرای برنامه را قابل‌تکرار کند. برای مثال، در یک Multi-stage Build می‌توان در مرحله اول با Node.js خروجی React را ساخت و در مرحله بعد آن را با یک وب‌سرور سبک ارائه کرد.</p>
+<h3 id="سؤال-۲۷-monorepo-چیست-244">سؤال ۲۷: Monorepo چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Monorepo رویکردی است که چند پروژه یا Package را در یک Repository مشترک نگهداری می‌کند. این روش برای اشتراک کد، هماهنگی نسخه‌ها و مدیریت یکپارچه پروژه‌ها مفید است.</p>
+<h3 id="سؤال-۲۸-تفاوت-monorepo-و-micro-frontends-چیست-245">سؤال ۲۸: تفاوت Monorepo و Micro Frontends چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Monorepo درباره نحوه سازمان‌دهی کد در Repository است؛ Micro Frontends درباره تقسیم معماری Frontend به بخش‌های مستقل‌تر است. می‌توان Micro Frontendها را در یک Monorepo یا چند Repository مستقل نگهداری کرد.</p>
+<h3 id="سؤال-۲۹-storybook-چیست-246">سؤال ۲۹: Storybook چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Storybook محیطی برای توسعه، نمایش، آزمایش و مستندسازی Componentها به‌صورت مستقل است. با آن می‌توان حالت‌های مختلف UI را بدون اجرای کل Application بررسی کرد.
+سؤال ۳۰: Component Library با Design System چه تفاوتی دارد؟
+پاسخ پیشنهادی:</p>
+<p>Component Library مجموعه‌ای از Componentهای قابل‌استفاده مجدد است؛ Design System گسترده‌تر بوده و علاوه بر Componentها، اصول طراحی، رنگ، Typography، Spacing، Tokenها و الگوهای تعامل را شامل می‌شود.</p>
+<h3 id="سؤال-۳۱-tailwind-css-چیست-247">سؤال ۳۱: Tailwind CSS چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Tailwind یک CSS Framework با رویکرد Utility-First است. توسعه‌دهنده با ترکیب Utility Classها استایل عناصر را تعریف می‌کند و ابزار براساس کلاس‌های استفاده‌شده CSS لازم را تولید می‌کند.</p>
+<h3 id="سؤال-۳۲-تفاوت-tailwind-با-mui-و-ant-design-چی-248">سؤال ۳۲: تفاوت Tailwind با MUI و Ant Design چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>Tailwind یک ابزار استایل‌دهی است و بیشتر آزادی طراحی و Utility Class فراهم می‌کند؛ MUI و Ant Design مجموعه Componentهای آماده React با زبان طراحی مشخص ارائه می‌کنند.</p>
+<h3 id="سؤال-۳۳-تفاوت-mui-و-ant-design-چیست-249">سؤال ۳۳: تفاوت MUI و Ant Design چیست؟</h3>
+<p>پاسخ پیشنهادی:</p>
+<p>MUI بر پایه Material Design و Componentهای عمومی قابل‌سفارشی‌سازی است. Ant Design تمرکز زیادی بر Applicationهای Enterprise، فرم‌های پیچیده، جدول‌ها و رابط‌های داده‌محور دارد.
+سؤال ۳۴: چه زمانی Micro Frontends لازم می‌شود؟
+پاسخ پیشنهادی:</p>
+<p>وقتی چند تیم مستقل نیاز دارند بخش‌های مختلف یک محصول را با مالکیت و چرخه انتشار مستقل توسعه دهند. برای پروژه‌های کوچک و متوسط معمولاً معماری ساده‌تر و تقسیم‌بندی Feature-Based کافی است.</p>
+<h2 id="۲۷-چک-لیست-تسلط-بر-فصل-۱۹-250">۲۷. چک‌لیست تسلط بر فصل ۱۹</h2>
+<p>پیشرفت مطالعه فصل ۱۹</p><p>0٪</p>
+<h2 id="0-از-33-موضوع-تکمیل-شده-251">0 از 33 موضوع تکمیل شده</h2>
+<ul class="source-list" role="list">
+<li>[ ] محیط JavaScript</li>
+</ul>
+<h3 id="تفاوت-node-js-و-npm-را-می-دانم-252">تفاوت Node.js و npm را می‌دانم.</h3>
+<ul class="source-list" role="list">
+<li>[ ] محیط JavaScript</li>
+</ul>
+<h3 id="تفاوت-نسخه-current-و-lts-را-می-دانم-253">تفاوت نسخه Current و LTS را می‌دانم.</h3>
+<ul class="source-list" role="list">
+<li>[ ] Package Manager</li>
+</ul>
+<h3 id="تفاوت-npm-yarn-و-pnpm-را-توضیح-می-دهم-254">تفاوت npm، Yarn و pnpm را توضیح می‌دهم.</h3>
+<ul class="source-list" role="list">
+<li>[ ] Package Manager</li>
+</ul>
+<p>Lockfile و نقش آن در نصب تکرارپذیر را می‌شناسم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Package Manager</li>
+</ul>
+<p>مفهوم Workspaces را درک می‌کنم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Package.json</li>
+</ul>
+<p>فیلدهای اصلی package.json را می‌شناسم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Package.json</li>
+</ul>
+<p>تفاوت dependencies و devDependencies را توضیح می‌دهم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Package.json</li>
+</ul>
+<p>peerDependencies و optionalDependencies را می‌شناسم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Package.json</li>
+</ul>
+<p>SemVer و تفاوت Major، Minor و Patch را می‌دانم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Vite</li>
+</ul>
+<p>Development Server و HMR را توضیح می‌دهم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Vite</li>
+</ul>
+<h3 id="نقش-vite-در-production-build-را-می-دانم-255">نقش Vite در Production Build را می‌دانم.</h3>
+<ul class="source-list" role="list">
+<li>[ ] Webpack</li>
+</ul>
+<p>Entry، Output، Loader و Plugin را می‌شناسم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Build</li>
+</ul>
+<h3 id="تفاوت-build-و-deployment-را-توضیح-می-دهم-256">تفاوت Build و Deployment را توضیح می‌دهم.</h3>
+<ul class="source-list" role="list">
+<li>[ ] Babel</li>
+</ul>
+<p>نقش Babel در Transform کردن JSX و JavaScript را می‌دانم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Babel</li>
+</ul>
+<p>تفاوت Babel با TypeScript Type Checking را می‌دانم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Code Quality</li>
+</ul>
+<h3 id="تفاوت-eslint-و-prettier-را-می-دانم-257">تفاوت ESLint و Prettier را می‌دانم.</h3>
+<ul class="source-list" role="list">
+<li>[ ] TypeScript</li>
+</ul>
+<p>نقش Type Checking در پروژه React را توضیح می‌دهم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Git</li>
+</ul>
+<p>Working Directory، Staging و Commit را می‌شناسم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Git</li>
+</ul>
+<h3 id="تفاوت-git-و-github-را-توضیح-می-دهم-258">تفاوت Git و GitHub را توضیح می‌دهم.</h3>
+<ul class="source-list" role="list">
+<li>[ ] Git</li>
+</ul>
+<p>Branch، Pull Request و Conflict را می‌شناسم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Git</li>
+</ul>
+<h3 id="تفاوت-merge-و-rebase-را-درک-می-کنم-259">تفاوت Merge و Rebase را درک می‌کنم.</h3>
+<ul class="source-list" role="list">
+<li>[ ] Environment</li>
+</ul>
+<p>Development، Staging و Production را تفکیک می‌کنم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Environment</li>
+</ul>
+<p>می‌دانم چرا نباید Secret را داخل Vite Client Variables قرار دهم.</p>
+<ul class="source-list" role="list">
+<li>[ ] CI/CD</li>
+</ul>
+<p>تفاوت CI، Continuous Delivery و Continuous Deployment را می‌دانم.</p>
+<ul class="source-list" role="list">
+<li>[ ] CI/CD</li>
+</ul>
+<h3 id="مراحل-یک-pipeline-برای-react-را-طراحی-می-کنم-260">مراحل یک Pipeline برای React را طراحی می‌کنم.</h3>
+<ul class="source-list" role="list">
+<li>[ ] Docker</li>
+</ul>
+<p>مفهوم Image، Container و Dockerfile را می‌شناسم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Docker</li>
+</ul>
+<p>کاربرد Multi-stage Build را توضیح می‌دهم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Architecture</li>
+</ul>
+<p>Monorepo و Multirepo را مقایسه می‌کنم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Architecture</li>
+</ul>
+<p>تفاوت Monorepo و Micro Frontends را توضیح می‌دهم.</p>
+<ul class="source-list" role="list">
+<li>[ ] UI Ecosystem</li>
+</ul>
+<p>هدف Component Library و Design System را می‌دانم.</p>
+<ul class="source-list" role="list">
+<li>[ ] UI Ecosystem</li>
+</ul>
+<p>کاربرد Storybook را توضیح می‌دهم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Styling</li>
+</ul>
+<p>رویکرد Utility-First در Tailwind را می‌شناسم.</p>
+<ul class="source-list" role="list">
+<li>[ ] Styling</li>
+</ul>
+<p>MUI و Ant Design را براساس نیاز پروژه انتخاب می‌کنم.
+پاک کردن تیک‌ها</p>
+<h2 id="۲۸-منابع-رسمی-برای-مطالعه-بیشتر-261">۲۸. منابع رسمی برای مطالعه بیشتر</h2>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">ابزار یا موضوع</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مستندات</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Node.js</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Node.js Documentation</td>
+</tr>
+<tr>
+<th scope="row">npm</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>npm Documentation</td>
+</tr>
+<tr>
+<th scope="row">Yarn</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Yarn Documentation</td>
+</tr>
+<tr>
+<th scope="row">pnpm</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>pnpm Documentation</td>
+</tr>
+<tr>
+<th scope="row">package.json</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>npm package.json</td>
+</tr>
+<tr>
+<th scope="row">Vite</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Vite Guide</td>
+</tr>
+<tr>
+<th scope="row">Webpack</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Webpack Concepts</td>
+</tr>
+<tr>
+<th scope="row">Babel</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Babel Documentation</td>
+</tr>
+<tr>
+<th scope="row">ESLint</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ESLint Documentation</td>
+</tr>
+<tr>
+<th scope="row">Prettier</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Prettier Documentation</td>
+</tr>
+<tr>
+<th scope="row">TypeScript</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>TypeScript Handbook</td>
+</tr>
+<tr>
+<th scope="row">Git</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Pro Git Book</td>
+</tr>
+<tr>
+<th scope="row">GitHub</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>GitHub Documentation</td>
+</tr>
+<tr>
+<th scope="row">GitHub Actions</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>GitHub Actions</td>
+</tr>
+<tr>
+<th scope="row">Docker</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Docker Documentation</td>
+</tr>
+<tr>
+<th scope="row">Nx</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Nx Documentation</td>
+</tr>
+<tr>
+<th scope="row">Turborepo</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Turborepo Documentation</td>
+</tr>
+<tr>
+<th scope="row">Micro Frontends</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Micro Frontends – Martin Fowler</td>
+</tr>
+<tr>
+<th scope="row">Storybook</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Storybook Documentation</td>
+</tr>
+<tr>
+<th scope="row">Tailwind CSS</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Tailwind CSS Documentation</td>
+</tr>
+<tr>
+<th scope="row">Material UI</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>MUI Documentation</td>
+</tr>
+<tr>
+<th scope="row">Ant Design</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Ant Design Documentation</td>
+</tr>
+</tbody></table>
+<h2 id="جمع-بندی-فصل-262">جمع‌بندی فصل</h2>
+<p>در این فصل با ابزارهایی آشنا شدیم که توسعه React را از مرحله نصب وابستگی‌ها تا Build، کنترل کیفیت، همکاری تیمی و انتشار مدیریت می‌کنند.</p>
+<p>نکته مهم این است که ابزارهای اکوسیستم React را نباید مجموعه‌ای از نام‌ها و دستورات حفظی بدانیم. باید جایگاه هر ابزار را در چرخه توسعه بشناسیم:</p>
+<ul class="source-list" role="list">
+<li>- Node.js محیط اجرای ابزارهای توسعه است.</li>
+<li>- npm، Yarn و pnpm وابستگی‌های پروژه را مدیریت می‌کنند.</li>
+<li>- package.json مشخصات و تنظیمات پروژه را نگهداری می‌کند.</li>
+<li>- Vite و Webpack در توسعه و Build نقش دارند.</li>
+<li>- Babel کد را Transform می‌کند.</li>
+<li>- ESLint و Prettier به کیفیت و یکپارچگی کد کمک می‌کنند.</li>
+<li>- TypeScript بررسی ایستای نوع داده را فراهم می‌کند.</li>
+<li>- Git و GitHub تاریخچه و همکاری تیمی را مدیریت می‌کنند.</li>
+<li>- Environment Variables پیکربندی محیط‌ها را از کد جدا می‌کنند.</li>
+<li>- Build و Deployment خروجی برنامه را آماده و منتشر می‌کنند.</li>
+<li>- CI/CD تست و انتشار را خودکار می‌کند.</li>
+<li>- Docker محیط بسته‌بندی و اجرا را قابل‌تکرار می‌کند.</li>
+<li>- Monorepo و Micro Frontends در سازمان‌دهی پروژه‌های بزرگ کاربرد دارند.</li>
+<li>- Storybook و Component Libraries توسعه و استفاده مجدد از UI را بهبود می‌دهند.</li>
+<li>- Tailwind، MUI و Ant Design رویکردهای متفاوتی برای طراحی رابط کاربری ارائه می‌کنند.</li>
+</ul>
+<p>مهم‌ترین اصل این فصل: توسعه‌دهنده React باید بداند هر ابزار چه مسئله‌ای را حل می‌کند، چه زمانی به آن نیاز دارد و چه هزینه یا پیچیدگی‌ای به پروژه اضافه می‌کند. انتخاب ابزار مناسب به اندازه شناخت خود ابزار اهمیت دارد.</p>
+<p>فصل بعدی پیشنهادی: فصل ۲۰. معماری پیشرفته و مقیاس‌پذیری در React؛ شامل Design Patterns، Separation of Concerns، Domain-Driven Design در Frontend، Feature Architecture، Scalability، Maintainability، Technical Debt و معماری پروژه‌های بزرگ.</p></article>
+<details class="page-outline sticky rounded-2xl border" id="pageOutline" open="">
+<summary>در این صفحه</summary>
+<nav aria-label="پرش به سرفصل‌های این فصل"><ol class="heading-list" id="headingToc"></ol></nav>
+</details>
+</div>
+<section class="chapter-test-cta" aria-labelledby="chapterTestTitle">
+  <div class="chapter-test-copy">
+    <span class="chapter-test-kicker">MR · KNOWLEDGE CHECK</span>
+    <h2 id="chapterTestTitle">آمادگی خودت را در این فصل بسنج</h2>
+    <p>به پرسش‌های مرتبط با همین فصل پاسخ بده و بعد از فکر کردن، پاسخ تشریحی هر سؤال را بررسی کن.</p>
+  </div>
+  <a class="chapter-test-button" href="questions.html?chapter=19" aria-label="شروع آزمون فصل 19: ابزارهای توسعه و اکوسیستم">
+    <span class="chapter-test-button-icon" aria-hidden="true">✓</span>
+    <span><strong>آزمون و تست این فصل</strong><small>مشاهده سؤال‌های مرتبط با فصل ۱۹</small></span>
+    <span class="chapter-test-arrow" aria-hidden="true">←</span>
+  </a>
+</section>
+
+<nav aria-label="ناوبری فصل‌ها" class="reader-footer-nav">
+<a aria-label="فصل قبلی" class="footer-card next flex items-center" href="index.html#toc" id="prevChapterFooter">
+<span aria-hidden="true" class="footer-arrow">→</span>
+<span class="footer-meta"><span class="footer-kicker">فصل قبلی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+</a>
+<a class="footer-card home-card flex items-center" href="index.html#toc" id="homeChapterFooter"><span aria-hidden="true">⌂</span><span class="footer-name">فهرست</span></a>
+<a aria-label="فصل بعدی" class="footer-card prev flex items-center" href="index.html#toc" id="nextChapterFooter">
+<span class="footer-meta"><span class="footer-kicker">فصل بعدی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+<span aria-hidden="true" class="footer-arrow">←</span>
+</a>
+</nav>
+</div>
+</main>
+<dialog aria-labelledby="globalSearchTitle" class="global-search-dialog" id="globalSearchDialog">
+<div class="global-search-panel" dir="rtl">
+<div class="global-search-heading">
+<div><span class="search-eyebrow">MR · جست‌وجوی هوشمند جزوه</span><h2 id="globalSearchTitle">دنبال چه موضوعی می‌گردی؟</h2></div>
+<button aria-label="بستن جست‌وجو" class="tool-btn search-close" data-search-close="" type="button">✕</button>
+</div>
+<label class="global-search-field">
+<span class="sr-only">عبارت جست‌وجو</span>
+<span aria-hidden="true">⌕</span>
+<input autocomplete="off" id="globalSearchInput" placeholder="نام فصل، سرفصل، مفهوم یا سؤال را بنویس…" type="search"/>
+<kbd>ESC</kbd>
+</label>
+<div class="global-search-meta"><span aria-live="polite" id="globalSearchCount">جست‌وجو در فصل‌ها، سرفصل‌ها و بانک سؤال</span><span class="search-shortcut-hint">Ctrl / ⌘ + K</span></div>
+<div aria-label="نتایج جست‌وجو" class="global-search-results" id="globalSearchResults" role="listbox"></div>
+<div class="global-search-empty" id="globalSearchEmpty">برای شروع، نام یک مفهوم یا بخشی از عنوان را وارد کن.</div>
+</div>
+</dialog></body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#f3f4ed" name="theme-color"/><meta content="بانک تعاملی سؤالات مصاحبه React با پاسخ‌های تشریحی و فیلتر موضوعی." name="description"/>
+<title>بانک سؤالات مصاحبه React · MR</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="preload"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/><script defer="" src="https://cdn.tailwindcss.com"></script>
+<script defer="" src="assets/js/interview-bank-data.js"></script>
+<script defer="" src="assets/js/search-index.js"></script>
+<script defer="" src="assets/js/main.js"></script>
+<script defer="" src="assets/js/interview-bank-ui.js"></script>
+<script defer="" src="assets/js/search.js"></script>
+</head>
+<body data-page="questions">
+<a class="skip-link" href="#mainContent">رفتن به محتوای اصلی</a>
+<div aria-label="پیشرفت مطالعه" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="reading-progress" id="readingProgressBar" role="progressbar"><span id="progressFill"></span></div>
+<header class="reader-topbar" role="banner">
+  <div class="topbar-brand-group">
+    <button aria-controls="readerSidebar" aria-expanded="true" aria-label="باز کردن فهرست فصل‌ها" class="tool-btn topbar-menu-toggle" id="menuToggle" type="button">
+      <span aria-hidden="true" class="tool-icon">☰</span><span class="tool-label">فهرست</span>
+    </button>
+    <a aria-label="MR — صفحه اصلی کتاب‌خوان React" class="topbar-brand" href="index.html">
+      <span aria-hidden="true" class="brand-mark">MR</span>
+      <span class="brand-name"><strong>MR</strong><small>React E-Reader</small></span>
+    </a>
+  </div>
+  <div class="topbar-context">
+    <span class="topbar-eyebrow">MR · READING SPACE</span>
+    <span class="topbar-title" id="currentChapterTitle">کتابخانه مطالعه</span>
+  </div>
+  <nav aria-label="ابزارهای مطالعه" class="topbar-tools">
+    <button aria-controls="globalSearchDialog" aria-haspopup="dialog" aria-label="جست‌وجوی سراسری فصل‌ها و سرفصل‌ها" class="tool-btn search-trigger" id="globalSearchToggle" type="button"><span aria-hidden="true" class="tool-icon">⌕</span><span class="tool-label">جست‌وجو</span></button>
+    <a aria-label="بانک مستقل سؤالات مصاحبه" aria-current="page" class="tool-btn questions-nav-link" href="questions.html"><span aria-hidden="true" class="tool-icon">؟</span><span class="tool-label">بانک سؤال</span></a>
+    <div aria-label="تنظیم اندازه متن" class="toolbar-group font-tools">
+      <button aria-label="کوچک‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontDecrease" title="کوچک‌تر کردن قلم" type="button">A−</button>
+      <button aria-label="بزرگ‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontIncrease" title="بزرگ‌تر کردن قلم" type="button">A+</button>
+    </div>
+    <button aria-label="فعال‌کردن پوسته تاریک" aria-pressed="false" class="tool-btn theme-toggle" id="themeToggle" title="تغییر پوسته" type="button"><span aria-hidden="true" class="tool-icon" data-theme-icon="">☾</span></button>
+    <a aria-label="بازگشت به صفحه اصلی" class="tool-btn topbar-home-link" href="index.html"><span aria-hidden="true" class="tool-icon">⌂</span><span class="tool-label">خانه</span></a>
+    <div aria-label="جابجایی میان فصل‌ها" class="chapter-top-nav">
+      <a aria-label="فصل قبلی" class="tool-btn" href="index.html#toc" id="prevChapterTop"><span aria-hidden="true">→</span></a>
+      <a aria-label="فصل بعدی" class="tool-btn" href="index.html#toc" id="nextChapterTop"><span aria-hidden="true">←</span></a>
+    </div>
+  </nav>
+</header>
+<button aria-label="بستن فهرست" class="drawer-backdrop" id="drawerBackdrop" type="button"></button>
+<aside aria-hidden="false" aria-label="فهرست فصل‌ها" class="reader-sidebar" id="readerSidebar">
+<div class="sidebar-heading"><div><h2>کتابخانه مطالعه</h2><div class="sidebar-subtitle" id="progressLabel">۴۰۰ سؤال تمرینی</div></div><button aria-label="بستن فهرست" class="tool-btn sidebar-close" id="sidebarClose" type="button">✕</button></div>
+<nav aria-label="ناوبری فصل‌ها"><ol class="toc-list" id="sidebarToc"></ol></nav>
+</aside>
+<main class="reader-main" id="mainContent" role="main">
+<div class="reader-shell questions-shell">
+<article aria-labelledby="questionsTitle" class="reader-article questions-article" id="chapterArticle">
+<div class="questions-page-hero"><span class="home-kicker">MR · INTERVIEW PRACTICE</span><h1 id="questionsTitle">بانک سؤالات مصاحبه React</h1><p>سؤالات را بر اساس مجموعه، موضوع یا عبارت دلخواه پیدا کن. پاسخ‌ها بسته هستند و فقط با انتخاب خودت نمایش داده می‌شوند.</p><div class="home-stats"><span class="stat-chip">۳۰۰ سؤال جامع</span><span class="stat-chip">۱۰۰ سؤال طلایی</span><span class="stat-chip">۴۰۰ پاسخ تشریحی</span></div></div>
+<section aria-labelledby="interview-bank-title" class="interview-bank" id="interview-bank">
+<div class="interview-bank-intro"><span class="interview-bank-kicker">MR · Interview Practice Library</span><h2 id="interview-bank-title">تمرین هدفمند مصاحبه</h2><p>ابتدا خودت پاسخ بده؛ سپس با باز کردن هر کارت، پاسخ تشریحی را بررسی کن.</p><div aria-label="آمار مجموعه پرسش‌ها" class="interview-bank-stats"><span><strong>۳۰۰</strong> سؤال جامع</span><span><strong>۱۰۰</strong> سؤال طلایی</span><span><strong>۴۰۰</strong> پرسش و پاسخ</span></div></div>
+<div aria-label="مجموعه تعاملی سؤالات مصاحبه" class="question-bank-app" id="interviewBankApp"></div>
+</section>
+</article>
+</div>
+<footer class="site-footer site-footer-branded"><span class="footer-brand-mark">MR</span><span>MR · React E-Reader</span><a href="index.html">بازگشت به کتابخانه</a></footer>
+</main>
+<dialog aria-labelledby="globalSearchTitle" class="global-search-dialog" id="globalSearchDialog">
+<div class="global-search-panel" dir="rtl">
+<div class="global-search-heading">
+<div><span class="search-eyebrow">MR · جست‌وجوی هوشمند جزوه</span><h2 id="globalSearchTitle">دنبال چه موضوعی می‌گردی؟</h2></div>
+<button aria-label="بستن جست‌وجو" class="tool-btn search-close" data-search-close="" type="button">✕</button>
+</div>
+<label class="global-search-field">
+<span class="sr-only">عبارت جست‌وجو</span>
+<span aria-hidden="true">⌕</span>
+<input autocomplete="off" id="globalSearchInput" placeholder="نام فصل، سرفصل، مفهوم یا سؤال را بنویس…" type="search"/>
+<kbd>ESC</kbd>
+</label>
+<div class="global-search-meta"><span aria-live="polite" id="globalSearchCount">جست‌وجو در فصل‌ها، سرفصل‌ها و بانک سؤال</span><span class="search-shortcut-hint">Ctrl / ⌘ + K</span></div>
+<div aria-label="نتایج جست‌وجو" class="global-search-results" id="globalSearchResults" role="listbox"></div>
+<div class="global-search-empty" id="globalSearchEmpty">برای شروع، نام یک مفهوم یا بخشی از عنوان را وارد کن.</div>
+</div>
+</dialog></body>
+</html>
+
+/* State colors are deliberately unmistakable without becoming saturated. */
+.toc-link[aria-current="page"] {
+  color: var(--outline-active-ink);
+  background: var(--outline-active-bg);
+  border-color: color-mix(in srgb, var(--reader-accent) 42%, var(--reader-border));
+  border-right: 4px solid var(--reader-accent);
+  font-weight: 900;
+}
+.toc-link[aria-current="page"] .toc-number {
+  color: #F7F5ED;
+  background: var(--reader-accent);
+}
+.topbar-tools .questions-nav-link[aria-current="page"] {
+  color: var(--outline-active-ink);
+  background: var(--outline-active-bg);
+  border-color: color-mix(in srgb, var(--reader-accent) 42%, var(--reader-border));
+}

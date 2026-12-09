@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#faf8f3" name="theme-color"/>
+<meta content="جزوه فارسی آمادگی مصاحبه React در قالب کتاب‌خوان دیجیتال." name="description"/>
+<title>HTML و CSS موردنیاز مصاحبه</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="preload"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.tailwindcss.com"></script>
+<script defer="True" src="assets/js/search-index.js"></script><script defer="" src="assets/js/main.js"></script>
+<script defer="" src="assets/js/reader-enhancements.js"></script><script defer="True" src="assets/js/search.js"></script>
+</head>
+<body data-chapter-id="2" data-page="chapter">
+<a class="skip-link" href="#mainContent">رفتن به محتوای اصلی</a>
+<div aria-label="پیشرفت مطالعه" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="reading-progress fixed top-0 inset-x-0 h-[3px]" id="readingProgressBar" role="progressbar"><span id="progressFill"></span></div>
+<header class="reader-topbar" role="banner">
+  <div class="topbar-brand-group">
+    <button aria-controls="readerSidebar" aria-expanded="true" aria-label="باز کردن فهرست فصل‌ها" class="tool-btn topbar-menu-toggle" id="menuToggle" type="button">
+      <span aria-hidden="true" class="tool-icon">☰</span><span class="tool-label">فهرست</span>
+    </button>
+    <a aria-label="MR — صفحه اصلی کتاب‌خوان React" class="topbar-brand" href="index.html">
+      <span aria-hidden="true" class="brand-mark">MR</span>
+      <span class="brand-name"><strong>MR</strong><small>React E-Reader</small></span>
+    </a>
+  </div>
+  <div class="topbar-context">
+    <span class="topbar-eyebrow">MR · READING SPACE</span>
+    <span class="topbar-title" id="currentChapterTitle">کتابخانه مطالعه</span>
+  </div>
+  <nav aria-label="ابزارهای مطالعه" class="topbar-tools">
+    <button aria-controls="globalSearchDialog" aria-haspopup="dialog" aria-label="جست‌وجوی سراسری فصل‌ها و سرفصل‌ها" class="tool-btn search-trigger" id="globalSearchToggle" type="button"><span aria-hidden="true" class="tool-icon">⌕</span><span class="tool-label">جست‌وجو</span></button>
+    <a aria-label="بانک مستقل سؤالات مصاحبه" class="tool-btn questions-nav-link" href="questions.html"><span aria-hidden="true" class="tool-icon">؟</span><span class="tool-label">بانک سؤال</span></a>
+    <div aria-label="تنظیم اندازه متن" class="toolbar-group font-tools">
+      <button aria-label="کوچک‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontDecrease" title="کوچک‌تر کردن قلم" type="button">A−</button>
+      <button aria-label="بزرگ‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontIncrease" title="بزرگ‌تر کردن قلم" type="button">A+</button>
+    </div>
+    <button aria-label="فعال‌کردن پوسته تاریک" aria-pressed="false" class="tool-btn theme-toggle" id="themeToggle" title="تغییر پوسته" type="button"><span aria-hidden="true" class="tool-icon" data-theme-icon="">☾</span></button>
+    <a aria-label="بازگشت به صفحه اصلی" class="tool-btn topbar-home-link" href="index.html"><span aria-hidden="true" class="tool-icon">⌂</span><span class="tool-label">خانه</span></a>
+    <div aria-label="جابجایی میان فصل‌ها" class="chapter-top-nav">
+      <a aria-label="فصل قبلی" class="tool-btn" href="index.html#toc" id="prevChapterTop"><span aria-hidden="true">→</span></a>
+      <a aria-label="فصل بعدی" class="tool-btn" href="index.html#toc" id="nextChapterTop"><span aria-hidden="true">←</span></a>
+    </div>
+  </nav>
+</header>
+<button aria-label="بستن فهرست فصل‌ها" class="drawer-backdrop" id="drawerBackdrop" type="button"></button>
+<aside aria-hidden="false" aria-label="فهرست فصل‌ها" class="reader-sidebar fixed right-0 z-50" id="readerSidebar">
+<div class="sidebar-heading">
+<div><h2>فهرست فصل‌ها</h2><div class="sidebar-subtitle" id="progressLabel">۲۰ فصل</div></div>
+<button aria-label="بستن فهرست" class="tool-btn sidebar-close" id="sidebarClose" type="button">✕</button>
+</div>
+<nav aria-label="ناوبری فصل‌ها"><ol class="toc-list" id="sidebarToc"></ol></nav>
+</aside>
+<main class="reader-main min-h-screen" id="mainContent" role="main">
+<div class="reader-shell mx-auto w-full">
+<div class="reader-layout grid items-start">
+<article aria-labelledby="chapterHeading" class="reader-article w-full" id="chapterArticle"><h1 class="chapter-title" id="chapterHeading">فصل دوم: HTML و CSS موردنیاز مصاحبه React</h1>
+<p>آمادگی مصاحبه شغلی | سطح هدف: Mid-Level | آموزش مفهومی و بدون کدنویسی</p>
+<p>این فصل برای یک برنامه‌نویس React بسیار مهم است؛ چون هرچقدر هم در React حرفه‌ای باشی، اگر HTML و CSS را عمیق نشناسی، در طراحی رابط کاربری، رفع مشکلات ظاهری، دسترس‌پذیری و ساخت صفحات Responsive با محدودیت روبه‌رو می‌شوی.</p>
+<p>یک تصور اشتباه میان بعضی از برنامه‌نویسان React وجود دارد: چون React از JSX و Component استفاده می‌کند، پس نیازی نیست HTML و CSS را عمیق بدانند.</p>
+<p>این تصور درست نیست.</p>
+<p>React جایگزین HTML و CSS نشده است؛ بلکه ابزارهایی برای مدیریت و توصیف رابط کاربری در اختیار ما قرار می‌دهد. در نهایت مرورگر همچنان باید ساختار HTML، قوانین CSS و رفتار تعاملی صفحه را پردازش کند.</p>
+<p>در این فصل، علاوه بر یادگیری مفاهیم پایه، به نکاتی می‌پردازیم که معمولاً مصاحبه‌کننده‌ها برای تشخیص تفاوت یک برنامه‌نویس Junior و Mid-Level درباره آن‌ها سؤال می‌کنند.</p>
+<h2 id="بخش-اول-html-و-ساختار-معنایی-صفحات-1">بخش اول: HTML و ساختار معنایی صفحات</h2>
+<h2 id="۱-html-semantic-2">۱. HTML Semantic</h2>
+<h3 id="۱-۱-html-semantic-چیست-3">۱.۱. HTML Semantic چیست؟</h3>
+<p>Semantic به معنای معناشناختی است.</p>
+<p>HTML Semantic یعنی استفاده از عناصر HTML بر اساس معنا و مسئولیت واقعی آن‌ها در ساختار صفحه، نه صرفاً بر اساس شکل ظاهری یا کاربرد نمایشی آن‌ها.</p>
+<p>به زبان ساده، هر عنصر HTML باید تا حد امکان نشان دهد که محتوای داخل آن چه معنایی دارد.</p>
+<p>برای مثال، فرض کن در یک صفحه فروشگاهی بخش‌هایی مانند موارد زیر داریم:</p>
+<p>سربرگ سایت</p>
+<p>منوی اصلی</p>
+<p>محتوای اصلی</p>
+<p>فهرست محصولات</p>
+<p>مقالات آموزشی</p>
+<p>اطلاعات جانبی</p>
+<p>پاورقی سایت</p>
+<p>از نظر ظاهری می‌توان تمام این بخش‌ها را با یک نوع عنصر عمومی ایجاد کرد و با CSS به آن‌ها ظاهر متفاوت داد.</p>
+<p>اما مشکل این است که ساختار HTML هیچ اطلاعات معنایی مشخصی درباره مسئولیت هر قسمت ارائه نمی‌دهد.</p>
+<p>HTML Semantic این مشکل را برطرف می‌کند.</p>
+<h3 id="۱-۲-چرا-semantic-html-اهمیت-دارد-4">۱.۲. چرا Semantic HTML اهمیت دارد؟</h3>
+<p>چهار دلیل اصلی وجود دارد:</p>
+<h2 id="۱-افزایش-accessibility-5">۱. افزایش Accessibility</h2>
+<p>ابزارهای کمکی، مانند Screen Readerها، می‌توانند معنا و نقش عناصر را تشخیص دهند.</p>
+<p>برای مثال، وقتی یک بخش با عنصر مخصوص Navigation ساخته شده باشد، کاربر نابینا راحت‌تر می‌تواند آن را به‌عنوان منوی پیمایش شناسایی کند.</p>
+<h2 id="۲-بهبود-seo-6">۲. بهبود SEO</h2>
+<p>ساختار معنایی به موتورهای جست‌وجو کمک می‌کند محتوای صفحه و ارتباط بخش‌های مختلف آن را بهتر درک کنند.</p>
+<p>البته Semantic HTML به‌تنهایی تضمین‌کننده رتبه بهتر در گوگل نیست.</p>
+<h2 id="۳-افزایش-خوانایی-و-نگهداری-کد-7">۳. افزایش خوانایی و نگهداری کد</h2>
+<p>وقتی توسعه‌دهنده دیگری ساختار صفحه را بررسی می‌کند، بهتر متوجه مسئولیت قسمت‌های مختلف می‌شود.</p>
+<h2 id="۴-استفاده-از-قابلیت-های-native-مرورگر-8">۴. استفاده از قابلیت‌های Native مرورگر</h2>
+<p>عناصر معنایی بسیاری از رفتارهای استاندارد مرورگر را به‌صورت پیش‌فرض ارائه می‌دهند.</p>
+<p>برای مثال، عنصر Button رفتار صفحه‌کلید و Focus استاندارد دارد و لازم نیست تمام این رفتارها را از ابتدا پیاده‌سازی کنیم. </p>
+<p>MDN</p><p>+1</p>
+<h3 id="۱-۳-مهم-ترین-تگ-های-semantic-9">۱.۳. مهم‌ترین تگ‌های Semantic</h3>
+<p>تگ Header
+header برای معرفی سربرگ یک صفحه یا یک بخش مستقل استفاده می‌شود.</p>
+<p>معمولاً شامل موارد زیر است:</p>
+<p>لوگو</p>
+<p>عنوان</p>
+<p>منوی اصلی یا بخش‌هایی از منو</p>
+<p>اطلاعات ابتدایی بخش</p>
+<p>نکته: Header همیشه به معنای Header کل وب‌سایت نیست. یک Article یا Section نیز می‌تواند Header مستقل خود را داشته باشد.</p>
+<p>تگ Nav
+nav برای گروهی از لینک‌های مهم Navigation استفاده می‌شود.</p>
+<p>مثلاً:</p>
+<p>منوی اصلی سایت</p>
+<p>منوی حساب کاربری</p>
+<p>فهرست پیمایش بخش‌های یک مقاله</p>
+<p>نکته: هر مجموعه‌ای از لینک‌ها الزاماً نیاز به Nav ندارد؛ این عنصر برای بخش‌های اصلی پیمایش مناسب است.</p>
+<p>تگ Main
+main محتوای اصلی و منحصربه‌فرد صفحه را مشخص می‌کند.</p>
+<p>برای مثال، در صفحه محصول فروشگاه، اطلاعات اصلی محصول باید در محدوده محتوای اصلی قرار بگیرد.</p>
+<p>معمولاً یک صفحه نباید چند Main هم‌زمان و قابل‌نمایش داشته باشد.</p>
+<p>تگ Section
+section برای گروه‌بندی محتوایی که از نظر موضوعی یک بخش مستقل محسوب می‌شود، کاربرد دارد.</p>
+<p>برای مثال در یک صفحه اصلی فروشگاه:</p>
+<p>بخش محصولات جدید</p>
+<p>بخش محصولات پرفروش</p>
+<p>بخش تخفیف‌ها</p>
+<p>می‌توانند Sectionهای جداگانه باشند.</p>
+<p>نکته مهم: Section بهتر است معمولاً عنوان مشخصی داشته باشد تا هدف و موضوع آن معلوم باشد.</p>
+<p>تگ Article
+article برای محتوایی استفاده می‌شود که به‌صورت مستقل یا تقریباً مستقل قابل درک و انتشار باشد.</p>
+<p>مثال‌ها:</p>
+<p>مقاله خبری</p>
+<p>پست وبلاگ</p>
+<p>یک پست مستقل در شبکه اجتماعی</p>
+<p>کارت محتوایی مستقل با معنا و محتوای کامل</p>
+<p>تفاوت Section و Article این است که Section بیشتر یک بخش موضوعی از صفحه را تعریف می‌کند، اما Article یک واحد محتوایی مستقل را مشخص می‌کند.</p>
+<p>تگ Aside
+aside برای محتوای جانبی مرتبط با محتوای اصلی استفاده می‌شود.</p>
+<p>مثلاً:</p>
+<p>مطالب مرتبط</p>
+<p>اطلاعات تکمیلی</p>
+<p>Sidebar</p>
+<p>تبلیغات مرتبط با موضوع صفحه</p>
+<p>تگ Footer
+footer برای اطلاعات پایانی صفحه یا یک بخش مستقل استفاده می‌شود.</p>
+<p>می‌تواند شامل اطلاعات نویسنده، لینک‌های تکمیلی، اطلاعات تماس و اطلاعات حقوقی باشد.</p>
+<p>تگ Figure و Figcaption
+figure برای محتوای مستقل مانند تصویر، نمودار یا نمودار آماری استفاده می‌شود.</p>
+<p>figcaption توضیح یا عنوان مربوط به آن محتوا را مشخص می‌کند.</p>
+<p>تگ Details و Summary
+این دو عنصر برای ایجاد بخشی با قابلیت باز و بسته شدن محتوای تکمیلی استفاده می‌شوند.</p>
+<p>برای مثال، در بخش سؤالات متداول می‌توان سؤال را در Summary و پاسخ را در Details قرار داد.</p>
+<p>این عناصر رفتار تعاملی Native مرورگر دارند.</p>
+<p>سایر تگ‌های معنایی مهم</p><p>تگ</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table reference-table" data-enhanced-table="true" dir="rtl" role="table"><caption>کاربرد</caption><tbody><tr><th scope="row">time</th><td>مشخص‌کردن زمان یا تاریخ</td></tr><tr><th scope="row">mark</th><td>برجسته‌کردن بخشی از متن</td></tr><tr><th scope="row">address</th><td>اطلاعات تماس مرتبط با صفحه یا محتوا</td></tr><tr><th scope="row">blockquote</th><td>نقل‌قول طولانی</td></tr><tr><th scope="row">cite</th><td>عنوان یک اثر یا منبع مورد ارجاع</td></tr><tr><th scope="row">search</th><td>مشخص‌کردن بخش جست‌وجو</td></tr><tr><th scope="row">output</th><td>نمایش نتیجه محاسبه یا عملیات</td></tr><tr><th scope="row">progress</th><td>نمایش میزان پیشرفت</td></tr><tr><th scope="row">meter</th><td>نمایش مقدار در یک محدوده مشخص</td></tr></tbody></table>
+<h3 id="۱-۴-ساختار-معنایی-headingها-10">۱.۴. ساختار معنایی Headingها</h3>
+<p>تگ‌های Heading برای تعریف سلسله‌مراتب عنوان‌ها استفاده می‌شوند.</p>
+<p>از Heading سطح اول تا ششم داریم.</p>
+<p>این ساختار باید بر اساس اهمیت و ارتباط محتوایی باشد، نه صرفاً اندازه ظاهری متن.</p>
+<p>برای مثال، فرض کن یک مقاله آموزشی درباره React داریم:</p>
+<p>عنوان اصلی مقاله</p>
+<p>عنوان بخش JavaScript</p>
+<p>زیرعنوان Closure</p>
+<p>زیرعنوان Scope</p>
+<p>این ساختار باید یک سلسله‌مراتب منطقی داشته باشد.</p>
+<h3 id="نکته-مهم-مصاحبه-ای-11">نکته مهم مصاحبه‌ای:</h3>
+<p>بزرگ‌کردن فونت یک عنوان با CSS جایگزین انتخاب صحیح Heading نیست.</p>
+<p>همچنین انتخاب Heading بر اساس اندازه ظاهری آن اشتباه است. عنوان‌ها باید بر اساس ساختار محتوایی مرتب شوند.</p>
+<h3 id="۱-۵-تفاوت-section-و-div-12">۱.۵. تفاوت Section و Div</h3>
+<p>این یکی از سؤالات رایج مصاحبه است.</p>
+<p>Div: یک Container عمومی و بدون معنای خاص است.</p>
+<p>Section: یک بخش موضوعی و معنایی از محتوا را مشخص می‌کند.</p>
+<p>برای مثال اگر صرفاً به یک Container برای مدیریت Layout نیاز داشته باشیم، Div مناسب است.</p>
+<p>اما اگر قسمتی از صفحه یک موضوع مستقل، مانند معرفی ویژگی‌های محصول، داشته باشد، Section مناسب‌تر است.</p>
+<p>نباید تمام Divها را به‌صورت اجباری با Section جایگزین کرد.</p>
+<h3 id="سؤال-مصاحبه-ای-13">سؤال مصاحبه‌ای</h3>
+<p>چرا استفاده از Semantic HTML در پروژه React مهم است؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>Semantic HTML باعث می‌شود ساختار رابط کاربری معنا و نقش مشخصی داشته باشد. این موضوع به Accessibility، تعامل بهتر با Screen Readerها، قابلیت نگهداری پروژه و درک بهتر ساختار محتوا توسط ابزارهای مختلف کمک می‌کند. در React نیز Componentها باید HTML معنایی مناسبی تولید کنند؛ چون React مسئولیت معنایی HTML را حذف نمی‌کند.</p>
+<h2 id="۲-تگ-های-معنایی-و-غیرمعنایی-14">۲. تگ‌های معنایی و غیرمعنایی</h2>
+<h3 id="۲-۱-تگ-غیرمعنایی-چیست-15">۲.۱. تگ غیرمعنایی چیست؟</h3>
+<p>تگ غیرمعنایی عنصری است که به‌صورت پیش‌فرض معنای محتوایی مشخصی ندارد.</p>
+<p>مهم‌ترین نمونه‌ها:</p>
+<p>div</p>
+<p>span</p>
+<p>این عناصر بیشتر برای گروه‌بندی و سازمان‌دهی قسمت‌های مختلف صفحه کاربرد دارند.</p>
+<p>Div
+Div یک Container عمومی است که معمولاً به‌عنوان عنصر Block در جریان عادی صفحه رفتار می‌کند.</p>
+<p>کاربردها:</p>
+<p>گروه‌بندی عناصر</p>
+<p>ایجاد ساختار Layout</p>
+<p>تعیین محدوده استایل</p>
+<p>ایجاد Container برای Componentها</p>
+<p>Span
+Span یک عنصر عمومی Inline است.</p>
+<p>معمولاً برای گروه‌بندی بخش کوچکی از متن یا محتوا استفاده می‌شود؛ بدون اینکه به‌طور پیش‌فرض یک خط جدید ایجاد کند.</p>
+<h3 id="۲-۲-تفاوت-semantic-و-non-semantic-16">۲.۲. تفاوت Semantic و Non-Semantic</h3>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">Semantic</th><th scope="col">Non-Semantic</th></tr></thead><tbody><tr><th scope="row">معنای مشخص</th><td>دارد</td><td>ندارد</td></tr></tbody></table>
+<h3 id="نقش-محتوایی-17">نقش محتوایی</h3>
+<p>مشخص است</p>
+<p>عمومی است</p>
+<p>Accessibility</p>
+<p>معمولاً بهتر و Native</p>
+<p>نیازمند معنادهی یا رفتار تکمیلی در صورت استفاده تعاملی</p>
+<p>خوانایی ساختار</p>
+<p>بالاتر</p>
+<p>وابسته به نام‌گذاری و ساختار</p>
+<p>مثال</p>
+<p>Main، Nav، Article</p>
+<p>Div، Span</p>
+<h3 id="۲-۳-آیا-div-همیشه-بد-است-18">۲.۳. آیا Div همیشه بد است؟</h3>
+<p>خیر.</p>
+<p>این یکی از برداشت‌های اشتباه در HTML است.</p>
+<p>Div یک عنصر بسیار کاربردی است و نباید تلاش کنیم تمام بخش‌های رابط کاربری را با تگ‌های Semantic جایگزین کنیم.</p>
+<p>اگر یک عنصر صرفاً برای Layout یا گروه‌بندی استفاده می‌شود و معنای مشخصی ندارد، Div انتخاب مناسبی است.</p>
+<p>مثال مفهومی در React
+فرض کن یک Component به نام ProductCard داری.</p>
+<p>این کارت شامل موارد زیر است:</p>
+<p>تصویر محصول</p>
+<p>عنوان محصول</p>
+<p>قیمت</p>
+<p>توضیحات</p>
+<p>دکمه خرید</p>
+<p>اگر این کارت یک واحد محتوایی مستقل باشد، استفاده از Article می‌تواند منطقی باشد.</p>
+<p>اما اگر داخل آن به یک Container عمومی برای تنظیم فاصله یا چیدمان نیاز داشته باشی، Div همچنان انتخاب مناسبی است.</p>
+<h3 id="۲-۴-تگ-های-semantic-تعاملی-19">۲.۴. تگ‌های Semantic تعاملی</h3>
+<p>دو عنصر مهم را نباید با هم اشتباه گرفت:</p>
+<p>Button: برای اجرای یک عملیات استفاده می‌شود.</p>
+<p>مثلاً:</p>
+<p>ثبت سفارش</p>
+<p>بازکردن Modal</p>
+<p>حذف محصول</p>
+<p>ذخیره اطلاعات</p>
+<p>Anchor یا Link: برای Navigation به یک مقصد استفاده می‌شود.</p>
+<p>مثلاً:</p>
+<p>رفتن به صفحه محصول</p>
+<p>مشاهده پروفایل</p>
+<p>ورود به صفحه درباره ما</p>
+<p>تفاوت این دو فقط ظاهری نیست؛ رفتار استاندارد مرورگر و قابلیت‌های دسترس‌پذیری آن‌ها متفاوت است.</p>
+<p>در React نیز باید این تمایز حفظ شود.</p>
+<h2 id="بخش-دوم-accessibility-و-فرم-های-html-20">بخش دوم: Accessibility و فرم‌های HTML</h2>
+<h2 id="۳-accessibility-در-html-21">۳. Accessibility در HTML</h2>
+<h3 id="۳-۱-accessibility-چیست-22">۳.۱. Accessibility چیست؟</h3>
+<p>Accessibility یا A11y به معنای دسترس‌پذیری است.</p>
+<p>یعنی طراحی و توسعه وب‌سایت و نرم‌افزار به شکلی که افراد با توانایی‌ها، شرایط و روش‌های تعامل متفاوت نیز بتوانند از آن استفاده کنند.</p>
+<p>برای مثال:</p>
+<p>افراد نابینا که از Screen Reader استفاده می‌کنند.</p>
+<p>افراد کم‌بینا که به بزرگ‌نمایی نیاز دارند.</p>
+<p>افرادی که نمی‌توانند از ماوس استفاده کنند.</p>
+<p>افرادی که فقط با صفحه‌کلید کار می‌کنند.</p>
+<p>افراد دارای محدودیت‌های حرکتی.</p>
+<p>افراد دارای محدودیت‌های شناختی یا یادگیری.</p>
+<p>یک توسعه‌دهنده Frontend باید تلاش کند رابط کاربری فقط برای افرادی که از ماوس، نمایشگر و شرایط عادی استفاده می‌کنند طراحی نشده باشد.</p>
+<h3 id="۳-۲-چرا-accessibility-اهمیت-دارد-23">۳.۲. چرا Accessibility اهمیت دارد؟</h3>
+<p>چهار دلیل اصلی:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. افزایش دسترسی کاربران به خدمات دیجیتال.</li>
+<li>2. ایجاد تجربه کاربری بهتر برای طیف وسیع‌تری از افراد.</li>
+<li>3. سازگاری بهتر با ابزارهای کمکی.</li>
+<li>4. رعایت استانداردهای دسترس‌پذیری و الزامات قانونی در محیط‌هایی که این استانداردها لازم هستند.</li>
+</ol>
+<p>یکی از چارچوب‌های مهم در این زمینه WCAG است.</p>
+<h3 id="۳-۳-اصول-چهارگانه-wcag-24">۳.۳. اصول چهارگانه WCAG</h3>
+<p>استاندارد WCAG چهار اصل بنیادین دارد که با عبارت POUR شناخته می‌شوند:</p>
+<p>Perceivable — قابل ادراک</p>
+<p>اطلاعات و اجزای رابط کاربری باید برای کاربر قابل درک و دریافت باشند.</p>
+<p>Operable — قابل استفاده</p>
+<p>کاربر باید بتواند با اجزای صفحه تعامل کند؛ از جمله با صفحه‌کلید.</p>
+<p>Understandable — قابل فهم</p>
+<p>محتوا و رفتار رابط کاربری باید قابل درک و قابل پیش‌بینی باشند.</p>
+<p>Robust — پایدار و سازگار</p>
+<p>محتوا باید با مرورگرها و فناوری‌های کمکی سازگار باشد.</p>
+<h3 id="۳-۴-screen-reader-چیست-25">۳.۴. Screen Reader چیست؟</h3>
+<p>Screen Reader نرم‌افزاری است که محتوای قابل‌درک صفحه را برای کاربر می‌خواند یا به شکل قابل‌دسترسی دیگری ارائه می‌کند.</p>
+<p>نمونه‌ها:</p>
+<p>NVDA</p>
+<p>JAWS</p>
+<p>VoiceOver</p>
+<p>TalkBack</p>
+<p>برای مثال وقتی کاربر روی یک دکمه قرار می‌گیرد، Screen Reader باید بتواند اطلاعاتی مانند موارد زیر را تشخیص دهد:</p>
+<p>نام دکمه</p>
+<h3 id="نقش-آن-26">نقش آن</h3>
+<p>وضعیت آن</p>
+<p>قابلیت تعامل با آن</p>
+<p>اگر یک دکمه صرفاً یک تصویر بدون نام دسترس‌پذیر باشد، ممکن است Screen Reader نتواند هدف آن را به‌درستی معرفی کند.</p>
+<h3 id="۳-۵-accessible-name-چیست-27">۳.۵. Accessible Name چیست؟</h3>
+<p>Accessible Name نامی است که فناوری کمکی برای معرفی یک عنصر به کاربر استفاده می‌کند.</p>
+<p>مثلاً یک آیکون جست‌وجو در Header داریم.</p>
+<p>از نظر بصری آیکون قابل تشخیص است؛ اما ممکن است Screen Reader فقط آن را به‌عنوان یک دکمه بدون نام معرفی کند.</p>
+<p>در چنین شرایطی باید برای آن نام دسترس‌پذیر مناسب تعریف شود.</p>
+<p>این نام می‌تواند از متن قابل مشاهده یا روش‌های مناسب HTML و ARIA تأمین شود.</p>
+<h3 id="۳-۶-alt-در-تصاویر-چیست-28">۳.۶. Alt در تصاویر چیست؟</h3>
+<p>ویژگی Alt برای ارائه متن جایگزین تصویر استفاده می‌شود.</p>
+<p>هدف آن این است که اگر تصویر برای کاربر قابل مشاهده یا دریافت نباشد، مفهوم یا نقش تصویر قابل انتقال باشد.</p>
+<p>دو حالت مهم داریم:</p>
+<p>تصویر محتوایی:</p>
+<p>مثلاً تصویر یک محصول فروشگاهی.</p>
+<p>متن جایگزین باید اطلاعات ضروری تصویر را بیان کند.</p>
+<p>تصویر تزئینی:</p>
+<p>مثلاً یک شکل پس‌زمینه که صرفاً برای زیبایی استفاده شده و اطلاعات مستقلی ارائه نمی‌دهد.</p>
+<p>این نوع تصویر معمولاً نباید Screen Reader را با توضیحات غیرضروری درگیر کند.</p>
+<p>نکته مصاحبه‌ای: متن Alt نباید صرفاً نام فایل تصویر باشد. باید متناسب با هدف و محتوای تصویر انتخاب شود.</p>
+<h3 id="۳-۷-keyboard-accessibility-29">۳.۷. Keyboard Accessibility</h3>
+<p>یکی از مهم‌ترین اصول Accessibility این است که کاربر بتواند بدون ماوس با رابط کاربری کار کند.</p>
+<p>مهم‌ترین کلیدها:</p>
+<p>کلید</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table reference-table" data-enhanced-table="true" dir="rtl" role="table"><caption>کاربرد</caption><tbody><tr><th scope="row">Tab</th><td>حرکت بین عناصر قابل Focus</td></tr><tr><th scope="row">Shift + Tab</th><td>حرکت معکوس</td></tr><tr><th scope="row">Enter</th><td>فعال‌سازی برخی کنترل‌ها و لینک‌ها</td></tr><tr><th scope="row">Space</th><td>فعال‌سازی دکمه‌ها و کنترل‌های مناسب</td></tr><tr><th scope="row">Escape</th><td>معمولاً بستن Dialog یا منو</td></tr><tr><th scope="row">Arrow Keys</th><td>پیمایش در برخی کنترل‌های پیچیده</td></tr></tbody></table>
+<h3 id="focus-چیست-30">Focus چیست؟</h3>
+<p>Focus مشخص می‌کند کدام عنصر در حال حاضر هدف تعامل ورودی کاربر است.</p>
+<p>مثلاً وقتی کاربر با Tab میان دکمه‌های صفحه حرکت می‌کند، عنصر فعال Focus می‌شود.</p>
+<p>عنصر دارای Focus باید از نظر بصری قابل تشخیص باشد.</p>
+<p>حذف کامل Outline بدون ارائه جایگزین مناسب یک اشتباه رایج است.</p>
+<h3 id="۳-۸-color-contrast-31">۳.۸. Color Contrast</h3>
+<p>کنتراست رنگ یعنی میزان تفاوت بصری میان رنگ متن و پس‌زمینه.</p>
+<p>اگر کنتراست ضعیف باشد، خواندن متن برای بسیاری از کاربران دشوار می‌شود.</p>
+<p>در WCAG معیارهای مشخصی برای نسبت کنتراست وجود دارد؛ برای متن معمولی در سطح AA نسبت ۴٫۵ به ۱ و برای متن بزرگ معمولاً ۳ به ۱ در نظر گرفته می‌شود.</p>
+<p>همچنین نباید تنها از رنگ برای انتقال معنا استفاده کرد.</p>
+<p>مثلاً اگر یک فیلد فرم اشتباه است، فقط قرمزکردن آن کافی نیست؛ باید پیام خطا یا علامت مناسب نیز وجود داشته باشد.</p>
+<h3 id="۳-۹-aria-چیست-32">۳.۹. ARIA چیست؟</h3>
+<p>ARIA مخفف Accessible Rich Internet Applications است.</p>
+<p>مجموعه‌ای از ویژگی‌هاست که اطلاعات تکمیلی درباره نقش، وضعیت و روابط عناصر رابط کاربری در اختیار فناوری‌های کمکی قرار می‌دهد.</p>
+<p>ARIA به‌خصوص برای رابط‌های پیچیده و کنترل‌هایی که معادل معنایی Native مناسبی ندارند، کاربرد دارد.</p>
+<p>سه دسته مهم ARIA:</p>
+<p>Role</p>
+<h3 id="نقش-یک-عنصر-را-مشخص-می-کند-33">نقش یک عنصر را مشخص می‌کند.</h3>
+<p>برای مثال عنصر نقش Dialog یا Tablist دارد.</p>
+<p>State</p>
+<p>وضعیت عنصر را مشخص می‌کند.</p>
+<p>برای مثال:</p>
+<p>باز یا بسته بودن</p>
+<p>انتخاب‌شدن</p>
+<p>فعال یا غیرفعال بودن</p>
+<p>Property</p>
+<p>ویژگی‌ها و اطلاعات تکمیلی درباره عنصر یا ارتباط آن با بخش‌های دیگر را مشخص می‌کند.</p>
+<p>قانون طلایی ARIA
+ابتدا باید از عناصر Native و Semantic HTML استفاده کرد.</p>
+<p>فقط زمانی که نیاز واقعی وجود دارد باید از ARIA برای تکمیل معنا و رفتار عناصر استفاده شود.</p>
+<p>ARIA به‌خودی‌خود رفتار تعاملی ایجاد نمی‌کند.</p>
+<p>برای مثال اگر یک Div را از نظر ARIA شبیه Button معرفی کنیم، خودبه‌خود قابلیت Focus، فعال‌سازی با صفحه‌کلید یا رفتار استاندارد Button را به دست نمی‌آورد. این رفتارها باید جداگانه پیاده‌سازی شوند.</p>
+<h3 id="۳-۱۰-accessibility-در-react-34">۳.۱۰. Accessibility در React</h3>
+<p>در پروژه‌های React باید به نکات زیر توجه داشته باشی:</p>
+<p>استفاده از HTML Semantic در Componentها.</p>
+<p>تعریف نام قابل‌دسترسی برای دکمه‌های آیکونی.</p>
+<p>مدیریت صحیح Focus در Modal.</p>
+<p>بازگرداندن Focus پس از بسته‌شدن Dialog.</p>
+<p>نمایش و اعلام مناسب پیام‌های خطا.</p>
+<p>رعایت ترتیب منطقی Headingها.</p>
+<p>استفاده صحیح از Label برای Inputها.</p>
+<p>اطمینان از قابل‌استفاده بودن صفحه با Keyboard.</p>
+<p>جلوگیری از تغییر ناگهانی و گیج‌کننده رابط کاربری.</p>
+<p>سؤال‌های مهم مصاحبه‌ای</p>
+<h3 id="سؤال-تفاوت-semantic-html-و-aria-چیست-35">سؤال: تفاوت Semantic HTML و ARIA چیست؟</h3>
+<p>پاسخ:</p>
+<p>Semantic HTML از عناصر استاندارد دارای معنا و رفتار مشخص استفاده می‌کند. ARIA اطلاعات تکمیلی درباره نقش، وضعیت و روابط عناصر در اختیار فناوری‌های کمکی قرار می‌دهد. اولویت با HTML معنایی Native است و ARIA زمانی استفاده می‌شود که نیاز تکمیلی وجود داشته باشد.</p>
+<p>سؤال: آیا یک Div می‌تواند جای Button را بگیرد؟</p>
+<p>پاسخ:</p>
+<p>از نظر ظاهری می‌توان Div را شبیه Button طراحی کرد، اما رفتار Native آن را ندارد. قابلیت Keyboard، Focus و نقش دسترس‌پذیری باید جداگانه پیاده‌سازی شوند. بنابراین انتخاب Button برای عملیاتی که ماهیت دکمه دارند صحیح‌تر است.</p>
+<p>سؤال: Placeholder چه تفاوتی با Label دارد؟</p>
+<p>پاسخ:</p>
+<p>Label نام و هدف فیلد را مشخص می‌کند و به‌صورت پایدار در اختیار کاربر و Screen Reader قرار می‌گیرد. Placeholder فقط یک راهنمای موقت داخل فیلد است و با واردکردن اطلاعات معمولاً ناپدید می‌شود؛ بنابراین جایگزین Label نیست.</p>
+<p>منبع مطالعاتی: MDN – HTML Accessibility و Google Chrome – Accessibility Guidance.</p>
+<h2 id="۴-فرم-ها-و-انواع-ورودی-ها-در-html-36">۴. فرم‌ها و انواع ورودی‌ها در HTML</h2>
+<p>فرم‌ها یکی از بخش‌های اصلی هر برنامه وب هستند.</p>
+<p>تقریباً تمام پروژه‌های واقعی React از فرم استفاده می‌کنند:</p>
+<p>ورود و ثبت‌نام</p>
+<p>ثبت سفارش</p>
+<p>ویرایش پروفایل</p>
+<p>ثبت محصول</p>
+<p>ارسال تیکت</p>
+<p>جست‌وجو</p>
+<p>فیلتر محصولات</p>
+<p>ثبت اطلاعات مشتری</p>
+<p>بنابراین شناخت عمیق HTML Forms برای مصاحبه ضروری است.</p>
+<h3 id="۴-۱-form-چیست-37">۴.۱. Form چیست؟</h3>
+<p>Form یک ساختار HTML برای دریافت اطلاعات از کاربر و ارسال آن به یک مقصد مشخص است.</p>
+<p>Form می‌تواند شامل موارد زیر باشد:</p>
+<p>Input</p>
+<p>Textarea</p>
+<p>Select</p>
+<p>Checkbox</p>
+<p>Radio</p>
+<p>Button</p>
+<p>سایر کنترل‌های فرم</p>
+<p>عنصر Form علاوه بر گروه‌بندی ورودی‌ها، رفتارهایی مانند ارسال اطلاعات، مقصد ارسال و نوع متد را نیز تعریف می‌کند.</p>
+<h3 id="۴-۲-اجزای-اصلی-فرم-38">۴.۲. اجزای اصلی فرم</h3>
+<p>Label
+Label عنوان یا توضیح مرتبط با ورودی را مشخص می‌کند.</p>
+<p>اهمیت آن در این است که کاربر بداند هر فیلد چه اطلاعاتی می‌خواهد.</p>
+<p>Input
+Input برای دریافت انواع مختلف داده از کاربر استفاده می‌شود.</p>
+<p>Textarea
+برای دریافت متن چندخطی و طولانی استفاده می‌شود.</p>
+<p>مثلاً:</p>
+<p>توضیحات محصول</p>
+<p>آدرس</p>
+<p>پیام کاربر</p>
+<p>شرح درخواست پشتیبانی</p>
+<p>Select
+برای انتخاب یک یا چند گزینه از فهرست مشخص کاربرد دارد.</p>
+<p>Option
+گزینه‌های موجود در Select را مشخص می‌کند.</p>
+<p>Button
+برای ارسال فرم یا اجرای عملیات مرتبط با آن استفاده می‌شود.</p>
+<p>Fieldset
+برای گروه‌بندی منطقی ورودی‌های مرتبط به کار می‌رود.</p>
+<p>Legend
+عنوان یا توضیح گروه ورودی‌های داخل Fieldset را مشخص می‌کند.</p>
+<p>برای مثال در یک فرم ثبت‌نام، می‌توان اطلاعات هویتی را از اطلاعات تماس جدا کرد.</p>
+<h3 id="۴-۳-انواع-input-39">۴.۳. انواع Input</h3>
+<p>یکی از سؤالات مهم مصاحبه شناخت انواع Input و کاربرد آن‌هاست.</p>
+<p>نوع Input</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table reference-table" data-enhanced-table="true" dir="rtl" role="table"><caption>کاربرد</caption><tbody><tr><th scope="row">text</th><td>دریافت متن معمولی</td></tr><tr><th scope="row">password</th><td>دریافت رمز عبور</td></tr><tr><th scope="row">email</th><td>دریافت آدرس ایمیل</td></tr><tr><th scope="row">number</th><td>دریافت مقدار عددی</td></tr><tr><th scope="row">tel</th><td>دریافت شماره تلفن</td></tr><tr><th scope="row">url</th><td>دریافت آدرس اینترنتی</td></tr><tr><th scope="row">search</th><td>ورودی جست‌وجو</td></tr><tr><th scope="row">date</th><td>انتخاب تاریخ</td></tr><tr><th scope="row">time</th><td>انتخاب ساعت</td></tr><tr><th scope="row">datetime-local</th><td>انتخاب تاریخ و ساعت محلی</td></tr><tr><th scope="row">month</th><td>انتخاب ماه</td></tr><tr><th scope="row">week</th><td>انتخاب هفته</td></tr><tr><th scope="row">checkbox</th><td>انتخاب مستقل گزینه‌ها</td></tr><tr><th scope="row">radio</th><td>انتخاب یک گزینه از یک گروه</td></tr><tr><th scope="row">file</th><td>انتخاب فایل</td></tr><tr><th scope="row">hidden</th><td>نگهداری مقدار پنهان در فرم</td></tr><tr><th scope="row">range</th><td>انتخاب مقدار از یک بازه</td></tr><tr><th scope="row">color</th><td>انتخاب رنگ</td></tr><tr><th scope="row">submit</th><td>ارسال فرم</td></tr><tr><th scope="row">reset</th><td>بازگرداندن ورودی‌ها به مقادیر اولیه</td></tr><tr><th scope="row">button</th><td>دکمه عمومی بدون رفتار پیش‌فرض ارسال فرم</td></tr></tbody></table>
+<p>نکته مهم: هر نوع Input رفتار، اعتبارسنجی اولیه و قابلیت‌های مرورگری مخصوصی دارد. </p>
+<p>MDN</p><p>+1</p>
+<h3 id="۴-۴-تفاوت-text-و-number-40">۴.۴. تفاوت Text و Number</h3>
+<p>Input از نوع Text برای دریافت متن آزاد استفاده می‌شود.</p>
+<p>Input از نوع Number برای مقادیر عددی طراحی شده و می‌تواند کنترل‌های مخصوص عدد و محدودیت‌های عددی داشته باشد.</p>
+<p>اما یک نکته مهم وجود دارد:</p>
+<p>شماره تلفن از نظر ماهیت یک عدد ریاضی نیست.</p>
+<p>شماره تلفن را بهتر است به‌عنوان رشته متنی در نظر بگیریم؛ چون ممکن است با صفر شروع شود یا شامل علامت‌هایی مانند پیش‌شماره کشور باشد.</p>
+<h3 id="۴-۵-تفاوت-checkbox-و-radio-41">۴.۵. تفاوت Checkbox و Radio</h3>
+<p>این دو کنترل بسیار شبیه به نظر می‌رسند، اما رفتار متفاوتی دارند.</p>
+<p>Checkbox:</p>
+<p>برای انتخاب مستقل گزینه‌ها استفاده می‌شود.</p>
+<p>مثلاً کاربر می‌تواند چند ویژگی موردنظر خود را هم‌زمان انتخاب کند:</p>
+<p>ارسال پیامک</p>
+<p>دریافت ایمیل</p>
+<p>دریافت اعلان</p>
+<p>Radio:</p>
+<p>برای انتخاب یک گزینه از میان چند گزینه هم‌گروه استفاده می‌شود.</p>
+<p>مثلاً کاربر باید فقط یکی از روش‌های پرداخت را انتخاب کند.</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">Checkbox</th><th scope="col">Radio</th></tr></thead><tbody><tr><th scope="row">انتخاب چند گزینه</th><td>بله</td><td>خیر</td></tr><tr><th scope="row">انتخاب مستقل</th><td>بله</td><td>به‌صورت گروهی</td></tr><tr><th scope="row">امکان لغو انتخاب</th><td>معمولاً بله</td><td>معمولاً با انتخاب گزینه دیگر</td></tr><tr><th scope="row">کاربرد</th><td>تنظیمات چندگانه</td><td>انتخاب یک حالت</td></tr></tbody></table>
+<h3 id="۴-۶-تفاوت-input-و-textarea-42">۴.۶. تفاوت Input و Textarea</h3>
+<p>Input معمولاً برای دریافت یک مقدار کوتاه و تک‌خطی استفاده می‌شود.</p>
+<p>Textarea برای متن چندخطی مناسب است.</p>
+<p>مثلاً:</p>
+<p>نام مشتری: Input</p>
+<p>ایمیل: Input</p>
+<p>توضیحات خرابی دستگاه: Textarea</p>
+<h3 id="۴-۷-attributes-مهم-فرم-43">۴.۷. Attributes مهم فرم</h3>
+<p>Name
+نامی است که در فرآیند ارسال اطلاعات برای شناسایی فیلد استفاده می‌شود.</p>
+<p>فیلدی که Name مناسب نداشته باشد، در ارسال استاندارد فرم معمولاً به‌عنوان یک داده قابل‌شناسایی ارسال نمی‌شود.</p>
+<p>ID
+شناسه‌ای است که برای شناسایی عنصر در سند به کار می‌رود.</p>
+<p>یکی از کاربردهای مهم آن اتصال Label به Input است.</p>
+<p>ID باید در محدوده سند یکتا باشد.</p>
+<p>Value
+مقدار فعلی یا مقدار اولیه عنصر را مشخص می‌کند؛ نحوه کاربرد آن به نوع کنترل وابسته است.</p>
+<p>Placeholder
+یک راهنمای کوتاه برای نشان‌دادن نوع اطلاعات موردانتظار است.</p>
+<p>Required
+مشخص می‌کند تکمیل یک فیلد اجباری است.</p>
+<p>Disabled
+عنصر را غیرفعال می‌کند.</p>
+<p>Readonly
+اجازه تغییر مقدار را نمی‌دهد؛ اما عنصر همچنان معمولاً قابل Focus است و در ارسال استاندارد فرم می‌تواند همراه داده‌های دیگر ارسال شود.</p>
+<p>Min و Max
+برای تعیین محدوده مقدار در ورودی‌های مناسب استفاده می‌شوند.</p>
+<p>Minlength و Maxlength
+حداقل و حداکثر طول مقدار ورودی متنی را مشخص می‌کنند.</p>
+<p>Pattern
+برای تعریف یک الگوی اعتبارسنجی متنی استفاده می‌شود.</p>
+<p>Autocomplete
+به مرورگر کمک می‌کند نوع اطلاعات ورودی را تشخیص دهد و در صورت امکان اطلاعات مربوطه را پیشنهاد دهد.</p>
+<h3 id="۴-۸-تفاوت-disabled-و-readonly-44">۴.۸. تفاوت Disabled و Readonly</h3>
+<p>این سؤال بسیار مهمی است.</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">Disabled</th><th scope="col">Readonly</th></tr></thead><tbody><tr><th scope="row">قابل ویرایش</th><td>خیر</td><td>خیر</td></tr><tr><th scope="row">قابل Focus</th><td>معمولاً خیر</td><td>بله</td></tr><tr><th scope="row">ارسال در فرم استاندارد</th><td>معمولاً خیر</td><td>بله</td></tr><tr><th scope="row">ظاهر پیش‌فرض</th><td>غیرفعال</td><td>قابل مشاهده و فعال از نظر Focus</td></tr></tbody></table>
+<p>مثلاً اگر اطلاعات شناسه مشتری فقط برای مشاهده نمایش داده شود و قرار باشد هنگام ارسال فرم نیز ارسال شود، Readonly می‌تواند مناسب باشد.</p>
+<p>اما اگر یک فیلد تا زمان تکمیل مرحله قبلی نباید فعال شود، Disabled انتخاب مناسبی است.</p>
+<h3 id="۴-۹-form-validation-چیست-45">۴.۹. Form Validation چیست؟</h3>
+<p>Validation یعنی بررسی صحت اطلاعات ورودی.</p>
+<p>فرض کن کاربر در فرم ثبت‌نام ایمیلی نامعتبر وارد می‌کند.</p>
+<p>سیستم باید بتواند قبل از ارسال نهایی یا هنگام پردازش درخواست، مشکل را تشخیص دهد.</p>
+<p>دو نوع اعتبارسنجی داریم:</p>
+<p>Client-Side Validation</p>
+<p>اعتبارسنجی در مرورگر انجام می‌شود.</p>
+<p>مزایا:</p>
+<p>بازخورد سریع</p>
+<p>بهبود تجربه کاربری</p>
+<p>کاهش برخی درخواست‌های غیرضروری</p>
+<p>امکان استفاده از قابلیت‌های Native مرورگر</p>
+<p>Server-Side Validation</p>
+<p>اعتبارسنجی در Backend انجام می‌شود.</p>
+<p>مزایا:</p>
+<p>مرجع اصلی بررسی صحت اطلاعات</p>
+<p>جلوگیری از دست‌کاری اطلاعات سمت Client</p>
+<p>حفاظت از قوانین کسب‌وکار و امنیت سیستم</p>
+<h3 id="نکته-مهم-مصاحبه-ای-46">نکته مهم مصاحبه‌ای:</h3>
+<p>اعتبارسنجی سمت Client جایگزین اعتبارسنجی سمت Server نیست. کاربر می‌تواند محدودیت‌های Frontend را دور بزند؛ بنابراین Backend باید تمام داده‌های مهم را دوباره بررسی کند.</p>
+<h3 id="۴-۱۰-ویژگی-های-ارسال-فرم-47">۴.۱۰. ویژگی‌های ارسال فرم</h3>
+<p>سه مفهوم مهم:</p>
+<p>Action</p>
+<p>مقصد ارسال اطلاعات را مشخص می‌کند.</p>
+<p>Method</p>
+<p>روش ارسال را تعیین می‌کند.</p>
+<p>متدهای رایج GET و POST هستند.</p>
+<p>GET معمولاً برای دریافت اطلاعات و POST برای ارسال داده‌هایی که ممکن است باعث تغییر وضعیت شوند، مناسب است.</p>
+<p>Enctype</p>
+<p>نوع Encoding محتوای فرم را هنگام ارسال مشخص می‌کند.</p>
+<p>این ویژگی هنگام ارسال فایل اهمیت ویژه‌ای دارد.</p>
+<p>برای ارسال استاندارد فایل معمولاً از Multipart Form Data استفاده می‌شود.</p>
+<h3 id="۴-۱۱-فرم-ها-در-react-48">۴.۱۱. فرم‌ها در React</h3>
+<p>در React دو مفهوم مهم در مدیریت ورودی‌ها وجود دارد:</p>
+<p>Controlled Components</p>
+<p>در این حالت مقدار ورودی توسط State مربوط به React کنترل می‌شود.</p>
+<p>یعنی وضعیت Input با State برنامه هماهنگ است.</p>
+<p>مزایا:</p>
+<p>کنترل کامل بر داده</p>
+<p>امکان اعتبارسنجی لحظه‌ای</p>
+<p>امکان تغییر رفتار بر اساس State</p>
+<p>کنترل آسان وضعیت فرم</p>
+<p>Uncontrolled Components</p>
+<p>در این حالت مقدار ورودی عمدتاً توسط خود DOM مدیریت می‌شود و React در صورت نیاز از طریق Ref به مقدار آن دسترسی پیدا می‌کند.</p>
+<p>مزایا:</p>
+<h3 id="ساختار-ساده-تر-برای-برخی-فرم-ها-49">ساختار ساده‌تر برای برخی فرم‌ها</h3>
+<p>وابستگی کمتر به به‌روزرسانی State برای هر تغییر</p>
+<p>مناسب بعضی سناریوهای جمع‌آوری ساده داده</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">Controlled</th><th scope="col">Uncontrolled</th></tr></thead><tbody><tr><th scope="row">مالک مقدار</th><td>React State</td><td>DOM</td></tr><tr><th scope="row">دسترسی به مقدار</th><td>از State</td><td>معمولاً از Ref</td></tr><tr><th scope="row">کنترل لحظه‌ای</th><td>بیشتر</td><td>کمتر</td></tr><tr><th scope="row">اعتبارسنجی پویا</th><td>مناسب‌تر</td><td>نیازمند راهکار جداگانه</td></tr><tr><th scope="row">پیچیدگی مدیریت</th><td>ممکن است بیشتر باشد</td><td>در فرم ساده کمتر است</td></tr></tbody></table>
+<h3 id="سؤال-مصاحبه-ای-50">سؤال مصاحبه‌ای</h3>
+<p>چرا در فرم‌های React از Controlled Component استفاده می‌کنیم؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>زیرا با Controlled Components می‌توان وضعیت فیلدها را در State مدیریت کرد. این کار امکان اعتبارسنجی، مدیریت خطا، غیرفعال‌کردن دکمه ارسال و وابسته‌کردن رفتار فرم به داده‌های ورودی را فراهم می‌کند.</p>
+<p>منبع: MDN – HTML Forms و MDN – Form Structure.</p>
+<h2 id="بخش-سوم-اصول-اصلی-css-51">بخش سوم: اصول اصلی CSS</h2>
+<h2 id="۵-css-box-model-52">۵. CSS Box Model</h2>
+<p>این مبحث یکی از بنیادی‌ترین مفاهیم CSS است و در مصاحبه‌های Frontend بسیار پرتکرار است.</p>
+<h3 id="۵-۱-box-model-چیست-53">۵.۱. Box Model چیست؟</h3>
+<p>مرورگر برای نمایش عناصر HTML، آن‌ها را به‌صورت Box یا جعبه در نظر می‌گیرد.</p>
+<p>CSS Box Model مشخص می‌کند هر عنصر چه ابعادی دارد و فضای اطراف آن چگونه محاسبه می‌شود.</p>
+<p>هر Box از چهار قسمت اصلی تشکیل شده است:</p>
+<p>Box Model Demystified: Margin, Border, Padding &amp; Content - Euron Daily | Euron Community</p>
+<h2 id="۱-content-54">۱. Content</h2>
+<p>Content محدوده اصلی محتوای عنصر است.</p>
+<p>ممکن است شامل موارد زیر باشد:</p>
+<p>متن</p>
+<p>تصویر</p>
+<p>ویدئو</p>
+<p>سایر عناصر داخلی</p>
+<p>عرض و ارتفاع محتوای اصلی با مفاهیمی مانند Width و Height ارتباط دارند.</p>
+<h2 id="۲-padding-55">۲. Padding</h2>
+<p>Padding فاصله داخلی بین Content و Border است.</p>
+<p>برای مثال، وقتی در یک کارت محصول فضای داخلی بین متن و مرز کارت وجود دارد، این فاصله Padding است.</p>
+<p>Padding بخشی از فضای داخلی جعبه محسوب می‌شود.</p>
+<h2 id="۳-border-56">۳. Border</h2>
+<p>Border مرز اطراف محتوا و Padding است.</p>
+<p>می‌توان ضخامت، رنگ و نوع آن را مشخص کرد.</p>
+<h2 id="۴-margin-57">۴. Margin</h2>
+<p>Margin فضای خارجی اطراف عنصر است.</p>
+<p>برای ایجاد فاصله میان دو عنصر مجاور استفاده می‌شود.</p>
+<h3 id="۵-۲-محاسبه-ابعاد-box-58">۵.۲. محاسبه ابعاد Box</h3>
+<p>فرض کن یک عنصر دارای مشخصات زیر باشد:</p>
+<p>عرض محتوا: ۳۰۰ پیکسل</p>
+<p>Padding چپ و راست: هرکدام ۲۰ پیکسل</p>
+<p>Border چپ و راست: هرکدام ۲ پیکسل</p>
+<p>Margin چپ و راست: هرکدام ۱۰ پیکسل</p>
+<p>در مدل پیش‌فرض Content Box:</p>
+<figure aria-label="محاسبه ابعاد جعبه در مدل Content Box" class="box-model-equation" role="group"><div class="box-equation-track"><span class="equation-token equation-value">300</span><span class="equation-token equation-symbol">+</span><span class="equation-token equation-value">40</span><span class="equation-token equation-symbol">+</span><span class="equation-token equation-value">4</span><span class="equation-token equation-symbol">=</span><span class="equation-token equation-value equation-result">344</span><span class="equation-token equation-value equation-result"> px</span></div><p class="equation-repeat">300+40+4=344 px</p><p class="equation-description">عرض خود جعبه تا لبه Border برابر ۳۴۴ پیکسل است.</p></figure>
+<p>با اضافه‌کردن Margin، فضای افقی اشغال‌شده در Layout برابر ۳۶۴ پیکسل خواهد بود.</p>
+<p>این تفاوت در طراحی Responsive بسیار مهم است.</p>
+<h3 id="۵-۳-box-sizing-چیست-59">۵.۳. Box Sizing چیست؟</h3>
+<p>یکی از Propertyهای مهم CSS است که تعیین می‌کند Width و Height چگونه محاسبه شوند.</p>
+<p>دو مقدار مهم دارد:</p>
+<p>Content Box</p>
+<p>در این مدل Width و Height فقط اندازه Content را مشخص می‌کنند.</p>
+<p>Padding و Border به ابعاد نهایی اضافه می‌شوند.</p>
+<p>Border Box</p>
+<p>در این مدل Width و Height شامل Content، Padding و Border هستند.</p>
+<p>به همین دلیل محاسبه ابعاد عناصر برای Layout معمولاً قابل‌پیش‌بینی‌تر می‌شود.</p>
+<p>مقایسه مفهومی</p>
+<p>Content Box</p><p>Width فقط محتواست</p>
+<p>Content</p>
+<p>Padding و Border به عرض اضافه می‌شوند.</p>
+<p>Border Box</p><p>Width شامل مرزهاست</p>
+<p>Content</p>
+<p>Padding و Border داخل عرض مشخص‌شده‌اند.</p>
+<h3 id="۵-۴-margin-collapsing-چیست-60">۵.۴. Margin Collapsing چیست؟</h3>
+<p>یکی از نکات نسبتاً پیشرفته Box Model است.</p>
+<p>در برخی شرایط، Margin عمودی دو عنصر Block مجاور به‌جای جمع‌شدن با یکدیگر، ممکن است روی هم Collapse شوند.</p>
+<p>مثلاً اگر یک عنصر Margin Bottom برابر ۳۰ و عنصر بعدی Margin Top برابر ۲۰ داشته باشد، ممکن است فاصله نهایی ۳۰ باشد، نه ۵۰.</p>
+<p>این رفتار در همه شرایط اتفاق نمی‌افتد و به نوع عناصر و Context آن‌ها بستگی دارد.</p>
+<p>Marginهای افقی معمولاً به این شکل Collapse نمی‌شوند.</p>
+<h3 id="۵-۵-تفاوت-padding-و-margin-61">۵.۵. تفاوت Padding و Margin</h3>
+<p>این سؤال بسیار پرتکرار است.</p>
+<p>Padding: فاصله داخلی عنصر و محتوای آن را کنترل می‌کند.</p>
+<p>Margin: فاصله خارجی عنصر با عناصر اطراف را کنترل می‌کند.</p>
+<p>نکته: Padding بخشی از ناحیه Box است و پس‌زمینه عنصر می‌تواند آن را پوشش دهد؛ Margin خارج از Border قرار دارد.</p>
+<h3 id="۵-۶-کاربرد-box-model-در-react-62">۵.۶. کاربرد Box Model در React</h3>
+<p>فرض کن در یک فروشگاه ۳ ستون محصول داری.</p>
+<p>اگر ابعاد کارت‌ها، Padding و Border به‌درستی محاسبه نشوند، ممکن است کارت‌ها از Container بیرون بزنند یا در صفحات کوچک باعث Horizontal Scroll شوند.</p>
+<p>درک Box Model به تشخیص این مشکلات کمک می‌کند.</p>
+<h3 id="سؤالات-مصاحبه-ای-63">سؤالات مصاحبه‌ای</h3>
+<p>آیا Width شامل Padding و Border می‌شود؟</p>
+<p>پاسخ: بستگی به Box Sizing دارد. در Content Box شامل نمی‌شود؛ اما در Border Box شامل آن‌ها می‌شود.</p>
+<h3 id="تفاوت-margin-و-padding-چیست-64">تفاوت Margin و Padding چیست؟</h3>
+<p>پاسخ: Margin فضای بیرونی عنصر را مشخص می‌کند و Padding فاصله داخلی محتوا تا Border را تعیین می‌کند.</p>
+<p>منبع: MDN – CSS Box Model.</p>
+<h2 id="۶-css-specificity-و-inheritance-65">۶. CSS Specificity و Inheritance</h2>
+<p>این دو مفهوم از مهم‌ترین مفاهیم CSS هستند و دانستن آن‌ها برای رفع مشکلات ظاهری پروژه ضروری است.</p>
+<h3 id="۶-۱-css-cascade-چیست-66">۶.۱. CSS Cascade چیست؟</h3>
+<p>قبل از بررسی Specificity باید مفهوم Cascade را بشناسیم.</p>
+<p>Cascade به فرآیندی گفته می‌شود که مرورگر از طریق آن تصمیم می‌گیرد در صورت وجود چند قانون CSS برای یک ویژگی یکسان، کدام مقدار باید اعمال شود.</p>
+<p>فرض کن یک عنصر هم‌زمان چند قانون CSS دارد که رنگ متن آن را مشخص می‌کنند.</p>
+<p>مرورگر باید تصمیم بگیرد کدام قانون اولویت دارد.</p>
+<p>این تصمیم فقط بر اساس ترتیب نوشته‌شدن CSS نیست؛ بلکه چند عامل مهم در آن دخالت دارند.</p>
+<p>ترتیب کلی بررسی در مدل مدرن Cascade شامل این موارد است:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. ارتباط و تطابق قانون با عنصر.</li>
+<li>2. Origin و Importance قوانین.</li>
+<li>3. Cascade Layer.</li>
+<li>4. Specificity.</li>
+<li>5. Scoping Proximity در صورت استفاده از Scope.</li>
+<li>6. ترتیب تعریف قوانین.</li>
+</ol>
+<p>یعنی Specificity تنها یکی از مراحل تصمیم‌گیری مرورگر است. </p>
+<p>MDN</p><p>+1</p>
+<h3 id="۶-۲-specificity-چیست-67">۶.۲. Specificity چیست؟</h3>
+<p>Specificity یا میزان اختصاصی‌بودن Selector، معیاری است که مرورگر برای تعیین اولویت قوانین CSS استفاده می‌کند.</p>
+<p>به زبان ساده، اگر چند قانون CSS برای یک عنصر تعریف شده باشند، Selector اختصاصی‌تر می‌تواند اولویت بیشتری داشته باشد؛ البته در شرایطی که مراحل قبلی Cascade میان آن‌ها برابر باشد.</p>
+<p>دسته‌بندی Specificity</p><p>برای درک بهتر، Specificity را به چهار گروه تقسیم می‌کنیم:</p>
+<p>نوع Selector</p>
+<p>وزن</p>
+<p>Inline Style</p>
+<p>بالاتر از Selectorهای عادی نویسنده</p>
+<p>ID Selector</p>
+<p>گروه ID</p>
+<p>Class، Attribute و Pseudo-Class</p>
+<p>گروه Class</p>
+<p>Element و Pseudo-Element</p>
+<p>گروه Element</p>
+<p>برای مقایسه Selectorهای عادی، معمولاً سه بخش در نظر گرفته می‌شود:</p>
+<p>مدل محاسبه Specificity</p><p>A</p><p>ID</p>
+<p>B</p><p>Class / Attribute / Pseudo-Class</p>
+<p>C</p><p>Element / Pseudo-Element</p>
+<p>A، B و C به‌صورت گروهی و از چپ به راست مقایسه می‌شوند، نه به‌عنوان یک عدد اعشاری.</p>
+<p>مثلاً:</p>
+<p>یک ID در اولویت Specificity بالاتر از چند Class قرار می‌گیرد.</p>
+<p>یک Class از یک Element Selector اختصاصی‌تر است.</p>
+<p>چند Element Selector نمی‌توانند صرفاً با زیادشدن تعدادشان یک Class Selector را شکست دهند.</p>
+<p>این موضوع به مقایسه ستونی مربوط است، نه جمع ساده اعداد.</p>
+<h3 id="۶-۳-انواع-selector-و-میزان-specificity-آن-ها-68">۶.۳. انواع Selector و میزان Specificity آن‌ها</h3>
+<p>Universal Selector</p>
+<p>انتخاب‌گر عمومی است و به‌خودی‌خود وزن Specificity ندارد.</p>
+<p>Element Selector</p>
+<p>عنصر HTML را بر اساس نام آن انتخاب می‌کند.</p>
+<p>مثلاً تمام پاراگراف‌ها.</p>
+<p>Class Selector</p>
+<p>عناصری را که Class مشخصی دارند انتخاب می‌کند.</p>
+<p>ID Selector</p>
+<p>عنصری را که ID مشخص دارد انتخاب می‌کند.</p>
+<p>Attribute Selector</p>
+<p>عناصر را بر اساس Attribute آن‌ها انتخاب می‌کند.</p>
+<p>Pseudo-Class</p>
+<p>وضعیت یا شرایط خاص یک عنصر را مشخص می‌کند.</p>
+<p>مثلاً:</p>
+<p>Hover</p>
+<p>Focus</p>
+<p>Checked</p>
+<p>Disabled</p>
+<p>First Child</p>
+<p>Pseudo-Element</p>
+<p>برای هدف‌گیری بخش یا شبه‌عنصر خاصی از یک عنصر استفاده می‌شود.</p>
+<p>مثلاً:</p>
+<p>Before</p>
+<p>After</p>
+<p>First Letter</p>
+<h3 id="۶-۴-تفاوت-is-و-where-در-specificity-69">۶.۴. تفاوت :is و :where در Specificity</h3>
+<p>این موضوع کمی پیشرفته‌تر است، اما برای یک برنامه‌نویس Mid-Level ارزش دانستن دارد.</p>
+<p>:is() برای گروه‌بندی انتخاب‌گرها استفاده می‌شود و Specificity آن بر اساس اختصاصی‌ترین Selector موجود در آرگومان‌هایش محاسبه می‌شود.</p>
+<p>اما :where() از نظر Specificity همیشه وزن صفر دارد؛ حتی اگر داخل آن ID یا Class وجود داشته باشد.</p>
+<p>به همین دلیل Where برای نوشتن قوانین پایه و قابل‌جایگزینی در CSS مفید است.</p>
+<h3 id="۶-۵-inline-style-چیست-و-چه-اولویتی-دارد-70">۶.۵. Inline Style چیست و چه اولویتی دارد؟</h3>
+<p>Inline Style به استایلی گفته می‌شود که مستقیماً روی عنصر HTML تعریف شده است.</p>
+<p>این سبک در بسیاری از تعارض‌های معمول، از قوانین CSS نویسنده با Selectorهای عادی اولویت بیشتری دارد.</p>
+<p>اما نباید تصور کنی Inline Style همیشه بالاترین اولویت مطلق را دارد؛ Origin، Importance، Cascade Layer، Transition و Animation نیز در Cascade نقش دارند.</p>
+<h3 id="۶-۶-important-چیست-71">۶.۶. !important چیست؟</h3>
+<p>با استفاده از Important می‌توان اهمیت یک Declaration را افزایش داد.</p>
+<p>اما استفاده بیش‌ازحد از آن باعث مشکلاتی می‌شود:</p>
+<p>سخت‌شدن Override کردن استایل‌ها</p>
+<p>پیچیده‌شدن مدیریت CSS</p>
+<p>ایجاد وابستگی میان Componentها</p>
+<p>دشوارشدن نگهداری پروژه</p>
+<p>ایجاد جنگ Specificity</p>
+<p>در پروژه حرفه‌ای، بهتر است به‌جای حل هر مشکل با Important، علت تعارض CSS شناسایی شود.</p>
+<h3 id="۶-۷-inheritance-چیست-72">۶.۷. Inheritance چیست؟</h3>
+<p>Inheritance به معنای وراثت است.</p>
+<p>یعنی برخی ویژگی‌های CSS از عنصر والد به عناصر فرزند منتقل می‌شوند.</p>
+<p>برای مثال، وقتی رنگ متن یک عنصر والد مشخص شود، ممکن است عناصر فرزند نیز همان رنگ را دریافت کنند.</p>
+<h3 id="ویژگی-های-قابل-وراثت-73">ویژگی‌های قابل وراثت</h3>
+<p>از ویژگی‌هایی که معمولاً به‌صورت پیش‌فرض به ارث می‌رسند:</p>
+<p>color</p>
+<p>font-family</p>
+<p>font-size</p>
+<p>font-weight</p>
+<p>line-height</p>
+<p>text-align</p>
+<h3 id="ویژگی-های-غیرقابل-وراثت-74">ویژگی‌های غیرقابل وراثت</h3>
+<p>بسیاری از ویژگی‌ها به‌صورت پیش‌فرض از والد به فرزند منتقل نمی‌شوند:</p>
+<p>margin</p>
+<p>padding</p>
+<p>border</p>
+<p>width</p>
+<p>height</p>
+<p>position</p>
+<p>background</p>
+<p>البته با مقادیر مخصوصی می‌توان رفتار وراثتی را تغییر داد.</p>
+<h3 id="۶-۸-مقادیر-مهم-inheritance-75">۶.۸. مقادیر مهم Inheritance</h3>
+<p>Inherit</p>
+<p>مقدار ویژگی را از والد دریافت می‌کند.</p>
+<p>Initial</p>
+<p>مقدار اولیه تعریف‌شده برای آن Property را اعمال می‌کند.</p>
+<p>Unset</p>
+<p>اگر ویژگی ذاتاً قابل‌وراثت باشد، مانند Inherit عمل می‌کند؛ در غیر این صورت مانند Initial.</p>
+<p>Revert</p>
+<p>مقدار را به وضعیت قبلی در Cascade، پیش از Origin یا لایه‌ای که مقدار فعلی را تعیین کرده، بازمی‌گرداند.</p>
+<h3 id="تفاوت-specificity-و-inheritance-76">تفاوت Specificity و Inheritance</h3>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">موضوع</th><th scope="col">Specificity</th><th scope="col">Inheritance</th></tr></thead><tbody><tr><th scope="row">مفهوم</th><td>اولویت قوانین CSS</td><td>انتقال ویژگی از والد به فرزند</td></tr><tr><th scope="row">هدف</th><td>حل تعارض قوانین</td><td>تعیین مقدار پیش‌فرض فرزند از والد</td></tr></tbody></table>
+<p>وابستگی</p>
+<p>Selectorها و Cascade</p>
+<h3 id="ساختار-dom-و-نوع-property-77">ساختار DOM و نوع Property</h3>
+<p>مثال</p>
+<p>ID از Class اختصاصی‌تر است</p>
+<p>رنگ متن می‌تواند از والد منتقل شود</p>
+<p>نکته مهم: Inheritance به این معنا نیست که قانون CSS والد با Specificity خودش روی همه فرزندان اعمال شده است. مقدار نهایی ویژگی فرزند از طریق قوانین خود فرزند و در صورت نبود مقدار مؤثر، وراثت تعیین می‌شود.</p>
+<h3 id="سؤال-مصاحبه-ای-78">سؤال مصاحبه‌ای</h3>
+<p>اگر دو قانون CSS با هم تعارض داشته باشند، مرورگر چطور تصمیم می‌گیرد؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>ابتدا قوانین نامرتبط را حذف می‌کند، سپس Origin و Importance و Cascade Layer را بررسی می‌کند. بعد Specificity را مقایسه می‌کند و در صورت برابر بودن، Scope و ترتیب تعریف قوانین در تصمیم‌گیری مؤثر می‌شوند. بنابراین صرفاً آخرین قانون نوشته‌شده همیشه برنده نیست.</p>
+<p>منبع: MDN – CSS Cascade و MDN – Specificity.</p>
+<h2 id="۷-position-و-display-79">۷. Position و Display</h2>
+<p>این دو مفهوم از مهم‌ترین ابزارهای کنترل Layout در CSS هستند.</p>
+<p>برای درک آن‌ها ابتدا باید مفهوم Normal Flow را بشناسی.</p>
+<h3 id="۷-۱-normal-flow-چیست-80">۷.۱. Normal Flow چیست؟</h3>
+<p>Normal Flow یا جریان عادی صفحه، نحوه قرارگیری عناصر در صفحه بر اساس قواعد استاندارد Layout مرورگر است.</p>
+<p>در این حالت، عناصر براساس نوع نمایش خود کنار یکدیگر یا زیر یکدیگر قرار می‌گیرند.</p>
+<p>مثلاً:</p>
+<p>عناصر Block معمولاً از خط جدید شروع می‌شوند و فضای عرضی در دسترس را می‌گیرند.</p>
+<p>عناصر Inline در امتداد محتوای متنی قرار می‌گیرند و الزاماً خط جدید ایجاد نمی‌کنند.</p>
+<p>CSS می‌تواند این رفتار را با Display، Position، Flexbox و Grid تغییر دهد.</p>
+<h3 id="۷-۲-display-چیست-81">۷.۲. Display چیست؟</h3>
+<p>Display مشخص می‌کند عنصر از نظر نحوه چیدمان چه نوع Box یا Layout Contextی ایجاد کند.</p>
+<p>مقادیر بسیار مهم آن عبارت‌اند از:</p>
+<p>Display: Block</p><p>عنصر معمولاً:</p>
+<p>از خط جدید شروع می‌شود.</p>
+<p>عرض در دسترس را اشغال می‌کند.</p>
+<p>امکان کنترل ابعاد آن در شرایط معمول وجود دارد.</p>
+<p>با عناصر Block بعدی به‌صورت عمودی قرار می‌گیرد.</p>
+<p>نمونه مفهومی: Section و Div.</p>
+<p>Display: Inline
+عنصر در جریان متن قرار می‌گیرد.</p>
+<p>ویژگی‌ها:</p>
+<p>معمولاً باعث ایجاد خط جدید نمی‌شود.</p>
+<p>در امتداد محتوای متنی قرار می‌گیرد.</p>
+<p>رفتار Width و Height آن مانند عناصر Block نیست.</p>
+<p>نمونه مفهومی: Span.</p>
+<p>Display: Inline-Block
+ترکیبی از ویژگی‌های Inline و Block ارائه می‌دهد.</p>
+<p>یعنی:</p>
+<p>کنار عناصر Inline می‌تواند قرار بگیرد.</p>
+<p>مانند یک Box می‌توان ابعاد آن را کنترل کرد.</p>
+<p>Display: None
+عنصر را از جریان Layout خارج می‌کند و در نمایش معمول حضور ندارد.</p>
+<p>در این حالت فضای مربوط به عنصر نیز در Layout اشغال نمی‌شود.</p>
+<p>Display: Flex
+یک Flex Formatting Context ایجاد می‌کند و برای چیدمان یک‌بعدی مناسب است.</p>
+<p>Display: Grid
+یک Grid Formatting Context ایجاد می‌کند و برای چیدمان دوبعدی مناسب است.</p>
+<p>Display: Table
+رفتار مرتبط با Layout جدولی را ایجاد می‌کند.</p>
+<h3 id="تفاوت-display-none-و-visibility-hidden-82">تفاوت Display None و Visibility Hidden</h3>
+<p>این سؤال در مصاحبه بسیار مطرح می‌شود.</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">Display: None</th><th scope="col">Visibility: Hidden</th></tr></thead><tbody><tr><th scope="row">قابل مشاهده</th><td>خیر</td><td>خیر</td></tr><tr><th scope="row">فضای Layout</th><td>حذف می‌شود</td><td>حفظ می‌شود</td></tr><tr><th scope="row">معمولاً قابل تعامل</th><td>خیر</td><td>خیر</td></tr><tr><th scope="row">کاربرد</th><td>حذف کامل از نمایش</td><td>مخفی‌کردن همراه با حفظ فضا</td></tr></tbody></table>
+<p>نکته: Opacity صفر با هیچ‌کدام یکسان نیست. عنصر با Opacity صفر می‌تواند همچنان در Layout باقی بماند و بسته به وضعیتش امکان تعامل نیز داشته باشد.</p>
+<h3 id="۷-۳-position-چیست-83">۷.۳. Position چیست؟</h3>
+<p>Position مشخص می‌کند یک عنصر چگونه در Layout موقعیت‌گیری کند.</p>
+<p>پنج مقدار بسیار مهم دارد:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. Static</li>
+<li>2. Relative</li>
+<li>3. Absolute</li>
+<li>4. Fixed</li>
+<li>5. Sticky</li>
+</ol>
+<h2 id="۱-position-static-84">۱. Position Static</h2>
+<p>مقدار پیش‌فرض اکثر عناصر است.</p>
+<p>عنصر طبق Normal Flow در صفحه قرار می‌گیرد.</p>
+<p>در این وضعیت Offsetهایی مانند Top، Right، Bottom و Left معمولاً جایگاه عنصر را تغییر نمی‌دهند.</p>
+<h2 id="۲-position-relative-85">۲. Position Relative</h2>
+<p>عنصر همچنان جایگاه اصلی خودش را در Normal Flow حفظ می‌کند.</p>
+<p>اما می‌توان موقعیت ظاهری آن را نسبت به جایگاه اولیه خودش جابه‌جا کرد.</p>
+<p>نکته مهم: فضای اولیه عنصر همچنان در Layout حفظ می‌شود.</p>
+<p>همچنین یک عنصر Relative می‌تواند به‌عنوان مرجع موقعیت‌یابی برای برخی عناصر Absolute داخل خود عمل کند.</p>
+<h2 id="۳-position-absolute-86">۳. Position Absolute</h2>
+<p>عنصر از جریان عادی Layout خارج می‌شود.</p>
+<p>موقعیت آن با توجه به Containing Block مشخص می‌شود.</p>
+<p>در حالت متداول، نزدیک‌ترین جدی را که Position آن غیر Static است، به‌عنوان مرجع در نظر می‌گیریم.</p>
+<p>اما این تنها حالت ممکن نیست؛ بعضی ویژگی‌های دیگر مانند Transform نیز می‌توانند Containing Block ایجاد کنند.</p>
+<p>مثال کاربردی:</p>
+<p>فرض کن یک کارت محصول داریم و می‌خواهیم نشان تخفیف در گوشه بالای کارت قرار بگیرد، بدون اینکه ساختار محتوای کارت تحت تأثیر آن تغییر کند.</p>
+<p>Absolute برای چنین کاربردی مناسب است.</p>
+<h2 id="۴-position-fixed-87">۴. Position Fixed</h2>
+<p>عنصر در موقعیت ثابتی نسبت به Viewport قرار می‌گیرد و در حالت معمول با اسکرول صفحه جایگاه آن نسبت به پنجره نمایش تغییر نمی‌کند.</p>
+<p>کاربردها:</p>
+<p>دکمه بازگشت به بالا</p>
+<p>نوار ابزار ثابت</p>
+<p>دکمه پشتیبانی</p>
+<p>برخی Modalها و کنترل‌های شناور</p>
+<p>البته برخی ویژگی‌های اجداد عنصر می‌توانند Containing Block متفاوتی برای Fixed ایجاد کنند.</p>
+<h2 id="۵-position-sticky-88">۵. Position Sticky</h2>
+<p>Sticky ترکیبی از رفتار Relative و Fixed است.</p>
+<p>عنصر در ابتدا در جریان عادی قرار دارد، اما وقتی موقعیت اسکرول به آستانه تعیین‌شده برسد، رفتار چسبنده پیدا می‌کند.</p>
+<p>مثلاً در یک صفحه طولانی، می‌توان عنوان بخش یا Header را هنگام اسکرول در محدوده مشخصی نگه داشت.</p>
+<p>Sticky به شرایطی مانند تعیین آستانه و محدوده Scroll Container وابسته است.</p>
+<p>CSS Position Properties Explained: Complete Guide</p>
+<h3 id="۷-۴-تفاوت-position-relative-و-absolute-89">۷.۴. تفاوت Position Relative و Absolute</h3>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">Relative</th><th scope="col">Absolute</th></tr></thead><tbody><tr><th scope="row">حضور در Normal Flow</th><td>حفظ می‌شود</td><td>خارج می‌شود</td></tr><tr><th scope="row">فضای اولیه</th><td>حفظ می‌شود</td><td>حفظ نمی‌شود</td></tr><tr><th scope="row">مبنای جابه‌جایی</th><td>موقعیت اولیه</td><td>Containing Block</td></tr><tr><th scope="row">کاربرد</th><td>جابه‌جایی محدود یا ساخت مرجع</td><td>قرارگیری مستقل نسبت به مرجع</td></tr></tbody></table>
+<h3 id="۷-۵-z-index-چیست-90">۷.۵. Z-Index چیست؟</h3>
+<p>Z-Index برای کنترل ترتیب قرارگیری عناصر در محور عمق یا Z استفاده می‌شود.</p>
+<p>فرض کن یک Dropdown Menu روی کارت محصول باز می‌شود.</p>
+<p>اگر Dropdown پشت بخش دیگری قرار بگیرد، ممکن است نیاز باشد ترتیب لایه‌ها اصلاح شود.</p>
+<p>در چنین شرایطی Z-Index می‌تواند مؤثر باشد.</p>
+<p>اما یک نکته بسیار مهم وجود دارد:</p>
+<p>Z-Index در چارچوب Stacking Context کار می‌کند.</p>
+<p>یعنی اگر یک عنصر داخل یک Stacking Context محدود باشد، صرفاً زیادکردن Z-Index آن الزاماً باعث نمی‌شود از تمام عناصر خارج آن Stacking Context بالاتر برود.</p>
+<h3 id="stacking-context-چیست-91">Stacking Context چیست؟</h3>
+<p>Stacking Context یک محدوده مستقل برای ترتیب رسم عناصر در محور Z است.</p>
+<p>مواردی مانند:</p>
+<p>Position همراه با Z-Index مناسب</p>
+<p>Opacity کمتر از یک</p>
+<p>Transform</p>
+<p>بعضی کاربردهای Filter</p>
+<p>برخی ویژگی‌های Containment</p>
+<p>می‌توانند Stacking Context جدید ایجاد کنند.</p>
+<h3 id="سؤال-مصاحبه-ای-92">سؤال مصاحبه‌ای</h3>
+<p>چرا با وجود Z-Index بسیار بالا، یک Modal پشت عنصر دیگری قرار می‌گیرد؟</p>
+<p>پاسخ:</p>
+<p>ممکن است Modal در یک Stacking Context پایین‌تر قرار گرفته باشد. Z-Index یک عنصر فقط در چارچوب لایه‌بندی مربوط به خودش معنا پیدا می‌کند؛ بنابراین باید Stacking Context والدها و نحوه ایجاد آن‌ها بررسی شود.</p>
+<h2 id="۸-flexbox-و-grid-93">۸. Flexbox و Grid</h2>
+<p>این قسمت از مهم‌ترین بخش‌های CSS برای توسعه‌دهندگان React است.</p>
+<p>تقریباً در همه پروژه‌های مدرن Frontend از Flexbox و Grid برای طراحی Layout استفاده می‌شود.</p>
+<h3 id="۸-۱-flexbox-چیست-94">۸.۱. Flexbox چیست؟</h3>
+<p>Flexbox مخفف Flexible Box Layout است.</p>
+<p>یک سیستم Layout برای چیدمان عناصر در یک بُعد است.</p>
+<p>یعنی تمرکز اصلی آن روی یک ردیف یا یک ستون است.</p>
+<p>Flexbox برای مواردی مانند این‌ها بسیار مناسب است:</p>
+<p>Header</p>
+<p>Navigation</p>
+<p>ردیف دکمه‌ها</p>
+<p>Toolbar</p>
+<p>چیدمان محتوای کارت</p>
+<p>ترازکردن آیکون و متن</p>
+<p>قرارگیری عناصر در کنار یکدیگر</p>
+<p>Flex 的對齊方式 - CSS 教學 | STEAM 教育學習網</p>
+<h3 id="۸-۲-مفاهیم-اصلی-flexbox-95">۸.۲. مفاهیم اصلی Flexbox</h3>
+<p>برای یادگیری Flexbox باید دو مفهوم اصلی را بشناسی:</p>
+<p>Flex Container</p>
+<p>عنصر والد که Layout Flexbox را فعال می‌کند.</p>
+<p>Flex Items</p>
+<p>عناصر فرزندی که مستقیماً داخل Flex Container قرار دارند.</p>
+<p>این نکته بسیار مهم است:</p>
+<p>بیشتر ویژگی‌های Layout مانند Justify Content و Align Items روی Container اعمال می‌شوند، اما ویژگی‌هایی مانند Flex Grow روی Itemها اعمال می‌شوند.</p>
+<h3 id="۸-۳-main-axis-و-cross-axis-96">۸.۳. Main Axis و Cross Axis</h3>
+<p>Flexbox دو محور اصلی دارد:</p>
+<p>Main Axis</p>
+<p>محور اصلی چیدمان عناصر است.</p>
+<p>Cross Axis</p>
+<p>محور عمود بر محور اصلی است.</p>
+<p>اگر جهت Flex Row باشد:</p>
+<p>Main Axis افقی است.</p>
+<p>Cross Axis عمودی است.</p>
+<p>اگر جهت Flex Column باشد:</p>
+<p>Main Axis عمودی است.</p>
+<p>Cross Axis افقی است.</p>
+<p>نکته بسیار مهم: این محورها با توجه به Direction و Writing Mode تعریف می‌شوند و نباید همیشه Main Axis را با محور افقی یکسان در نظر بگیری.</p>
+<h3 id="۸-۴-justify-content-چیست-97">۸.۴. Justify Content چیست؟</h3>
+<p>این ویژگی برای توزیع و ترازکردن Flex Itemها در امتداد Main Axis استفاده می‌شود.</p>
+<p>مقادیر مهم:</p>
+<p>مقدار</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table reference-table" data-enhanced-table="true" dir="rtl" role="table"><caption>مفهوم</caption><tbody><tr><th scope="row">flex-start</th><td>قرارگیری از ابتدای محور اصلی</td></tr><tr><th scope="row">flex-end</th><td>قرارگیری از انتهای محور اصلی</td></tr><tr><th scope="row">center</th><td>قرارگیری در مرکز</td></tr><tr><th scope="row">space-between</th><td>فاصله بین عناصر</td></tr><tr><th scope="row">space-around</th><td>فضای اطراف عناصر</td></tr><tr><th scope="row">space-evenly</th><td>فضای تقریباً مساوی میان و اطراف عناصر</td></tr></tbody></table>
+<h3 id="۸-۵-align-items-چیست-98">۸.۵. Align Items چیست؟</h3>
+<p>برای ترازکردن Flex Itemها در امتداد Cross Axis استفاده می‌شود.</p>
+<p>مقادیر مهم:</p>
+<p>Stretch</p>
+<p>Center</p>
+<p>Flex Start</p>
+<p>Flex End</p>
+<p>Baseline</p>
+<h3 id="تفاوت-align-items-و-justify-content-99">تفاوت Align Items و Justify Content</h3>
+<p>این سؤال بسیار پرتکرار است.</p>
+<p>Justify Content روی Main Axis عمل می‌کند.</p>
+<p>Align Items روی Cross Axis عمل می‌کند.</p>
+<p>بنابراین بسته به جهت Flex ممکن است هرکدام روی محور افقی یا عمودی قرار بگیرند.</p>
+<h3 id="۸-۶-flex-wrap-چیست-100">۸.۶. Flex Wrap چیست؟</h3>
+<p>به‌صورت پیش‌فرض ممکن است Flex Itemها تلاش کنند در یک خط باقی بمانند.</p>
+<p>Wrap اجازه می‌دهد در صورت کمبود فضا، عناصر به ردیف یا ستون بعدی منتقل شوند.</p>
+<p>مثلاً در نمایش مجموعه‌ای از دسته‌بندی‌ها، Wrap به جلوگیری از فشرده‌شدن بیش‌ازحد عناصر کمک می‌کند.</p>
+<h3 id="۸-۷-flex-grow-flex-shrink-و-flex-basis-101">۸.۷. Flex Grow، Flex Shrink و Flex Basis</h3>
+<p>این سه ویژگی برای مدیریت اندازه Flex Itemها بسیار مهم‌اند.</p>
+<p>Flex Grow</p>
+<p>مشخص می‌کند عنصر چه سهمی از فضای اضافی موجود را دریافت کند.</p>
+<p>Flex Shrink</p>
+<p>مشخص می‌کند وقتی فضای Container کافی نیست، عنصر تا چه اندازه می‌تواند کوچک شود.</p>
+<p>Flex Basis</p>
+<p>اندازه پایه عنصر در محاسبات Flex را مشخص می‌کند.</p>
+<p>این سه ویژگی در کنار هم رفتار انعطاف‌پذیر عناصر را تعیین می‌کنند.</p>
+<p>مثلاً در یک Header ممکن است بخش جست‌وجو فضای اضافی را بگیرد، در حالی که لوگو اندازه نسبتاً مشخصی داشته باشد.</p>
+<h3 id="۸-۸-سایر-ویژگی-های-مهم-flexbox-102">۸.۸. سایر ویژگی‌های مهم Flexbox</h3>
+<p>Flex Direction</p>
+<p>Align Content</p>
+<p>Align Self</p>
+<p>Justify Self در ارتباط با برخی مدل‌های Layout دیگر، نه یک ویژگی معمول Flex Item</p>
+<p>Gap</p>
+<p>Order</p>
+<p>Flex Wrap</p>
+<p>نکته: استفاده از Order برای تغییر ترتیب بصری عناصر باید با احتیاط باشد؛ چون ترتیب بصری ممکن است با ترتیب خواندن Screen Reader و ترتیب Focus صفحه‌کلید متفاوت شود.</p>
+<h3 id="۸-۹-css-grid-چیست-103">۸.۹. CSS Grid چیست؟</h3>
+<p>CSS Grid یک سیستم Layout دوبعدی است.</p>
+<p>یعنی به‌صورت هم‌زمان می‌توانیم سطرها و ستون‌ها را مدیریت کنیم.</p>
+<p>Grid برای طراحی ساختارهای پیچیده و صفحه‌بندی‌های چندبخشی بسیار مناسب است.</p>
+<p>کاربردهای رایج:</p>
+<p>Dashboard</p>
+<p>گالری تصاویر</p>
+<p>لیست محصولات</p>
+<p>Layout اصلی سایت</p>
+<h3 id="ساختارهای-چندستونه-104">ساختارهای چندستونه</h3>
+<p>صفحات دارای Sidebar</p>
+<p>صفحات مدیریتی</p>
+<p>Wendi's Web - CSS: Responsive Grid</p>
+<h3 id="۸-۱۰-مفاهیم-اصلی-grid-105">۸.۱۰. مفاهیم اصلی Grid</h3>
+<p>Grid Container</p>
+<p>عنصری که Grid روی آن تعریف شده است.</p>
+<p>Grid Items</p>
+<p>عناصر فرزند مستقیم Grid Container.</p>
+<p>Rows</p>
+<p>ردیف‌های Grid.</p>
+<p>Columns</p>
+<p>ستون‌های Grid.</p>
+<p>Grid Lines</p>
+<p>خطوط فرضی جداکننده ردیف‌ها و ستون‌ها.</p>
+<p>Grid Tracks</p>
+<p>فضاهای موجود میان Grid Lines.</p>
+<p>Grid Cell</p>
+<p>هر سلول حاصل از تقاطع یک ردیف و ستون.</p>
+<p>Grid Area</p>
+<p>محدوده‌ای که می‌تواند شامل یک یا چند سلول باشد.</p>
+<h3 id="۸-۱۱-grid-template-columns-و-rows-106">۸.۱۱. Grid Template Columns و Rows</h3>
+<p>این ویژگی‌ها ساختار ستون‌ها و ردیف‌ها را مشخص می‌کنند.</p>
+<p>می‌توان ستون‌هایی با اندازه ثابت یا انعطاف‌پذیر ایجاد کرد.</p>
+<p>برای مثال، یک صفحه Dashboard می‌تواند شامل:</p>
+<p>Sidebar با عرض مشخص</p>
+<p>بخش اصلی با فضای منعطف</p>
+<p>Header با ارتفاع معین</p>
+<p>باشد.</p>
+<h3 id="۸-۱۲-واحد-fr-چیست-107">۸.۱۲. واحد FR چیست؟</h3>
+<p>FR مخفف Fraction است.</p>
+<p>این واحد برای تقسیم فضای آزاد Grid میان Trackها به نسبت مشخص استفاده می‌شود.</p>
+<p>مثلاً اگر دو ستون با نسبت یک به دو تعریف شوند، ستون دوم سهم بیشتری از فضای آزاد دریافت می‌کند.</p>
+<p>نکته: FR دقیقاً معادل درصد نیست؛ چون فضای آزاد پس از در نظر گرفتن محدودیت‌ها و فاصله‌ها تقسیم می‌شود.</p>
+<h3 id="۸-۱۳-minmax-چیست-108">۸.۱۳. Minmax چیست؟</h3>
+<p>Minmax برای تعیین حداقل و حداکثر اندازه یک Track استفاده می‌شود.</p>
+<p>مثلاً می‌توان گفت ستون‌ها نباید از یک اندازه مشخص کوچک‌تر شوند، اما در صورت وجود فضای کافی می‌توانند بزرگ‌تر شوند.</p>
+<p>این ویژگی در ساخت Layoutهای Responsive بسیار کاربردی است.</p>
+<h3 id="۸-۱۴-تفاوت-auto-fill-و-auto-fit-109">۸.۱۴. تفاوت Auto-Fill و Auto-Fit</h3>
+<p>هر دو برای ایجاد ساختار Grid انعطاف‌پذیر کاربرد دارند.</p>
+<p>Auto-Fill</p>
+<p>تا حد امکان Trackهای متناسب را ایجاد می‌کند و در صورت نبود آیتم نیز می‌تواند فضای Trackهای خالی را حفظ کند.</p>
+<p>Auto-Fit</p>
+<p>Trackهای خالی را در محاسبه فضای نهایی جمع می‌کند تا Trackهای دارای محتوا بتوانند فضای بیشتری دریافت کنند.</p>
+<p>این تفاوت در طراحی گالری محصول بسیار مفید است.</p>
+<h3 id="۸-۱۵-تفاوت-flexbox-و-grid-110">۸.۱۵. تفاوت Flexbox و Grid</h3>
+<p>این سؤال از سؤال‌های مهم سطح Mid-Level است.</p>
+<p>Understanding the CSS Flex Direction Property</p><p>Flexbox</p>
+<p>چیدمان در یک محور اصلی؛ ردیفی یا ستونی.</p>
+<p>CSS网格布局：打造现代网页设计的强大工具_css 网格布局-CSDN博客</p><p>Grid</p>
+<p>مدیریت هم‌زمان ردیف‌ها و ستون‌ها.</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">Flexbox</th><th scope="col">Grid</th></tr></thead><tbody><tr><th scope="row">نوع Layout</th><td>یک‌بعدی</td><td>دوبعدی</td></tr><tr><th scope="row">کنترل سطر و ستون</th><td>محدودتر</td><td>کامل‌تر</td></tr></tbody></table>
+<p>مناسب برای</p>
+<h3 id="اجزای-داخلی-111">اجزای داخلی</h3>
+<p>Layout کلی</p>
+<p>مدیریت فضای عناصر</p>
+<p>انعطاف‌پذیر</p>
+<p>مبتنی بر Track</p>
+<p>مثال</p>
+<p>Header</p>
+<p>Dashboard</p>
+<p>آیا Grid جایگزین Flexbox است؟
+خیر.</p>
+<p>این دو سیستم مکمل یکدیگر هستند.</p>
+<p>برای مثال در یک فروشگاه:</p>
+<p>Grid برای چیدمان کارت‌های محصولات استفاده می‌شود.</p>
+<p>Flexbox برای چیدمان عناصر داخل هر کارت استفاده می‌شود.</p>
+<p>سؤال مهم مصاحبه‌ای
+چه زمانی Flexbox را به Grid ترجیح می‌دهی؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>وقتی مسئله اصلی چیدمان عناصر در یک محور باشد و اندازه و توزیع عناصر بر اساس فضای در دسترس تغییر کند، Flexbox انتخاب مناسبی است.</p>
+<p>اما اگر لازم باشد ساختار سطرها و ستون‌ها را هم‌زمان کنترل کنیم یا صفحه Layout پیچیده‌ای داشته باشد، Grid معمولاً انتخاب مناسب‌تری است.</p>
+<p>منابع: MDN – Flexbox و MDN – CSS Grid.</p>
+<h2 id="بخش-چهارم-responsive-design-و-media-queries-112">بخش چهارم: Responsive Design و Media Queries</h2>
+<h2 id="۹-responsive-design-113">۹. Responsive Design</h2>
+<h3 id="۹-۱-responsive-design-چیست-114">۹.۱. Responsive Design چیست؟</h3>
+<p>Responsive Web Design یا RWD رویکردی در طراحی وب است که باعث می‌شود رابط کاربری با اندازه‌ها و شرایط نمایش مختلف سازگار شود.</p>
+<p>یعنی برنامه وب باید روی نمایشگرهای مختلف تجربه کاربری مناسبی داشته باشد.</p>
+<p>مثلاً یک فروشگاه اینترنتی را در نظر بگیر:</p>
+<p>Redora Tech | Premium Software Company &amp; Digital Solutions</p><p>Desktop</p>
+<p>E Commerce that does more than sell | Origin</p><p>Tablet</p>
+<p>DownTown Theme + Plugin Bundle by nopStation - nopCommerce</p><p>Mobile</p>
+<p>در نمایشگر بزرگ:</p>
+<p>منوی کامل نمایش داده می‌شود.</p>
+<p>محصولات در چند ستون قرار می‌گیرند.</p>
+<p>Sidebar می‌تواند همیشه قابل مشاهده باشد.</p>
+<p>در نمایشگر متوسط:</p>
+<p>تعداد ستون‌ها کاهش پیدا می‌کند.</p>
+<p>فاصله‌ها کمتر می‌شوند.</p>
+<p>بعضی بخش‌ها فشرده‌تر می‌شوند.</p>
+<p>در موبایل:</p>
+<p>منوی اصلی ممکن است به منوی کشویی تبدیل شود.</p>
+<p>محصولات در یک یا دو ستون قرار می‌گیرند.</p>
+<p>Sidebar ممکن است به Drawer تبدیل شود.</p>
+<p>دکمه‌ها و عناصر تعاملی فضای مناسب‌تری دریافت می‌کنند.</p>
+<p>هدف Responsive Design این نیست که فقط صفحه کوچک شود؛ بلکه ساختار، اولویت‌ها و نحوه تعامل کاربر باید متناسب با فضای موجود تنظیم شوند.</p>
+<h3 id="۹-۲-تفاوت-responsive-و-adaptive-design-115">۹.۲. تفاوت Responsive و Adaptive Design</h3>
+<p>این دو اصطلاح به یکدیگر نزدیک هستند، اما دقیقاً یکسان نیستند.</p>
+<p>Responsive Design</p>
+<p>Layout به‌صورت انعطاف‌پذیر و پیوسته با ابعاد فضای نمایش سازگار می‌شود.</p>
+<p>Adaptive Design</p>
+<p>معمولاً از چند Layout یا حالت طراحی مشخص استفاده می‌کند و با توجه به شرایط دستگاه یا فضای نمایش، یکی از آن‌ها انتخاب می‌شود.</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">Responsive</th><th scope="col">Adaptive</th></tr></thead><tbody><tr><th scope="row">تغییر Layout</th><td>انعطاف‌پذیر</td><td>مبتنی بر حالت‌های مشخص</td></tr><tr><th scope="row">نقاط تغییر</th><td>می‌تواند پیوسته باشد</td><td>معمولاً در نقاط مشخص</td></tr><tr><th scope="row">وابستگی به Breakpoint</th><td>ممکن است داشته باشد</td><td>معمولاً بیشتر</td></tr><tr><th scope="row">انعطاف‌پذیری</th><td>بالا</td><td>مبتنی بر طرح‌های از پیش تعیین‌شده</td></tr></tbody></table>
+<p>در عمل، پروژه‌های واقعی ممکن است از ترکیبی از این دو رویکرد استفاده کنند.</p>
+<h3 id="۹-۳-mobile-first-چیست-116">۹.۳. Mobile First چیست؟</h3>
+<p>Mobile First یک رویکرد طراحی و توسعه است که ابتدا طراحی و پیاده‌سازی برای نمایشگرهای کوچک انجام می‌شود و سپس قابلیت‌ها و فضای بیشتر برای نمایشگرهای بزرگ‌تر در نظر گرفته می‌شود.</p>
+<p>چرا این رویکرد مفید است؟</p>
+<h2 id="۱-اولویت-بندی-محتوا-117">۱. اولویت‌بندی محتوا</h2>
+<p>در موبایل فضای محدود است؛ بنابراین مجبور می‌شویم عناصر مهم‌تر را در اولویت قرار دهیم.</p>
+<h2 id="۲-کنترل-بهتر-پیچیدگی-118">۲. کنترل بهتر پیچیدگی</h2>
+<p>ابتدا یک ساختار ساده ایجاد می‌کنیم و سپس امکانات بیشتر را اضافه می‌کنیم.</p>
+<h2 id="۳-بهبود-تجربه-موبایل-119">۳. بهبود تجربه موبایل</h2>
+<p>به‌جای اینکه نسخه دسکتاپ را صرفاً کوچک کنیم، از ابتدا تجربه موبایل را در نظر می‌گیریم.</p>
+<h2 id="۴-مدیریت-بهتر-محتوا-120">۴. مدیریت بهتر محتوا</h2>
+<p>در موبایل باید تصمیم بگیریم کدام اطلاعات ضروری هستند و کدام قسمت‌ها می‌توانند در لایه‌های تکمیلی یا صفحات دیگر قرار بگیرند.</p>
+<h3 id="تفاوت-mobile-first-و-desktop-first-121">تفاوت Mobile First و Desktop First</h3>
+<p>Mobile First</p>
+<p>Desktop First</p>
+<p>شروع از صفحه کوچک</p>
+<p>شروع از صفحه بزرگ</p>
+<p>افزودن امکانات در فضای بزرگ‌تر</p>
+<p>ساده‌سازی برای فضای کوچک‌تر</p>
+<p>تأکید بر اولویت‌بندی</p>
+<p>تأکید بر ساختار کامل ابتدا</p>
+<p>معمولاً رویکرد Progressive Enhancement</p>
+<p>معمولاً رویکرد کاهش تدریجی پیچیدگی</p>
+<h3 id="۹-۴-breakpoint-چیست-122">۹.۴. Breakpoint چیست؟</h3>
+<p>Breakpoint نقطه‌ای است که در آن Layout یا بعضی از قوانین طراحی تغییر می‌کنند.</p>
+<p>مثلاً:</p>
+<p>منوی افقی به منوی موبایل تبدیل شود.</p>
+<p>سه ستون محصول به دو ستون تبدیل شوند.</p>
+<p>Sidebar از صفحه حذف و به Drawer تبدیل شود.</p>
+<p>اندازه متن تغییر کند.</p>
+<p>نکته مهم:</p>
+<p>Breakpoint نباید صرفاً بر اساس نام دستگاه تعیین شود.</p>
+<p>باید براساس جایی انتخاب شود که Layout دیگر فضای کافی برای نمایش صحیح ندارد.</p>
+<p>مثلاً ممکن است یک Tablet در حالت افقی فضای بیشتری از یک Laptop کوچک داشته باشد.</p>
+<p>بنابراین بهتر است Breakpointها را بر اساس نیاز واقعی محتوا تعیین کنیم.</p>
+<h3 id="۹-۵-واحدهای-اندازه-گیری-در-responsive-design-123">۹.۵. واحدهای اندازه‌گیری در Responsive Design</h3>
+<p>شناخت واحدهای CSS بسیار مهم است.</p>
+<p>PX
+واحد مطلق CSS برای اندازه‌گیری طول است.</p>
+<p>کاربردها:</p>
+<p>Borderهای ظریف</p>
+<p>بعضی ابعاد دقیق</p>
+<p>فاصله‌های کوچک و مشخص</p>
+<p>%
+واحد نسبی است و مقدار آن بر اساس مرجع مربوطه محاسبه می‌شود.</p>
+<p>مثلاً عرض یک عنصر می‌تواند درصدی از عرض Container والد باشد.</p>
+<p>EM
+واحدی وابسته به اندازه فونت محاسباتی عنصر یا Context مربوطه است.</p>
+<p>برای ویژگی‌هایی مانند Padding نیز می‌تواند استفاده شود.</p>
+<p>نکته: رفتار محاسبه Em برای Font Size می‌تواند باعث زنجیره‌ای‌شدن اندازه‌ها در عناصر تو در تو شود.</p>
+<p>REM
+وابسته به اندازه فونت Root Element است.</p>
+<p>برای تعیین یک مقیاس تایپوگرافی و فاصله‌گذاری هماهنگ بسیار مفید است.</p>
+<p>VW
+درصدی از عرض Viewport است.</p>
+<p>VH
+درصدی از ارتفاع Viewport است.</p>
+<p>DVH
+واحدی وابسته به ارتفاع پویای Viewport است که در بعضی دستگاه‌های موبایل رفتار دقیق‌تری هنگام تغییر فضای مرورگر ارائه می‌کند.</p>
+<h3 id="تفاوت-em-و-rem-124">تفاوت EM و REM</h3>
+<p>این سؤال در مصاحبه پرتکرار است.</p>
+<p>EM به اندازه فونت محاسباتی مرتبط با Context خودش وابسته است.</p>
+<p>REM به اندازه فونت Root Element وابسته است.</p>
+<p>به همین دلیل REM برای سیستم‌های فاصله‌گذاری و تایپوگرافی منسجم معمولاً قابل‌پیش‌بینی‌تر است.</p>
+<h3 id="۹-۶-fluid-design-چیست-125">۹.۶. Fluid Design چیست؟</h3>
+<p>Fluid Design به این معناست که اندازه و فضای عناصر تا حد امکان به‌شکل انعطاف‌پذیر تغییر کنند.</p>
+<p>به‌جای اینکه برای هر عرض صفحه یک اندازه ثابت تعیین کنیم، از ترکیب واحدهای نسبی، محدودیت حداقل و حداکثر و ابزارهای محاسباتی CSS استفاده می‌کنیم.</p>
+<p>مفاهیم مهم:</p>
+<p>min-width</p>
+<p>max-width</p>
+<p>min-height</p>
+<p>max-height</p>
+<p>min()</p>
+<p>max()</p>
+<p>clamp()</p>
+<p>calc()</p>
+<h3 id="clamp-چیست-126">Clamp چیست؟</h3>
+<p>Clamp کمک می‌کند یک مقدار بین حداقل و حداکثر مشخص‌شده، براساس مقدار ترجیحی تغییر کند.</p>
+<p>مثلاً برای اندازه فونت می‌توان محدوده‌ای تعیین کرد که در موبایل کوچک نشود و در Desktop بیش‌ازحد بزرگ نشود.</p>
+<p>این رویکرد در Responsive Typography کاربرد زیادی دارد.</p>
+<h3 id="۹-۷-responsive-images-127">۹.۷. Responsive Images</h3>
+<p>تصاویر نیز باید با فضای نمایش سازگار شوند.</p>
+<p>چند مفهوم مهم:</p>
+<p>Fluid Images</p>
+<p>تصاویر باید در صورت نیاز متناسب با Container تغییر اندازه دهند، بدون اینکه از محدوده آن خارج شوند.</p>
+<p>Srcset</p>
+<p>به مرورگر اجازه می‌دهد براساس مشخصات نمایشگر از میان چند منبع تصویری مناسب انتخاب کند.</p>
+<p>Sizes</p>
+<p>اطلاعاتی درباره فضای مورد انتظار تصویر در Layout در اختیار مرورگر قرار می‌دهد.</p>
+<p>Picture</p>
+<p>برای ارائه چند نسخه متفاوت از تصویر بر اساس شرایط مختلف نمایش کاربرد دارد.</p>
+<p>Object Fit</p>
+<p>مشخص می‌کند تصویر یا ویدئو چگونه در محدوده Container قرار بگیرد.</p>
+<p>مقادیر مهم:</p>
+<p>Cover</p>
+<p>Contain</p>
+<p>Fill</p>
+<p>None</p>
+<p>Scale Down</p>
+<h3 id="تفاوت-cover-و-contain-128">تفاوت Cover و Contain</h3>
+<p>Cover: فضای Container را کامل پوشش می‌دهد، اما ممکن است بخشی از تصویر بریده شود.</p>
+<p>Contain: تمام تصویر را حفظ می‌کند، اما ممکن است بخشی از Container خالی باقی بماند.</p>
+<h3 id="۹-۸-container-query-چیست-129">۹.۸. Container Query چیست؟</h3>
+<p>این مفهوم در توسعه CSS مدرن اهمیت زیادی دارد.</p>
+<p>Media Query معمولاً براساس ویژگی‌های Viewport یا محیط نمایش تصمیم‌گیری می‌کند.</p>
+<p>اما Container Query به ما اجازه می‌دهد ظاهر یک Component را براساس اندازه Container خودش تغییر دهیم.</p>
+<p>مثلاً یک ProductCard ممکن است:</p>
+<p>در Container عریض، تصویر و توضیحات را کنار یکدیگر نمایش دهد.</p>
+<p>در Container باریک، تصویر را بالای توضیحات قرار دهد.</p>
+<p>این موضوع وقتی اهمیت پیدا می‌کند که یک Component در چند صفحه با Layoutهای متفاوت استفاده شود.</p>
+<p>مزیت Container Query نسبت به Media Query
+Media Query به عرض کل فضای نمایش وابسته است.</p>
+<p>Container Query به فضای Container مربوطه وابسته است.</p>
+<p>به همین دلیل برای Componentهای Reusable در معماری React بسیار کاربردی است.</p>
+<h2 id="۱۰-media-queries-130">۱۰. Media Queries</h2>
+<h3 id="۱۰-۱-media-query-چیست-131">۱۰.۱. Media Query چیست؟</h3>
+<p>Media Query قابلیتی در CSS است که اجازه می‌دهد قوانین استایل فقط در شرایط مشخصی اجرا شوند.</p>
+<p>برای مثال:</p>
+<p>اگر عرض Viewport کمتر از مقدار مشخصی باشد.</p>
+<p>اگر دستگاه در حالت افقی باشد.</p>
+<p>اگر کاربر Dark Mode را انتخاب کرده باشد.</p>
+<p>اگر کاربر کاهش حرکت انیمیشن‌ها را ترجیح دهد.</p>
+<p>اگر دستگاه قابلیت Hover داشته باشد.</p>
+<p>Media Query یکی از مهم‌ترین ابزارهای پیاده‌سازی Responsive Design است. </p>
+<p>MDN</p><p>+1</p>
+<h3 id="۱۰-۲-انواع-شرایط-media-query-132">۱۰.۲. انواع شرایط Media Query</h3>
+<p>Width
+برای بررسی عرض Viewport.</p>
+<p>مقادیر و شرایط متداول:</p>
+<p>Max Width</p>
+<p>Min Width</p>
+<p>Height
+برای بررسی ارتفاع Viewport.</p>
+<p>Orientation
+جهت نمایش را مشخص می‌کند.</p>
+<p>Portrait</p>
+<p>Landscape</p>
+<p>Hover
+مشخص می‌کند دستگاه اصلی ورودی قابلیت Hover دارد یا خیر.</p>
+<p>Pointer
+دقت و نوع مکانیزم Pointer را مشخص می‌کند.</p>
+<p>برای مثال دستگاه‌هایی با اشاره‌گر دقیق و دستگاه‌هایی با لمس.</p>
+<p>Resolution
+برای بررسی تراکم یا وضوح نمایشگر کاربرد دارد.</p>
+<p>Prefers Color Scheme
+ترجیح کاربر برای حالت رنگی را مشخص می‌کند.</p>
+<p>دو مقدار مهم:</p>
+<p>Light</p>
+<p>Dark</p>
+<p>Prefers Reduced Motion
+مشخص می‌کند کاربر ترجیح می‌دهد حرکت‌ها و انیمیشن‌های غیرضروری کاهش پیدا کنند.</p>
+<p>این ویژگی برای Accessibility اهمیت زیادی دارد.</p>
+<h3 id="۱۰-۳-mobile-first-و-media-query-133">۱۰.۳. Mobile First و Media Query</h3>
+<p>در رویکرد Mobile First، ابتدا استایل‌های عمومی و مناسب موبایل تعریف می‌شوند.</p>
+<p>سپس برای فضای بزرگ‌تر، قوانین تکمیلی اعمال می‌شود.</p>
+<p>در رویکرد Desktop First معمولاً ابتدا طراحی بزرگ‌تر در نظر گرفته می‌شود و برای صفحات کوچک‌تر محدودیت‌ها و تغییرات اضافه می‌شوند.</p>
+<h3 id="۱۰-۴-آیا-media-query-تنها-ابزار-responsive-de-134">۱۰.۴. آیا Media Query تنها ابزار Responsive Design است؟</h3>
+<p>خیر.</p>
+<p>این نکته برای سطح میدلول مهم است.</p>
+<p>Responsive Design با مجموعه‌ای از تکنیک‌ها پیاده‌سازی می‌شود:</p>
+<p>Flexbox</p>
+<p>Grid</p>
+<p>Relative Units</p>
+<p>Fluid Images</p>
+<p>Min و Max Sizing</p>
+<p>Container Queries</p>
+<p>Media Queries</p>
+<p>ممکن است یک Layout بدون Media Query نیز به‌شکل مناسبی Responsive باشد.</p>
+<p>مثلاً Grid می‌تواند براساس فضای موجود تعداد ستون‌ها را به‌صورت انعطاف‌پذیر تغییر دهد.</p>
+<h3 id="۱۰-۵-breakpointهای-رایج-135">۱۰.۵. Breakpointهای رایج</h3>
+<p>این اعداد استاندارد قطعی برای تمام پروژه‌ها نیستند؛ فقط حدود متداول در برخی Design Systemها هستند.</p>
+<p>محدوده</p>
+<p>دسته‌بندی متداول</p>
+<p>کمتر از 576px</p>
+<p>موبایل کوچک</p>
+<p>576px تا 767px</p>
+<p>موبایل بزرگ</p>
+<p>768px تا 991px</p>
+<p>تبلت</p>
+<p>992px تا 1199px</p>
+<p>لپ‌تاپ کوچک</p>
+<p>1200px به بالا</p>
+<p>دسکتاپ</p>
+<p>یک برنامه‌نویس حرفه‌ای نباید تمام Breakpointها را صرفاً حفظ کند.</p>
+<p>باید بتواند تشخیص دهد از چه نقطه‌ای به بعد طراحی فعلی دیگر قابل استفاده نیست.</p>
+<h3 id="سؤال-مصاحبه-ای-136">سؤال مصاحبه‌ای</h3>
+<h3 id="تفاوت-media-query-و-container-query-چیست-137">تفاوت Media Query و Container Query چیست؟</h3>
+<p>پاسخ:</p>
+<p>Media Query براساس ویژگی‌های Viewport یا محیط دستگاه تصمیم می‌گیرد؛ اما Container Query براساس اندازه و شرایط Container تعیین می‌کند که استایل یک Component چگونه تغییر کند. برای Componentهای مستقل و قابل استفاده مجدد، Container Query می‌تواند انعطاف بیشتری فراهم کند.</p>
+<h2 id="بخش-پنجم-مدیریت-استایل-و-معماری-css-138">بخش پنجم: مدیریت استایل و معماری CSS</h2>
+<h2 id="۱۱-css-variables-139">۱۱. CSS Variables</h2>
+<h3 id="۱۱-۱-css-variables-چیست-140">۱۱.۱. CSS Variables چیست؟</h3>
+<p>CSS Variables یا Custom Properties قابلیتی در CSS است که امکان تعریف مقادیر قابل‌استفاده مجدد را فراهم می‌کند.</p>
+<p>برای مثال، فرض کن در یک پروژه رنگ اصلی برند در قسمت‌های مختلف استفاده می‌شود:</p>
+<p>Header</p>
+<p>Button</p>
+<p>لینک‌ها</p>
+<p>Borderها</p>
+<p>آیکون‌ها</p>
+<p>پس‌زمینه کارت‌ها</p>
+<p>اگر رنگ برند تغییر کند، نباید مجبور باشیم تمام فایل‌ها و قسمت‌های پروژه را جداگانه اصلاح کنیم.</p>
+<p>با استفاده از Custom Properties می‌توان یک مقدار مرکزی تعریف کرد و در قسمت‌های مختلف از آن استفاده کرد.</p>
+<h3 id="۱۱-۲-مزایای-css-variables-141">۱۱.۲. مزایای CSS Variables</h3>
+<h2 id="۱-جلوگیری-از-تکرار-142">۱. جلوگیری از تکرار</h2>
+<p>مقادیر مشترک فقط یک بار تعریف می‌شوند.</p>
+<h2 id="۲-نگهداری-آسان-تر-143">۲. نگهداری آسان‌تر</h2>
+<p>تغییر رنگ‌ها، فاصله‌ها و اندازه‌های اصلی ساده‌تر می‌شود.</p>
+<h2 id="۳-مدیریت-theme-144">۳. مدیریت Theme</h2>
+<p>می‌توان Light Mode و Dark Mode را براساس مجموعه مقادیر متفاوت مدیریت کرد.</p>
+<h2 id="۴-ارث-بری-145">۴. ارث‌بری</h2>
+<p>Custom Properties عادی CSS در Scope مربوطه به فرزندان ارث می‌رسند.</p>
+<h2 id="۵-تغییر-در-runtime-146">۵. تغییر در Runtime</h2>
+<p>برخلاف بسیاری از متغیرهای Preprocessor، می‌توان مقدار Custom Property را در زمان اجرای صفحه و متناسب با شرایط تغییر داد.</p>
+<h3 id="۱۱-۳-scope-در-css-variables-147">۱۱.۳. Scope در CSS Variables</h3>
+<p>CSS Variables می‌توانند در محدوده‌های مختلف تعریف شوند.</p>
+<p>برای مثال:</p>
+<p>Global Scope</p>
+<p>مقادیر در سطح Root سند تعریف می‌شوند و در بخش‌های مختلف قابل‌دسترسی هستند.</p>
+<p>Local Scope</p>
+<p>یک متغیر فقط در محدوده مشخصی تعریف می‌شود و معمولاً در فرزندان همان محدوده نیز قابل‌دسترسی است.</p>
+<p>این موضوع برای ساخت Design System بسیار مفید است.</p>
+<h3 id="۱۱-۴-css-variables-در-dark-mode-148">۱۱.۴. CSS Variables در Dark Mode</h3>
+<p>فرض کن یک برنامه React دو حالت Light و Dark دارد.</p>
+<p>می‌توان مجموعه رنگ‌های مربوط به هر حالت را تعریف کرد.</p>
+<p>در Light Mode:</p>
+<p>پس‌زمینه روشن</p>
+<p>متن تیره</p>
+<p>Border روشن</p>
+<p>در Dark Mode:</p>
+<p>پس‌زمینه تیره</p>
+<p>متن روشن</p>
+<p>Border تیره‌تر</p>
+<p>با تغییر Theme، مقادیر Custom Properties متناسب با حالت انتخاب‌شده تغییر می‌کنند.</p>
+<p>در نتیجه لازم نیست برای هر Component دو مجموعه استایل کاملاً جداگانه بنویسیم.</p>
+<h3 id="۱۱-۵-تفاوت-css-variables-و-sass-variables-149">۱۱.۵. تفاوت CSS Variables و Sass Variables</h3>
+<p>این سؤال بسیار مهم است.</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">CSS Variables</th><th scope="col">Sass Variables</th></tr></thead><tbody><tr><th scope="row">محل اجرا</th><td>در مرورگر به‌عنوان Custom Property</td><td>زمان Compile</td></tr><tr><th scope="row">قابل تغییر در Runtime</th><td>بله</td><td>به‌صورت متغیر Sass خیر</td></tr><tr><th scope="row">Inheritance</th><td>دارد</td><td>ندارد</td></tr><tr><th scope="row">Scope</th><td>مبتنی بر Cascade و ساختار سند</td><td>مبتنی بر Scope زبان Sass</td></tr><tr><th scope="row">استفاده در Theme پویا</th><td>بسیار مناسب</td><td>معمولاً نیازمند تولید خروجی‌های جداگانه یا ترکیب با CSS Variables</td></tr></tbody></table>
+<p>برای مثال اگر بخواهیم رنگ یک Component هنگام تغییر Theme عوض شود، CSS Variables ابزار مستقیم‌تری هستند.</p>
+<h2 id="۱۲-css-modules-و-css-in-js-150">۱۲. CSS Modules و CSS-in-JS</h2>
+<p>این قسمت برای توسعه‌دهندگان React اهمیت زیادی دارد؛ زیرا در پروژه‌های واقعی، مدیریت و جداسازی استایل‌ها به‌اندازه خود طراحی مهم است.</p>
+<p>ابتدا مشکل اصلی CSS سنتی را بررسی کنیم.</p>
+<h3 id="۱۲-۱-مشکل-global-scope-در-css-151">۱۲.۱. مشکل Global Scope در CSS</h3>
+<p>در CSS سنتی، نام Classها معمولاً در محدوده کلی Stylesheet و سند صفحه قرار می‌گیرد.</p>
+<p>فرض کن دو Component متفاوت در یک پروژه وجود دارند:</p>
+<p>ProductCard</p>
+<p>UserCard</p>
+<p>هر دو از یک نام Class مشابه استفاده کنند.</p>
+<p>ممکن است استایل‌های آن‌ها روی یکدیگر تأثیر بگذارند.</p>
+<p>به این مشکل Style Collision یا تداخل استایل گفته می‌شود.</p>
+<p>در پروژه‌های بزرگ، این مشکل می‌تواند مدیریت CSS را دشوار کند.</p>
+<p>برای حل آن روش‌های مختلفی وجود دارد:</p>
+<p>BEM</p>
+<p>CSS Modules</p>
+<p>CSS-in-JS</p>
+<p>Scoped Styles در بعضی ابزارها</p>
+<p>معماری‌های مبتنی بر Design Token و Component</p>
+<h3 id="۱۲-۲-css-modules-چیست-152">۱۲.۲. CSS Modules چیست؟</h3>
+<p>CSS Modules روشی برای محدودکردن Scope نام Classها در فایل‌های CSS است.</p>
+<p>به زبان ساده، Classهایی که در یک فایل CSS Module تعریف می‌شوند، به‌صورت پیش‌فرض در محدوده همان Module قرار می‌گیرند.</p>
+<p>سیستم Build نام‌های Class را به نام‌های یکتا تبدیل می‌کند تا احتمال تداخل کاهش پیدا کند.</p>
+<p>چگونه کار می‌کند؟
+فرض کن هر Component در React فایل استایل مستقل خود را دارد.</p>
+<p>در این معماری:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. فایل استایل به Component مربوط می‌شود.</li>
+<li>2. ابزار Build نام Classهای محلی را پردازش می‌کند.</li>
+<li>3. نام‌های یکتای تولیدشده در خروجی قرار می‌گیرند.</li>
+<li>4. Component از طریق Mapping مربوط به Module به Class مناسب دسترسی پیدا می‌کند.</li>
+</ol>
+<p>در نتیجه دو Component می‌توانند نام محلی مشابهی داشته باشند، بدون اینکه الزاماً با یکدیگر تداخل پیدا کنند.</p>
+<h3 id="ساختار-مفهومی-css-modules-153">ساختار مفهومی CSS Modules</h3>
+<p>ProductCard Component</p>
+<p>فایل استایل اختصاصی</p>
+<p>product-card__title</p><p>product-card__price</p><p>UserCard Component</p>
+<p>فایل استایل اختصاصی</p>
+<p>user-card__title
+user-card__avatar
+نام‌های خروجی توسط سیستم Build به‌صورت یکتا مدیریت می‌شوند؛ نام‌های بالا صرفاً نمونه مفهومی هستند.</p>
+<h3 id="۱۲-۳-مزایای-css-modules-154">۱۲.۳. مزایای CSS Modules</h3>
+<p>جلوگیری از تداخل نام Classها</p>
+<p>جداسازی استایل Componentها</p>
+<p>قابلیت نگهداری بهتر</p>
+<p>امکان استفاده مجدد از نام‌های محلی</p>
+<h3 id="ساختار-مناسب-برای-پروژه-های-component-based-155">ساختار مناسب برای پروژه‌های Component-Based</h3>
+<p>اتصال روشن‌تر میان فایل Component و فایل استایل</p>
+<h3 id="۱۲-۴-معایب-css-modules-156">۱۲.۴. معایب CSS Modules</h3>
+<p>نیاز به پیکربندی و پشتیبانی ابزار Build</p>
+<p>مدیریت استایل‌های Global همچنان نیازمند راهکار جداگانه است.</p>
+<p>ارتباط استایل‌های مشترک میان Componentها نیاز به طراحی دارد.</p>
+<p>ممکن است در پروژه‌های دارای Design System بزرگ، به معماری تکمیلی نیاز داشته باشد.</p>
+<h3 id="۱۲-۵-css-in-js-چیست-157">۱۲.۵. CSS-in-JS چیست؟</h3>
+<p>CSS-in-JS یک رویکرد برای تعریف و مدیریت استایل‌ها در محیط JavaScript است.</p>
+<p>یعنی به‌جای اینکه تمام استایل‌ها را فقط در فایل‌های CSS مستقل بنویسیم، می‌توانیم استایل‌ها را در کنار کد Componentها و با امکانات JavaScript مدیریت کنیم.</p>
+<p>کتابخانه‌های شناخته‌شده:</p>
+<p>Styled Components</p>
+<p>Emotion</p>
+<p>Styled JSX</p>
+<p>سایر ابزارهای مشابه</p>
+<p>ایده اصلی CSS-in-JS
+فرض کن یک دکمه در پروژه React داری.</p>
+<p>این دکمه می‌تواند چند وضعیت داشته باشد:</p>
+<p>Primary</p>
+<p>Secondary</p>
+<p>Disabled</p>
+<p>Loading</p>
+<p>Danger</p>
+<p>در CSS-in-JS می‌توان استایل را متناسب با Props یا وضعیت Component مدیریت کرد.</p>
+<p>مثلاً رنگ و اندازه دکمه با توجه به Variant آن تغییر کند.</p>
+<p>بنابراین استایل می‌تواند به منطق Component وابسته باشد.</p>
+<h3 id="۱۲-۶-مزایای-css-in-js-158">۱۲.۶. مزایای CSS-in-JS</h3>
+<h2 id="۱-نزدیکی-استایل-به-component-159">۱. نزدیکی استایل به Component</h2>
+<p>منطق و ظاهر Component در یک محدوده قابل‌مدیریت قرار می‌گیرند.</p>
+<h2 id="۲-استایل-های-پویا-160">۲. استایل‌های پویا</h2>
+<p>امکان تولید استایل براساس Props و Theme وجود دارد.</p>
+<h2 id="۳-scope-161">۳. Scope</h2>
+<p>بسیاری از این ابزارها راهکارهایی برای جلوگیری از تداخل نام استایل‌ها دارند.</p>
+<h2 id="۴-theming-162">۴. Theming</h2>
+<p>ساخت سیستم تم و رنگ‌های قابل‌تغییر ساده‌تر می‌شود.</p>
+<h2 id="۵-reusability-163">۵. Reusability</h2>
+<p>می‌توان الگوهای استایل را در چند Component استفاده کرد.</p>
+<h3 id="۱۲-۷-معایب-css-in-js-164">۱۲.۷. معایب CSS-in-JS</h3>
+<h2 id="۱-پیچیدگی-بیشتر-165">۱. پیچیدگی بیشتر</h2>
+<p>توسعه‌دهنده باید هم CSS و هم نحوه کار کتابخانه موردنظر را بشناسد.</p>
+<h2 id="۲-هزینه-runtime-در-برخی-پیاده-سازی-ها-166">۲. هزینه Runtime در برخی پیاده‌سازی‌ها</h2>
+<p>بعضی کتابخانه‌ها هنگام اجرا استایل‌ها را تولید یا مدیریت می‌کنند و این کار ممکن است هزینه پردازشی ایجاد کند.</p>
+<h2 id="۳-وابستگی-به-javascript-167">۳. وابستگی به JavaScript</h2>
+<p>در برخی راهکارها تولید یا بارگذاری استایل به JavaScript وابسته است.</p>
+<h2 id="۴-bundle-size-168">۴. Bundle Size</h2>
+<p>اضافه‌شدن کتابخانه‌های استایل می‌تواند حجم خروجی برنامه را افزایش دهد.</p>
+<h2 id="۵-پیچیدگی-ssr-و-hydration-169">۵. پیچیدگی SSR و Hydration</h2>
+<p>برخی راهکارها برای استخراج و هماهنگی استایل‌ها در Server و Client نیازمند تنظیمات خاص هستند.</p>
+<p>نکته مهم: تمام CSS-in-JSها از نظر عملکرد یکسان نیستند. بعضی ابزارها در زمان Build استایل را تولید می‌کنند و بعضی در Runtime. بنابراین نباید محدودیت‌های یک کتابخانه را به تمام این خانواده تعمیم داد.</p>
+<h3 id="۱۲-۸-تفاوت-css-modules-و-css-in-js-170">۱۲.۸. تفاوت CSS Modules و CSS-in-JS</h3>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">CSS Modules</th><th scope="col">CSS-in-JS</th></tr></thead><tbody><tr><th scope="row">محل تعریف</th><td>فایل CSS یا SCSS</td><td>JavaScript و ساختار مرتبط</td></tr><tr><th scope="row">Scope</th><td>محلی</td><td>وابسته به کتابخانه</td></tr><tr><th scope="row">Dynamic Styling</th><td>با کلاس‌ها و متغیرها ممکن است</td><td>معمولاً بسیار مستقیم</td></tr><tr><th scope="row">وابستگی به JS</th><td>عمدتاً برای اتصال Module در پروژه</td><td>بسته به روش و کتابخانه</td></tr><tr><th scope="row">مدیریت Theme</th><td>از طریق CSS Variables یا الگوهای دیگر</td><td>از طریق Theme و راهکارهای کتابخانه</td></tr><tr><th scope="row">پیچیدگی</th><td>معمولاً کمتر</td><td>وابسته به کتابخانه</td></tr><tr><th scope="row">هزینه Runtime</th><td>معمولاً کم</td><td>در بعضی روش‌ها وجود دارد</td></tr></tbody></table>
+<h3 id="۱۲-۹-تفاوت-inline-style-و-css-in-js-171">۱۲.۹. تفاوت Inline Style و CSS-in-JS</h3>
+<p>این دو نیز نباید با یکدیگر اشتباه گرفته شوند.</p>
+<p>Inline Style:</p>
+<p>استایل به‌صورت مستقیم روی عنصر قرار می‌گیرد.</p>
+<p>برای مقداردهی ساده و پویا به بعضی ویژگی‌ها مناسب است؛ اما امکانات کامل CSS مانند Media Query، Pseudo-Class و Selectorهای پیچیده را به‌طور مستقیم ارائه نمی‌دهد.</p>
+<p>CSS-in-JS:</p>
+<p>یک رویکرد یا خانواده ابزار برای مدیریت استایل با JavaScript است و می‌تواند امکانات کامل‌تری مانند Selectorها، Themeها و Media Queryها را فراهم کند.</p>
+<h3 id="۱۲-۱۰-کدام-روش-برای-پروژه-react-بهتر-است-172">۱۲.۱۰. کدام روش برای پروژه React بهتر است؟</h3>
+<p>هیچ پاسخ واحدی برای تمام پروژه‌ها وجود ندارد.</p>
+<p>شرایط پروژه</p>
+<p>گزینه قابل بررسی</p>
+<p>پروژه کوچک و ساده</p>
+<p>CSS معمولی</p>
+<p>پروژه Component-Based متوسط</p>
+<p>CSS Modules</p>
+<p>طراحی مبتنی بر Theme و Props</p>
+<p>CSS-in-JS</p>
+<p>Design System بزرگ</p>
+<p>CSS Modules، CSS Variables یا راهکارهای مبتنی بر Design Token</p>
+<p>استایل‌های مشترک و قابل استفاده مجدد</p>
+<p>CSS Modules همراه با ساختار مناسب یا CSS-in-JS</p>
+<p>نیاز به سادگی و وابستگی کم</p>
+<p>CSS استاندارد</p>
+<h3 id="سؤال-مصاحبه-ای-173">سؤال مصاحبه‌ای</h3>
+<p>چرا از CSS Modules به‌جای CSS معمولی استفاده می‌کنی؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>در پروژه‌های Component-Based ممکن است استایل Componentهای مختلف با یکدیگر تداخل پیدا کنند. CSS Modules با Local Scope کردن نام Classها این مشکل را کاهش می‌دهد و کمک می‌کند استایل هر Component مستقل‌تر و قابل‌نگهداری‌تر باشد.</p>
+<p>سؤال: آیا CSS-in-JS همیشه سریع‌تر یا بهتر است؟</p>
+<p>پاسخ:</p>
+<p>خیر. عملکرد آن به نوع کتابخانه، نحوه تولید استایل و معماری پروژه بستگی دارد. CSS-in-JS امکانات خوبی برای استایل پویا و Theme فراهم می‌کند، اما ممکن است در بعضی راهکارها هزینه Runtime و پیچیدگی بیشتری داشته باشد.</p>
+<p>منابع: CSS Modules Documentation و CSS-in-JS – Next.js Documentation.</p>
+<h2 id="۱۳-تفاوت-css-و-scss-174">۱۳. تفاوت CSS و SCSS</h2>
+<p>این مبحث در مصاحبه‌های React مهم است؛ مخصوصاً زمانی که درباره ساختار پروژه، مدیریت استایل‌ها و ابزارهای Frontend سؤال می‌شود.</p>
+<h3 id="۱۳-۱-css-چیست-175">۱۳.۱. CSS چیست؟</h3>
+<p>CSS مخفف Cascading Style Sheets است.</p>
+<p>CSS زبان استاندارد تعیین ظاهر و Layout صفحات وب است.</p>
+<p>HTML ساختار و محتوای صفحه را مشخص می‌کند و CSS ظاهر آن را کنترل می‌کند.</p>
+<p>CSS مسئولیت‌هایی مانند موارد زیر دارد:</p>
+<p>رنگ‌ها</p>
+<p>فونت‌ها</p>
+<p>اندازه‌ها</p>
+<p>فاصله‌ها</p>
+<p>Border</p>
+<p>Background</p>
+<p>Position</p>
+<p>Layout</p>
+<p>Animation</p>
+<p>Responsive Design</p>
+<p>Transition</p>
+<p>نحوه نمایش عناصر</p>
+<p>CSS مستقیماً توسط مرورگر پردازش می‌شود.</p>
+<h3 id="۱۳-۲-scss-چیست-176">۱۳.۲. SCSS چیست؟</h3>
+<p>SCSS یکی از Syntaxهای زبان Sass است.</p>
+<p>Sass یک CSS Preprocessor محسوب می‌شود.</p>
+<p>یعنی امکاناتی فراتر از CSS معمولی در اختیار توسعه‌دهنده قرار می‌دهد و در نهایت خروجی آن به CSS استاندارد تبدیل می‌شود.</p>
+<p>به زبان ساده:</p>
+<p>مرورگر SCSS را مستقیماً اجرا نمی‌کند؛ بلکه ابزارهای مربوط به Sass ابتدا آن را پردازش و به CSS تبدیل می‌کنند.</p>
+<h3 id="۱۳-۳-چرا-scss-به-وجود-آمد-177">۱۳.۳. چرا SCSS به وجود آمد؟</h3>
+<p>وقتی پروژه‌های Frontend بزرگ می‌شوند، مدیریت CSS معمولی ممکن است دشوار شود.</p>
+<p>مثلاً:</p>
+<p>مقادیر تکراری زیاد می‌شوند.</p>
+<p>فایل‌ها بزرگ می‌شوند.</p>
+<p>مدیریت استایل‌های مشترک دشوار می‌شود.</p>
+<h3 id="ساختار-تو-در-تو-پیچیده-می-شود-178">ساختار تو در تو پیچیده می‌شود.</h3>
+<p>تغییر Theme و رنگ‌ها زمان‌بر می‌شود.</p>
+<p>استفاده مجدد از استایل‌ها نیازمند نظم بیشتری می‌شود.</p>
+<p>SCSS امکاناتی را برای سازمان‌دهی بهتر استایل‌ها فراهم می‌کند.</p>
+<h3 id="۱۳-۴-ویژگی-های-مهم-scss-179">۱۳.۴. ویژگی‌های مهم SCSS</h3>
+<h2 id="۱-variables-180">۱. Variables</h2>
+<p>در SCSS می‌توان مقادیر را در متغیرها نگهداری کرد.</p>
+<p>برای مثال:</p>
+<p>رنگ اصلی برند</p>
+<p>رنگ متن</p>
+<p>فاصله استاندارد</p>
+<p>اندازه فونت</p>
+<p>Breakpointها</p>
+<p>تفاوت مهم با CSS Variables این است که متغیرهای Sass در زمان پردازش و Compile ارزیابی می‌شوند.</p>
+<h2 id="۲-nesting-181">۲. Nesting</h2>
+<p>Nesting امکان نوشتن قوانین CSS به‌صورت تو در تو را فراهم می‌کند.</p>
+<p>مثلاً می‌توان استایل‌های یک Component را بر اساس ساختار سلسله‌مراتبی عناصر آن سازمان‌دهی کرد.</p>
+<p>مزیت:</p>
+<p>خوانایی بهتر در برخی ساختارها</p>
+<p>گروه‌بندی استایل‌های مرتبط</p>
+<p>مدیریت راحت‌تر بخش‌های یک Component</p>
+<p>اما Nesting بیش‌ازحد باعث تولید Selectorهای پیچیده و اختصاصی می‌شود.</p>
+<p>بنابراین باید در استفاده از آن تعادل وجود داشته باشد.</p>
+<h2 id="۳-mixins-182">۳. Mixins</h2>
+<p>Mixin امکان تعریف مجموعه‌ای از قوانین و استفاده مجدد از آن‌ها را فراهم می‌کند.</p>
+<p>برای مثال فرض کن در چند Component به ساختار مشابهی برای ایجاد یک چیدمان Flexbox نیاز داریم.</p>
+<p>به‌جای تکرار قوانین، می‌توانیم آن ساختار را به‌صورت Mixin تعریف کنیم و در قسمت‌های مختلف به کار ببریم.</p>
+<h2 id="۴-functions-183">۴. Functions</h2>
+<p>Sass امکان تعریف و استفاده از توابع را دارد.</p>
+<p>توابع می‌توانند مقادیر ورودی بگیرند، آن‌ها را پردازش کنند و خروجی تولید کنند.</p>
+<p>برای مثال:</p>
+<p>محاسبات مربوط به اندازه‌ها</p>
+<p>تغییر رنگ</p>
+<p>تبدیل مقادیر</p>
+<p>عملیات ریاضی</p>
+<h2 id="۵-partials-و-modules-184">۵. Partials و Modules</h2>
+<p>برای تقسیم استایل‌ها به فایل‌های کوچک‌تر و سازمان‌دهی بهتر پروژه استفاده می‌شوند.</p>
+<p>مثلاً:</p>
+<p>فایل رنگ‌ها</p>
+<p>فایل تایپوگرافی</p>
+<p>فایل Mixins</p>
+<p>فایل توابع</p>
+<p>فایل استایل‌های اصلی</p>
+<p>در نسخه‌های مدرن Sass، سیستم Module و دستورهای Load و Use برای مدیریت وابستگی‌ها اهمیت دارند.</p>
+<h2 id="۶-extend-185">۶. Extend</h2>
+<p>امکان به‌اشتراک‌گذاری Declarationهای یک Selector میان Selectorهای دیگر را فراهم می‌کند.</p>
+<p>البته استفاده بیش‌ازحد از آن ممکن است خروجی CSS و روابط Selectorها را پیچیده کند.</p>
+<h2 id="۷-control-directives-186">۷. Control Directives</h2>
+<p>Sass امکاناتی مانند شرط و حلقه دارد.</p>
+<p>این قابلیت‌ها می‌توانند در ساخت سیستم‌های استایل قابل‌تولید و تکرارشونده مفید باشند.</p>
+<h3 id="۱۳-۵-تفاوت-css-و-scss-187">۱۳.۵. تفاوت CSS و SCSS</h3>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">ویژگی</th><th scope="col">CSS</th><th scope="col">SCSS</th></tr></thead><tbody><tr><th scope="row">استاندارد مرورگر</th><td>بله</td><td>خیر، ابتدا باید Compile شود</td></tr><tr><th scope="row">متغیر</th><td>Custom Properties</td><td>Sass Variables</td></tr><tr><th scope="row">Nesting</th><td>در CSS مدرن پشتیبانی می‌شود</td><td>دارد</td></tr><tr><th scope="row">Mixin</th><td>به‌صورت Native ندارد</td><td>دارد</td></tr><tr><th scope="row">Functions</th><td>توابع CSS دارد</td><td>توابع Sass و CSS را پشتیبانی می‌کند</td></tr><tr><th scope="row">عملیات شرطی</th><td>امکانات محدود CSS</td><td>دارد</td></tr><tr><th scope="row">حلقه</th><td>ندارد</td><td>دارد</td></tr><tr><th scope="row">خروجی</th><td>خود CSS</td><td>CSS تولیدشده</td></tr><tr><th scope="row">نیاز به Preprocessor</th><td>ندارد</td><td>دارد</td></tr></tbody></table>
+<p>نکته مهم: CSS مدرن نیز امکانات زیادی مانند Variables، Native Nesting، Container Queries و توابع محاسباتی دارد. به همین دلیل SCSS دیگر برای تمام پروژه‌ها ضروری نیست؛ اما امکاناتی مانند Mixins و توابع Sass همچنان در بعضی پروژه‌ها مفید هستند. </p>
+<p>sass-lang.com</p><p>+2</p>
+<h3 id="۱۳-۶-تفاوت-sass-و-scss-چیست-188">۱۳.۶. تفاوت Sass و SCSS چیست؟</h3>
+<p>این سؤال ممکن است در مصاحبه مطرح شود.</p>
+<p>Sass نام زبان و ابزار Preprocessor است.</p>
+<p>این زبان دو Syntax اصلی دارد:</p>
+<p>SCSS Syntax</p>
+<p>از آکولاد استفاده می‌کند.</p>
+<p>از Semicolon استفاده می‌کند.</p>
+<h3 id="ساختاری-بسیار-نزدیک-به-css-دارد-189">ساختاری بسیار نزدیک به CSS دارد.</h3>
+<p>فایل‌های آن پسوند SCSS دارند.</p>
+<p>Indented Sass Syntax</p>
+<p>براساس تورفتگی نوشته می‌شود.</p>
+<p>آکولاد و Semicolon ندارد.</p>
+<h3 id="ساختاری-متفاوت-از-css-دارد-190">ساختاری متفاوت از CSS دارد.</h3>
+<p>بنابراین SCSS و Sass در اینجا دو زبان کاملاً مستقل نیستند؛ بلکه دو Syntax از زبان Sass هستند.</p>
+<h3 id="۱۳-۷-آیا-استفاده-از-scss-در-پروژه-react-ضروری-191">۱۳.۷. آیا استفاده از SCSS در پروژه React ضروری است؟</h3>
+<p>خیر.</p>
+<p>React هیچ وابستگی اجباری به SCSS ندارد.</p>
+<p>می‌توان یک پروژه React را با موارد زیر توسعه داد:</p>
+<p>CSS معمولی</p>
+<p>CSS Modules</p>
+<p>SCSS</p>
+<p>SCSS Modules</p>
+<p>CSS-in-JS</p>
+<p>Tailwind CSS</p>
+<p>سایر راهکارهای مدیریت استایل</p>
+<p>انتخاب به معماری، اندازه پروژه، نیاز تیم و ساختار Design System بستگی دارد.</p>
+<h3 id="سؤال-مصاحبه-ای-192">سؤال مصاحبه‌ای</h3>
+<p>چرا SCSS را به CSS ترجیح می‌دهی؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>SCSS امکاناتی مانند Variables، Mixins، Functions و ساختاردهی ماژولار فراهم می‌کند که مدیریت استایل در پروژه‌های بزرگ را آسان‌تر می‌کند. بااین‌حال CSS مدرن نیز امکانات زیادی دارد و انتخاب SCSS باید براساس نیاز واقعی پروژه باشد، نه صرفاً عادت توسعه‌دهنده.</p>
+<h2 id="بخش-ششم-سؤالات-مهم-مصاحبه-از-فصل-دوم-193">بخش ششم: سؤالات مهم مصاحبه از فصل دوم</h2>
+<p>حالا به قسمت بسیار مهمی می‌رسیم: سؤالاتی که ممکن است مصاحبه‌کننده برای سنجش درک HTML و CSS از تو بپرسد.</p>
+<p>من سؤالات را در سه سطح تنظیم کرده‌ام.</p>
+<ol class="source-list" role="list">
+<li>۱۴. سؤالات سطح پایه و متوسط</li>
+</ol>
+<h2 id="۱-تفاوت-div-و-section-چیست-194">۱. تفاوت Div و Section چیست؟</h2>
+<p>Div یک Container عمومی و بدون مفهوم معنایی مشخص است؛ اما Section یک بخش موضوعی از محتوای صفحه را مشخص می‌کند.</p>
+<h2 id="۲-چرا-استفاده-از-button-به-جای-div-برای-یک-دک-195">۲. چرا استفاده از Button به‌جای Div برای یک دکمه بهتر است؟</h2>
+<p>چون Button رفتار Native مرورگر، قابلیت Keyboard، Focus و نقش دسترس‌پذیری مناسب دارد.</p>
+<h2 id="۳-تفاوت-block-و-inline-چیست-196">۳. تفاوت Block و Inline چیست؟</h2>
+<p>Block معمولاً از خط جدید شروع می‌شود و عرض موجود را اشغال می‌کند. Inline در جریان محتوای متنی قرار می‌گیرد و رفتار متفاوتی در کنترل ابعاد دارد.</p>
+<h2 id="۴-تفاوت-padding-و-margin-چیست-197">۴. تفاوت Padding و Margin چیست؟</h2>
+<p>Padding فاصله داخلی و Margin فاصله خارجی است.</p>
+<h2 id="۵-تفاوت-content-box-و-border-box-چیست-198">۵. تفاوت Content Box و Border Box چیست؟</h2>
+<p>در Content Box، عرض و ارتفاع فقط Content را مشخص می‌کند؛ در Border Box، Padding و Border نیز داخل ابعاد تعریف‌شده قرار دارند.</p>
+<h2 id="۶-تفاوت-position-relative-و-absolute-چیست-199">۶. تفاوت Position Relative و Absolute چیست؟</h2>
+<p>Relative جایگاه اولیه را در Layout حفظ می‌کند؛ Absolute از Normal Flow خارج می‌شود و براساس Containing Block موقعیت می‌گیرد.</p>
+<h2 id="۷-تفاوت-fixed-و-sticky-چیست-200">۷. تفاوت Fixed و Sticky چیست؟</h2>
+<p>Fixed در موقعیت ثابت خود نسبت به Viewport یا Containing Block مربوط باقی می‌ماند؛ Sticky ابتدا در جریان عادی است و پس از رسیدن به آستانه مشخص، رفتار چسبنده پیدا می‌کند.</p>
+<h2 id="۸-تفاوت-display-none-و-visibility-hidden-چیست-201">۸. تفاوت Display None و Visibility Hidden چیست؟</h2>
+<p>در Display None فضای عنصر از Layout حذف می‌شود؛ در Visibility Hidden فضا حفظ می‌شود، اما عنصر نمایش داده نمی‌شود.</p>
+<h2 id="۹-تفاوت-flexbox-و-grid-چیست-202">۹. تفاوت Flexbox و Grid چیست؟</h2>
+<p>Flexbox برای Layout یک‌بعدی و Grid برای Layout دوبعدی مناسب‌تر است.</p>
+<h2 id="۱۰-تفاوت-rem-و-em-چیست-203">۱۰. تفاوت Rem و Em چیست؟</h2>
+<p>Rem به اندازه فونت Root وابسته است؛ Em به اندازه فونت محاسباتی Context خودش وابسته است.</p>
+<h2 id="۱۱-تفاوت-label-و-placeholder-چیست-204">۱۱. تفاوت Label و Placeholder چیست؟</h2>
+<p>Label عنوان پایدار فیلد را مشخص می‌کند؛ Placeholder راهنمای موقت داخل Input است.</p>
+<h2 id="۱۲-تفاوت-checkbox-و-radio-چیست-205">۱۲. تفاوت Checkbox و Radio چیست؟</h2>
+<p>Checkbox برای انتخاب مستقل چند گزینه و Radio برای انتخاب یک گزینه از یک گروه استفاده می‌شود.</p>
+<ol class="source-list" role="list">
+<li>۱۵. سؤالات سطح Mid-Level</li>
+</ol>
+<h2 id="۱۳-چرا-با-افزایش-z-index-یک-عنصر-همچنان-پشت-ع-206">۱۳. چرا با افزایش Z-Index یک عنصر، همچنان پشت عنصر دیگر قرار می‌گیرد؟</h2>
+<p>به دلیل محدودیت Stacking Context؛ Z-Index باید در چارچوب لایه‌بندی والدها بررسی شود.</p>
+<h2 id="۱۴-چرا-گاهی-flexbox-عناصر-را-کوچک-می-کند-با-ا-207">۱۴. چرا گاهی Flexbox عناصر را کوچک می‌کند، با اینکه برای آن‌ها Width تعریف کرده‌ایم؟</h2>
+<p>به دلیل رفتار Flex Shrink. در Flexbox عناصر ممکن است برای سازگارشدن با فضای موجود کوچک شوند.</p>
+<h2 id="۱۵-تفاوت-align-content-و-align-items-چیست-208">۱۵. تفاوت Align Content و Align Items چیست؟</h2>
+<p>Align Items ترازکردن آیتم‌ها در Cross Axis را کنترل می‌کند؛ Align Content توزیع خطوط Flex یا Trackهای مرتبط را در شرایط مناسب کنترل می‌کند.</p>
+<h2 id="۱۶-چرا-استفاده-از-width-ثابت-ممکن-است-باعث-مش-209">۱۶. چرا استفاده از Width ثابت ممکن است باعث مشکل در Responsive Design شود؟</h2>
+<p>چون عرض ثابت ممکن است از فضای موجود در نمایشگر کوچک‌تر یا بزرگ‌تر باشد و باعث Overflow یا فشرده‌شدن محتوا شود.</p>
+<h2 id="۱۷-تفاوت-css-variables-و-sass-variables-چیست-210">۱۷. تفاوت CSS Variables و Sass Variables چیست؟</h2>
+<p>CSS Variables در مرورگر و زمان اجرا قابل تغییر و دارای قابلیت Inheritance هستند؛ Sass Variables در زمان Compile پردازش می‌شوند.</p>
+<h2 id="۱۸-چرا-نباید-از-important-بیش-ازحد-استفاده-کن-211">۱۸. چرا نباید از Important بیش‌ازحد استفاده کنیم؟</h2>
+<p>چون مدیریت Cascade را پیچیده می‌کند و باعث ایجاد تعارض‌های استایلی و دشواری نگهداری می‌شود.</p>
+<h2 id="۱۹-تفاوت-css-modules-و-css-in-js-چیست-212">۱۹. تفاوت CSS Modules و CSS-in-JS چیست؟</h2>
+<p>CSS Modules راهکاری برای Local Scope کردن Classهاست؛ CSS-in-JS استایل‌ها را در اکوسیستم JavaScript مدیریت می‌کند و در بعضی کتابخانه‌ها امکانات پویا و Theme پیشرفته‌تری دارد.</p>
+<h2 id="۲۰-چرا-استفاده-از-semantic-html-برای-seo-و-ac-213">۲۰. چرا استفاده از Semantic HTML برای SEO و Accessibility مهم است؟</h2>
+<p>چون به ابزارهای مختلف کمک می‌کند نقش و ساختار محتوای صفحه را بهتر تشخیص دهند.</p>
+<h2 id="۲۱-تفاوت-media-query-و-container-query-چیست-214">۲۱. تفاوت Media Query و Container Query چیست؟</h2>
+<p>Media Query شرایط Viewport یا محیط نمایش را بررسی می‌کند؛ Container Query شرایط Container را بررسی می‌کند.</p>
+<h2 id="۲۲-چرا-یک-پروژه-react-ممکن-است-در-موبایل-hori-215">۲۲. چرا یک پروژه React ممکن است در موبایل Horizontal Scroll داشته باشد؟</h2>
+<p>دلایل احتمالی:</p>
+<p>استفاده از عرض ثابت</p>
+<p>عدم تنظیم صحیح Flex Shrink</p>
+<p>وجود محتوای بزرگ‌تر از Container</p>
+<p>تصاویر بدون محدودیت مناسب</p>
+<p>Grid با حداقل عرض بیش‌ازحد</p>
+<p>عناصر Absolute با موقعیت نامناسب</p>
+<p>جدول‌های عریض</p>
+<h2 id="۱۶-سؤالات-سناریومحور-و-حرفه-ای-216">۱۶. سؤالات سناریومحور و حرفه‌ای</h2>
+<p>این سؤالات برای ارزیابی توانایی تو در حل مسائل واقعی پروژه استفاده می‌شوند.</p>
+<p>سناریو اول: مشکل تداخل CSS
+فرض کن دو Component در پروژه React داری. با تغییر استایل یکی، ظاهر Component دیگر نیز تغییر می‌کند.</p>
+<p>چه اتفاقی افتاده است؟</p>
+<p>احتمالاً Selectorها در محدوده Global تعریف شده‌اند و نام Classها با یکدیگر تداخل دارند.</p>
+<h3 id="راهکار-چیست-217">راهکار چیست؟</h3>
+<p>می‌توان از CSS Modules، نام‌گذاری منظم BEM، ساختاردهی مناسب فایل‌ها یا رویکردهای Scoped Styling استفاده کرد.</p>
+<p>سناریو دوم: مشکل Responsive در کارت‌ها
+فرض کن در دسکتاپ کارت‌های محصولات به‌درستی نمایش داده می‌شوند؛ اما در موبایل از Container خارج می‌شوند.</p>
+<p>چه مواردی را بررسی می‌کنی؟</p>
+<p>ابتدا عرض کارت‌ها، حداقل عرض آیتم‌های Grid یا Flex، Margin و Padding، اندازه تصاویر و رفتار محتوای طولانی را بررسی می‌کنم.</p>
+<p>سپس بررسی می‌کنم که آیا Layout نیازمند تغییر تعداد ستون‌ها یا تبدیل ساختار افقی به عمودی است.</p>
+<p>سناریو سوم: مشکل Layout در Flexbox
+فرض کن سه عنصر در یک Container قرار گرفته‌اند؛ اما عنصر آخر به انتهای Container نمی‌رود.</p>
+<p>چه چیزهایی را بررسی می‌کنی؟</p>
+<p>جهت Main Axis</p>
+<p>اندازه عناصر</p>
+<p>فضای خالی Container</p>
+<p>Flex Grow و Flex Shrink</p>
+<p>Justify Content</p>
+<p>محدودیت‌های Min Width و Max Width</p>
+<p>سناریو چهارم: Modal پشت Header قرار گرفته است</p>
+<h3 id="دلیل-احتمالی-چیست-218">دلیل احتمالی چیست؟</h3>
+<p>ممکن است Modal در Stacking Context پایین‌تری قرار داشته باشد.</p>
+<p>راهکار می‌تواند اصلاح ساختار Stacking Context یا استفاده از Portal در React و مدیریت صحیح لایه‌بندی باشد.</p>
+<p>سناریو پنجم: فرم با وجود خطا ارسال می‌شود.
+چه مشکلاتی ممکن است وجود داشته باشد؟</p>
+<p>استفاده نادرست از Validation</p>
+<p>تعریف‌نشدن Required</p>
+<p>بررسی ناقص اطلاعات</p>
+<p>اتکا به اعتبارسنجی سمت Client</p>
+<p>کنترل‌نکردن مجدد اطلاعات در Backend</p>
+<p>سناریو ششم: فرم برای کاربران Screen Reader قابل استفاده نیست.
+چه مواردی را بررسی می‌کنی؟</p>
+<p>ارتباط Label و Input</p>
+<p>Accessible Name کنترل‌ها</p>
+<p>ترتیب Focus</p>
+<p>پیام‌های خطا</p>
+<p>استفاده از عناصر Semantic</p>
+<p>وضعیت Disabled و Required</p>
+<p>مدیریت Focus پس از ارسال فرم</p>
+<p>سناریو هفتم: استایل یک Component در یک صفحه درست است ولی در صفحه دیگر به‌هم می‌ریزد.
+چرا؟</p>
+<p>ممکن است Component در Container متفاوتی قرار گرفته باشد و استایل آن به ابعاد محیط، Selectorهای Global یا ساختار والد وابسته باشد.</p>
+<p>راهکار مناسب می‌تواند استقلال بیشتر Component، استفاده از Container Query، کنترل وابستگی به والد و مدیریت Scope استایل‌ها باشد.</p>
+<h2 id="بخش-هفتم-چک-لیست-تسلط-بر-فصل-دوم-219">بخش هفتم: چک‌لیست تسلط بر فصل دوم</h2>
+<p>این قسمت را برای ارزیابی آمادگی مصاحبه آماده کرده‌ام.</p>
+<p>ارزیابی میزان تسلط</p>
+<p>0 / 51</p>
+<h2 id="1-html-و-semantic-220">1. HTML و Semantic</h2>
+<p>مفهوم Semantic HTML</p>
+<h3 id="تفاوت-semantic-و-non-semantic-221">تفاوت Semantic و Non-Semantic</h3>
+<p>کاربرد Header، Nav، Main، Section، Article و Aside</p>
+<h3 id="تفاوت-section-و-article-و-div-222">تفاوت Section و Article و Div</h3>
+<h3 id="ساختار-headingها-223">ساختار Headingها</h3>
+<h3 id="تفاوت-button-و-anchor-224">تفاوت Button و Anchor</h3>
+<h2 id="2-accessibility-و-forms-225">2. Accessibility و Forms</h2>
+<p>مفهوم Accessibility و WCAG</p>
+<p>چهار اصل POUR</p>
+<p>Screen Reader و Accessible Name</p>
+<p>Alt تصاویر</p>
+<p>Keyboard Accessibility و Focus</p>
+<p>ARIA و کاربرد آن</p>
+<p>انواع Input</p>
+<h3 id="تفاوت-checkbox-و-radio-226">تفاوت Checkbox و Radio</h3>
+<h3 id="تفاوت-disabled-و-readonly-227">تفاوت Disabled و Readonly</h3>
+<p>Label و Placeholder</p>
+<p>Form Validation</p>
+<p>Controlled و Uncontrolled Components</p>
+<h2 id="3-مبانی-css-228">3. مبانی CSS</h2>
+<p>چهار بخش Box Model</p>
+<h3 id="تفاوت-content-box-و-border-box-229">تفاوت Content Box و Border Box</h3>
+<p>Margin Collapsing</p>
+<p>Cascade و Specificity</p>
+<p>Inherit و Initial و Unset</p>
+<p>Display و Normal Flow</p>
+<p>پنج نوع Position</p>
+<p>Z-Index و Stacking Context</p>
+<h2 id="4-layout-230">4. Layout</h2>
+<p>Flex Container و Flex Item</p>
+<p>Main Axis و Cross Axis</p>
+<p>Justify Content و Align Items</p>
+<p>Flex Grow و Shrink و Basis</p>
+<p>Grid Rows و Columns و Areas</p>
+<p>واحد FR و Minmax</p>
+<p>Auto-Fill و Auto-Fit</p>
+<h3 id="تفاوت-flexbox-و-grid-231">تفاوت Flexbox و Grid</h3>
+<h2 id="5-responsive-design-232">5. Responsive Design</h2>
+<p>Responsive و Adaptive</p>
+<p>Mobile First و Desktop First</p>
+<p>Breakpoint</p>
+<p>واحدهای PX و EM و REM و VW و VH</p>
+<p>Fluid Design و Clamp</p>
+<p>Responsive Images</p>
+<p>Container Query</p>
+<p>Media Query</p>
+<p>Prefers Reduced Motion و Color Scheme</p>
+<h2 id="6-مدیریت-استایل-233">6. مدیریت استایل</h2>
+<p>CSS Variables و Scope</p>
+<h3 id="تفاوت-css-و-sass-variables-234">تفاوت CSS و Sass Variables</h3>
+<p>CSS Modules</p>
+<p>CSS-in-JS</p>
+<h3 id="تفاوت-inline-style-و-css-in-js-235">تفاوت Inline Style و CSS-in-JS</h3>
+<p>CSS و SCSS</p>
+<p>Nesting و Mixins و Functions</p>
+<p>انتخاب معماری مناسب CSS</p><p>منابع مطالعاتی معتبر فصل دوم</p><p>برای یادگیری عمیق‌تر، منابع زیر را پیشنهاد می‌کنم. این‌ها مستندات آموزشی و فنی معتبر هستند:</p>
+<table aria-label="جدول مقایسه و مرجع مفاهیم این بخش" class="source-table enhanced-table reference-table" data-enhanced-table="true" dir="rtl" role="table"><thead><tr><th scope="col">موضوع</th><th scope="col">منبع</th></tr></thead><tbody><tr><th scope="row">Semantic HTML و Accessibility</th><td>MDN HTML Accessibility</td></tr><tr><th scope="row">فرم‌ها و Inputها</th><td>MDN HTML Forms</td></tr><tr><th scope="row">Box Model</th><td>MDN Box Model</td></tr><tr><th scope="row">Cascade و Specificity</th><td>MDN Specificity</td></tr><tr><th scope="row">Flexbox</th><td>MDN Flexbox</td></tr><tr><th scope="row">Grid</th><td>MDN Grid</td></tr><tr><th scope="row">Responsive Design</th><td>MDN Responsive Design</td></tr><tr><th scope="row">CSS Modules</th><td>CSS Modules Documentation</td></tr><tr><th scope="row">Sass و SCSS</th><td>Official Sass Documentation</td></tr></tbody></table>
+<h2 id="جمع-بندی-نهایی-فصل-دوم-236">جمع‌بندی نهایی فصل دوم</h2>
+<p>برای مصاحبه Mid-Level لازم نیست صرفاً نام تگ‌ها یا ویژگی‌های CSS را حفظ باشی. باید بتوانی دلیل انتخاب هر کدام را توضیح بدهی.</p>
+<p>من تسلط بر این فصل را در پنج توانایی خلاصه می‌کنم:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. HTML: بتوانی ساختار یک صفحه استاندارد، Semantic و قابل‌دسترس طراحی کنی.</li>
+<li>2. CSS Fundamentals: بتوانی مشکلات اندازه، فاصله، Cascade، Inheritance و Position را تشخیص بدهی.</li>
+<li>3. Layout: بتوانی بر اساس نیاز پروژه تصمیم بگیری از Flexbox یا Grid استفاده کنی.</li>
+<li>4. Responsive: بتوانی یک Component را طوری طراحی کنی که در اندازه‌های نمایش مختلف درست کار کند.</li>
+<li>5. Styling Architecture: بتوانی درباره CSS Modules، CSS-in-JS، SCSS و CSS Variables تصمیم منطقی بگیری.</li>
+</ol>
+<p>یک نکته مهم برای مصاحبه‌های تو: از سطح Mid-Level به بعد، مصاحبه‌کننده بیشتر از آنکه بپرسد «Flexbox چیست؟»، ممکن است بپرسد «در این شرایط چرا Grid را انتخاب کردی؟» یا «چرا استایل این Component در صفحات مختلف دچار تداخل می‌شود؟».</p>
+<p>بنابراین سعی کن پس از مطالعه هر موضوع، خودت را در موقعیتی قرار بدهی که مجبور باشی یک تصمیم فنی را با دلیل توضیح بدهی.</p>
+<p>در فصل بعد سراغ JavaScript Fundamentals می‌رویم؛ یکی از تعیین‌کننده‌ترین بخش‌های مصاحبه React که تسلط عمیق بر آن می‌تواند تفاوت زیادی در نتیجه مصاحبه‌های میدلول ایجاد کند.</p></article>
+<details class="page-outline sticky rounded-2xl border" id="pageOutline" open="">
+<summary>در این صفحه</summary>
+<nav aria-label="پرش به سرفصل‌های این فصل"><ol class="heading-list" id="headingToc"></ol></nav>
+</details>
+</div>
+<section class="chapter-test-cta" aria-labelledby="chapterTestTitle">
+  <div class="chapter-test-copy">
+    <span class="chapter-test-kicker">MR · KNOWLEDGE CHECK</span>
+    <h2 id="chapterTestTitle">آمادگی خودت را در این فصل بسنج</h2>
+    <p>به پرسش‌های مرتبط با همین فصل پاسخ بده و بعد از فکر کردن، پاسخ تشریحی هر سؤال را بررسی کن.</p>
+  </div>
+  <a class="chapter-test-button" href="questions.html?chapter=2" aria-label="شروع آزمون فصل 2: HTML و CSS موردنیاز مصاحبه">
+    <span class="chapter-test-button-icon" aria-hidden="true">✓</span>
+    <span><strong>آزمون و تست این فصل</strong><small>مشاهده سؤال‌های مرتبط با فصل ۲</small></span>
+    <span class="chapter-test-arrow" aria-hidden="true">←</span>
+  </a>
+</section>
+
+<nav aria-label="ناوبری فصل‌ها" class="reader-footer-nav">
+<a aria-label="فصل قبلی" class="footer-card next flex items-center" href="index.html#toc" id="prevChapterFooter">
+<span aria-hidden="true" class="footer-arrow">→</span>
+<span class="footer-meta"><span class="footer-kicker">فصل قبلی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+</a>
+<a class="footer-card home-card flex items-center" href="index.html#toc" id="homeChapterFooter"><span aria-hidden="true">⌂</span><span class="footer-name">فهرست</span></a>
+<a aria-label="فصل بعدی" class="footer-card prev flex items-center" href="index.html#toc" id="nextChapterFooter">
+<span class="footer-meta"><span class="footer-kicker">فصل بعدی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+<span aria-hidden="true" class="footer-arrow">←</span>
+</a>
+</nav>
+</div>
+</main>
+<dialog aria-labelledby="globalSearchTitle" class="global-search-dialog" id="globalSearchDialog">
+<div class="global-search-panel" dir="rtl">
+<div class="global-search-heading">
+<div><span class="search-eyebrow">MR · جست‌وجوی هوشمند جزوه</span><h2 id="globalSearchTitle">دنبال چه موضوعی می‌گردی؟</h2></div>
+<button aria-label="بستن جست‌وجو" class="tool-btn search-close" data-search-close="" type="button">✕</button>
+</div>
+<label class="global-search-field">
+<span class="sr-only">عبارت جست‌وجو</span>
+<span aria-hidden="true">⌕</span>
+<input autocomplete="off" id="globalSearchInput" placeholder="نام فصل، سرفصل، مفهوم یا سؤال را بنویس…" type="search"/>
+<kbd>ESC</kbd>
+</label>
+<div class="global-search-meta"><span aria-live="polite" id="globalSearchCount">جست‌وجو در فصل‌ها، سرفصل‌ها و بانک سؤال</span><span class="search-shortcut-hint">Ctrl / ⌘ + K</span></div>
+<div aria-label="نتایج جست‌وجو" class="global-search-results" id="globalSearchResults" role="listbox"></div>
+<div class="global-search-empty" id="globalSearchEmpty">برای شروع، نام یک مفهوم یا بخشی از عنوان را وارد کن.</div>
+</div>
+</dialog></body>
+</html>

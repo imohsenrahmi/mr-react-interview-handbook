@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#faf8f3" name="theme-color"/>
+<meta content="جزوه فارسی آمادگی مصاحبه React در قالب کتاب‌خوان دیجیتال." name="description"/>
+<title>State Management Libraries</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="preload"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.tailwindcss.com"></script>
+<script defer="True" src="assets/js/search-index.js"></script><script defer="" src="assets/js/main.js"></script>
+<script defer="" src="assets/js/reader-enhancements.js"></script><script defer="True" src="assets/js/search.js"></script>
+</head>
+<body data-chapter-id="13" data-page="chapter">
+<a class="skip-link" href="#mainContent">رفتن به محتوای اصلی</a>
+<div aria-label="پیشرفت مطالعه" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="reading-progress fixed top-0 inset-x-0 h-[3px]" id="readingProgressBar" role="progressbar"><span id="progressFill"></span></div>
+<header class="reader-topbar" role="banner">
+  <div class="topbar-brand-group">
+    <button aria-controls="readerSidebar" aria-expanded="true" aria-label="باز کردن فهرست فصل‌ها" class="tool-btn topbar-menu-toggle" id="menuToggle" type="button">
+      <span aria-hidden="true" class="tool-icon">☰</span><span class="tool-label">فهرست</span>
+    </button>
+    <a aria-label="MR — صفحه اصلی کتاب‌خوان React" class="topbar-brand" href="index.html">
+      <span aria-hidden="true" class="brand-mark">MR</span>
+      <span class="brand-name"><strong>MR</strong><small>React E-Reader</small></span>
+    </a>
+  </div>
+  <div class="topbar-context">
+    <span class="topbar-eyebrow">MR · READING SPACE</span>
+    <span class="topbar-title" id="currentChapterTitle">کتابخانه مطالعه</span>
+  </div>
+  <nav aria-label="ابزارهای مطالعه" class="topbar-tools">
+    <button aria-controls="globalSearchDialog" aria-haspopup="dialog" aria-label="جست‌وجوی سراسری فصل‌ها و سرفصل‌ها" class="tool-btn search-trigger" id="globalSearchToggle" type="button"><span aria-hidden="true" class="tool-icon">⌕</span><span class="tool-label">جست‌وجو</span></button>
+    <a aria-label="بانک مستقل سؤالات مصاحبه" class="tool-btn questions-nav-link" href="questions.html"><span aria-hidden="true" class="tool-icon">؟</span><span class="tool-label">بانک سؤال</span></a>
+    <div aria-label="تنظیم اندازه متن" class="toolbar-group font-tools">
+      <button aria-label="کوچک‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontDecrease" title="کوچک‌تر کردن قلم" type="button">A−</button>
+      <button aria-label="بزرگ‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontIncrease" title="بزرگ‌تر کردن قلم" type="button">A+</button>
+    </div>
+    <button aria-label="فعال‌کردن پوسته تاریک" aria-pressed="false" class="tool-btn theme-toggle" id="themeToggle" title="تغییر پوسته" type="button"><span aria-hidden="true" class="tool-icon" data-theme-icon="">☾</span></button>
+    <a aria-label="بازگشت به صفحه اصلی" class="tool-btn topbar-home-link" href="index.html"><span aria-hidden="true" class="tool-icon">⌂</span><span class="tool-label">خانه</span></a>
+    <div aria-label="جابجایی میان فصل‌ها" class="chapter-top-nav">
+      <a aria-label="فصل قبلی" class="tool-btn" href="index.html#toc" id="prevChapterTop"><span aria-hidden="true">→</span></a>
+      <a aria-label="فصل بعدی" class="tool-btn" href="index.html#toc" id="nextChapterTop"><span aria-hidden="true">←</span></a>
+    </div>
+  </nav>
+</header>
+<button aria-label="بستن فهرست فصل‌ها" class="drawer-backdrop" id="drawerBackdrop" type="button"></button>
+<aside aria-hidden="false" aria-label="فهرست فصل‌ها" class="reader-sidebar fixed right-0 z-50" id="readerSidebar">
+<div class="sidebar-heading">
+<div><h2>فهرست فصل‌ها</h2><div class="sidebar-subtitle" id="progressLabel">۲۰ فصل</div></div>
+<button aria-label="بستن فهرست" class="tool-btn sidebar-close" id="sidebarClose" type="button">✕</button>
+</div>
+<nav aria-label="ناوبری فصل‌ها"><ol class="toc-list" id="sidebarToc"></ol></nav>
+</aside>
+<main class="reader-main min-h-screen" id="mainContent" role="main">
+<div class="reader-shell mx-auto w-full">
+<div class="reader-layout grid items-start">
+<article aria-labelledby="chapterHeading" class="reader-article w-full" id="chapterArticle"><h1 class="chapter-title" id="chapterHeading">فصل ۱۳: State Management Libraries</h1>
+<p>در فصل‌های قبلی با مفهوم State، مدیریت State در React، Server State و کتابخانه‌هایی مانند TanStack Query آشنا شدیم. حالا به سراغ ابزارهایی می‌رویم که برای مدیریت State در سطح بخش‌های مختلف برنامه یا کل اپلیکیشن استفاده می‌شوند.</p>
+<p>در یک پروژه واقعی ممکن است چندین Component در مسیرهای متفاوت به اطلاعات مشترکی نیاز داشته باشند. برای مثال، در یک فروشگاه اینترنتی:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Header باید تعداد محصولات سبد خرید را نمایش دهد.</li>
+<li>- صفحه محصول باید امکان افزودن کالا به سبد را داشته باشد.</li>
+<li>- صفحه سبد خرید باید محصولات انتخاب‌شده را نمایش دهد.</li>
+<li>- بخش پرداخت باید به اطلاعات سبد خرید دسترسی داشته باشد.</li>
+<li>- پنل کاربر باید اطلاعات نشست و ترجیحات او را در اختیار داشته باشد.</li>
+</ul>
+<p>اگر این اطلاعات را فقط با Props بین Componentها منتقل کنیم، ممکن است با Prop Drilling و وابستگی‌های زیاد بین Componentها مواجه شویم.</p>
+<p>State Management Library به ما کمک می‌کند Stateهای مشترک را خارج از ساختار مستقیم Componentها مدیریت کنیم و مصرف‌کنندگان مختلف بتوانند به شکل کنترل‌شده به آن‌ها دسترسی داشته باشند.</p>
+<p>اما یک اصل مهم را از ابتدا در نظر بگیر:</p>
+<p>هدف State Management استفاده از یک کتابخانه بزرگ نیست؛ هدف، انتخاب ساده‌ترین ابزار مناسب برای نوع و پیچیدگی State است.</p>
+<h2 id="نقشه-مفهومی-فصل-1">نقشه مفهومی فصل</h2>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">بخش</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>موضوعات</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">مبانی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Global State و Context API</td>
+</tr>
+<tr>
+<th scope="row">معماری Redux</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Store، Action، Reducer و Dispatch</td>
+</tr>
+<tr>
+<th scope="row">ابزارهای Redux</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Redux Toolkit، Middleware، Thunk و Saga</td>
+</tr>
+<tr>
+<th scope="row">ابزارهای سبک‌تر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Zustand</td>
+</tr>
+<tr>
+<th scope="row">معماری اتمی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Jotai و Recoil</td>
+</tr>
+<tr>
+<th scope="row">مقایسه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Context در برابر Redux، Redux Toolkit در برابر Zustand</td>
+</tr>
+<tr>
+<th scope="row">تصمیم‌گیری</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>انتخاب ابزار متناسب با پروژه</td>
+</tr>
+</tbody></table>
+<h2 id="۱-مفهوم-state-management-library-2">۱. مفهوم State Management Library</h2>
+<p>قبل از بررسی کتابخانه‌ها، لازم است بدانیم دقیقاً چه زمانی به ابزار مدیریت State نیاز داریم.</p>
+<h3 id="۱-۱-state-management-چیست-3">۱.۱. State Management چیست؟</h3>
+<p>State Management یعنی مدیریت وضعیت و داده‌هایی که رفتار و نمایش برنامه به آن‌ها وابسته است.</p>
+<p>این مدیریت فقط به نگهداری یک مقدار محدود نیست؛ بلکه شامل موارد زیر نیز می‌شود:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تعریف ساختار داده</li>
+<li>- مشخص کردن مالک State</li>
+<li>- خواندن و تغییر State</li>
+<li>- کنترل وابستگی میان بخش‌ها</li>
+<li>- هماهنگ‌سازی تغییرات</li>
+<li>- جلوگیری از تغییرات ناخواسته</li>
+<li>- مدیریت دسترسی Componentها</li>
+<li>- کنترل به‌روزرسانی UI</li>
+<li>- قابلیت تست و اشکال‌زدایی</li>
+</ul>
+<h3 id="۱-۲-چرا-به-state-management-library-نیاز-داری-4">۱.۲. چرا به State Management Library نیاز داریم؟</h3>
+<p>فرض کن یک پنل فروشگاهی با ۵۰ صفحه و صدها Component داریم.</p>
+<p>در این برنامه اطلاعات مشترکی وجود دارند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- کاربر واردشده</li>
+<li>- نقش و مجوزهای نمایشی کاربر</li>
+<li>- وضعیت سبد خرید محلی</li>
+<li>- فیلترهای مشترک</li>
+<li>- تنظیمات رابط کاربری</li>
+<li>- وضعیت Sidebar</li>
+<li>- زبان انتخاب‌شده</li>
+<li>- وضعیت یک فرآیند چندمرحله‌ای</li>
+</ul>
+<p>اگر هر Component نسخه مستقلی از این اطلاعات را نگهداری کند، احتمال ناسازگاری و تکرار داده زیاد می‌شود.</p>
+<p>اگر تمام اطلاعات از طریق Props منتقل شوند، ساختار Componentها ممکن است بیش‌ازحد به یکدیگر وابسته شود.</p>
+<p>State Management Library یک مکانیزم مشترک برای مدیریت این داده‌ها فراهم می‌کند.</p>
+<h3 id="۱-۳-آیا-هر-state-باید-global-باشد-5">۱.۳. آیا هر State باید Global باشد؟</h3>
+<p>خیر. این یکی از اشتباهات رایج در معماری React است.</p>
+<p>فرض کن یک Modal فقط در یک صفحه استفاده می‌شود.</p>
+<p>اگر وضعیت باز یا بسته بودن آن را در یک Store سراسری قرار دهیم، ممکن است معماری برنامه بی‌دلیل پیچیده شود.</p>
+<p>بهتر است State تا جای ممکن نزدیک به مصرف‌کنندگان اصلی خودش باقی بماند.</p>
+<p>این اصل را State Colocation می‌نامیم.</p>
+<p>برای تصمیم‌گیری می‌توانیم این سؤال‌ها را بپرسیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- چند Component به این State نیاز دارند؟</li>
+<li>- آیا Componentها در بخش‌های متفاوت درخت React هستند؟</li>
+<li>- آیا داده باید بین صفحات حفظ شود؟</li>
+<li>- آیا چند بخش مستقل باید بتوانند آن را تغییر دهند؟</li>
+<li>- آیا تغییر آن باید قابل ردیابی و ثبت باشد؟</li>
+<li>- آیا این داده واقعاً متعلق به Client است یا منبع اصلی آن سرور است؟</li>
+</ul>
+<h3 id="۱-۴-چه-چیزی-را-وارد-global-state-نکنیم-6">۱.۴. چه چیزی را وارد Global State نکنیم؟</h3>
+<p>در یک معماری سالم، بهتر است موارد زیر بدون دلیل وارد Global Store نشوند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Stateهای ساده یک فرم</li>
+<li>- مقدار تایپ‌شده در Input محلی</li>
+<li>- وضعیت باز بودن یک Dropdown محدود به یک صفحه</li>
+<li>- وضعیت Hover یک دکمه</li>
+<li>- داده‌ای که فقط یک Component مصرف می‌کند</li>
+<li>- اطلاعاتی که Server State محسوب می‌شوند و باید در Query Cache نگهداری شوند</li>
+</ul>
+<p>برای مثال، اطلاعات محصولات دریافتی از Backend را نباید فقط به این دلیل که چند صفحه از آن استفاده می‌کنند، به یک Store عمومی انتقال دهیم. ابزار مدیریت Server State مانند TanStack Query یا RTK Query معمولاً برای این مسئولیت مناسب‌تر است.</p>
+<h2 id="۲-context-api-7">۲. Context API</h2>
+<p>React Context API</p>
+<p>قابلیت داخلی React برای انتقال اطلاعات در درخت Componentها
+Context API یکی از قابلیت‌های داخلی React است که امکان به‌اشتراک‌گذاری اطلاعات را میان Componentهای مرتبط فراهم می‌کند.</p>
+<p>Context بیشتر برای حل مشکل Prop Drilling طراحی شده است.</p>
+<h3 id="۲-۱-prop-drilling-چیست-8">۲.۱. Prop Drilling چیست؟</h3>
+<p>فرض کن یک برنامه ساختاری شبیه این دارد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- App</li>
+<li>- Dashboard</li>
+<li>  - Layout</li>
+<li>    - Sidebar</li>
+<li>      - UserProfile</li>
+<li>        - UserAvatar</li>
+</ul>
+<p>اطلاعات کاربر در App موجود است، اما UserAvatar به آن نیاز دارد.</p>
+<p>بدون راهکاری مثل Context، ممکن است مجبور شویم اطلاعات را از App به Dashboard، بعد Layout، سپس Sidebar و UserProfile منتقل کنیم.</p>
+<p>درحالی‌که ممکن است بعضی از Componentهای بین راه اصلاً به آن اطلاعات نیازی نداشته باشند.</p>
+<p>به انتقال مکرر Props از Componentهای واسطه‌ای، Prop Drilling گفته می‌شود.</p>
+<h3 id="۲-۲-context-api-چگونه-کار-می-کند-9">۲.۲. Context API چگونه کار می‌کند؟</h3>
+<p>Context به یک Component بالاتر اجازه می‌دهد مقداری را در اختیار تمام Componentهای زیرمجموعه خودش قرار دهد.</p>
+<p>هر Component داخل این محدوده می‌تواند مقدار Context را دریافت کند؛ بدون اینکه لازم باشد داده در تمام Componentهای بین راه با Props منتقل شود.</p>
+<p>برای استفاده از Context سه مفهوم اصلی داریم:
+الف) createContext
+برای ایجاد یک Context استفاده می‌شود.</p>
+<p>Context یک مرجع است که مشخص می‌کند چه نوع اطلاعاتی قرار است از طریق آن در اختیار Componentها قرار بگیرد.</p>
+<p>نکته مهم: خود Context به‌تنهایی محل نگهداری State نیست؛ بلکه سازوکار ارائه و دریافت مقدار در درخت React است.
+ب) Provider
+Provider مقداری را برای Componentهای زیرمجموعه فراهم می‌کند.</p>
+<p>هر Component هنگام دریافت Context، نزدیک‌ترین Provider مربوط به آن Context را در بالای درخت React پیدا می‌کند.</p>
+<p>اگر Provider مناسب وجود نداشته باشد، مقدار پیش‌فرض تعریف‌شده برای Context استفاده می‌شود.
+ج) useContext
+هوک useContext برای خواندن و اشتراک در مقدار Context به‌کار می‌رود.</p>
+<p>Component مصرف‌کننده با تغییر مقدار Context، در صورت دریافت مقدار جدید، مجدداً Render می‌شود. React+2</p>
+<h3 id="۲-۳-context-چه-مشکلی-را-حل-می-کند-10">۲.۳. Context چه مشکلی را حل می‌کند؟</h3>
+<p>فرض کن سیستم طراحی یک پروژه دارای Theme است.</p>
+<p>تمام بخش‌ها باید بدانند برنامه در حالت روشن است یا تاریک.</p>
+<p>به‌جای انتقال Theme از طریق Props در تمام مسیرها، می‌توان مقدار آن را در یک Context ارائه کرد.</p>
+<p>نمونه‌های مناسب دیگر:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Theme</li>
+<li>- زبان برنامه</li>
+<li>- تنظیمات عمومی رابط کاربری</li>
+<li>- اطلاعات کاربر واردشده</li>
+<li>- تنظیمات دسترس‌پذیری</li>
+<li>- برخی Stateهای مشترک در یک زیرشاخه از برنامه</li>
+</ul>
+<h3 id="۲-۴-آیا-context-خودش-state-را-مدیریت-می-کند-11">۲.۴. آیا Context خودش State را مدیریت می‌کند؟</h3>
+<p>Context به‌تنهایی State Manager نیست.</p>
+<p>این تفاوت مهمی است.</p>
+<p>Context فقط مقدار را در اختیار Componentهای پایین‌تر قرار می‌دهد.</p>
+<p>برای داشتن مقدار پویا معمولاً آن را با یک منبع State مانند موارد زیر ترکیب می‌کنیم:</p>
+<ul class="source-list" role="list">
+<li>- useState</li>
+<li>- useReducer</li>
+<li>- یک Store خارجی</li>
+</ul>
+<p>بنابراین وقتی از Context برای مدیریت State استفاده می‌کنیم، در حقیقت یک منبع State داریم که مقدار آن از طریق Context در دسترس بخش‌های دیگر قرار می‌گیرد.</p>
+<h3 id="۲-۵-مشکل-re-render-در-context-12">۲.۵. مشکل Re-render در Context</h3>
+<p>یکی از نکات مهم Context، رفتار به‌روزرسانی مصرف‌کنندگان آن است.</p>
+<p>وقتی مقدار Provider تغییر کند، Componentهایی که آن Context را می‌خوانند، به‌روزرسانی می‌شوند.</p>
+<p>React مقدار قبلی و جدید Provider را با مقایسه Object.is بررسی می‌کند.</p>
+<p>برای مثال، اگر یک Context شامل دو مقدار نامرتبط باشد:</p>
+<ul class="source-list" role="list">
+<li>- اطلاعات کاربر</li>
+<li>- وضعیت باز یا بسته بودن Modal</li>
+</ul>
+<p>تغییر یکی از این مقادیر می‌تواند تمام مصرف‌کنندگانی را که Context مشترک را می‌خوانند تحت تأثیر قرار دهد.</p>
+<p>این موضوع در Contextهای بزرگ و پرتغییر می‌تواند باعث رندرهای غیرضروری شود. React</p>
+<h3 id="۲-۶-آیا-react-memo-مشکل-re-render-context-را--13">۲.۶. آیا React.memo مشکل Re-render Context را حل می‌کند؟</h3>
+<p>نه به‌صورت کامل.</p>
+<p>اگر یک Component مستقیماً Context را مصرف کند و مقدار آن تغییر کند، استفاده از React.memo مانع دریافت مقدار جدید Context نمی‌شود.</p>
+<p>البته می‌توان با معماری مناسب، Contextها را تفکیک و مقدارهای پایدار ارائه کرد.</p>
+<h3 id="۲-۷-context-splitting-14">۲.۷. Context Splitting</h3>
+<p>یکی از راهکارهای مهم برای کاهش اثر تغییرات Context، تقسیم Context بزرگ به چند Context کوچک‌تر است.</p>
+<p>برای مثال، به‌جای یک Context کلی برای تمام اطلاعات برنامه، می‌توان این Contextها را مستقل کرد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Auth Context</li>
+<li>- Theme Context</li>
+<li>- Locale Context</li>
+<li>- Notification Context</li>
+</ul>
+<p>در این صورت مصرف‌کنندگان هر بخش فقط به تغییرات Context مرتبط با خودشان وابسته می‌شوند.</p>
+<p>این کار می‌تواند محدوده به‌روزرسانی‌ها را محدودتر کند.</p>
+<h3 id="۲-۸-context-و-usereducer-15">۲.۸. Context و useReducer</h3>
+<p>ترکیب Context و useReducer برای ساخت یک مدیریت State نسبتاً متمرکز مفید است.</p>
+<p>در این الگو:</p>
+<ul class="source-list" role="list">
+<li>- Reducer مسئول تعیین State بعدی است.</li>
+<li>- Dispatch عملیات تغییر را اعلام می‌کند.</li>
+<li>- Context امکان دسترسی به State و Dispatch را فراهم می‌کند.</li>
+</ul>
+<p>این رویکرد برای Stateهای نسبتاً محدود و دارای منطق انتقال مشخص مناسب است.</p>
+<p>اما اگر تعداد زیادی State مستقل، به‌روزرسانی پرتکرار و مصرف‌کنندگان بسیار زیاد داشته باشیم، باید هزینه به‌روزرسانی Context و پیچیدگی معماری را بررسی کنیم.</p>
+<h3 id="مزایای-context-16">مزایای Context</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- داخلی بودن در React</li>
+<li>- نیاز نداشتن به کتابخانه اضافی</li>
+<li>- مناسب برای اطلاعات مشترک</li>
+<li>- کاهش Prop Drilling</li>
+<li>- یادگیری و استفاده نسبتاً ساده</li>
+<li>- امکان ترکیب با useState و useReducer</li>
+</ul>
+<p>محدودیت‌های Context</p>
+<ul class="source-list topic-grid" role="list">
+<li>- مدیریت اختصاصی Cache و Middleware ندارد.</li>
+<li>- برای Stateهای پرتغییر و بزرگ ممکن است به طراحی دقیق نیاز داشته باشد.</li>
+<li>- ابزارهای Debug و Time Travel آن مانند Redux نیستند.</li>
+<li>- در صورت طراحی نامناسب، تعداد زیادی از مصرف‌کنندگان به تغییرات Context واکنش نشان می‌دهند.</li>
+<li>- Context به‌تنهایی ساختار کاملی برای منطق پیچیده Global State ارائه نمی‌کند.</li>
+</ul>
+<h3 id="سؤال-مصاحبه-ای-17">سؤال مصاحبه‌ای</h3>
+<p>آیا Context API جایگزین Redux است؟</p>
+<p>پاسخ پیشنهادی:</p>
+<p>نه به‌صورت کامل. Context مکانیزمی داخلی برای انتقال داده در درخت Componentهاست، اما Redux یک معماری مستقل مدیریت State با Store، Action، Reducer، Middleware و ابزارهای Debug است. Context برای اطلاعات مشترک و نسبتاً ساده مناسب است؛ Redux برای Stateهای پیچیده و نیازمند جریان تغییرات قابل‌ردیابی امکانات بیشتری فراهم می‌کند.</p>
+<h2 id="۳-redux-18">۳. Redux</h2>
+<p>Redux</p>
+<p>کتابخانه مدیریت State قابل‌پیش‌بینی
+Redux یک کتابخانه مستقل برای مدیریت Global State است که می‌تواند در React و حتی سایر کتابخانه‌ها و محیط‌های JavaScript استفاده شود.</p>
+<p>هدف Redux این است که تغییرات State از طریق یک جریان مشخص، قابل‌پیش‌بینی و قابل‌ردیابی انجام شوند.</p>
+<p>Redux برخلاف Context یک قابلیت داخلی React نیست؛ بلکه یک ابزار مستقل است که برای اتصال به React معمولاً از React Redux استفاده می‌شود.</p>
+<h3 id="۳-۱-چرا-redux-به-وجود-آمد-19">۳.۱. چرا Redux به وجود آمد؟</h3>
+<p>فرض کن یک برنامه بزرگ داریم که چندین بخش مختلف آن باید به State مشترکی دسترسی داشته باشند.</p>
+<p>در این برنامه ممکن است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- کاربر وارد سیستم شود.</li>
+<li>- نقش و مجوزهای او مشخص شوند.</li>
+<li>- محصولی به سبد خرید اضافه شود.</li>
+<li>- تنظیمات برنامه تغییر کنند.</li>
+<li>- یک فرآیند چندمرحله‌ای شروع شود.</li>
+<li>- چند Component مستقل به یک مقدار مشترک وابسته باشند.</li>
+</ul>
+<p>اگر تغییرات این اطلاعات در بخش‌های مختلف برنامه به‌شکل پراکنده انجام شوند، فهمیدن علت تغییر State دشوار می‌شود.</p>
+<p>Redux یک مسیر مشخص برای تغییر State ایجاد می‌کند.</p>
+<p>در نتیجه می‌توانیم بفهمیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- چه عملیاتی درخواست شده است؟</li>
+<li>- کدام بخش از State تغییر کرده است؟</li>
+<li>- مقدار قبلی چه بوده است؟</li>
+<li>- مقدار جدید چیست؟</li>
+<li>- چه زمانی تغییر اتفاق افتاده است؟</li>
+</ul>
+<h3 id="۳-۲-سه-اصل-اصلی-redux-20">۳.۲. سه اصل اصلی Redux</h3>
+<p>Redux کلاسیک بر سه ایده بنیادی استوار است.
+اصل اول: Single Source of Truth
+در یک Store مرکزی، State سراسری برنامه نگهداری می‌شود.</p>
+<p>به‌جای اینکه هر بخش نسخه مستقل و متفاوتی از اطلاعات مشترک داشته باشد، داده‌های مشترک در یک ساختار متمرکز مدیریت می‌شوند.</p>
+<p>البته این به معنی قرار دادن تمام Stateهای برنامه در Redux نیست؛ Stateهای محلی همچنان می‌توانند در Componentها باقی بمانند.
+اصل دوم: State Read-Only
+تغییر State از مسیر مشخصی انجام می‌شود.</p>
+<p>Componentها مستقیماً State را تغییر نمی‌دهند، بلکه یک Action را Dispatch می‌کنند.</p>
+<p>این محدودیت کمک می‌کند تغییرات قابل‌ردیابی و قابل‌پیش‌بینی باشند.
+اصل سوم: Changes Are Made with Pure Functions
+تغییرات State توسط Reducer انجام می‌شوند.</p>
+<p>Reducer باید Pure باشد؛ یعنی:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- برای ورودی یکسان، نتیجه یکسان داشته باشد.</li>
+<li>- مستقیماً State قبلی را تغییر ندهد.</li>
+<li>- Side Effect در آن اجرا نشود.</li>
+<li>- به منابع خارجی وابسته نباشد.</li>
+</ul>
+<p>این سه اصل در مستندات رسمی Redux به‌عنوان پایه معماری آن مطرح شده‌اند. Redux+1</p>
+<h3 id="۳-۳-اجزای-اصلی-redux-21">۳.۳. اجزای اصلی Redux</h3>
+<p>برای درک Redux باید پنج مفهوم را به‌خوبی بشناسی:</p><p>React Components</p>
+<p>خواندن داده و Dispatch عملیات</p><p>Action</p>
+<p>توصیف یک اتفاق یا درخواست تغییر</p><p>Reducer</p>
+<p>تعیین State جدید بر اساس State قبلی و Action</p><p>Store</p>
+<p>نگهداری State جدید و اطلاع‌رسانی به Subscribers
+Componentهای مشترک تغییر State را دریافت می‌کنند و UI به‌روزرسانی می‌شود.
+الف) Store
+Store محل نگهداری State مرکزی برنامه است.</p>
+<p>Store مسئول ارائه قابلیت‌هایی مانند موارد زیر است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- دسترسی به State</li>
+<li>- دریافت Actionها</li>
+<li>- هماهنگی با Reducer</li>
+<li>- اطلاع‌رسانی به Subscribers پس از تغییرات</li>
+</ul>
+<p>در یک برنامه Redux معمولاً یک Store اصلی وجود دارد.
+ب) Action
+Action توصیف می‌کند که چه اتفاقی در برنامه رخ داده یا چه تغییری درخواست شده است.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- محصولی به سبد خرید اضافه شد.</li>
+<li>- کاربر از سیستم خارج شد.</li>
+<li>- وضعیت سفارش تغییر کرد.</li>
+<li>- تنظیمات زبان به‌روزرسانی شد.</li>
+</ul>
+<p>Action در Redux کلاسیک معمولاً یک شیء ساده با ویژگی type و در صورت نیاز اطلاعات تکمیلی به نام Payload است.</p>
+<p>نکته مفهومی: Action معمولاً می‌گوید چه اتفاقی افتاده است؛ خودش منطق تغییر State را انجام نمی‌دهد.
+ج) Dispatch
+Dispatch مکانیزم ارسال Action به Store است.</p>
+<p>وقتی یک Component عملیاتی را Dispatch می‌کند، Redux آن Action را وارد جریان پردازش می‌کند.
+د) Reducer
+Reducer وظیفه تعیین State بعدی را دارد.</p>
+<p>Reducer دو ورودی مفهومی دریافت می‌کند:</p>
+<ul class="source-list" role="list">
+<li>- State فعلی</li>
+<li>- Action دریافتی</li>
+</ul>
+<p>سپس بر اساس نوع Action، State جدید را تعیین می‌کند.</p>
+<p>Reducer نباید مستقیماً State قبلی را دست‌کاری کند.
+هـ) Selector
+Selector تابعی برای خواندن یا استخراج بخشی از State است.</p>
+<p>فرض کن Store اطلاعات زیادی دارد، اما یک Component فقط به تعداد محصولات سبد خرید نیاز دارد.</p>
+<p>Selector می‌تواند فقط همان بخش موردنیاز را استخراج کند.</p>
+<p>Selectorهای Memoized نیز می‌توانند از محاسبه مجدد نتایج مشتق‌شده در شرایط غیرضروری جلوگیری کنند.</p>
+<h3 id="۳-۴-جریان-یک-تغییر-در-redux-22">۳.۴. جریان یک تغییر در Redux</h3>
+<p>فرض کن کاربر محصولی را به سبد خرید اضافه می‌کند.</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. Component درخواست افزودن محصول را ایجاد می‌کند.</li>
+<li>2. Action مربوط به افزودن محصول Dispatch می‌شود.</li>
+<li>3. Reducer Action را دریافت می‌کند.</li>
+<li>4. Reducer State جدید سبد خرید را محاسبه می‌کند.</li>
+<li>5. Store وضعیت جدید را نگهداری می‌کند.</li>
+<li>6. Componentهایی که به بخش تغییرکرده State وابسته‌اند، به‌روزرسانی می‌شوند.</li>
+</ol>
+<p>نکته مهم این است که در Redux، Component قرار نیست خودش منطق تغییر State مشترک را اجرا کند؛ بلکه یک Action اعلام می‌کند و Reducer مسئول تعیین نتیجه است.</p>
+<h3 id="۳-۵-immutability-در-redux-23">۳.۵. Immutability در Redux</h3>
+<p>Redux بر به‌روزرسانی Immutable تکیه دارد.</p>
+<p>یعنی به‌جای تغییر مستقیم State قبلی، نسخه جدیدی از State تولید می‌شود.</p>
+<p>چرا این موضوع مهم است؟</p>
+<p>چون:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تشخیص تغییرات آسان‌تر می‌شود.</li>
+<li>- Debugging قابل‌اعتمادتر می‌شود.</li>
+<li>- مقایسه State قبلی و جدید امکان‌پذیر است.</li>
+<li>- ابزارهای Time Travel بهتر کار می‌کنند.</li>
+<li>- تغییرات ناخواسته کاهش پیدا می‌کنند.</li>
+</ul>
+<p>در Redux کلاسیک، نوشتن به‌روزرسانی‌های Immutable ممکن است دشوار و طولانی باشد. Redux Toolkit با استفاده از Immer این مشکل را تا حد زیادی ساده کرده است.</p>
+<h3 id="۳-۶-redux-devtools-24">۳.۶. Redux DevTools</h3>
+<p>یکی از نقاط قوت Redux، قابلیت اشکال‌زدایی تغییرات State است.</p>
+<p>Redux DevTools امکان مشاهده موارد زیر را فراهم می‌کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Actionهای ارسال‌شده</li>
+<li>- State قبل از هر Action</li>
+<li>- State بعد از هر Action</li>
+<li>- ترتیب تغییرات</li>
+<li>- بررسی جزئیات Payload</li>
+<li>- Time Travel Debugging</li>
+<li>- بازگشت موقت به وضعیت قبلی برای بررسی رفتار برنامه</li>
+</ul>
+<p>برای مثال، اگر تعداد سبد خرید به‌اشتباه افزایش پیدا کند، می‌توان بررسی کرد کدام Action باعث این تغییر شده است.</p>
+<p>البته قابلیت Time Travel و Debugging مناسب زمانی است که Stateها و Actionها قابل‌سریال‌سازی و رفتار برنامه به‌اندازه کافی قابل‌پیش‌بینی باشد.</p>
+<h3 id="۳-۷-مزایای-redux-25">۳.۷. مزایای Redux</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- جریان تغییرات مشخص</li>
+<li>- معماری قابل‌پیش‌بینی</li>
+<li>- مناسب برای Stateهای سراسری و پیچیده</li>
+<li>- ابزارهای Debug قدرتمند</li>
+<li>- پشتیبانی مناسب از TypeScript</li>
+<li>- قابلیت تست Reducerها و منطق تغییر State</li>
+<li>- اکوسیستم گسترده</li>
+<li>- مناسب برای تیم‌های بزرگ با قراردادهای مشخص</li>
+</ul>
+<h3 id="۳-۸-معایب-redux-کلاسیک-26">۳.۸. معایب Redux کلاسیک</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- Boilerplate بیشتر نسبت به بعضی ابزارهای جدید</li>
+<li>- نیاز به درک چند مفهوم معماری</li>
+<li>- ساختاردهی و نگهداری Store در پروژه بزرگ نیازمند طراحی است.</li>
+<li>- Middleware و منطق Async ممکن است پیچیدگی ایجاد کنند.</li>
+<li>- استفاده برای Stateهای بسیار کوچک می‌تواند بیش‌ازحد سنگین باشد.</li>
+</ul>
+<p>نکته مهم: در پروژه‌های جدید، منظور از Redux معمولاً Redux Toolkit است؛ نه الگوی قدیمی و پر از کد تکراری Redux. Redux+1</p>
+<h2 id="۴-redux-toolkit-27">۴. Redux Toolkit</h2>
+<p>Redux Toolkit</p>
+<p>ابزار رسمی و پیشنهادی برای توسعه Redux
+Redux Toolkit که معمولاً RTK نامیده می‌شود، مجموعه ابزار رسمی Redux برای توسعه برنامه‌های مبتنی بر Redux است.</p>
+<p>هدف اصلی آن ساده‌تر کردن Redux و جلوگیری از اشتباهات رایج در مدیریت State است.</p>
+<h3 id="۴-۱-چرا-redux-toolkit-معرفی-شد-28">۴.۱. چرا Redux Toolkit معرفی شد؟</h3>
+<p>در Redux قدیمی، توسعه‌دهنده معمولاً باید بخش زیادی از کدهای تکراری را خودش می‌نوشت:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تعریف Action Typeها</li>
+<li>- تعریف Action Creatorها</li>
+<li>- تعریف Reducerها</li>
+<li>- ترکیب Reducerها</li>
+<li>- تنظیم Store</li>
+<li>- افزودن Middleware</li>
+<li>- مدیریت Immutable Update</li>
+<li>- مدیریت درخواست‌های Async</li>
+</ul>
+<p>این ساختار در پروژه‌های بزرگ می‌توانست مقدار زیادی Boilerplate تولید کند.</p>
+<p>Redux Toolkit بسیاری از این کارها را در قالب APIهای استاندارد ساده‌تر کرده است.</p>
+<h3 id="۴-۲-چرا-redux-toolkit-روش-پیشنهادی-امروز-است-29">۴.۲. چرا Redux Toolkit روش پیشنهادی امروز است؟</h3>
+<p>تیم رسمی Redux استفاده از Redux Toolkit را برای کدنویسی Redux توصیه می‌کند؛ چون:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- الگوهای استاندارد را فراهم می‌کند.</li>
+<li>- کد تکراری را کاهش می‌دهد.</li>
+<li>- Middlewareهای ضروری را تنظیم می‌کند.</li>
+<li>- DevTools را فعال می‌کند.</li>
+<li>- از Immer برای به‌روزرسانی Immutable استفاده می‌کند.</li>
+<li>- ساختار Store و Reducer را ساده‌تر می‌کند.</li>
+<li>- امکانات Async و Data Fetching دارد.</li>
+</ul>
+<p>بنابراین اگر در مصاحبه پرسیده شد امروز برای Redux از چه رویکردی استفاده می‌کنی، پاسخ مناسب معمولاً Redux Toolkit است. Redux+1</p>
+<h3 id="۴-۳-اجزای-مهم-redux-toolkit-30">۴.۳. اجزای مهم Redux Toolkit</h3>
+<p>الف) configureStore
+برای ساخت Store استفاده می‌شود.</p>
+<p>مزیت آن نسبت به راه‌اندازی دستی Store این است که تنظیمات متداول را به‌صورت پیش‌فرض فراهم می‌کند.</p>
+<p>از جمله:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ترکیب Reducerها</li>
+<li>- اضافه کردن Redux Thunk</li>
+<li>- فعال‌سازی Redux DevTools</li>
+<li>- افزودن Middlewareهای توسعه برای تشخیص Mutation ناخواسته</li>
+<li>- بررسی بعضی مقادیر غیرقابل‌سریال‌سازی</li>
+</ul>
+<p>ب) createSlice
+یکی از مهم‌ترین قابلیت‌های Redux Toolkit است.</p>
+<p>Slice بخشی مستقل از State برنامه را همراه با Reducerها و Action Creatorهای مرتبط سازمان‌دهی می‌کند.</p>
+<p>مثلاً در یک فروشگاه می‌توان بخش‌های زیر را به Sliceهای مستقل تقسیم کرد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Auth Slice</li>
+<li>- Cart Slice</li>
+<li>- UI Slice</li>
+<li>- Preferences Slice</li>
+<li>- Checkout Workflow Slice</li>
+</ul>
+<p>به این ترتیب، منطق مرتبط با هر بخش در محدوده مشخص خودش قرار می‌گیرد.
+ج) Immer
+Immer به Redux Toolkit کمک می‌کند به‌روزرسانی Immutable را ساده‌تر بنویسیم.</p>
+<p>توسعه‌دهنده می‌تواند در بدنه Reducer با ظاهری شبیه تغییر مستقیم داده کار کند، اما Immer تغییرات را ثبت و نسخه Immutable جدید را تولید می‌کند.</p>
+<p>نکته مهم:</p>
+<p>این قابلیت به معنی مجاز شدن Mutation مستقیم در تمام بخش‌های JavaScript نیست؛ این رفتار در محدوده مدیریت Immer توسط Redux Toolkit پشتیبانی می‌شود.
+د) createAsyncThunk
+برای مدیریت عملیات Async در Redux Toolkit استفاده می‌شود.</p>
+<p>این قابلیت معمولاً سه وضعیت اصلی برای عملیات ایجاد می‌کند:</p>
+<ul class="source-list" role="list">
+<li>- Pending</li>
+<li>- Fulfilled</li>
+<li>- Rejected</li>
+</ul>
+<p>برای مثال، درخواست دریافت اطلاعات کاربر می‌تواند در این سه وضعیت مدیریت شود.
+هـ) createEntityAdapter
+برای مدیریت داده‌های ساختاریافته و موجودیت‌های تکرارشونده کاربرد دارد.</p>
+<p>برای مثال، در یک فروشگاه ممکن است هزاران محصول داشته باشیم.</p>
+<p>به‌جای نگهداری فهرست‌های تو در تو و تکراری، می‌توان محصولات را به شکل Normalized نگهداری کرد:</p>
+<ul class="source-list" role="list">
+<li>- یک مجموعه شناسه‌ها</li>
+<li>- یک ساختار برای نگهداری موجودیت‌ها با شناسه</li>
+<li>- Selectorهای آماده برای دسترسی به داده‌ها</li>
+</ul>
+<p>این مدل در پروژه‌های بزرگ می‌تواند مدیریت روابط و به‌روزرسانی موجودیت‌ها را ساده‌تر کند.
+و) createListenerMiddleware
+برای اجرای منطق واکنشی در پاسخ به Actionها یا تغییرات State استفاده می‌شود.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- پس از ورود کاربر، فرآیند ثبت رویداد آغاز شود.</li>
+<li>- با تغییر تنظیمات، داده‌ای ذخیره شود.</li>
+<li>- بعد از یک Action مشخص، Polling شروع شود.</li>
+<li>- در صورت وقوع Action جدید، عملیات قبلی لغو شود.</li>
+</ul>
+<p>این ابزار بخشی از Redux Toolkit است و در بسیاری از سناریوها می‌تواند جایگزین سبک‌تری نسبت به Saga باشد. Redux+1</p>
+<h3 id="۴-۴-rtk-query-31">۴.۴. RTK Query</h3>
+<p>یکی از قابلیت‌های مهم Redux Toolkit که باید بشناسی RTK Query است.</p>
+<p>RTK Query برای Data Fetching و مدیریت Server State در اکوسیستم Redux طراحی شده است.</p>
+<p>این ابزار امکاناتی مانند موارد زیر ارائه می‌کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تعریف Endpointها</li>
+<li>- دریافت و Cache داده‌ها</li>
+<li>- مدیریت Loading و Error</li>
+<li>- Query و Mutation</li>
+<li>- Invalidation بر اساس Tag</li>
+<li>- Refetching</li>
+<li>- مدیریت Subscription</li>
+<li>- جلوگیری از درخواست‌های تکراری در شرایط مناسب</li>
+</ul>
+<p>نکته مهم معماری:</p>
+<p>اگر پروژه از Redux Toolkit استفاده می‌کند و نیاز به مدیریت Server State دارد، لازم نیست حتماً TanStack Query را هم اضافه کنیم. RTK Query می‌تواند انتخاب اصلی برای Server State باشد؛ مگر اینکه دلیل مشخصی برای ترکیب دو کتابخانه داشته باشیم.</p>
+<p>طبق مستندات رسمی Redux، RTK Query برای دریافت و Cache داده‌های سرور پیشنهاد شده است و بسیاری از نیازهای رایج Data Fetching را بدون نیاز به نوشتن منطق تکراری مدیریت می‌کند. Redux+1</p>
+<h3 id="۴-۵-تفاوت-redux-toolkit-و-redux-کلاسیک-32">۴.۵. تفاوت Redux Toolkit و Redux کلاسیک</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Redux کلاسیک</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Redux Toolkit</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">تنظیم Store</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دستی‌تر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ساده‌تر و استاندارد</td>
+</tr>
+<tr>
+<th scope="row">Action Creator</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً دستی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تولید خودکار در Slice</td>
+</tr>
+<tr>
+<th scope="row">Reducer</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دستی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>سازمان‌یافته با Slice</td>
+</tr>
+<tr>
+<th scope="row">Immutable Update</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند رعایت دستی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>با Immer ساده‌تر</td>
+</tr>
+<tr>
+<th scope="row">Middleware</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تنظیم دستی‌تر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پیش‌فرض‌های مناسب</td>
+</tr>
+<tr>
+<th scope="row">Async</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً با Middleware</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Thunk و ابزارهای دیگر</td>
+</tr>
+<tr>
+<th scope="row">Data Fetching</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پیاده‌سازی جداگانه</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>RTK Query</td>
+</tr>
+<tr>
+<th scope="row">DevTools</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند تنظیم</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تنظیم پیش‌فرض مناسب</td>
+</tr>
+</tbody></table>
+<h3 id="۴-۶-آیا-redux-toolkit-فقط-برای-redux-است-33">۴.۶. آیا Redux Toolkit فقط برای Redux است؟</h3>
+<p>بله، Redux Toolkit ابزار رسمی اکوسیستم Redux است؛ اما تمام امکانات State Management را به Redux محدود نمی‌کند.</p>
+<p>در یک پروژه ممکن است:</p>
+<ul class="source-list" role="list">
+<li>- Redux Toolkit برای State مرکزی Client</li>
+<li>- RTK Query برای Server State</li>
+<li>- useState برای State محلی</li>
+</ul>
+<p>استفاده شوند.</p>
+<p>این تفکیک باعث می‌شود هر نوع داده در ابزار مناسب خودش نگهداری شود.</p>
+<h2 id="۵-redux-middleware-34">۵. Redux Middleware</h2>
+<p>Middleware یکی از مفاهیم مهم معماری Redux است.</p>
+<p>Middleware یک لایه میانی در جریان Dispatch است که می‌تواند Actionها را قبل از رسیدن به Reducer مشاهده و پردازش کند.</p>
+<h3 id="۵-۱-middleware-چیست-35">۵.۱. Middleware چیست؟</h3>
+<p>فرض کن Component یک Action Dispatch می‌کند.</p>
+<p>در حالت ساده، Action به Reducer می‌رسد و State به‌روزرسانی می‌شود.</p>
+<p>اما در پروژه واقعی، ممکن است بخواهیم پیش از تغییر State یا پس از آن عملیات دیگری انجام دهیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ثبت Log</li>
+<li>- ارسال درخواست شبکه</li>
+<li>- بررسی بعضی شرایط</li>
+<li>- کنترل دسترسی در سطح منطق برنامه</li>
+<li>- اجرای عملیات Async</li>
+<li>- ثبت اطلاعات Analytics</li>
+<li>- واکنش به Actionهای خاص</li>
+<li>- مدیریت فرآیندهای طولانی</li>
+</ul>
+<p>Reducer نباید این کارها را انجام دهد؛ چون باید Pure باقی بماند.</p>
+<p>Middleware این امکان را فراهم می‌کند که منطق جانبی از Reducer جدا شود.</p>
+<h3 id="۵-۲-middleware-در-کجای-جریان-redux-قرار-می-گی-36">۵.۲. Middleware در کجای جریان Redux قرار می‌گیرد؟</h3>
+<p>Component / Dispatch</p><p>Middleware Chain</p>
+<p>Log، Async، Analytics و سایر پردازش‌ها</p><p>Reducer</p>
+<p>محاسبه State جدید به‌صورت Pure</p><p>Store</p>
+<p>نگهداری State جدید و اطلاع‌رسانی
+Middlewareها می‌توانند قبل و بعد از عبور Action از مسیر اصلی پردازش منطق اجرا کنند.</p>
+<h3 id="۵-۳-middleware-چه-قابلیت-هایی-دارد-37">۵.۳. Middleware چه قابلیت‌هایی دارد؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- مشاهده Actionهای Dispatch‌شده</li>
+<li>- تغییر یا جایگزینی Action، در صورت طراحی مجاز</li>
+<li>- متوقف کردن عبور Action</li>
+<li>- تأخیر در ادامه پردازش</li>
+<li>- اجرای عملیات Async</li>
+<li>- دسترسی به dispatch</li>
+<li>- خواندن State با getState</li>
+<li>- Dispatch کردن Actionهای دیگر</li>
+</ul>
+<p>بنابراین Middleware یک نقطه توسعه‌پذیر در معماری Redux است. Redux+1</p>
+<h3 id="۵-۴-مثال-واقعی-38">۵.۴. مثال واقعی</h3>
+<p>فرض کن کاربر در پنل مدیریتی یک محصول را حذف می‌کند.</p>
+<p>با Middleware می‌توانیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Action حذف محصول را مشاهده کنیم.</li>
+<li>- اطلاعات عمومی رویداد را ثبت کنیم.</li>
+<li>- منطق جانبی مشخصی اجرا کنیم.</li>
+<li>- در صورت نیاز Action دیگری Dispatch کنیم.</li>
+</ul>
+<p>اما خود تغییر State محصول همچنان باید در Reducer انجام شود.</p>
+<h3 id="۵-۵-middleware-و-redux-toolkit-39">۵.۵. Middleware و Redux Toolkit</h3>
+<p>در پروژه‌های جدید معمولاً نیازی نیست Middlewareها را مانند Redux کلاسیک از ابتدا دستی مدیریت کنیم.</p>
+<p>configureStore در Redux Toolkit Middlewareهای پیش‌فرض مناسب را اضافه می‌کند و امکان افزودن Middlewareهای اختصاصی را نیز فراهم می‌سازد.</p>
+<p>نکته مهم: برای ایجاد یک منطق Async جدید، همیشه لازم نیست Middleware اختصاصی بسازیم. ابتدا باید بررسی کنیم آیا Thunk، Listener Middleware یا RTK Query نیازمان را برطرف می‌کنند یا نه.</p>
+<h2 id="۶-redux-thunk-40">۶. Redux Thunk</h2>
+<p>Redux Thunk یکی از Middlewareهای شناخته‌شده Redux برای اجرای منطق Async است.</p>
+<p>این ابزار اجازه می‌دهد به‌جای Dispatch کردن صرفاً یک Action Object، یک تابع را نیز به Dispatch ارسال کنیم.</p>
+<p>Middleware این تابع را دریافت می‌کند و آن را با دسترسی به Dispatch و State اجرا می‌کند.</p>
+<h3 id="۶-۱-چرا-thunk-معرفی-شد-41">۶.۱. چرا Thunk معرفی شد؟</h3>
+<p>Redux به‌صورت ذاتی فقط جریان هماهنگ Dispatch و Reducer را مدیریت می‌کند.</p>
+<p>اما عملیات‌هایی مانند درخواست API Async هستند و ممکن است چندین مرحله داشته باشند.</p>
+<p>برای مثال، دریافت اطلاعات کاربر:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. درخواست آغاز می‌شود.</li>
+<li>2. وضعیت Loading فعال می‌شود.</li>
+<li>3. درخواست به Backend ارسال می‌شود.</li>
+<li>4. در صورت موفقیت، داده دریافت می‌شود.</li>
+<li>5. در صورت خطا، خطا مدیریت می‌شود.</li>
+<li>6. State نهایی به‌روزرسانی می‌شود.</li>
+</ol>
+<p>Thunk اجازه می‌دهد این منطق خارج از Component و Reducer اجرا شود.</p>
+<h3 id="۶-۲-thunk-چگونه-کار-می-کند-42">۶.۲. Thunk چگونه کار می‌کند؟</h3>
+<p>Thunk در واقع تابعی است که توسط Middleware اجرا می‌شود.</p>
+<p>این تابع می‌تواند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- State فعلی را بخواند.</li>
+<li>- Actionهای مختلف Dispatch کند.</li>
+<li>- درخواست شبکه ارسال کند.</li>
+<li>- بر اساس نتیجه عملیات تصمیم بگیرد.</li>
+<li>- چند Action را در مراحل مختلف اجرا کند.</li>
+</ul>
+<h3 id="۶-۳-کاربردهای-redux-thunk-43">۶.۳. کاربردهای Redux Thunk</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- درخواست ساده API</li>
+<li>- منطق Async با چند مرحله</li>
+<li>- بررسی State قبل از اجرای عملیات</li>
+<li>- اجرای چند Dispatch پشت سر هم</li>
+<li>- انتقال منطق از Component به لایه منطق برنامه</li>
+<li>- عملیات Async نیازمند دسترسی به State مرکزی</li>
+</ul>
+<h3 id="۶-۴-createasyncthunk-44">۶.۴. createAsyncThunk</h3>
+<p>Redux Toolkit ابزار createAsyncThunk را برای مدیریت عملیات Async ارائه می‌دهد.</p>
+<p>این ابزار چرخه عملیات را استانداردتر می‌کند و وضعیت‌های زیر را تولید می‌کند:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">وضعیت</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مفهوم</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Pending</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>عملیات شروع شده است.</td>
+</tr>
+<tr>
+<th scope="row">Fulfilled</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>عملیات با موفقیت انجام شده است.</td>
+</tr>
+<tr>
+<th scope="row">Rejected</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>عملیات با خطا روبه‌رو شده است.</td>
+</tr>
+</tbody></table>
+<p>این موضوع باعث می‌شود مدیریت وضعیت‌های Async در Reducerها قابل‌پیش‌بینی‌تر باشد.</p>
+<h3 id="۶-۵-مزایای-thunk-45">۶.۵. مزایای Thunk</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- یادگیری نسبتاً ساده</li>
+<li>- سازگاری با Async/Await</li>
+<li>- دسترسی به Dispatch و State</li>
+<li>- مناسب برای عملیات Async معمول</li>
+<li>- یکپارچگی با Redux Toolkit</li>
+<li>- تست‌پذیری مناسب</li>
+</ul>
+<h3 id="۶-۶-محدودیت-های-thunk-46">۶.۶. محدودیت‌های Thunk</h3>
+<p>Thunk از نوع One-Shot است؛ یعنی برای اجرای یک عملیات مشخص طراحی شده و به‌طور ذاتی یک سیستم Listener دائمی برای مشاهده Actionهای دیگر نیست.</p>
+<p>بنابراین برای سناریوهایی مثل:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- اتصال مداوم WebSocket</li>
+<li>- واکنش به مجموعه‌ای از Actionها در طول زمان</li>
+<li>- فرآیندهای طولانی با چند شاخه Async</li>
+<li>- مدیریت پیچیده Taskها</li>
+<li>- هماهنگی چند جریان در حال اجرا</li>
+</ul>
+<p>ممکن است ابزار دیگری مناسب‌تر باشد.</p>
+<p>مستندات Redux، Thunk را برای منطق Sync پیچیده و عملیات Async ساده تا متوسط مناسب می‌دانند و برای جریان‌های واکنشی پیچیده‌تر، Listener Middleware یا در موارد خاص Saga را مطرح می‌کنند. Redux+1</p>
+<h2 id="۷-redux-saga-47">۷. Redux Saga</h2>
+<p>Redux Saga</p>
+<p>Middleware مدیریت جریان‌های Async و عملیات جانبی Redux
+Redux Saga یک Middleware برای مدیریت عملیات Async و فرآیندهای پیچیده در Redux است.</p>
+<p>این ابزار از Generator Functionها برای توصیف و هماهنگ‌سازی جریان‌های ناهمگام استفاده می‌کند.</p>
+<h3 id="۷-۱-چرا-redux-saga-معرفی-شد-48">۷.۱. چرا Redux Saga معرفی شد؟</h3>
+<p>Thunk برای عملیات Async معمولی بسیار مناسب است؛ اما با پیچیده شدن فرآیندها، ممکن است مدیریت جریان‌های هم‌زمان و وابسته دشوار شود.</p>
+<p>فرض کن در یک پنل سفارش‌ها، فرآیند زیر وجود دارد:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. کاربر وارد سیستم می‌شود.</li>
+<li>2. اتصال به WebSocket آغاز می‌شود.</li>
+<li>3. با دریافت پیام جدید، اطلاعات سفارش‌ها به‌روزرسانی می‌شود.</li>
+<li>4. در صورت خروج کاربر، اتصال باید بسته شود.</li>
+<li>5. اگر اتصال قطع شد، سیستم باید تلاش مجدد انجام دهد.</li>
+<li>6. اگر چند عملیات هم‌زمان رخ داد، بعضی عملیات باید لغو یا جایگزین شوند.</li>
+</ol>
+<p>این نوع منطق از یک درخواست ساده API پیچیده‌تر است.</p>
+<p>Redux Saga برای مدیریت چنین جریان‌هایی طراحی شده است.</p>
+<h3 id="۷-۲-generator-function-چیست-49">۷.۲. Generator Function چیست؟</h3>
+<p>Generator Function نوع خاصی از Function در JavaScript است که می‌تواند اجرای خود را موقتاً متوقف کند و بعداً از همان نقطه ادامه دهد.</p>
+<p>این قابلیت با کلمه‌کلیدی yield شناخته می‌شود.</p>
+<p>در Redux Saga، Generatorها کمک می‌کنند عملیات Async به‌شکل مرحله‌ای و قابل‌کنترل توصیف شوند.</p>
+<p>به‌جای اینکه منطق پیچیده Async را در یک تابع طولانی و تو‌در‌تو قرار دهیم، می‌توانیم جریان عملیات را به مراحل مشخص تقسیم کنیم.</p>
+<h3 id="۷-۳-effect-در-redux-saga-چیست-50">۷.۳. Effect در Redux Saga چیست؟</h3>
+<p>در Redux Saga مفهوم Effect وجود دارد.</p>
+<p>Effect یک توصیف از کاری است که Middleware باید انجام دهد.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- انتظار برای دریافت یک Action</li>
+<li>- اجرای درخواست شبکه</li>
+<li>- Dispatch یک Action</li>
+<li>- اجرای چند عملیات به‌صورت موازی</li>
+<li>- لغو یک Task</li>
+<li>- ایجاد یک فرآیند فرعی</li>
+</ul>
+<p>در این مدل، Saga جریان کاری را تعریف می‌کند و Middleware وظیفه اجرای Effectها را بر عهده می‌گیرد.</p>
+<h3 id="۷-۴-مفاهیم-مهم-redux-saga-51">۷.۴. مفاهیم مهم Redux Saga</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">مفهوم</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>کاربرد</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">take</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>انتظار برای یک Action</td>
+</tr>
+<tr>
+<th scope="row">takeEvery</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اجرای Saga برای هر Action منطبق</td>
+</tr>
+<tr>
+<th scope="row">takeLatest</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نگه‌داشتن آخرین اجرای مرتبط و لغو اجرای قبلی Saga</td>
+</tr>
+<tr>
+<th scope="row">call</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اجرای تابع و انتظار برای نتیجه</td>
+</tr>
+<tr>
+<th scope="row">put</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ارسال Action به Redux</td>
+</tr>
+<tr>
+<th scope="row">fork</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ایجاد Task مستقل</td>
+</tr>
+<tr>
+<th scope="row">cancel</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>لغو Task</td>
+</tr>
+<tr>
+<th scope="row">race</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>رقابت بین چند Effect</td>
+</tr>
+<tr>
+<th scope="row">all</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اجرای مجموعه‌ای از Effectها</td>
+</tr>
+</tbody></table>
+<p>برای درک مفهومی، فرض کن کاربر عبارت جست‌وجو را چند بار تغییر می‌دهد.</p>
+<p>اگر برای هر عبارت یک Saga جداگانه اجرا شود، ممکن است نتایج قدیمی برگردند.</p>
+<p>با الگوی takeLatest، اجرای قبلی Saga مربوط به جست‌وجو لغو می‌شود و جدیدترین جریان اهمیت پیدا می‌کند.</p>
+<p>نکته: لغو Task در Saga لزوماً به معنی Rollback درخواست یا عملیات سرور نیست؛ اگر قرار است خود درخواست شبکه نیز لغو شود، باید سازوکار Cancellation در لایه درخواست هم پشتیبانی شود.</p>
+<h3 id="۷-۵-کاربردهای-redux-saga-52">۷.۵. کاربردهای Redux Saga</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- جریان‌های Async پیچیده</li>
+<li>- هماهنگی چند درخواست وابسته</li>
+<li>- WebSocket و ارتباطات مداوم</li>
+<li>- Polling پیچیده</li>
+<li>- فرآیندهای طولانی</li>
+<li>- مدیریت لغو عملیات</li>
+<li>- Orchestration چند Workflow</li>
+<li>- واکنش به Actionهای مختلف در طول زمان</li>
+</ul>
+<h3 id="۷-۶-مزایای-redux-saga-53">۷.۶. مزایای Redux Saga</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- کنترل دقیق‌تر جریان عملیات Async</li>
+<li>- تفکیک منطق جانبی از Componentها</li>
+<li>- قابلیت لغو Task</li>
+<li>- هماهنگی عملیات موازی</li>
+<li>- تست‌پذیری Effectها</li>
+<li>- مناسب برای Workflowهای پیچیده</li>
+</ul>
+<h3 id="۷-۷-معایب-redux-saga-54">۷.۷. معایب Redux Saga</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- یادگیری سخت‌تر نسبت به Thunk</li>
+<li>- نیاز به درک Generator Function</li>
+<li>- مفاهیم و APIهای متعدد</li>
+<li>- افزایش پیچیدگی معماری</li>
+<li>- نیاز به نگهداری و آموزش تیم</li>
+<li>- ممکن است برای درخواست‌های ساده API بیش‌ازحد سنگین باشد.</li>
+</ul>
+<h3 id="۷-۸-تفاوت-redux-thunk-و-redux-saga-55">۷.۸. تفاوت Redux Thunk و Redux Saga</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Redux Thunk</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Redux Saga</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">مدل اصلی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تابع Async یا Sync</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>جریان مبتنی بر Generator</td>
+</tr>
+<tr>
+<th scope="row">یادگیری</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ساده‌تر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پیچیده‌تر</td>
+</tr>
+<tr>
+<th scope="row">Async/Await</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>طبیعی و مستقیم</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً با Effectها مدیریت می‌شود</td>
+</tr>
+<tr>
+<th scope="row">دسترسی به State</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>از طریق Effectهای مربوطه</td>
+</tr>
+<tr>
+<th scope="row">واکنش مداوم به Actionها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>به‌صورت ذاتی ندارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">لغو Task</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند طراحی جداگانه</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ابزارهای داخلی دارد</td>
+</tr>
+<tr>
+<th scope="row">عملیات موازی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>قابل‌پیاده‌سازی، ولی دستی‌تر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ابزارهای مشخص برای هماهنگی</td>
+</tr>
+<tr>
+<th scope="row">مناسب برای</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Async معمولی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Workflowهای پیچیده</td>
+</tr>
+<tr>
+<th scope="row">هزینه معماری</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کمتر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بیشتر</td>
+</tr>
+</tbody></table>
+<h3 id="۷-۹-آیا-امروز-باید-از-redux-saga-استفاده-کنیم-56">۷.۹. آیا امروز باید از Redux Saga استفاده کنیم؟</h3>
+<p>Redux Saga همچنان برای بعضی سیستم‌های بزرگ و دارای Workflow پیچیده قابل‌استفاده است، اما انتخاب پیش‌فرض برای هر پروژه Redux نیست.</p>
+<p>توصیه فعلی مستندات رسمی Redux این است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- برای Fetching و Caching داده سرور، RTK Query را بررسی کن.</li>
+<li>- برای عملیات Async معمولی، از Thunk استفاده کن.</li>
+<li>- برای منطق واکنشی و فرآیندهای طولانی‌تر، Listener Middleware را در نظر بگیر.</li>
+<li>- فقط وقتی پیچیدگی Workflow واقعاً نیازمند امکانات Saga است، به سراغ آن برو. </li>
+</ul>
+<p>  Redux+2</p>
+<h2 id="۸-zustand-57">۸. Zustand</h2>
+<p>Zustand</p>
+<p>کتابخانه سبک مدیریت State با رویکرد Hook-Based
+Zustand یکی از گزینه‌های محبوب برای مدیریت Global State در React است.</p>
+<p>این کتابخانه به‌دلیل API ساده، حجم کم و کاهش Boilerplate شناخته می‌شود.</p>
+<h3 id="۸-۱-چرا-zustand-معرفی-شد-58">۸.۱. چرا Zustand معرفی شد؟</h3>
+<p>گاهی Redux برای پروژه‌ای با پیچیدگی متوسط، بیش از نیاز واقعی آن امکانات و ساختار فراهم می‌کند.</p>
+<p>از طرف دیگر، Context نیز ممکن است برای Stateهای مشترک و پرتغییر محدودیت‌هایی داشته باشد.</p>
+<p>Zustand تلاش می‌کند راهکاری ساده‌تر برای مدیریت Store ارائه دهد.</p>
+<p>در Zustand، Store معمولاً به‌شکل یک Hook در اختیار Componentها قرار می‌گیرد.</p>
+<p>Componentها می‌توانند فقط قسمت موردنیاز State را انتخاب کنند و به تغییرات همان قسمت واکنش نشان دهند. Zustand Docs+1</p>
+<h3 id="۸-۲-مدل-ذهنی-zustand-59">۸.۲. مدل ذهنی Zustand</h3>
+<p>در Zustand می‌توان Store را ترکیبی از این دو بخش دانست:</p>
+<ul class="source-list" role="list">
+<li>- State</li>
+<li>- Actions</li>
+</ul>
+<p>State اطلاعات را نگهداری می‌کند.</p>
+<p>Actionها مسئول تغییر اطلاعات هستند.</p>
+<p>برای مثال، Store سبد خرید می‌تواند شامل این موارد باشد:</p>
+<p>State:</p>
+<ul class="source-list" role="list">
+<li>- فهرست محصولات</li>
+<li>- تعداد کل محصولات</li>
+<li>- مجموع قیمت</li>
+</ul>
+<p>Actions:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- افزودن محصول</li>
+<li>- حذف محصول</li>
+<li>- تغییر تعداد</li>
+<li>- پاک کردن سبد خرید</li>
+</ul>
+<p>در این مدل نیازی نیست مانند Redux برای هر عملیات الزاماً Action Type و Reducer مستقل تعریف کنیم؛ منطق تغییر می‌تواند داخل Store قرار بگیرد.</p>
+<h3 id="۸-۳-store-در-zustand-60">۸.۳. Store در Zustand</h3>
+<p>Zustand از یک Store قابل‌اشتراک استفاده می‌کند.</p>
+<p>یکی از ویژگی‌های مهم آن این است که برای استفاده معمول نیازی به Provider در درخت React ندارد.</p>
+<p>این موضوع نسبت به Redux و Context ساختار ساده‌تری ایجاد می‌کند.</p>
+<p>البته Zustand امکان ساخت Storeهای Vanilla و استفاده از Provider در سناریوهای خاص را نیز دارد؛ برای مثال، وقتی Store باید به یک محدوده مشخص از برنامه یا یک نمونه مستقل وابسته باشد.</p>
+<h3 id="۸-۴-selectors-در-zustand-61">۸.۴. Selectors در Zustand</h3>
+<p>Selector یکی از ویژگی‌های مهم Zustand است.</p>
+<p>فرض کن Store اطلاعات زیر را نگهداری می‌کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- اطلاعات کاربر</li>
+<li>- سبد خرید</li>
+<li>- Theme</li>
+<li>- Sidebar</li>
+<li>- زبان برنامه</li>
+</ul>
+<p>یک Component فقط به Theme نیاز دارد.</p>
+<p>به‌جای اشتراک در کل State، می‌تواند فقط Theme را انتخاب کند.</p>
+<p>در نتیجه، تغییر بخش‌های نامرتبط Store لزوماً موجب Re-render آن Component نمی‌شود.</p>
+<p>این رفتار برای کاهش Re-renderهای غیرضروری اهمیت دارد.</p>
+<h3 id="۸-۵-middleware-در-zustand-62">۸.۵. Middleware در Zustand</h3>
+<p>Zustand نیز از Middleware پشتیبانی می‌کند.</p>
+<p>مهم‌ترین موارد:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">Middleware</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>کاربرد</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">persist</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ذخیره و بازیابی State از Storage</td>
+</tr>
+<tr>
+<th scope="row">devtools</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اتصال به Redux DevTools</td>
+</tr>
+<tr>
+<th scope="row">immer</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ساده‌تر کردن Immutable Update</td>
+</tr>
+<tr>
+<th scope="row">subscribeWithSelector</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اشتراک در بخش مشخصی از State</td>
+</tr>
+<tr>
+<th scope="row">redux</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>استفاده از الگوی Reducer و Dispatch</td>
+</tr>
+</tbody></table>
+<p>این امکانات اختیاری هستند و می‌توان آن‌ها را متناسب با نیاز به Store اضافه کرد. Zustand Docs+2</p>
+<h3 id="۸-۶-persist-در-zustand-63">۸.۶. Persist در Zustand</h3>
+<p>Persist برای حفظ State در طول Reload یا Restart برنامه استفاده می‌شود.</p>
+<p>برای مثال، بعضی اطلاعات می‌توانند در Storage نگهداری شوند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ترجیح Theme</li>
+<li>- بعضی تنظیمات کاربر</li>
+<li>- وضعیت‌های محلی قابل‌حفظ</li>
+<li>- اطلاعات موقت یک فرآیند</li>
+</ul>
+<p>نکته امنیتی:</p>
+<p>نباید تمام State را بدون بررسی در LocalStorage ذخیره کرد.</p>
+<p>اطلاعات حساس، Tokenها و داده‌های خصوصی باید با توجه به معماری امنیتی برنامه نگهداری شوند. قابلیت Persist به معنی امن بودن داده ذخیره‌شده نیست.</p>
+<p>همچنین هنگام استفاده از Persist در SSR باید مسئله Hydration و تفاوت مقدار اولیه سرور و Client را در نظر گرفت.</p>
+<h3 id="۸-۷-slice-pattern-در-zustand-64">۸.۷. Slice Pattern در Zustand</h3>
+<p>در پروژه بزرگ ممکن است یک Store به بخش‌های مختلف تقسیم شود.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Cart Slice</li>
+<li>- User Preferences Slice</li>
+<li>- UI Slice</li>
+<li>- Editor Slice</li>
+</ul>
+<p>این کار باعث می‌شود Store قابل‌نگهداری‌تر شود.</p>
+<p>نکته مهم این است که Slice Pattern صرفاً یک الگوی سازمان‌دهی است؛ به این معنی نیست که هر Slice حتماً باید یک Store مستقل باشد.</p>
+<h3 id="۸-۸-مزایای-zustand-65">۸.۸. مزایای Zustand</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- API ساده</li>
+<li>- Boilerplate کم</li>
+<li>- عدم نیاز به Provider در الگوی رایج</li>
+<li>- Selectorهای مناسب</li>
+<li>- قابلیت استفاده با TypeScript</li>
+<li>- Middlewareهای کاربردی</li>
+<li>- امکان استفاده خارج از Componentهای React</li>
+<li>- مناسب برای Global Client State</li>
+<li>- امکان تقسیم Store به Sliceها</li>
+</ul>
+<h3 id="۸-۹-محدودیت-های-zustand-66">۸.۹. محدودیت‌های Zustand</h3>
+<ul class="source-list" role="list">
+<li>- آزادی زیاد می‌تواند باعث ساختارهای متفاوت و ناسازگار در تیم شود.</li>
+<li>- قراردادهای معماری باید توسط تیم مشخص شوند.</li>
+<li>- برای پروژه‌های بسیار پیچیده، باید مسئولیت Actions، Storeها و ارتباط میان آن‌ها دقیق طراحی شود.</li>
+<li>- ابزارهای Built-in مربوط به Workflowهای پیچیده Redux به همان شکل وجود ندارند.</li>
+<li>- مدیریت Server State تخصصی را نباید صرفاً به Zustand سپرد، مگر با طراحی آگاهانه و مسئولیت‌پذیری مشخص.</li>
+</ul>
+<h3 id="۸-۱۰-zustand-در-چه-پروژه-هایی-مناسب-است-67">۸.۱۰. Zustand در چه پروژه‌هایی مناسب است؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- پنل‌های مدیریتی با State مشترک</li>
+<li>- اپلیکیشن فروشگاهی</li>
+<li>- سبد خرید محلی</li>
+<li>- تنظیمات مشترک رابط کاربری</li>
+<li>- State ویرایشگرها</li>
+<li>- ابزارهای تعاملی</li>
+<li>- برنامه‌هایی که به Store سراسری ساده و کم‌هزینه نیاز دارند</li>
+</ul>
+<p>برای پروژه‌هایی با State سراسری متوسط که نمی‌خواهند ساختار Redux را بپذیرند، Zustand انتخاب قابل‌توجهی است.</p>
+<h2 id="۹-jotai-68">۹. Jotai</h2>
+<p>Jotai</p>
+<p>کتابخانه مدیریت State با معماری Atomic
+Jotai یک کتابخانه مدیریت State برای React است که بر مفهوم Atom تمرکز دارد.</p>
+<p>در این معماری، به‌جای اینکه تمام State را در یک Store بزرگ متمرکز کنیم، State را به واحدهای کوچک‌تر و مستقل تقسیم می‌کنیم.</p>
+<p>این واحدها Atom نامیده می‌شوند.</p>
+<h3 id="۹-۱-مفهوم-atom-چیست-69">۹.۱. مفهوم Atom چیست؟</h3>
+<p>Atom کوچک‌ترین واحد قابل‌مدیریت State در Jotai است.</p>
+<p>هر Atom می‌تواند یک مقدار مستقل را نگهداری کند.</p>
+<p>مثلاً در یک فروشگاه:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Atom مربوط به کاربر</li>
+<li>- Atom مربوط به تعداد محصولات سبد</li>
+<li>- Atom مربوط به Theme</li>
+<li>- Atom مربوط به فیلترهای جست‌وجو</li>
+<li>- Atom مربوط به Sidebar</li>
+</ul>
+<p>هر بخش مستقل می‌تواند توسط Componentهای مختلف مصرف شود.</p>
+<h3 id="۹-۲-تفاوت-مدل-jotai-با-redux-و-zustand-70">۹.۲. تفاوت مدل Jotai با Redux و Zustand</h3>
+<p>در Redux و Zustand معمولاً مدل ذهنی اصلی یک Store مرکزی است که بخش‌های مختلف State در آن قرار دارند.</p>
+<p>در Jotai، نقطه شروع Atomهای مستقل است.</p>
+<p>این موضوع به معماری Atomic معروف است.</p>
+<p>در نتیجه، State می‌تواند به شکل طبیعی به واحدهای کوچک تقسیم شود.</p>
+<h3 id="۹-۳-primitive-atom-71">۹.۳. Primitive Atom</h3>
+<p>Primitive Atom یک Atom پایه است که مقدار مشخصی را نگهداری می‌کند.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- عدد شمارنده</li>
+<li>- مقدار Theme</li>
+<li>- شناسه کاربر انتخاب‌شده</li>
+<li>- وضعیت فعال بودن یک پنل</li>
+</ul>
+<p>این Atomها را می‌توان از Componentهای مختلف خواند و تغییر داد.</p>
+<h3 id="۹-۴-derived-atom-72">۹.۴. Derived Atom</h3>
+<p>Derived Atom از یک یا چند Atom دیگر ساخته می‌شود.</p>
+<p>برای مثال، فرض کن دو Atom داریم:</p>
+<ul class="source-list" role="list">
+<li>- تعداد محصولات</li>
+<li>- قیمت واحد</li>
+</ul>
+<p>می‌توان یک Derived Atom برای محاسبه مبلغ کل در نظر گرفت.</p>
+<p>مزیت اصلی این است که مقدار مشتق‌شده لازم نیست به‌صورت مستقل و تکراری نگهداری شود.</p>
+<p>Jotai وابستگی میان Atomها را دنبال می‌کند؛ بنابراین با تغییر داده‌های پایه، مقادیر وابسته می‌توانند دوباره محاسبه شوند. Jotai</p>
+<h3 id="۹-۵-read-only-write-only-و-read-write-atom-73">۹.۵. Read-Only، Write-Only و Read-Write Atom</h3>
+<p>Atomهای مشتق‌شده می‌توانند نقش‌های متفاوتی داشته باشند:</p>
+<p>Read-Only Atom</p>
+<p>فقط مقدار محاسبه‌شده را ارائه می‌دهد.</p>
+<p>Write-Only Atom</p>
+<p>برای انجام عملیات روی Atomهای دیگر استفاده می‌شود، بدون اینکه لزوماً خودش مقدار قابل‌خواندنی داشته باشد.</p>
+<p>Read-Write Atom</p>
+<p>هم مقدار را ارائه می‌دهد و هم منطق مشخصی برای نوشتن یا به‌روزرسانی دارد.</p>
+<p>این انعطاف باعث می‌شود بتوان منطق پیچیده‌تری را با ترکیب Atomها ساخت.</p>
+<h3 id="۹-۶-مزایای-jotai-74">۹.۶. مزایای Jotai</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- معماری Atomic</li>
+<li>- Stateهای کوچک و قابل‌ترکیب</li>
+<li>- امکان ساخت مقادیر مشتق‌شده</li>
+<li>- وابستگی‌های قابل‌ردیابی</li>
+<li>- کاهش رندرهای نامرتبط</li>
+<li>- مناسب برای Stateهای پراکنده و مستقل</li>
+<li>- قابلیت استفاده از Async Atom</li>
+<li>- API نسبتاً کوچک و ساده</li>
+</ul>
+<h3 id="۹-۷-محدودیت-های-jotai-75">۹.۷. محدودیت‌های Jotai</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- معماری اتمی نیازمند درک متفاوتی نسبت به Store مرکزی است.</li>
+<li>- در پروژه بسیار بزرگ باید سازمان‌دهی Atomها جدی گرفته شود.</li>
+<li>- اگر وابستگی‌ها و مشتق‌سازی‌ها بی‌قاعده طراحی شوند، فهم جریان داده دشوار می‌شود.</li>
+<li>- برای مدیریت Server State تخصصی ممکن است همچنان به TanStack Query یا ابزار مشابه نیاز باشد.</li>
+<li>- تیم باید درباره محل تعریف Atomها و مرزهای Featureها قرارداد مشخص داشته باشد.</li>
+</ul>
+<h3 id="۹-۸-provider-در-jotai-76">۹.۸. Provider در Jotai</h3>
+<p>Jotai معمولاً می‌تواند بدون Provider نیز استفاده شود؛ اما Provider برای تعریف محدوده مستقل Store مفید است.</p>
+<p>برای مثال، اگر در یک صفحه دو ویرایشگر مستقل داشته باشیم و هر کدام باید State اتمی جداگانه‌ای داشته باشند، می‌توان از Provider برای جدا کردن Scope آن‌ها استفاده کرد.</p>
+<h3 id="۹-۹-jotai-در-چه-پروژه-هایی-مناسب-است-77">۹.۹. Jotai در چه پروژه‌هایی مناسب است؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- ویرایشگرهای پیچیده</li>
+<li>- ابزارهای تعاملی</li>
+<li>- فرم‌های چندبخشی</li>
+<li>- Stateهای متعدد با وابستگی‌های محاسباتی</li>
+<li>- برنامه‌هایی که State در بخش‌های مختلف پراکنده است</li>
+<li>- پروژه‌هایی که رویکرد Atomic را به Store مرکزی ترجیح می‌دهند</li>
+</ul>
+<p>مستندات رسمی Jotai، Atom را به‌عنوان تعریف مستقل State و Store را به‌عنوان محل نگهداری مقدار واقعی Atom معرفی می‌کنند. Jotai+1</p>
+<h2 id="۱۰-recoil-78">۱۰. Recoil</h2>
+<p>Recoil</p>
+<p>کتابخانه مدیریت State با مدل Atomic
+Recoil کتابخانه‌ای برای مدیریت State در React بود که توسط Meta معرفی شد.</p>
+<p>مدل آن بر اساس Atomها و Selectorها طراحی شده بود و تلاش می‌کرد مدیریت Stateهای مستقل و وابسته را ساده کند.</p>
+<p>اما یک نکته بسیار مهم درباره وضعیت فعلی آن وجود دارد:
+نکته مهم درباره وضعیت پروژه
+مخزن رسمی Recoil در GitHub در تاریخ ۱ ژانویه ۲۰۲۵ Archive شده و اکنون Read-only است؛ بنابراین توسعه آن در مخزن رسمی متوقف شده است. برای پروژه جدید، پیشنهاد نمی‌شود Recoil را به‌عنوان انتخاب پیش‌فرض در نظر بگیری. GitHub+1</p>
+<h3 id="۱۰-۱-مفهوم-atom-در-recoil-79">۱۰.۱. مفهوم Atom در Recoil</h3>
+<p>مانند Jotai، Recoil نیز State را به واحدهای مستقل تقسیم می‌کرد.</p>
+<p>هر Atom نماینده یک بخش از State بود.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- شناسه کاربر</li>
+<li>- فهرست انتخاب‌های کاربر</li>
+<li>- وضعیت منو</li>
+<li>- Theme</li>
+<li>- فیلترهای محصولات</li>
+</ul>
+<p>Componentها می‌توانستند Atomهای موردنیاز خود را مصرف کنند.</p>
+<h3 id="۱۰-۲-مفهوم-selector-در-recoil-80">۱۰.۲. مفهوم Selector در Recoil</h3>
+<p>Selector برای استخراج مقدار مشتق‌شده از Atomها یا Selectorهای دیگر استفاده می‌شد.</p>
+<p>برای مثال، اگر اطلاعات محصولات در Atomها نگهداری می‌شدند، Selector می‌توانست:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تعداد محصولات انتخاب‌شده</li>
+<li>- مجموع قیمت</li>
+<li>- تعداد محصولات موجود</li>
+<li>- محصولات دارای تخفیف</li>
+</ul>
+<p>را محاسبه کند.</p>
+<p>وابستگی‌های Selector به‌صورت خودکار دنبال می‌شدند.</p>
+<h3 id="۱۰-۳-تفاوت-atom-و-selector-81">۱۰.۳. تفاوت Atom و Selector</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">Atom</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Selector</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">State پایه را نگهداری می‌کند.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مقدار مشتق‌شده را محاسبه می‌کند.</td>
+</tr>
+<tr>
+<th scope="row">می‌تواند قابل‌نوشتن باشد.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً خروجی محاسبه‌شده ارائه می‌دهد.</td>
+</tr>
+<tr>
+<th scope="row">منبع داده مستقل است.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>به Atomها یا Selectorهای دیگر وابسته است.</td>
+</tr>
+<tr>
+<th scope="row">تغییر مقدار آن می‌تواند مصرف‌کنندگان را به‌روزرسانی کند.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>با تغییر وابستگی‌ها دوباره محاسبه می‌شود.</td>
+</tr>
+</tbody></table>
+<h3 id="۱۰-۴-recoil-چه-مزایایی-داشت-82">۱۰.۴. Recoil چه مزایایی داشت؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- معماری Atomic</li>
+<li>- مدل Selector</li>
+<li>- امکان اشتراک State در Componentها</li>
+<li>- پشتیبانی از داده‌های مشتق‌شده</li>
+<li>- قابلیت‌هایی برای مدیریت Async در مدل Selectorها</li>
+<li>- مناسب برای تقسیم State به بخش‌های مستقل</li>
+</ul>
+<h3 id="۱۰-۵-معایب-و-محدودیت-های-فعلی-recoil-83">۱۰.۵. معایب و محدودیت‌های فعلی Recoil</h3>
+<p>از نظر مدل ذهنی، Recoil و Jotai شباهت‌هایی دارند؛ اما وضعیت توسعه آن‌ها یکسان نیست.</p>
+<p>در حال حاضر:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- مخزن رسمی Recoil Archived است.</li>
+<li>- مخزن Read-only شده است.</li>
+<li>- نباید انتظار توسعه و نگهداری معمول از پروژه رسمی داشت.</li>
+<li>- انتخاب آن برای پروژه جدید، ریسک سازگاری و نگهداری آینده را افزایش می‌دهد.</li>
+</ul>
+<h3 id="۱۰-۶-jotai-یا-recoil-84">۱۰.۶. Jotai یا Recoil؟</h3>
+<p>از نظر ایده، هر دو به معماری Atomic نزدیک هستند.</p>
+<p>اما در تصمیم‌گیری برای پروژه جدید باید وضعیت نگهداری و توسعه را نیز بررسی کنیم.</p>
+<p>Recoil برای شناخت معماری‌های Atomic و مطالعه پروژه‌های قدیمی ارزش آموزشی دارد؛ اما برای توسعه جدید، Jotai گزینه عملی‌تری در این خانواده است.</p>
+<h2 id="۱۱-مقایسه-redux-و-context-api-85">۱۱. مقایسه Redux و Context API</h2>
+<p>این مقایسه یکی از سؤال‌های رایج مصاحبه‌های React است.</p>
+<p>برای انتخاب درست، باید توجه کنیم که Context و Redux اساساً برای حل یک مسئله واحد طراحی نشده‌اند.</p>
+<p>Context راه انتقال مقدار در درخت React است، اما Redux یک سیستم مستقل برای مدیریت تغییرات State ارائه می‌دهد.</p>
+<h3 id="۱۱-۱-مقایسه-کلی-86">۱۱.۱. مقایسه کلی</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Context API</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Redux</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">ماهیت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>قابلیت داخلی React</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کتابخانه مستقل</td>
+</tr>
+<tr>
+<th scope="row">هدف اصلی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اشتراک‌گذاری مقدار در درخت Component</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت متمرکز و قابل‌پیش‌بینی State</td>
+</tr>
+<tr>
+<th scope="row">Store مرکزی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ندارد؛ مقدار را Provider ارائه می‌کند</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">Action و Reducer</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>به‌صورت ذاتی ندارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بخش اصلی معماری</td>
+</tr>
+<tr>
+<th scope="row">Middleware</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>داخلی ندارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پشتیبانی می‌کند</td>
+</tr>
+<tr>
+<th scope="row">DevTools</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ابزار اختصاصی مشابه Redux ندارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Redux DevTools</td>
+</tr>
+<tr>
+<th scope="row">Time Travel</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>به‌صورت داخلی ندارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پشتیبانی می‌شود</td>
+</tr>
+<tr>
+<th scope="row">Async Logic</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>باید جداگانه طراحی شود</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>با Middlewareها</td>
+</tr>
+<tr>
+<th scope="row">کنترل Re-render</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند طراحی مناسب Contextها</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Selectorها و Subscriptionها</td>
+</tr>
+<tr>
+<th scope="row">Boilerplate</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً کمتر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً بیشتر، البته با Redux Toolkit کاهش یافته</td>
+</tr>
+<tr>
+<th scope="row">مناسب برای</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>داده‌های مشترک و نسبتاً ساده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Stateهای پیچیده و سراسری</td>
+</tr>
+</tbody></table>
+<h3 id="۱۱-۲-چه-زمانی-context-انتخاب-بهتری-است-87">۱۱.۲. چه زمانی Context انتخاب بهتری است؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- اطلاعات Theme</li>
+<li>- زبان برنامه</li>
+<li>- تنظیمات عمومی رابط کاربری</li>
+<li>- اطلاعاتی که در یک زیر‌درخت React مصرف می‌شوند</li>
+<li>- State مشترک با تعداد مصرف‌کننده و تغییرات محدود</li>
+<li>- ترکیب یک Reducer کوچک با Provider</li>
+</ul>
+<p>مثلاً در یک وب‌سایت، زبان انتخاب‌شده کاربر ممکن است در Header، منو، صفحات و Footer مصرف شود. Context برای ارائه چنین مقداری مناسب است.</p>
+<h3 id="۱۱-۳-چه-زمانی-redux-انتخاب-بهتری-است-88">۱۱.۳. چه زمانی Redux انتخاب بهتری است؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- State سراسری پیچیده</li>
+<li>- تغییرات متعدد و قابل‌ردیابی</li>
+<li>- منطق تجاری مشترک بین Featureها</li>
+<li>- نیاز به Middleware</li>
+<li>- نیاز به Debugging و Time Travel</li>
+<li>- معماری تیمی با قراردادهای سخت‌گیرانه</li>
+<li>- داده‌هایی که چند جریان تغییر مختلف دارند</li>
+</ul>
+<p>برای مثال، در یک سیستم مدیریت سفارش با چند وضعیت و چند نوع عملیات مستقل، مدل Redux می‌تواند مسیر تغییرات را شفاف‌تر کند.</p>
+<h3 id="۱۱-۴-آیا-می-توان-context-و-redux-را-هم-زمان-ا-89">۱۱.۴. آیا می‌توان Context و Redux را هم‌زمان استفاده کرد؟</h3>
+<p>بله.</p>
+<p>حتی در یک پروژه بزرگ ممکن است Context برای مقادیر محیطی مانند Theme و Locale استفاده شود و Redux مسئول Stateهای پیچیده‌تر باشد.</p>
+<p>مشکل زمانی ایجاد می‌شود که بدون دلیل، یک داده در چند منبع مختلف نگهداری شود.</p>
+<p>برای مثال، نگهداری هم‌زمان وضعیت کاربر در Context، Redux و یک Store دیگر ممکن است باعث ناسازگاری شود.</p>
+<h3 id="۱۱-۵-نتیجه-مقایسه-90">۱۱.۵. نتیجه مقایسه</h3>
+<p>Context را صرفاً به‌خاطر اینکه می‌تواند مقدار مشترک را ارائه دهد، جایگزین کامل Redux در نظر نگیر.</p>
+<p>همچنین هر پروژه‌ای به Redux نیاز ندارد.</p>
+<p>مستندات React Context را برای انتقال داده عمیق در درخت Componentها معرفی می‌کنند و Redux نیز خود را به‌عنوان کتابخانه‌ای برای مدیریت Global State قابل‌پیش‌بینی معرفی می‌کند. React+1</p>
+<h2 id="۱۲-مقایسه-redux-toolkit-و-zustand-91">۱۲. مقایسه Redux Toolkit و Zustand</h2>
+<p>این مقایسه از مهم‌ترین بخش‌های تصمیم‌گیری برای پروژه‌های جدید است.</p>
+<p>هر دو ابزار می‌توانند Global Client State را مدیریت کنند، اما در مدل ذهنی، ساختار و میزان قراردادهای معماری تفاوت دارند.</p>
+<h3 id="۱۲-۱-مقایسه-اصلی-92">۱۲.۱. مقایسه اصلی</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Redux Toolkit</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Zustand</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">مدل State</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Store متمرکز و Immutable</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Store مبتنی بر Hook و Immutable</td>
+</tr>
+<tr>
+<th scope="row">ساختار تغییر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Action و Reducer</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>State و Actionهای داخل Store</td>
+</tr>
+<tr>
+<th scope="row">Boilerplate</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>متوسط و ساختاریافته</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کمتر</td>
+</tr>
+<tr>
+<th scope="row">Provider</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>در اتصال معمول React نیاز دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>در الگوی رایج نیاز ندارد</td>
+</tr>
+<tr>
+<th scope="row">Middleware</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اکوسیستم و Middleware رسمی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Middlewareهای اختیاری</td>
+</tr>
+<tr>
+<th scope="row">DevTools</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>یکپارچگی رسمی و پیش‌فرض مناسب</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>امکان استفاده از Redux DevTools با Middleware</td>
+</tr>
+<tr>
+<th scope="row">Async Logic</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Thunk و Listener و Saga و RTK Query</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً داخل Actionها یا Middlewareهای اختصاصی</td>
+</tr>
+<tr>
+<th scope="row">Data Fetching</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>RTK Query</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً ترکیب با TanStack Query یا SWR</td>
+</tr>
+<tr>
+<th scope="row">Selector</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">Normalization</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ابزار Entity Adapter</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>باید با الگوی Store طراحی شود</td>
+</tr>
+<tr>
+<th scope="row">قرارداد تیمی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>رسمی‌تر و سخت‌گیرانه‌تر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند تصمیم‌گیری تیم</td>
+</tr>
+<tr>
+<th scope="row">مقیاس‌پذیری</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مناسب برنامه‌های بزرگ</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مناسب از کوچک تا بزرگ، با معماری مناسب</td>
+</tr>
+</tbody></table>
+<p>طبق مستندات رسمی Zustand، این کتابخانه در مدل State به Redux نزدیک است، اما در الگوی رایج به Provider نیاز ندارد و از Selectorها برای کنترل Render استفاده می‌کند. Zustand Docs+1</p>
+<h3 id="۱۲-۲-مزایای-redux-toolkit-نسبت-به-zustand-93">۱۲.۲. مزایای Redux Toolkit نسبت به Zustand</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- جریان تغییرات استانداردتر</li>
+<li>- تفکیک Action و Reducer</li>
+<li>- Middlewareهای متنوع</li>
+<li>- ابزارهای توسعه قوی</li>
+<li>- استانداردسازی بهتر برای تیم‌های بزرگ</li>
+<li>- امکانات Normalization</li>
+<li>- RTK Query برای مدیریت Server State</li>
+<li>- امکان ثبت و بررسی دقیق تغییرات State</li>
+</ul>
+<h3 id="۱۲-۳-مزایای-zustand-نسبت-به-redux-toolkit-94">۱۲.۳. مزایای Zustand نسبت به Redux Toolkit</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- API ساده‌تر</li>
+<li>- Boilerplate کمتر</li>
+<li>- راه‌اندازی سریع‌تر</li>
+<li>- استفاده آسان بدون Provider در معماری رایج</li>
+<li>- انتخاب مستقیم بخش موردنیاز با Selector</li>
+<li>- انعطاف بالا در سازمان‌دهی Store</li>
+<li>- مناسب برای State مشترک بدون نیاز به معماری پیچیده Action/Reducer</li>
+</ul>
+<h3 id="۱۲-۴-کدام-یک-سریع-تر-است-95">۱۲.۴. کدام یک سریع‌تر است؟</h3>
+<p>نمی‌توان یک پاسخ قطعی و عمومی داد.</p>
+<p>عملکرد واقعی به عوامل زیر وابسته است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تعداد مصرف‌کنندگان</li>
+<li>- ساختار State</li>
+<li>- Selectorها</li>
+<li>- فرکانس تغییرات</li>
+<li>- روش مقایسه مقادیر</li>
+<li>- طراحی Componentها</li>
+<li>- حجم محاسبات مشتق‌شده</li>
+<li>- نحوه سازمان‌دهی Store</li>
+</ul>
+<p>در هر دو ابزار می‌توان برنامه سریع ساخت و در هر دو می‌توان با طراحی اشتباه، Re-render و هزینه محاسباتی غیرضروری ایجاد کرد.</p>
+<h3 id="۱۲-۵-یک-سناریوی-تصمیم-گیری-96">۱۲.۵. یک سناریوی تصمیم‌گیری</h3>
+<p>فرض کن دو پروژه داریم:</p>
+<p>پروژه اول: یک فروشگاه کوچک</p>
+<p>نیازها:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Theme</li>
+<li>- Sidebar</li>
+<li>- وضعیت Modalها</li>
+<li>- سبد خرید محلی</li>
+<li>- تنظیمات نمایش</li>
+</ul>
+<p>در این پروژه Zustand ممکن است انتخاب ساده‌تر و کافی‌تری باشد.</p>
+<p>پروژه دوم: سامانه بزرگ سازمانی</p>
+<p>نیازها:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Stateهای مشترک متعدد</li>
+<li>- Workflowهای پیچیده</li>
+<li>- تغییرات قابل‌ردیابی</li>
+<li>- قراردادهای استاندارد تیمی</li>
+<li>- ابزارهای Debug</li>
+<li>- Middlewareهای مختلف</li>
+<li>- نیاز به مدیریت ساختاریافته عملیات</li>
+</ul>
+<p>در چنین شرایطی Redux Toolkit می‌تواند انتخاب مناسبی باشد.</p>
+<p>البته اندازه پروژه به‌تنهایی تعیین‌کننده نیست؛ پیچیدگی منطق State و نیاز تیم به ساختار و ابزارهای Debug اهمیت بیشتری دارند.</p>
+<h2 id="۱۳-مقایسه-zustand-و-jotai-97">۱۳. مقایسه Zustand و Jotai</h2>
+<p>این دو کتابخانه هر دو ساده‌تر از معماری کلاسیک Redux به نظر می‌رسند، اما مدل State آن‌ها متفاوت است.</p>
+<h3 id="۱۳-۱-تفاوت-بنیادی-98">۱۳.۱. تفاوت بنیادی</h3>
+<p>Zustand:</p>
+<p>یک یا چند Store داریم و Stateها به‌صورت یک ساختار مشترک درون آن نگهداری می‌شوند.</p>
+<p>Jotai:</p>
+<p>Stateها به واحدهای اتمی تقسیم می‌شوند و می‌توان آن‌ها را به شکل مستقل یا وابسته به یکدیگر ترکیب کرد.</p>
+<h3 id="۱۳-۲-جدول-مقایسه-99">۱۳.۲. جدول مقایسه</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Zustand</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Jotai</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">مدل اصلی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Store-Based</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Atomic</td>
+</tr>
+<tr>
+<th scope="row">واحد مدیریت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Store و بخش‌های آن</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Atom</td>
+</tr>
+<tr>
+<th scope="row">مقادیر مشتق‌شده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>با Selector</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>با Derived Atom</td>
+</tr>
+<tr>
+<th scope="row">سازمان‌دهی State</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً Feature و Slice</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ترکیب Atomها و وابستگی‌ها</td>
+</tr>
+<tr>
+<th scope="row">Provider در حالت رایج</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیاز ندارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیاز ندارد</td>
+</tr>
+<tr>
+<th scope="row">مناسب برای</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>State مشترک با Actions</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Stateهای مستقل و محاسبات وابسته</td>
+</tr>
+<tr>
+<th scope="row">مدل ذهنی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>متمرکزتر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>توزیع‌شده‌تر و اتمی</td>
+</tr>
+<tr>
+<th scope="row">انتخاب داده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Selector</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مصرف Atom موردنیاز</td>
+</tr>
+</tbody></table>
+<h3 id="۱۳-۳-چه-زمانی-zustand-مناسب-تر-است-100">۱۳.۳. چه زمانی Zustand مناسب‌تر است؟</h3>
+<p>فرض کن یک سبد خرید داریم که شامل این موارد است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- فهرست کالاها</li>
+<li>- افزودن و حذف محصول</li>
+<li>- تغییر تعداد</li>
+<li>- تخلیه سبد</li>
+<li>- محاسبه مقدار کلی</li>
+</ul>
+<p>این منطق می‌تواند به‌خوبی در یک Store منسجم سازمان‌دهی شود.</p>
+<h3 id="۱۳-۴-چه-زمانی-jotai-مناسب-تر-است-101">۱۳.۴. چه زمانی Jotai مناسب‌تر است؟</h3>
+<p>فرض کن یک ویرایشگر پیچیده داریم که Stateهای مستقلی دارد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- متن انتخاب‌شده</li>
+<li>- رنگ قلم</li>
+<li>- اندازه قلم</li>
+<li>- تنظیمات ابزار</li>
+<li>- وضعیت لایه‌ها</li>
+<li>- مقدار Zoom</li>
+<li>- محاسبات مربوط به Selection</li>
+</ul>
+<p>اگر این داده‌ها به شکل مستقل و وابسته به یکدیگر مصرف می‌شوند، مدل اتمی Jotai می‌تواند ساختار مناسبی فراهم کند.</p>
+<h3 id="۱۳-۵-آیا-jotai-همیشه-از-zustand-بهینه-تر-است-102">۱۳.۵. آیا Jotai همیشه از Zustand بهینه‌تر است؟</h3>
+<p>خیر.</p>
+<p>Atomic بودن به معنی برتری مطلق عملکرد نیست.</p>
+<p>عملکرد به طراحی Dependencyها، تعداد مصرف‌کنندگان، دفعات تغییر و محاسبات مشتق‌شده بستگی دارد.</p>
+<p>همچنین یک Store خوب در Zustand می‌تواند بسیار بهینه باشد و مجموعه‌ای از Atomهای نامناسب در Jotai می‌تواند پیچیدگی و هزینه نگهداری ایجاد کند.</p>
+<h2 id="۱۴-مقایسه-کلی-کتابخانه-های-state-management-103">۱۴. مقایسه کلی کتابخانه‌های State Management</h2>
+<p>این جدول برای مرور سریع و پاسخ‌گویی به سؤال «تفاوت ابزارهای State Management چیست؟» کاربرد دارد.</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">ویژگی</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Context</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Redux Toolkit</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Zustand</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Jotai</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Recoil</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">نوع ابزار</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>داخلی React</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کتابخانه</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کتابخانه</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کتابخانه</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کتابخانه آزمایشی</td>
+</tr>
+<tr>
+<th scope="row">مدل اصلی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Provider / Consumer</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Store / Reducer</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Store / Selector</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Atom</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Atom / Selector</td>
+</tr>
+<tr>
+<th scope="row">Action و Reducer</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اختیاری با useReducer</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>اختیاری</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدل متفاوت</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدل متفاوت</td>
+</tr>
+<tr>
+<th scope="row">Middleware</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>داخلی ندارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ساختار متفاوت</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ساختار متفاوت</td>
+</tr>
+<tr>
+<th scope="row">Provider</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله، برای اتصال React</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>در حالت رایج خیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>اختیاری</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+</tr>
+<tr>
+<th scope="row">DevTools</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محدودتر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>قوی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>با Middleware</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>اکوسیستم ابزار</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ابزارهای خودش</td>
+</tr>
+<tr>
+<th scope="row">داده مشتق‌شده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دستی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Selector</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Selector</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Derived Atom</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Selector</td>
+</tr>
+<tr>
+<th scope="row">مناسب پروژه بزرگ</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>با طراحی مناسب</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله، با معماری مناسب</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله، با معماری مناسب</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>انتخاب جدید توصیه نمی‌شود</td>
+</tr>
+<tr>
+<th scope="row">وضعیت نگهداری</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بخشی از React</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>فعال</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>فعال</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>فعال</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مخزن رسمی Archived</td>
+</tr>
+</tbody></table>
+<p>توجه: مقایسه بالا درباره مدل اصلی و اکوسیستم هر ابزار است؛ مثلاً اینکه Context Middleware داخلی ندارد، به معنی غیرممکن بودن اجرای منطق جانبی در برنامه نیست.</p>
+<h2 id="۱۵-انتخاب-ابزار-مناسب-برای-پروژه-104">۱۵. انتخاب ابزار مناسب برای پروژه</h2>
+<p>این مهم‌ترین بخش کاربردی فصل است.</p>
+<p>هیچ قانون ثابتی وجود ندارد که بگوید تمام پروژه‌های React باید از Redux، Zustand یا Context استفاده کنند.</p>
+<p>برای انتخاب باید به نیاز واقعی پروژه توجه کنیم.</p>
+<h3 id="۱۵-۱-تصمیم-اول-آیا-اصلا-به-global-state-نیاز--105">۱۵.۱. تصمیم اول: آیا اصلاً به Global State نیاز داریم؟</h3>
+<p>اگر فقط یک Component به State نیاز دارد، معمولاً useState کافی است.</p>
+<p>اگر چند Component نزدیک به هم از State استفاده می‌کنند، State Lifting می‌تواند مناسب باشد.</p>
+<p>اگر چند Component دور از هم در یک زیر‌درخت به داده‌ای نیاز دارند، Context می‌تواند مناسب باشد.</p>
+<p>اگر State میان بخش‌های مختلف برنامه مشترک است و تغییرات آن پیچیده‌تر می‌شود، می‌توان سراغ یک State Management Library رفت.</p>
+<h3 id="۱۵-۲-تصمیم-دوم-آیا-داده-متعلق-به-سرور-است-106">۱۵.۲. تصمیم دوم: آیا داده متعلق به سرور است؟</h3>
+<p>اگر منبع اصلی داده Backend است، بهتر است ابتدا به ابزارهای Server State فکر کنیم:</p>
+<ul class="source-list" role="list">
+<li>- TanStack Query</li>
+<li>- SWR</li>
+<li>- RTK Query</li>
+</ul>
+<p>داده‌هایی مانند اطلاعات محصولات، سفارش‌ها و موجودی انبار معمولاً Server State هستند.</p>
+<p>نباید آن‌ها را بدون دلیل در یک Global Client Store نگهداری کنیم.</p>
+<h3 id="۱۵-۳-تصمیم-سوم-آیا-مدل-state-متمرکز-است-یا-ات-107">۱۵.۳. تصمیم سوم: آیا مدل State متمرکز است یا اتمی؟</h3>
+<p>اگر می‌خواهیم مجموعه‌ای از Stateها و Actionهای مرتبط را در Store مشترک نگهداری کنیم، ابزارهای Store-Based مانند Redux Toolkit و Zustand مناسب‌اند.</p>
+<p>اگر Stateها مستقل و پراکنده هستند و مقادیر مشتق‌شده زیادی دارند، Jotai می‌تواند مناسب‌تر باشد.</p>
+<h3 id="۱۵-۴-تصمیم-چهارم-میزان-پیچیدگی-workflow-چقدر--108">۱۵.۴. تصمیم چهارم: میزان پیچیدگی Workflow چقدر است؟</h3>
+<p>اگر تغییرات State به شکل عملیات مشخص و قابل‌ردیابی هستند، Redux Toolkit می‌تواند انتخاب خوبی باشد.</p>
+<p>اگر منطق ساده‌تر و انعطاف‌پذیری بیشتری می‌خواهیم، Zustand گزینه مناسبی است.</p>
+<p>اگر فرآیندهای Async پیچیده در Redux داریم، باید بین Thunk، Listener Middleware و در موارد خاص Saga تصمیم بگیریم.</p>
+<h3 id="۱۵-۵-decision-matrix-109">۱۵.۵. Decision Matrix</h3>
+<p>انتخاب اولیه ابزار بر اساس نیاز</p><p>State محلی</p><p>useState / useReducer</p>
+<p>وقتی داده فقط در یک Component یا محدوده نزدیک مصرف می‌شود.
+اشتراک در درخت React
+Context API</p>
+<p>برای Theme، Locale، تنظیمات و اطلاعات مشترک نسبتاً محدود.
+Global State با ساختار رسمی
+Redux Toolkit</p>
+<p>برای Stateهای پیچیده، جریان‌های قابل‌ردیابی و تیم‌های بزرگ.
+Global State ساده و منعطف
+Zustand</p>
+<p>برای Store مشترک با Boilerplate کم و Selectorهای مشخص.
+State اتمی و مشتق‌شده
+Jotai</p>
+<p>برای Stateهای مستقل و وابستگی‌های محاسباتی میان Atomها.
+مدیریت Server State
+TanStack Query / SWR / RTK Query</p>
+<p>برای داده‌های متعلق به Backend، Cache و Synchronization.
+پروژه جدید
+Recoil را انتخاب نکن</p>
+<p>مخزن رسمی آن Archived شده است؛ بیشتر برای شناخت معماری یا نگهداری پروژه‌های موجود مطالعه شود.</p>
+<h3 id="۱۵-۶-آیا-می-توان-چند-کتابخانه-را-در-یک-پروژه--110">۱۵.۶. آیا می‌توان چند کتابخانه را در یک پروژه استفاده کرد؟</h3>
+<p>بله، اما باید مسئولیت هرکدام روشن باشد.</p>
+<p>برای مثال، یک معماری منطقی می‌تواند شامل این ابزارها باشد:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">ابزار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مسئولیت</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">useState</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>State محلی Component</td>
+</tr>
+<tr>
+<th scope="row">Context</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Theme و Locale</td>
+</tr>
+<tr>
+<th scope="row">Zustand</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Client State مشترک مانند تنظیمات UI و سبد خرید محلی</td>
+</tr>
+<tr>
+<th scope="row">TanStack Query</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Server State</td>
+</tr>
+<tr>
+<th scope="row">React Hook Form</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>State و مدیریت فرم</td>
+</tr>
+</tbody></table>
+<p>این ترکیب می‌تواند منطقی باشد، به شرطی که یک داده به‌صورت غیرضروری در چند Store مختلف کپی نشود.</p>
+<h3 id="۱۵-۷-یک-مثال-برای-انتخاب-ابزار-در-فروشگاه-این-111">۱۵.۷. یک مثال برای انتخاب ابزار در فروشگاه اینترنتی</h3>
+<p>فرض کن در حال توسعه یک فروشگاه با ماژول‌های زیر هستیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- فروش تکی</li>
+<li>- فروش عمده</li>
+<li>- سیم‌کارت</li>
+<li>- تعمیرات</li>
+<li>- پنل مدیریت</li>
+</ul>
+<p>چه ابزاری انتخاب می‌کنیم؟</p>
+<p>Theme و Language</p>
+<p>Context؛ چون اطلاعات محیطی و مشترک هستند.</p>
+<p>باز یا بسته بودن Sidebar</p>
+<p>State محلی یا Zustand؛ بسته به اینکه فقط یک Layout یا چند بخش مستقل به آن نیاز داشته باشند.</p>
+<p>State محلی فرم ثبت تعمیر</p>
+<p>معمولاً مدیریت محلی فرم، مثلاً با React Hook Form.</p>
+<p>فهرست محصولات</p>
+<p>TanStack Query؛ چون Server State است.</p>
+<p>اطلاعات سفارش</p>
+<p>TanStack Query یا RTK Query؛ بسته به معماری انتخاب‌شده برای Server State.</p>
+<p>اطلاعات انتخاب موقت محصول در فرایند خرید</p>
+<p>Zustand یا State محلی؛ بسته به اینکه این اطلاعات باید در چند صفحه مشترک باشند یا خیر.</p>
+<p>Workflow پیچیده تأیید سفارش در پنل سازمانی</p>
+<p>Redux Toolkit، در صورتی که نیاز به تغییرات متمرکز، قابل‌ردیابی و ساختارمند داشته باشد.</p>
+<p>Stateهای مستقل و محاسباتی یک ویرایشگر پیچیده</p>
+<p>Jotai می‌تواند انتخاب خوبی باشد.</p>
+<p>این مثال نشان می‌دهد انتخاب ابزار به نوع State و جریان داده وابسته است، نه صرفاً بزرگی پروژه.</p>
+<h2 id="۱۶-اشتباهات-رایج-در-استفاده-از-state-manageme-112">۱۶. اشتباهات رایج در استفاده از State Management Libraries</h2>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">اشتباه</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>برداشت صحیح</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">تمام Stateها باید Global باشند.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>State باید تا جای ممکن نزدیک به مصرف‌کننده باقی بماند.</td>
+</tr>
+<tr>
+<th scope="row">Context همان Redux است.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Context ابزار انتقال مقدار است؛ Redux معماری مدیریت State است.</td>
+</tr>
+<tr>
+<th scope="row">Context برای هر نوع داده‌ای مناسب است.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Context برای مقادیر مشترک مناسب است، اما برای Stateهای پرتغییر باید هزینه به‌روزرسانی بررسی شود.</td>
+</tr>
+<tr>
+<th scope="row">Redux کلاسیک بهترین روش توسعه Redux است.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Redux Toolkit روش رسمی و پیشنهادی است.</td>
+</tr>
+<tr>
+<th scope="row">هر عملیات Async به Saga نیاز دارد.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Thunk و Listener Middleware برای بسیاری از نیازها کافی‌اند.</td>
+</tr>
+<tr>
+<th scope="row">Redux Toolkit و TanStack Query یک کار انجام می‌دهند.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Redux Toolkit State عمومی را مدیریت می‌کند؛ TanStack Query Server State را.</td>
+</tr>
+<tr>
+<th scope="row">Zustand فقط برای پروژه‌های کوچک است.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>در پروژه‌های بزرگ نیز قابل‌استفاده است، به شرط طراحی مناسب Store و قرارداد تیمی.</td>
+</tr>
+<tr>
+<th scope="row">Jotai و Zustand یک مدل State دارند.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Zustand Store-Based و Jotai Atomic است.</td>
+</tr>
+<tr>
+<th scope="row">هر داده مشتق‌شده باید جداگانه ذخیره شود.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بهتر است در صورت امکان داده مشتق‌شده محاسبه شود تا نسخه‌های تکراری ایجاد نشوند.</td>
+</tr>
+<tr>
+<th scope="row">استفاده از Persist یعنی اطلاعات امن هستند.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Persist فقط ذخیره‌سازی را فراهم می‌کند؛ امنیت به نوع داده و Storage وابسته است.</td>
+</tr>
+<tr>
+<th scope="row">Redux DevTools فقط برای Redux کاربرد دارد.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Zustand نیز با Middleware مناسب می‌تواند به Redux DevTools متصل شود.</td>
+</tr>
+<tr>
+<th scope="row">Recoil همچنان انتخاب معمول برای پروژه جدید است.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مخزن رسمی Recoil از ۱ ژانویه ۲۰۲۵ Archived شده است.</td>
+</tr>
+<tr>
+<th scope="row">استفاده هم‌زمان از چند Global Store همیشه بهتر است.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>هر Store باید مسئولیت مشخصی داشته باشد و از کپی غیرضروری داده جلوگیری شود.</td>
+</tr>
+<tr>
+<th scope="row">Redux باید تمام API Data را در State نگهداری کند.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>برای این کار RTK Query یا ابزار تخصصی Server State را بررسی کن.</td>
+</tr>
+</tbody></table>
+<h2 id="۱۷-سؤالات-مهم-مصاحبه-از-فصل-۱۳-113">۱۷. سؤالات مهم مصاحبه از فصل ۱۳</h2>
+<p>در مصاحبه سطح Mid-Level بهتر است علاوه بر تعریف کتابخانه‌ها، دلیل انتخاب و محدودیت هر ابزار را نیز توضیح بدهی.
+سؤال ۱: State Management چیست و چرا به آن نیاز داریم؟
+State Management فرآیند سازمان‌دهی، نگهداری، خواندن و به‌روزرسانی داده‌های موردنیاز برنامه است. در برنامه‌های بزرگ، داده‌ها بین Componentهای مختلف مشترک‌اند و مدیریت پراکنده آن‌ها می‌تواند موجب Prop Drilling، ناسازگاری داده و پیچیدگی تغییرات شود.
+سؤال ۲: آیا همه Stateها باید در Global Store باشند؟
+خیر. State باید تا جای ممکن نزدیک به محل استفاده خودش باقی بماند. فقط Stateهایی که واقعاً بین بخش‌های مستقل مشترک هستند یا چرخه حیات گسترده‌تری دارند، باید به یک مدیریت سراسری منتقل شوند.</p>
+<h3 id="سؤال-۳-context-api-چیست-114">سؤال ۳: Context API چیست؟</h3>
+<p>Context مکانیزمی داخلی React برای ارائه مقدار به Componentهای پایین‌تر درخت است. این ابزار کمک می‌کند داده‌های مشترک بدون انتقال مکرر Props در دسترس باشند.
+سؤال ۴: آیا Context یک State Management Library است؟
+Context به‌تنهایی یک سیستم کامل State Management نیست. این ابزار مکانیزم انتقال مقدار دارد و می‌توان آن را با useState یا useReducer ترکیب کرد تا State مشترک مدیریت شود.</p>
+<h3 id="سؤال-۵-مشکل-performance-در-context-چیست-115">سؤال ۵: مشکل Performance در Context چیست؟</h3>
+<p>وقتی مقدار Provider تغییر می‌کند، مصرف‌کنندگانی که آن Context را می‌خوانند به‌روزرسانی می‌شوند. اگر Context بزرگی داشته باشیم و اطلاعات نامرتبط را داخل آن قرار دهیم، تغییر یک بخش ممکن است موجب Render شدن Componentهای زیادی شود.</p>
+<h3 id="سؤال-۶-redux-چیست-116">سؤال ۶: Redux چیست؟</h3>
+<p>Redux یک کتابخانه مستقل برای مدیریت Global State است که بر Store، Action و Reducer تکیه می‌کند. تغییرات State در آن از مسیر مشخصی عبور می‌کنند و قابل‌ردیابی هستند.</p>
+<h3 id="سؤال-۷-سه-اصل-اصلی-redux-چیست-117">سؤال ۷: سه اصل اصلی Redux چیست؟</h3>
+<p>Single Source of Truth، تغییر State از مسیر مشخص Actionها و استفاده از Reducerهای Pure برای محاسبه State جدید.</p>
+<h3 id="سؤال-۸-تفاوت-action-و-reducer-چیست-118">سؤال ۸: تفاوت Action و Reducer چیست؟</h3>
+<p>Action توصیف می‌کند چه اتفاقی رخ داده یا چه تغییری درخواست شده است. Reducer بر اساس State قبلی و Action، State جدید را تعیین می‌کند.
+سؤال ۹: چرا Reducer باید Pure باشد؟
+چون State باید قابل‌پیش‌بینی و تغییرات قابل‌ردیابی باشند. Side Effect، درخواست شبکه یا تغییر مستقیم State قبلی باعث می‌شود نتیجه Reducer غیرقابل‌پیش‌بینی و تست دشوار شود.</p>
+<h3 id="سؤال-۱۰-redux-toolkit-چیست-119">سؤال ۱۰: Redux Toolkit چیست؟</h3>
+<p>Redux Toolkit ابزار رسمی و پیشنهادی تیم Redux برای توسعه برنامه‌های Redux است. این ابزار راه‌اندازی Store، ساخت Slice، Immutable Update، Middleware و منطق Async را ساده‌تر می‌کند.
+سؤال ۱۱: createSlice چه کاربردی دارد؟
+برای سازمان‌دهی یک بخش از State همراه با Reducerها و Action Creatorهای مرتبط استفاده می‌شود. به کمک Slice می‌توان بخش‌های مختلف State را به شکل منظم و مستقل مدیریت کرد.
+سؤال ۱۲: Immer چه نقشی در Redux Toolkit دارد؟
+Immer اجازه می‌دهد منطق تغییر State را با ظاهری ساده‌تر بنویسیم، درحالی‌که نتیجه به شکل Immutable تولید شود. این کار نیاز به مدیریت دستی کپی‌های متعدد State را کاهش می‌دهد.</p>
+<h3 id="سؤال-۱۳-middleware-در-redux-چیست-120">سؤال ۱۳: Middleware در Redux چیست؟</h3>
+<p>لایه‌ای میان Dispatch و پردازش اصلی Action است که می‌تواند Actionها را مشاهده، تغییر، متوقف یا پردازش کند و منطق جانبی مانند Logging یا Async را اجرا کند.</p>
+<h3 id="سؤال-۱۴-تفاوت-thunk-و-saga-چیست-121">سؤال ۱۴: تفاوت Thunk و Saga چیست؟</h3>
+<p>Thunk برای عملیات Async و منطق Sync پیچیده مناسب است و از تابع استفاده می‌کند. Saga با Generator و Effectها برای هماهنگی Workflowهای Async پیچیده، Taskهای طولانی و عملیات هم‌زمان مناسب‌تر است.
+سؤال ۱۵: چرا Middlewareهایی مانند Saga برای هر درخواست API لازم نیستند؟
+چون بسیاری از درخواست‌ها با Thunk یا RTK Query قابل‌مدیریت‌اند. Saga پیچیدگی بیشتری دارد و زمانی ارزشمند است که واقعاً به کنترل Workflow و Taskهای پیچیده نیاز داشته باشیم.</p>
+<h3 id="سؤال-۱۶-تفاوت-redux-و-redux-toolkit-چیست-122">سؤال ۱۶: تفاوت Redux و Redux Toolkit چیست؟</h3>
+<p>Redux هسته اصلی کتابخانه و مدل معماری آن است. Redux Toolkit مجموعه ابزار رسمی برای استفاده ساده‌تر، استانداردتر و کم‌خطاتر از Redux است.</p>
+<h3 id="سؤال-۱۷-rtk-query-چیست-123">سؤال ۱۷: RTK Query چیست؟</h3>
+<p>ابزاری در Redux Toolkit برای Data Fetching، Cache، Query، Mutation و Invalidation است. با استفاده از آن می‌توان بخش زیادی از منطق تکراری ارتباط با Backend را مدیریت کرد.</p>
+<h3 id="سؤال-۱۸-zustand-چیست-124">سؤال ۱۸: Zustand چیست؟</h3>
+<p>کتابخانه سبک مدیریت State است که Storeهای قابل‌اشتراک را با API مبتنی بر Hook ارائه می‌کند. از Selector برای انتخاب بخش موردنیاز State استفاده می‌کند و در الگوی رایج به Provider نیاز ندارد.</p>
+<h3 id="سؤال-۱۹-تفاوت-zustand-و-redux-toolkit-چیست-125">سؤال ۱۹: تفاوت Zustand و Redux Toolkit چیست؟</h3>
+<p>Redux Toolkit ساختار متمرکزتر و رسمی‌تری با Action، Reducer، Middleware و DevTools ارائه می‌دهد. Zustand با API ساده‌تر، Store و Actionهای مستقیم، Boilerplate کمتری دارد. انتخاب آن‌ها به پیچیدگی تغییرات و نیازهای تیم وابسته است.</p>
+<h3 id="سؤال-۲۰-jotai-چیست-126">سؤال ۲۰: Jotai چیست؟</h3>
+<p>کتابخانه‌ای برای مدیریت State با معماری Atomic است. داده‌ها به واحدهای مستقل به نام Atom تقسیم می‌شوند و می‌توان Atomهای مشتق‌شده برای محاسبه مقادیر وابسته ساخت.</p>
+<h3 id="سؤال-۲۱-تفاوت-jotai-و-zustand-چیست-127">سؤال ۲۱: تفاوت Jotai و Zustand چیست؟</h3>
+<p>Zustand بیشتر بر Storeهای مشترک تکیه دارد؛ Jotai State را به Atomهای مستقل و قابل‌ترکیب تقسیم می‌کند. Zustand برای یک Store منسجم مناسب است و Jotai برای Stateهای اتمی و Dependencyهای مشتق‌شده.</p>
+<h3 id="سؤال-۲۲-تفاوت-atom-و-derived-atom-چیست-128">سؤال ۲۲: تفاوت Atom و Derived Atom چیست؟</h3>
+<p>Atom پایه یک مقدار مستقل را نگهداری می‌کند. Derived Atom مقدار خود را از یک یا چند Atom دیگر محاسبه می‌کند و به تغییر وابستگی‌هایش واکنش نشان می‌دهد.
+سؤال ۲۳: Recoil چیست و چه تفاوتی با Jotai دارد؟
+Recoil یک کتابخانه Atomic برای React بود که از Atom و Selector استفاده می‌کرد. Jotai نیز مدل اتمی دارد، اما API و وضعیت نگهداری آن متفاوت است. مخزن رسمی Recoil در ژانویه ۲۰۲۵ Archived شده و برای پروژه جدید انتخاب مناسبی نیست.
+سؤال ۲۴: آیا می‌توان Context و Redux را در یک پروژه استفاده کرد؟
+بله. می‌توان Context را برای اطلاعات محیطی مانند Theme و Locale و Redux را برای Stateهای پیچیده و سراسری استفاده کرد. باید مراقب بود یک داده واحد بدون دلیل در هر دو نگهداری نشود.
+سؤال ۲۵: چه زمانی Zustand را به Redux Toolkit ترجیح می‌دهی؟
+وقتی State مشترک پروژه نسبتاً ساده است، Boilerplate کمتر اهمیت دارد و به قابلیت‌های گسترده Middleware و جریان تغییرات Redux نیاز نداریم. اگر پروژه نیازمند Actionهای استاندارد، Debugging گسترده و Workflowهای قابل‌ردیابی باشد، Redux Toolkit ممکن است انتخاب مناسب‌تری باشد.
+سؤال ۲۶: آیا می‌توان در کنار Redux از TanStack Query استفاده کرد؟
+بله؛ اما باید مسئولیت‌ها تفکیک شوند. Redux می‌تواند Client State عمومی را مدیریت کند و TanStack Query مسئول Server State باشد. نگهداری نسخه تکراری یک داده در هر دو ابزار بدون دلیل معماری مناسب نیست.
+سؤال ۲۷: برای انتخاب State Management چه معیارهایی را بررسی می‌کنی؟
+نوع State، تعداد مصرف‌کنندگان، میزان پیچیدگی تغییرات، دفعات به‌روزرسانی، نیاز به Middleware، قابلیت Debug، تجربه تیم، تست‌پذیری، هزینه نگهداری و نیازهای عملکردی را بررسی می‌کنم و ساده‌ترین ابزار متناسب با آن نیازها را انتخاب می‌کنم.</p>
+<h2 id="۱۸-چک-لیست-تسلط-بر-فصل-۱۳-129">۱۸. چک‌لیست تسلط بر فصل ۱۳</h2>
+<p>این چک‌لیست را برای ارزیابی آمادگی مصاحبه استفاده کن. هر مورد را زمانی علامت بزن که بتوانی مفهوم را با یک مثال واقعی توضیح دهی.
+پیشرفت یادگیری فصل ۱۳
+0٪
+0 از 42 مورد تکمیل شده</p>
+<h2 id="1-مبانی-state-management-130">1. مبانی State Management</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] مفهوم Global State را توضیح می‌دهم.</li>
+<li>[ ] می‌دانم چه زمانی از State محلی استفاده کنم.</li>
+<li>[ ] State Colocation را درک می‌کنم.</li>
+<li>[ ] تفاوت Server State و Client State را می‌دانم.</li>
+<li>[ ] دلایل استفاده از State Management Library را توضیح می‌دهم.</li>
+</ul>
+<h2 id="2-context-api-131">2. Context API</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] مفهوم Prop Drilling را توضیح می‌دهم.</li>
+<li>[ ] createContext، Provider و useContext را می‌شناسم.</li>
+<li>[ ] می‌دانم Context خودش منبع State نیست.</li>
+<li>[ ] اثر تغییر value روی مصرف‌کنندگان را درک می‌کنم.</li>
+<li>[ ] Context Splitting و ترکیب Context با useReducer را می‌شناسم.</li>
+<li>[ ] محدودیت‌های Context برای Stateهای پرتغییر را توضیح می‌دهم.</li>
+</ul>
+<h2 id="3-redux-و-redux-toolkit-132">3. Redux و Redux Toolkit</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] مدل Store، Action، Reducer و Dispatch را توضیح می‌دهم.</li>
+<li>[ ] سه اصل اصلی Redux را می‌شناسم.</li>
+<li>[ ] Immutability و Pure Reducer را درک می‌کنم.</li>
+<li>[ ] نقش Selector را می‌دانم.</li>
+<li>[ ] کاربرد Redux DevTools را توضیح می‌دهم.</li>
+<li>[ ] تفاوت Redux کلاسیک و Redux Toolkit را می‌دانم.</li>
+<li>[ ] کاربرد configureStore و createSlice را می‌شناسم.</li>
+<li>[ ] نقش Immer را توضیح می‌دهم.</li>
+<li>[ ] کاربرد createAsyncThunk را می‌دانم.</li>
+<li>[ ] نقش RTK Query را می‌شناسم.</li>
+</ul>
+<h2 id="4-middleware-و-async-logic-133">4. Middleware و Async Logic</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] Middleware و محل قرارگیری آن را توضیح می‌دهم.</li>
+<li>[ ] می‌دانم Middleware به چه دلیل برای Side Effect مناسب است.</li>
+<li>[ ] Thunk را توضیح می‌دهم.</li>
+<li>[ ] تفاوت Thunk و Saga را می‌دانم.</li>
+<li>[ ] Generator و Effect در Saga را می‌شناسم.</li>
+<li>[ ] کاربرد takeLatest و cancel را توضیح می‌دهم.</li>
+<li>[ ] می‌دانم چه زمانی Listener Middleware مناسب‌تر است.</li>
+</ul>
+<h2 id="5-zustand-jotai-و-recoil-134">5. Zustand، Jotai و Recoil</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] مدل Store-Based در Zustand را توضیح می‌دهم.</li>
+<li>[ ] کاربرد Selector در Zustand را می‌دانم.</li>
+<li>[ ] Middlewareهای persist و devtools را می‌شناسم.</li>
+<li>[ ] Slice Pattern را درک می‌کنم.</li>
+<li>[ ] مدل Atomic در Jotai را توضیح می‌دهم.</li>
+<li>[ ] تفاوت Primitive و Derived Atom را می‌دانم.</li>
+<li>[ ] کاربرد Provider در Jotai را می‌شناسم.</li>
+<li>[ ] از Archived بودن Recoil و پیامد آن آگاه هستم.</li>
+</ul>
+<h2 id="6-مقایسه-و-انتخاب-ابزار-135">6. مقایسه و انتخاب ابزار</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] Context و Redux را مقایسه می‌کنم.</li>
+<li>[ ] Redux Toolkit و Zustand را مقایسه می‌کنم.</li>
+<li>[ ] Zustand و Jotai را از نظر مدل State تفکیک می‌کنم.</li>
+<li>[ ] می‌دانم چرا Redux Toolkit روش پیشنهادی Redux است.</li>
+<li>[ ] ابزار مدیریت Server State را از Global Client State جدا می‌کنم.</li>
+<li>[ ] برای یک پروژه واقعی می‌توانم ابزار مناسب انتخاب و از تصمیمم دفاع کنم.</li>
+</ul>
+<p>پاک کردن تیک‌ها</p>
+<h2 id="۱۹-اولویت-مطالعه-برای-مصاحبه-mid-level-136">۱۹. اولویت مطالعه برای مصاحبه Mid-Level</h2>
+<p>اولویت بسیار بالا</p><p>ضروری</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Context API و محدودیت‌های آن</li>
+<li>- Redux و مفاهیم Store، Action، Reducer</li>
+<li>- Redux Toolkit و Slice</li>
+<li>- Middleware و Redux Thunk</li>
+<li>- Zustand و Selector</li>
+<li>- تفاوت Redux و Context</li>
+<li>- تفاوت Redux Toolkit و Zustand</li>
+<li>- انتخاب ابزار بر اساس نوع State</li>
+</ul>
+<p>اولویت بالا</p><p>مهم</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Redux Saga</li>
+<li>- RTK Query</li>
+<li>- Jotai و معماری Atomic</li>
+<li>- Derived Atom</li>
+<li>- Context Splitting</li>
+<li>- State Colocation</li>
+<li>- ترکیب Client State و Server State</li>
+</ul>
+<p>اولویت تکمیلی</p><p>تخصصی</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Redux Listener Middleware</li>
+<li>- createEntityAdapter و Normalization</li>
+<li>- Zustand Middleware و Slice Pattern</li>
+<li>- Jotai Provider و Store</li>
+<li>- شناخت Recoil و وضعیت نگهداری آن</li>
+<li>- طراحی معماری چند Store در پروژه‌های بزرگ</li>
+</ul>
+<h2 id="۲۰-منابع-رسمی-و-معتبر-137">۲۰. منابع رسمی و معتبر</h2>
+<p>برای مطالعه بیشتر، این منابع را در اولویت قرار بده:</p><p>React و Context</p>
+<ol class="source-list" role="list">
+<li>1. React — Passing Data Deeply with Context — مفهوم Context و حل Prop Drilling.</li>
+<li>2. React — useContext — رفتار مصرف‌کنندگان و به‌روزرسانی Context.</li>
+<li>3. React — createContext — ایجاد Context و Provider.</li>
+</ol>
+<p>Redux و Redux Toolkit</p>
+<ol class="source-list visual-steps" role="list">
+<li>4. Redux — Getting Started — مفاهیم پایه Redux.</li>
+<li>5. Why Redux Toolkit is Redux Today — چرا Redux Toolkit روش پیشنهادی است.</li>
+<li>6. Redux Toolkit — Usage Guide — ابزارهای اصلی RTK.</li>
+<li>7. Redux Style Guide — اصول و Best Practiceها.</li>
+<li>8. Redux — Side Effects Approaches — مقایسه روش‌های مدیریت عملیات جانبی.</li>
+<li>9. Redux — Writing Logic with Thunks — کاربرد و محدودیت Thunk.</li>
+<li>10. Redux Toolkit — Listener Middleware — مدیریت منطق واکنشی.</li>
+<li>11. Redux — Middleware API — مفهوم Middleware و زنجیره پردازش.</li>
+</ol>
+<p>Zustand</p>
+<ol class="source-list visual-steps" role="list">
+<li>12. Zustand — Introduction — مدل Store و Hook.</li>
+<li>13. Zustand — Comparison — مقایسه Zustand با Redux و Jotai.</li>
+<li>14. Zustand — API Reference — API و Middlewareها.</li>
+<li>15. Zustand — Persist Middleware — ماندگاری State.</li>
+</ol>
+<p>Jotai و Recoil</p>
+<ol class="source-list" role="list">
+<li>16. Jotai — Atom — Primitive و Derived Atom.</li>
+<li>17. Jotai — useAtom — مصرف Atom در Component.</li>
+<li>18. Recoil — Official GitHub Repository — وضعیت مخزن رسمی و Archived شدن پروژه.</li>
+</ol>
+<h2 id="جمع-بندی-نهایی-فصل-۱۳-138">جمع‌بندی نهایی فصل ۱۳</h2>
+<p>مهم‌ترین نکته این فصل این است که کتابخانه‌های State Management همگی یک مدل یکسان ندارند و برای حل نیازهای یکسان طراحی نشده‌اند.</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Context API: انتقال داده مشترک در درخت React، بدون نیاز به Prop Drilling.</li>
+<li>- Redux: معماری متمرکز و قابل‌پیش‌بینی برای مدیریت Global State.</li>
+<li>- Redux Toolkit: روش رسمی و ساده‌تر توسعه Redux.</li>
+<li>- Redux Middleware: اجرای منطق جانبی در جریان Dispatch.</li>
+<li>- Redux Thunk: مدیریت عملیات Async معمول و منطق نیازمند Dispatch و State.</li>
+<li>- Redux Saga: مدیریت Workflowهای Async پیچیده و Taskهای طولانی.</li>
+<li>- Zustand: مدیریت Store مشترک با API ساده و Boilerplate کم.</li>
+<li>- Jotai: مدیریت State با معماری Atomic و مقادیر مشتق‌شده.</li>
+<li>- Recoil: کتابخانه Atomic قدیمی‌تر که مخزن رسمی آن Archived شده است.</li>
+<li>- RTK Query: مدیریت Server State در اکوسیستم Redux.</li>
+</ul>
+<p>نکته کلیدی مصاحبه: نباید فقط بگویی «من با Redux کار کرده‌ام» یا «Zustand را ترجیح می‌دهم». باید بتوانی توضیح دهی چرا یک State باید محلی باشد، چه زمانی Context کافی است، چه زمانی Redux Toolkit ارزش پیچیدگی خود را دارد، چه زمانی Zustand ساده‌تر است و چرا داده‌های Backend را بهتر است با یک ابزار تخصصی Server State مدیریت کنیم.</p>
+<p>برای ادامه جزوه، فصل بعد می‌تواند به فصل ۱۴: مدیریت فرم‌ها و اعتبارسنجی در React بپردازد؛ از فرم‌های ساده و Controlled/Uncontrolled تا React Hook Form، Formik، Zod و فرم‌های پیچیده چندمرحله‌ای.</p></article>
+<details class="page-outline sticky rounded-2xl border" id="pageOutline" open="">
+<summary>در این صفحه</summary>
+<nav aria-label="پرش به سرفصل‌های این فصل"><ol class="heading-list" id="headingToc"></ol></nav>
+</details>
+</div>
+<section class="chapter-test-cta" aria-labelledby="chapterTestTitle">
+  <div class="chapter-test-copy">
+    <span class="chapter-test-kicker">MR · KNOWLEDGE CHECK</span>
+    <h2 id="chapterTestTitle">آمادگی خودت را در این فصل بسنج</h2>
+    <p>به پرسش‌های مرتبط با همین فصل پاسخ بده و بعد از فکر کردن، پاسخ تشریحی هر سؤال را بررسی کن.</p>
+  </div>
+  <a class="chapter-test-button" href="questions.html?chapter=13" aria-label="شروع آزمون فصل 13: State Management Libraries">
+    <span class="chapter-test-button-icon" aria-hidden="true">✓</span>
+    <span><strong>آزمون و تست این فصل</strong><small>مشاهده سؤال‌های مرتبط با فصل ۱۳</small></span>
+    <span class="chapter-test-arrow" aria-hidden="true">←</span>
+  </a>
+</section>
+
+<nav aria-label="ناوبری فصل‌ها" class="reader-footer-nav">
+<a aria-label="فصل قبلی" class="footer-card next flex items-center" href="index.html#toc" id="prevChapterFooter">
+<span aria-hidden="true" class="footer-arrow">→</span>
+<span class="footer-meta"><span class="footer-kicker">فصل قبلی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+</a>
+<a class="footer-card home-card flex items-center" href="index.html#toc" id="homeChapterFooter"><span aria-hidden="true">⌂</span><span class="footer-name">فهرست</span></a>
+<a aria-label="فصل بعدی" class="footer-card prev flex items-center" href="index.html#toc" id="nextChapterFooter">
+<span class="footer-meta"><span class="footer-kicker">فصل بعدی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+<span aria-hidden="true" class="footer-arrow">←</span>
+</a>
+</nav>
+</div>
+</main>
+<dialog aria-labelledby="globalSearchTitle" class="global-search-dialog" id="globalSearchDialog">
+<div class="global-search-panel" dir="rtl">
+<div class="global-search-heading">
+<div><span class="search-eyebrow">MR · جست‌وجوی هوشمند جزوه</span><h2 id="globalSearchTitle">دنبال چه موضوعی می‌گردی؟</h2></div>
+<button aria-label="بستن جست‌وجو" class="tool-btn search-close" data-search-close="" type="button">✕</button>
+</div>
+<label class="global-search-field">
+<span class="sr-only">عبارت جست‌وجو</span>
+<span aria-hidden="true">⌕</span>
+<input autocomplete="off" id="globalSearchInput" placeholder="نام فصل، سرفصل، مفهوم یا سؤال را بنویس…" type="search"/>
+<kbd>ESC</kbd>
+</label>
+<div class="global-search-meta"><span aria-live="polite" id="globalSearchCount">جست‌وجو در فصل‌ها، سرفصل‌ها و بانک سؤال</span><span class="search-shortcut-hint">Ctrl / ⌘ + K</span></div>
+<div aria-label="نتایج جست‌وجو" class="global-search-results" id="globalSearchResults" role="listbox"></div>
+<div class="global-search-empty" id="globalSearchEmpty">برای شروع، نام یک مفهوم یا بخشی از عنوان را وارد کن.</div>
+</div>
+</dialog></body>
+</html>

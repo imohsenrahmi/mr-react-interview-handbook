@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#faf8f3" name="theme-color"/>
+<meta content="جزوه فارسی آمادگی مصاحبه React در قالب کتاب‌خوان دیجیتال." name="description"/>
+<title>مدیریت Server State و Data Fetching</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="preload"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.tailwindcss.com"></script>
+<script defer="True" src="assets/js/search-index.js"></script><script defer="" src="assets/js/main.js"></script>
+<script defer="" src="assets/js/reader-enhancements.js"></script><script defer="True" src="assets/js/search.js"></script>
+</head>
+<body data-chapter-id="12" data-page="chapter">
+<a class="skip-link" href="#mainContent">رفتن به محتوای اصلی</a>
+<div aria-label="پیشرفت مطالعه" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="reading-progress fixed top-0 inset-x-0 h-[3px]" id="readingProgressBar" role="progressbar"><span id="progressFill"></span></div>
+<header class="reader-topbar" role="banner">
+  <div class="topbar-brand-group">
+    <button aria-controls="readerSidebar" aria-expanded="true" aria-label="باز کردن فهرست فصل‌ها" class="tool-btn topbar-menu-toggle" id="menuToggle" type="button">
+      <span aria-hidden="true" class="tool-icon">☰</span><span class="tool-label">فهرست</span>
+    </button>
+    <a aria-label="MR — صفحه اصلی کتاب‌خوان React" class="topbar-brand" href="index.html">
+      <span aria-hidden="true" class="brand-mark">MR</span>
+      <span class="brand-name"><strong>MR</strong><small>React E-Reader</small></span>
+    </a>
+  </div>
+  <div class="topbar-context">
+    <span class="topbar-eyebrow">MR · READING SPACE</span>
+    <span class="topbar-title" id="currentChapterTitle">کتابخانه مطالعه</span>
+  </div>
+  <nav aria-label="ابزارهای مطالعه" class="topbar-tools">
+    <button aria-controls="globalSearchDialog" aria-haspopup="dialog" aria-label="جست‌وجوی سراسری فصل‌ها و سرفصل‌ها" class="tool-btn search-trigger" id="globalSearchToggle" type="button"><span aria-hidden="true" class="tool-icon">⌕</span><span class="tool-label">جست‌وجو</span></button>
+    <a aria-label="بانک مستقل سؤالات مصاحبه" class="tool-btn questions-nav-link" href="questions.html"><span aria-hidden="true" class="tool-icon">؟</span><span class="tool-label">بانک سؤال</span></a>
+    <div aria-label="تنظیم اندازه متن" class="toolbar-group font-tools">
+      <button aria-label="کوچک‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontDecrease" title="کوچک‌تر کردن قلم" type="button">A−</button>
+      <button aria-label="بزرگ‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontIncrease" title="بزرگ‌تر کردن قلم" type="button">A+</button>
+    </div>
+    <button aria-label="فعال‌کردن پوسته تاریک" aria-pressed="false" class="tool-btn theme-toggle" id="themeToggle" title="تغییر پوسته" type="button"><span aria-hidden="true" class="tool-icon" data-theme-icon="">☾</span></button>
+    <a aria-label="بازگشت به صفحه اصلی" class="tool-btn topbar-home-link" href="index.html"><span aria-hidden="true" class="tool-icon">⌂</span><span class="tool-label">خانه</span></a>
+    <div aria-label="جابجایی میان فصل‌ها" class="chapter-top-nav">
+      <a aria-label="فصل قبلی" class="tool-btn" href="index.html#toc" id="prevChapterTop"><span aria-hidden="true">→</span></a>
+      <a aria-label="فصل بعدی" class="tool-btn" href="index.html#toc" id="nextChapterTop"><span aria-hidden="true">←</span></a>
+    </div>
+  </nav>
+</header>
+<button aria-label="بستن فهرست فصل‌ها" class="drawer-backdrop" id="drawerBackdrop" type="button"></button>
+<aside aria-hidden="false" aria-label="فهرست فصل‌ها" class="reader-sidebar fixed right-0 z-50" id="readerSidebar">
+<div class="sidebar-heading">
+<div><h2>فهرست فصل‌ها</h2><div class="sidebar-subtitle" id="progressLabel">۲۰ فصل</div></div>
+<button aria-label="بستن فهرست" class="tool-btn sidebar-close" id="sidebarClose" type="button">✕</button>
+</div>
+<nav aria-label="ناوبری فصل‌ها"><ol class="toc-list" id="sidebarToc"></ol></nav>
+</aside>
+<main class="reader-main min-h-screen" id="mainContent" role="main">
+<div class="reader-shell mx-auto w-full">
+<div class="reader-layout grid items-start">
+<article aria-labelledby="chapterHeading" class="reader-article w-full" id="chapterArticle"><h1 class="chapter-title" id="chapterHeading">فصل ۱۲: مدیریت Server State و Data Fetching</h1>
+<p>در فصل‌های قبلی با مفهوم State، ارتباط با Backend، درخواست‌های HTTP، Cache، Optimistic UI و مدیریت درخواست‌های هم‌زمان آشنا شدیم. در این فصل می‌خواهیم این مفاهیم را در قالب یک معماری منسجم بررسی کنیم؛ معماری‌ای که در پروژه‌های واقعی React برای دریافت، نگهداری، به‌روزرسانی و هماهنگ‌سازی داده‌های سرور استفاده می‌شود.</p>
+<p>یکی از تفاوت‌های مهم بین یک توسعه‌دهنده React مبتدی و یک توسعه‌دهنده Mid-Level این است که توسعه‌دهنده باتجربه فقط نمی‌پرسد:</p>
+<blockquote>«چطور اطلاعات را از API دریافت کنم؟»</blockquote>
+<p>بلکه پرسش‌های دقیق‌تری مطرح می‌کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- مالک اصلی این اطلاعات کجاست؟</li>
+<li>- چه زمانی داده را از سرور دریافت کنم؟</li>
+<li>- آیا داده قبلی هنوز معتبر است؟</li>
+<li>- چند Component باید بتوانند از یک داده مشترک استفاده کنند؟</li>
+<li>- چگونه از درخواست‌های تکراری جلوگیری کنم؟</li>
+<li>- بعد از تغییر اطلاعات، کدام Cacheها باید به‌روزرسانی شوند؟</li>
+<li>- هنگام دریافت اطلاعات جدید، آیا باید اطلاعات قبلی را نگه دارم؟</li>
+<li>- چگونه عملیات هم‌زمان را مدیریت کنم؟</li>
+<li>- در صورت شکست درخواست، چه اتفاقی برای اطلاعات قبلی می‌افتد؟</li>
+</ul>
+<p>این پرسش‌ها موضوع اصلی Server State Management هستند.</p>
+<h2 id="نقشه-مفهومی-فصل-1">نقشه مفهومی فصل</h2>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">بخش</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>موضوعات</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">مبانی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Server State، Client State و Data Fetching</td>
+</tr>
+<tr>
+<th scope="row">چرخه داده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Query، Mutation، Stale Data و Background Refetching</td>
+</tr>
+<tr>
+<th scope="row">مدیریت Cache</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Data Caching، Cache Invalidation و Cache Lifecycle</td>
+</tr>
+<tr>
+<th scope="row">ابزارها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>TanStack Query و SWR</td>
+</tr>
+<tr>
+<th scope="row">تجربه کاربری</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Loading، Error، Empty و Refreshing</td>
+</tr>
+<tr>
+<th scope="row">به‌روزرسانی داده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Optimistic Updates و هماهنگی Cache</td>
+</tr>
+<tr>
+<th scope="row">هم‌زمانی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Parallel Queries، Dependent Queries، Deduplication و Race Conditions</td>
+</tr>
+</tbody></table>
+<h2 id="۱-تفاوت-server-state-و-client-state-2">۱. تفاوت Server State و Client State</h2>
+<p>یکی از اولین مفاهیمی که باید در مدیریت داده‌های React به‌خوبی درک کنی، تفاوت Server State و Client State است.</p>
+<p>در فصل‌های قبلی با دسته‌بندی State آشنا شدیم. در اینجا می‌خواهیم عمیق‌تر بررسی کنیم که چرا اطلاعاتی که از سرور دریافت می‌کنیم، باید با رویکرد متفاوتی نسبت به Stateهای معمولی رابط کاربری مدیریت شوند.</p>
+<h3 id="۱-۱-client-state-چیست-3">۱.۱. Client State چیست؟</h3>
+<p>Client State اطلاعاتی است که مالک اصلی آن خود برنامه سمت Client است.</p>
+<p>یعنی داده در محیط اجرای برنامه مدیریت می‌شود و برای معتبر بودن آن لازم نیست در هر لحظه با سرور هماهنگ شود.</p>
+<p>برای مثال در یک فروشگاه اینترنتی:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- باز بودن Modal</li>
+<li>- فعال بودن منوی کناری</li>
+<li>- تب انتخاب‌شده</li>
+<li>- مقدار متنی که کاربر هنوز در فرم ثبت نکرده است</li>
+<li>- وضعیت باز یا بسته بودن Dropdown</li>
+<li>- انتخاب موقت فیلترها</li>
+<li>- حالت نمایش تاریک یا روشن</li>
+</ul>
+<p>این اطلاعات می‌توانند با Stateهای React یا ابزارهای مدیریت State سمت Client مدیریت شوند.</p>
+<h3 id="۱-۲-server-state-چیست-4">۱.۲. Server State چیست؟</h3>
+<p>Server State اطلاعاتی است که مالک اصلی و منبع معتبر آن خارج از مرورگر قرار دارد؛ معمولاً در Backend و دیتابیس.</p>
+<p>Frontend فقط یک نسخه از این اطلاعات را دریافت و نگهداری می‌کند.</p>
+<p>مثال‌ها:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- اطلاعات کاربران</li>
+<li>- محصولات فروشگاه</li>
+<li>- قیمت محصولات</li>
+<li>- موجودی انبار</li>
+<li>- سفارش‌ها</li>
+<li>- اطلاعات پرداخت</li>
+<li>- تراکنش‌ها</li>
+<li>- نظرات مشتریان</li>
+<li>- فهرست دسته‌بندی‌ها</li>
+<li>- وضعیت درخواست‌های تعمیر</li>
+</ul>
+<p>ممکن است این اطلاعات در سیستم توسط کاربران دیگر یا فرآیندهای Backend تغییر کنند.</p>
+<p>بنابراین نسخه‌ای که در مرورگر داریم، لزوماً همیشه آخرین نسخه موجود در سرور نیست.</p>
+<h3 id="۱-۳-تفاوت-بنیادی-server-state-و-client-state-5">۱.۳. تفاوت بنیادی Server State و Client State</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Client State</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Server State</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">مالک اصلی داده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>برنامه سمت Client</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>سرور یا سیستم خارجی</td>
+</tr>
+<tr>
+<th scope="row">منبع حقیقت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً خود برنامه</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Backend</td>
+</tr>
+<tr>
+<th scope="row">دریافت اطلاعات</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً محلی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند ارتباط خارجی</td>
+</tr>
+<tr>
+<th scope="row">احتمال تغییر خارج از برنامه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کمتر یا تابع تعاملات همین Client</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>زیادتر</td>
+</tr>
+<tr>
+<th scope="row">نیاز به Synchronization</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بسته به منطق برنامه</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً مهم</td>
+</tr>
+<tr>
+<th scope="row">قابلیت Cache</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>اهمیت بسیار زیادی دارد</td>
+</tr>
+<tr>
+<th scope="row">مدیریت تازگی داده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً مسئله اصلی نیست</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>یکی از مسائل اصلی است</td>
+</tr>
+<tr>
+<th scope="row">مدیریت درخواست</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً ندارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>لازم است</td>
+</tr>
+<tr>
+<th scope="row">اشتراک میان کاربران</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً محدود به Client</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ممکن است مشترک و سراسری باشد</td>
+</tr>
+</tbody></table>
+<h3 id="۱-۴-مثال-واقعی-از-فروشگاه-اینترنتی-6">۱.۴. مثال واقعی از فروشگاه اینترنتی</h3>
+<p>فرض کن صفحه جزئیات یک محصول را طراحی می‌کنی.</p>
+<p>اطلاعات زیر در اختیار Component قرار دارند:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">اطلاعات</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>نوع State</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>دلیل</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">نام محصول</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Server State</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>از Backend دریافت می‌شود.</td>
+</tr>
+<tr>
+<th scope="row">قیمت محصول</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Server State</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>منبع معتبر آن سرور است.</td>
+</tr>
+<tr>
+<th scope="row">موجودی محصول</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Server State</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ممکن است توسط کاربران دیگر تغییر کند.</td>
+</tr>
+<tr>
+<th scope="row">توضیحات محصول</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Server State</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>از دیتابیس می‌آید.</td>
+</tr>
+<tr>
+<th scope="row">رنگ انتخاب‌شده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Client State</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>انتخاب فعلی کاربر است.</td>
+</tr>
+<tr>
+<th scope="row">تعداد انتخاب‌شده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Client State</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مقدار موقت در رابط کاربری است.</td>
+</tr>
+<tr>
+<th scope="row">باز بودن پنجره توضیحات</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Client State</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>وضعیت نمایش UI است.</td>
+</tr>
+<tr>
+<th scope="row">وضعیت سبد خرید ثبت‌شده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Server State</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>در صورت ذخیره شدن در Backend</td>
+</tr>
+<tr>
+<th scope="row">نمایش یا عدم نمایش Tooltip</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Client State</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>متعلق به رابط کاربری است.</td>
+</tr>
+</tbody></table>
+<p>این تفکیک به ما کمک می‌کند مسئولیت هر نوع داده را در لایه مناسب قرار دهیم.</p>
+<h3 id="۱-۵-آیا-server-state-و-client-state-همیشه-مست-7">۱.۵. آیا Server State و Client State همیشه مستقل‌اند؟</h3>
+<p>خیر.</p>
+<p>گاهی اطلاعات Server State وارد Client State می‌شوند یا برعکس.</p>
+<p>برای مثال، کاربر یک فیلتر قیمت انتخاب می‌کند.</p>
+<p>خود انتخاب فیلتر می‌تواند Client State باشد؛ اما نتیجه فیلترشده از سرور دریافت می‌شود و Server State محسوب می‌شود.</p>
+<p>همچنین ممکن است یک داده دریافتی از سرور را برای ویرایش موقت در یک فرم کپی کنیم.</p>
+<p>در این شرایط باید بدانیم کدام نسخه منبع معتبر است و چه زمانی تغییرات باید به سرور ارسال شوند.</p>
+<h3 id="۱-۶-چرا-نباید-server-state-را-با-redux-یا-use-8">۱.۶. چرا نباید Server State را با Redux یا useState به‌تنهایی مدیریت کنیم؟</h3>
+<p>می‌توان اطلاعات سرور را با useState یا Redux نگهداری کرد؛ اما این ابزارها به‌تنهایی تمام مسائل Server State را حل نمی‌کنند.</p>
+<p>برای مثال، اگر از یک State Manager عمومی استفاده کنیم، باید خودمان به بسیاری از پرسش‌ها پاسخ دهیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- اطلاعات چه زمانی دریافت شوند؟</li>
+<li>- درخواست تکراری چگونه شناسایی شود؟</li>
+<li>- داده چه مدت معتبر باشد؟</li>
+<li>- چه زمانی مجدداً دریافت شود؟</li>
+<li>- در صورت ورود کاربر به صفحه دیگر چه اتفاقی بیفتد؟</li>
+<li>- پس از Mutation کدام داده‌ها باید به‌روزرسانی شوند؟</li>
+<li>- خطاهای درخواست چگونه مدیریت شوند؟</li>
+<li>- داده‌های بدون مصرف چه زمانی حذف شوند؟</li>
+</ul>
+<p>ابزارهایی مانند TanStack Query و SWR دقیقاً برای ساده‌تر کردن این مسئولیت‌ها طراحی شده‌اند.</p>
+<p>نکته مصاحبه: Server State صرفاً داده‌ای نیست که از سرور دریافت شده است؛ بلکه داده‌ای Remote، قابل‌تغییر و نیازمند هماهنگی با منبع اصلی است.</p>
+<h2 id="۲-مفهوم-data-fetching-9">۲. مفهوم Data Fetching</h2>
+<p>Data Fetching به فرآیند دریافت اطلاعات از یک منبع خارجی گفته می‌شود.</p>
+<p>در پروژه‌های React، رایج‌ترین منبع خارجی Backend API است؛ اما می‌تواند سرویس‌های دیگری مانند GraphQL، سرویس ابری یا منابع Async نیز باشد.</p>
+<h3 id="۲-۱-data-fetching-چیست-10">۲.۱. Data Fetching چیست؟</h3>
+<p>فرض کن کاربر وارد صفحه سفارش‌ها می‌شود.</p>
+<p>برای نمایش اطلاعات لازم است:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. برنامه تشخیص دهد صفحه به اطلاعات سفارش‌ها نیاز دارد.</li>
+<li>2. درخواست مناسب به Backend ارسال شود.</li>
+<li>3. سرور داده‌ها را پردازش کند.</li>
+<li>4. نتیجه به Client برگردد.</li>
+<li>5. اطلاعات دریافت‌شده در برنامه قرار بگیرند.</li>
+<li>6. رابط کاربری بر اساس نتیجه به‌روزرسانی شود.</li>
+</ol>
+<p>این فرآیند Data Fetching نام دارد.</p>
+<h3 id="۲-۲-روش-های-data-fetching-در-react-11">۲.۲. روش‌های Data Fetching در React</h3><figure aria-label="روش‌های دریافت داده در React" class="concept-cards-figure data-fetching-methods" role="group"><div class="concept-visual-intro"><p>به‌طور کلی چند رویکرد برای دریافت داده وجود دارد.</p></div><div class="concept-cards-grid"><div class="concept-card visual-principle-card"><p class="visual-card-label">روش اول: Data Fetching دستی با Effect</p><p>در این روش، Component یا یک Hook اختصاصی مسئول آغاز درخواست است.</p><p>معمولاً چرخه‌ای شامل این مراحل داریم:</p><ul class="source-list topic-grid" role="list">
+<li>- آغاز درخواست هنگام نیاز</li>
+<li>- مدیریت Loading</li>
+<li>- دریافت داده</li>
+<li>- مدیریت خطا</li>
+<li>- نگهداری نتیجه</li>
+<li>- لغو درخواست یا نادیده گرفتن نتیجه نامعتبر</li>
+<li>- پاک‌سازی در صورت نیاز</li>
+</ul><p>این روش برای فهم پایه‌ای ارتباط Async مفید است و در پروژه‌های ساده نیز کاربرد دارد.</p><p>اما با افزایش تعداد درخواست‌ها، مدیریت مواردی مانند Cache، درخواست‌های تکراری، Retry و هماهنگ‌سازی داده‌ها دشوار می‌شود.</p></div><div class="concept-card visual-principle-card"><p class="visual-card-label">روش دوم: Data Fetching با کتابخانه‌های تخصصی</p><p>در این روش، مسئولیت‌های Data Fetching به ابزارهایی مانند موارد زیر سپرده می‌شوند:</p><ul class="source-list topic-grid" role="list">
+<li>- TanStack Query</li>
+<li>- SWR</li>
+<li>- RTK Query</li>
+<li>- Apollo Client، در پروژه‌های GraphQL</li>
+</ul><p>این کتابخانه‌ها امکاناتی برای دریافت داده، Cache، Revalidation، Mutation، مدیریت خطا و درخواست‌های هم‌زمان فراهم می‌کنند.</p></div><div class="concept-card visual-principle-card"><p class="visual-card-label">روش سوم: Data Fetching در معماری Server Components</p><p>با توجه به فصل قبل، در معماری‌های مبتنی بر React Server Components می‌توان بخشی از دریافت داده را در سمت سرور انجام داد.</p><p>در این حالت، اطلاعات ممکن است قبل از ارسال خروجی به مرورگر آماده شوند.</p><p>این روش با Client-Side Data Fetching متفاوت است، اما می‌تواند در کنار کتابخانه‌های Server State استفاده شود.</p></div></div></figure>
+<h3 id="۲-۳-چرا-data-fetching-فقط-یک-request-نیست-12">۲.۳. چرا Data Fetching فقط یک Request نیست؟</h3>
+<p>یک درخواست واقعی معمولاً چند وضعیت دارد:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">وضعیت</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مفهوم</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Not Started</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>هنوز درخواست آغاز نشده است.</td>
+</tr>
+<tr>
+<th scope="row">Pending</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>درخواست آغاز شده و هنوز نتیجه مشخص نیست.</td>
+</tr>
+<tr>
+<th scope="row">Success</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اطلاعات با موفقیت دریافت شده‌اند.</td>
+</tr>
+<tr>
+<th scope="row">Error</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دریافت اطلاعات شکست خورده است.</td>
+</tr>
+<tr>
+<th scope="row">Refetching</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>داده قبلی موجود است و نسخه جدید در حال دریافت است.</td>
+</tr>
+<tr>
+<th scope="row">Paused</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>درخواست به علت شرایط شبکه یا سیاست اجرا متوقف شده است.</td>
+</tr>
+<tr>
+<th scope="row">Cancelled</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>درخواست لغو شده است.</td>
+</tr>
+</tbody></table>
+<p>یک سیستم Data Fetching مناسب باید این وضعیت‌ها را به شکلی قابل‌مدیریت در اختیار UI قرار دهد.</p>
+<h3 id="۲-۴-تفاوت-fetching-و-synchronization-13">۲.۴. تفاوت Fetching و Synchronization</h3>
+<p>این دو مفهوم بسیار نزدیک‌اند، اما یکسان نیستند.</p>
+<p>Fetching یعنی دریافت داده.</p>
+<p>Synchronization یعنی هماهنگ نگه‌داشتن نسخه موجود در Client با منبع اصلی داده.</p>
+<p>برای مثال، ممکن است اطلاعات سفارش یک‌بار دریافت شده باشد؛ اما مدیر فروشگاه در پنل دیگری وضعیت آن را تغییر دهد.</p>
+<p>اکنون Frontend باید تشخیص دهد داده قدیمی است و در زمان مناسب نسخه جدید را دریافت کند.</p>
+<p>پس Data Fetching بخشی از Server State Management است، نه تمام آن.</p>
+<h3 id="۲-۵-چرا-استفاده-از-useeffect-به-تنهایی-برای-d-14">۲.۵. چرا استفاده از useEffect به‌تنهایی برای Data Fetching بزرگ کافی نیست؟</h3>
+<p>Effect ابزاری برای همگام‌سازی Component با سیستم‌های خارجی است؛ بنابراین می‌توان از آن برای درخواست شبکه استفاده کرد.</p>
+<p>اما وقتی پروژه بزرگ می‌شود، استفاده مستقیم و پراکنده از Effectها معمولاً باعث تکرار مسئولیت‌ها می‌شود:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- هر Component باید Loading و Error داشته باشد.</li>
+<li>- Cache باید جداگانه طراحی شود.</li>
+<li>- درخواست‌های مشابه ممکن است چند بار اجرا شوند.</li>
+<li>- Race Condition باید دستی مدیریت شود.</li>
+<li>- Refetching باید دستی کنترل شود.</li>
+<li>- Retry و Invalidation باید طراحی شوند.</li>
+</ul>
+<p>مستندات React نیز اشاره می‌کنند که Data Fetching دستی با Effect ممکن است به کدهای تکراری منجر شود و برای برنامه‌های بزرگ، استفاده از راهکارهای Data Fetching متناسب با معماری برنامه می‌تواند بهتر باشد. React</p>
+<h2 id="۳-data-caching-15">۳. Data Caching</h2>
+<p>Data Caching به معنی نگهداری نتیجه دریافت‌شده برای استفاده مجدد است.</p>
+<p>در Server State Management، Cache نقش بسیار مهمی دارد؛ زیرا بسیاری از اطلاعات در طول زمان تغییر نمی‌کنند یا لازم نیست در هر بار استفاده دوباره دریافت شوند.</p>
+<h3 id="۳-۱-چرا-به-data-cache-نیاز-داریم-16">۳.۱. چرا به Data Cache نیاز داریم؟</h3>
+<p>فرض کن کاربر وارد صفحه محصولات می‌شود.</p>
+<p>برنامه ۲۰ محصول را دریافت می‌کند.</p>
+<p>سپس به صفحه پروفایل می‌رود و دوباره به فروشگاه بازمی‌گردد.</p>
+<p>اگر Cache نداشته باشیم، ممکن است درخواست مجددی به Backend ارسال شود؛ حتی اگر اطلاعات تقریباً همان اطلاعات قبلی باشند.</p>
+<p>با Cache می‌توان داده قبلی را سریع‌تر در اختیار UI قرار داد و در صورت لزوم نسخه جدید را دریافت کرد.</p>
+<h3 id="۳-۲-cache-در-server-state-چه-چیزی-را-نگهداری--17">۳.۲. Cache در Server State چه چیزی را نگهداری می‌کند؟</h3>
+<p>معمولاً موارد زیر می‌توانند در Cache نگهداری شوند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- داده دریافت‌شده</li>
+<li>- شناسه یا Query Key</li>
+<li>- زمان آخرین دریافت موفق</li>
+<li>- وضعیت تازگی داده</li>
+<li>- وضعیت درخواست</li>
+<li>- اطلاعات خطا</li>
+<li>- اطلاعات مربوط به Queryهای فعال یا غیرفعال</li>
+</ul>
+<p>بنابراین Cache فقط یک Object ساده از اطلاعات نیست؛ بلکه بخشی از چرخه حیات داده را مدیریت می‌کند.</p>
+<h3 id="۳-۳-query-cache-چیست-18">۳.۳. Query Cache چیست؟</h3>
+<p>Query Cache محلی است که نتیجه Queryها را بر اساس یک شناسه مشخص نگهداری می‌کند.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- اطلاعات پروفایل کاربر</li>
+<li>- فهرست محصولات</li>
+<li>- جزئیات یک محصول</li>
+<li>- سفارش‌های کاربر</li>
+<li>- دسته‌بندی‌ها</li>
+</ul>
+<p>هر کدام باید هویت قابل‌تشخیصی در Cache داشته باشند.</p>
+<p>نکته مهم: اگر چند Component به یک Query با هویت یکسان نیاز داشته باشند، می‌توانند از یک داده مشترک استفاده کنند؛ به‌جای اینکه هر کدام نسخه مستقل و جداگانه‌ای از درخواست بسازند.</p>
+<h3 id="۳-۴-cache-و-source-of-truth-19">۳.۴. Cache و Source of Truth</h3>
+<p>در مدیریت Server State باید به یک اصل توجه کنیم:</p>
+<p>Cache مرورگر معمولاً منبع نهایی حقیقت نیست؛ Backend منبع معتبر داده باقی می‌ماند.</p>
+<p>Cache یک نسخه محلی از داده‌هاست که برای افزایش سرعت و کاهش درخواست‌ها نگهداری می‌شود.</p>
+<p>ممکن است Cache قدیمی شود، خطا داشته باشد یا نیازمند به‌روزرسانی باشد.</p>
+<p>بنابراین نباید بدون درنظرگرفتن سیاست تازگی و هماهنگ‌سازی، به آن اعتماد دائمی داشته باشیم.</p>
+<h3 id="۳-۵-cache-فقط-به-معنی-جلوگیری-از-درخواست-نیست-20">۳.۵. Cache فقط به معنی جلوگیری از درخواست نیست</h3>
+<p>گاهی تصور می‌شود اگر داده‌ای در Cache موجود باشد، دیگر نباید به سرور درخواست فرستاد.</p>
+<p>این تصور درست نیست.</p>
+<p>ممکن است برنامه:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. ابتدا داده موجود در Cache را نمایش دهد.</li>
+<li>2. هم‌زمان درخواست جدیدی به سرور بفرستد.</li>
+<li>3. نتیجه جدید را دریافت کند.</li>
+<li>4. Cache را به‌روزرسانی کند.</li>
+</ol>
+<p>این رویکرد به Stale-While-Revalidate معروف است و از مفاهیم اصلی مدیریت Server State است.</p>
+<h2 id="۴-cache-invalidation-21">۴. Cache Invalidation</h2>
+<p>Cache Invalidation یا بی‌اعتبارسازی Cache یعنی اعلام کنیم داده‌ای که قبلاً ذخیره شده، دیگر نباید بدون بررسی به‌عنوان داده معتبر مورد استفاده قرار بگیرد.</p>
+<p>این مفهوم یکی از مهم‌ترین بخش‌های مدیریت Server State است.</p>
+<h3 id="۴-۱-چرا-cache-invalidation-لازم-است-22">۴.۱. چرا Cache Invalidation لازم است؟</h3>
+<p>فرض کن مدیر فروشگاه اطلاعات محصولی را تغییر می‌دهد.</p>
+<p>قبل از تغییر:</p>
+<ul class="source-list" role="list">
+<li>- نام محصول: گوشی مدل A</li>
+<li>- قیمت: ۲۰ میلیون تومان</li>
+<li>- موجودی: ۱۰ عدد</li>
+</ul>
+<p>بعد از تغییر:</p>
+<ul class="source-list" role="list">
+<li>- نام محصول: گوشی مدل A</li>
+<li>- قیمت: ۱۸ میلیون تومان</li>
+<li>- موجودی: ۷ عدد</li>
+</ul>
+<p>اگر اطلاعات قدیمی همچنان در Cache مرورگر باقی بماند، کاربر ممکن است قیمت قبلی را مشاهده کند.</p>
+<p>در نتیجه نیاز داریم Cache مرتبط را به‌روزرسانی یا Invalidate کنیم.</p>
+<h3 id="۴-۲-invalidation-چه-کاری-انجام-می-دهد-23">۴.۲. Invalidation چه کاری انجام می‌دهد؟</h3>
+<p>در رویکرد رایج TanStack Query، Invalidation معمولاً دو نتیجه مهم دارد:</p>
+<ol class="source-list" role="list">
+<li>1. داده به‌عنوان Stale علامت‌گذاری می‌شود.</li>
+<li>2. Queryهای فعال و منطبق با محدوده Invalidation می‌توانند در پس‌زمینه مجدداً دریافت شوند.</li>
+</ol>
+<p>نکته مهم این است که Invalidation لزوماً به معنی حذف فوری داده از Cache نیست.</p>
+<p>ممکن است نسخه قبلی همچنان نمایش داده شود تا درخواست جدید کامل شود. TanStack Query React Docs+1</p>
+<h3 id="۴-۳-تفاوت-invalidation-و-cache-removal-24">۴.۳. تفاوت Invalidation و Cache Removal</h3>
+<p>این دو مفهوم را نباید اشتباه بگیریم.</p>
+<p>Invalidation: داده هنوز در Cache موجود است، اما دیگر تازه و معتبر تلقی نمی‌شود.</p>
+<p>Removal: داده از Cache حذف می‌شود.</p>
+<p>مثلاً پس از تغییر قیمت محصول، معمولاً Invalidation کافی است تا اطلاعات جدید دریافت شود.</p>
+<p>اما پس از خروج کاربر از حساب، ممکن است لازم باشد Cache اطلاعات خصوصی او حذف یا پاک‌سازی شود تا اطلاعات حساب قبلی در دسترس نشست بعدی قرار نگیرد.</p>
+<h3 id="۴-۴-چه-زمانی-باید-cache-را-invalidate-کنیم-25">۴.۴. چه زمانی باید Cache را Invalidate کنیم؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- پس از ایجاد محصول جدید</li>
+<li>- پس از ویرایش محصول</li>
+<li>- پس از حذف محصول</li>
+<li>- پس از تغییر موجودی</li>
+<li>- پس از ثبت سفارش</li>
+<li>- پس از تغییر وضعیت سفارش</li>
+<li>- پس از تغییر پروفایل کاربر</li>
+<li>- پس از تغییر اطلاعاتی که در چند صفحه استفاده می‌شوند</li>
+</ul>
+<h3 id="۴-۵-invalidation-در-یک-فروشگاه-اینترنتی-26">۴.۵. Invalidation در یک فروشگاه اینترنتی</h3>
+<p>فرض کن صفحه‌ای برای مدیریت محصولات داریم.</p>
+<p>وقتی مدیر محصول جدیدی اضافه می‌کند، چند قسمت برنامه ممکن است به اطلاعات جدید نیاز داشته باشند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- فهرست محصولات</li>
+<li>- تعداد کل محصولات</li>
+<li>- فهرست محصولات صفحه اصلی</li>
+<li>- فهرست محصولات یک دسته‌بندی</li>
+<li>- گزارش موجودی</li>
+</ul>
+<p>در یک معماری Cache محور باید مشخص کنیم کدام Queryها از این تغییر تأثیر می‌پذیرند.</p>
+<p>لازم نیست همیشه تمام Cache برنامه را پاک کنیم. بهتر است Invalidation هدفمند و متناسب با وابستگی داده‌ها انجام شود.</p>
+<h3 id="۴-۶-invalidation-با-به-روزرسانی-مستقیم-cache--27">۴.۶. Invalidation با به‌روزرسانی مستقیم Cache چه تفاوتی دارد؟</h3>
+<p>دو راهبرد مهم وجود دارد:</p>
+<p>راهکار اول: Invalidation و دریافت مجدد</p>
+<p>Cache را Stale می‌کنیم و اجازه می‌دهیم داده جدید از سرور دریافت شود.</p>
+<p>راهکار دوم: به‌روزرسانی مستقیم Cache</p>
+<p>اگر پاسخ Mutation اطلاعات جدید و معتبر را در اختیارمان قرار داده باشد، می‌توانیم Cache را مستقیماً با داده جدید به‌روزرسانی کنیم.</p>
+<p>برای مثال، اگر Backend پس از ویرایش محصول، نسخه کامل و جدید محصول را برگرداند، ممکن است بتوانیم Cache جزئیات همان محصول را مستقیماً اصلاح کنیم.</p>
+<p>گاهی ترکیب این دو راهکار بهترین انتخاب است: Cache جزئیات را مستقیم به‌روز می‌کنیم و فهرست‌های وابسته را Invalidate می‌کنیم.</p>
+<h3 id="۴-۷-invalidation-و-وابستگی-داده-ها-28">۴.۷. Invalidation و وابستگی داده‌ها</h3>
+<p>فرض کن Queryهای زیر را داریم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- اطلاعات یک محصول</li>
+<li>- فهرست محصولات</li>
+<li>- محصولات یک دسته‌بندی</li>
+<li>- محصولات پرفروش</li>
+<li>- آمار موجودی</li>
+</ul>
+<p>تغییر یک محصول ممکن است همه این Queryها را تحت تأثیر قرار دهد.</p>
+<p>بنابراین طراحی Query Key و ساختار Invalidation باید از ابتدا با درک وابستگی‌های داده انجام شود.</p>
+<p>در TanStack Query می‌توان با Query Keyهای ساختاریافته، گروهی از Queryهای مرتبط را با یک الگوی مشخص هدف قرار داد. TanStack Query React Docs+1</p>
+<h2 id="۵-stale-data-29">۵. Stale Data</h2>
+<p>Stale Data به اطلاعاتی گفته می‌شود که از نظر سیاست تازگی برنامه، دیگر Fresh محسوب نمی‌شوند.</p>
+<p>Stale به معنی خراب، اشتباه یا غیرقابل‌استفاده بودن داده نیست.</p>
+<p>این تفاوت بسیار مهم است.</p>
+<h3 id="۵-۱-fresh-و-stale-چه-تفاوتی-دارند-30">۵.۱. Fresh و Stale چه تفاوتی دارند؟</h3>
+<p>فرض کن اطلاعات دسته‌بندی محصولات را دریافت کرده‌ایم.</p>
+<p>در زمان دریافت، اطلاعات جدید بوده‌اند.</p>
+<p>اما مدتی بعد ممکن است مدیر فروشگاه دسته‌بندی جدیدی اضافه کرده باشد.</p>
+<p>حالا نسخه موجود در Cache ممکن است قدیمی باشد.</p>
+<p>در این شرایط:</p>
+<ul class="source-list" role="list">
+<li>- داده Fresh یعنی داده‌ای که در محدوده تازگی تعریف‌شده قرار دارد.</li>
+<li>- داده Stale یعنی داده‌ای که باید امکان اعتبارسنجی یا دریافت نسخه جدید آن در نظر گرفته شود.</li>
+</ul>
+<h3 id="۵-۲-آیا-stale-data-قابل-نمایش-است-31">۵.۲. آیا Stale Data قابل نمایش است؟</h3>
+<p>بله.</p>
+<p>این یکی از نکات مهم در طراحی تجربه کاربری است.</p>
+<p>گاهی بهتر است اطلاعات قدیمی را فوراً حذف نکنیم.</p>
+<p>برای مثال، کاربر در صفحه گزارش فروش قرار دارد.</p>
+<p>اگر هر بار که داده Stale شد کل صفحه را با Loading جایگزین کنیم، تجربه کاربری نامطلوبی ایجاد می‌شود.</p>
+<p>می‌توانیم داده قبلی را حفظ کنیم و در پس‌زمینه نسخه جدید را دریافت کنیم.</p>
+<p>در این حالت کاربر اطلاعات قبلی را می‌بیند و برنامه نیز برای تازه‌سازی آن تلاش می‌کند.</p>
+<h3 id="۵-۳-stale-time-32">۵.۳. Stale Time</h3>
+<p>Stale Time مدت زمانی است که داده از دید کتابخانه مدیریت Server State تازه تلقی می‌شود.</p>
+<p>مثلاً اگر برای اطلاعات دسته‌بندی فروشگاه مدت تازگی ۵ دقیقه تعیین شود، تا پایان این مدت Query تازه محسوب می‌شود؛ مگر اینکه به شکل دستی Invalidate شود یا سیاست دیگری بر وضعیت آن اثر بگذارد.</p>
+<p>پس از پایان این مدت، داده می‌تواند Stale شود.</p>
+<p>نکته مهم:</p>
+<p>Stale Time مدت نگهداری داده در حافظه نیست؛ مدت اعتبار تازگی داده است.</p>
+<h3 id="۵-۴-cache-time-و-garbage-collection-time-33">۵.۴. Cache Time و Garbage Collection Time</h3>
+<p>در نسخه‌های مختلف کتابخانه‌ها، نام‌گذاری این مفهوم ممکن است متفاوت باشد.</p>
+<p>در TanStack Query نسخه ۵ نام gcTime استفاده می‌شود.</p>
+<p>این مفهوم مدت نگهداری داده‌ای را مشخص می‌کند که دیگر Query فعالی از آن استفاده نمی‌کند.</p>
+<p>برای درک بهتر:</p>
+<p>فرض کن یک صفحه محصولات را باز می‌کنی و داده دریافت می‌شود.</p>
+<p>بعد از خروج از صفحه، Query دیگر Active نیست.</p>
+<p>اما ممکن است داده برای مدت مشخصی در Cache باقی بماند تا اگر کاربر دوباره به همان صفحه برگشت، بتواند ابتدا داده قبلی را ببیند.</p>
+<p>پس:</p>
+<ul class="source-list" role="list">
+<li>- staleTime درباره Fresh بودن داده است.</li>
+<li>- gcTime درباره مدت نگهداری داده غیر‌فعال در Cache است.</li>
+</ul>
+<p>این دو کاملاً مستقل از یکدیگرند. TanStack Query React Docs+1</p>
+<h3 id="۵-۵-تفاوت-stale-time-و-gc-time-با-مثال-34">۵.۵. تفاوت Stale Time و GC Time با مثال</h3>
+<p>فرض کن:</p>
+<ul class="source-list" role="list">
+<li>- Stale Time برابر ۲ دقیقه است.</li>
+<li>- GC Time برابر ۵ دقیقه است.</li>
+</ul>
+<p>داده دریافت می‌شود.</p>
+<p>از زمان دریافت تا ۲ دقیقه، Fresh است.</p>
+<p>پس از ۲ دقیقه، Stale می‌شود.</p>
+<p>اگر کاربر هنوز در صفحه باشد، داده در Cache باقی می‌ماند و ممکن است براساس سیاست‌ها Refetch شود.</p>
+<p>اگر کاربر از صفحه خارج شود، Query غیرفعال می‌شود و زمان Garbage Collection برای آن مطرح خواهد بود.</p>
+<p>اگر تا پایان ۵ دقیقه Query دوباره فعال نشود، داده می‌تواند از Cache حذف شود.</p>
+<p>توجه کن که GC Time از زمان غیرفعال شدن Query محاسبه می‌شود، نه از زمان دریافت داده.</p>
+<h3 id="۵-۶-تفاوت-infinity-و-static-در-tanstack-query-35">۵.۶. تفاوت Infinity و Static در TanStack Query نسخه ۵</h3>
+<p>این نکته تخصصی‌تر است.</p>
+<p>در TanStack Query نسخه ۵ می‌توان Stale Time را به‌صورت Infinity یا مقدار ویژه static در نظر گرفت.</p>
+<ul class="source-list" role="list">
+<li>- با Infinity داده از نظر زمان Stale نمی‌شود، اما Invalidation دستی همچنان می‌تواند آن را Stale کند.</li>
+<li>- با static حتی Invalidation نیز آن را به شکل معمول به Stale تبدیل نمی‌کند.</li>
+</ul>
+<p>static برای داده‌هایی مناسب‌تر است که در طول عمر برنامه قرار نیست تغییر کنند؛ اما Infinity برای داده‌ای مناسب است که تغییر خودکار زمانی ندارد ولی می‌خواهیم امکان Invalidation دستی آن حفظ شود. TanStack Query React Docs+1</p>
+<h2 id="۶-background-refetching-36">۶. Background Refetching</h2>
+<p>Background Refetching به معنی دریافت مجدد داده در پس‌زمینه، بدون کنار گذاشتن فوری اطلاعات قبلی از رابط کاربری است.</p>
+<p>این قابلیت در ساخت برنامه‌های مدرن بسیار مهم است.</p>
+<h3 id="۶-۱-background-refetching-چیست-37">۶.۱. Background Refetching چیست؟</h3>
+<p>فرض کن کاربر صفحه سفارش‌ها را باز کرده است.</p>
+<p>اطلاعات سفارش‌ها قبلاً دریافت شده‌اند و در Cache وجود دارند.</p>
+<p>مدتی می‌گذرد و داده Stale می‌شود.</p>
+<p>به‌جای اینکه صفحه را کاملاً خالی کنیم و دوباره Loading نمایش دهیم، می‌توانیم:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. اطلاعات قبلی را در UI نگه داریم.</li>
+<li>2. درخواست جدید را در پس‌زمینه ارسال کنیم.</li>
+<li>3. وقتی پاسخ جدید رسید، Cache را به‌روزرسانی کنیم.</li>
+<li>4. UI را با اطلاعات جدید هماهنگ کنیم.</li>
+</ol>
+<p>این فرآیند Background Refetching است.</p>
+<h3 id="۶-۲-چه-زمانی-background-refetching-اتفاق-می-ا-38">۶.۲. چه زمانی Background Refetching اتفاق می‌افتد؟</h3>
+<p>در TanStack Query، Queryهای Stale به‌صورت پیش‌فرض در بعضی شرایط می‌توانند مجدداً دریافت شوند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- هنگام Mount شدن یک Query Instance جدید</li>
+<li>- هنگام بازگشت تمرکز به پنجره مرورگر</li>
+<li>- هنگام اتصال مجدد شبکه</li>
+<li>- در صورت تعریف Refetch Interval</li>
+<li>- پس از Invalidation و در شرایط مناسب</li>
+</ul>
+<p>بسیاری از این رفتارها قابل تنظیم هستند. TanStack Query React Docs</p>
+<h3 id="۶-۳-مثال-واقعی-پنل-سفارش-ها-39">۶.۳. مثال واقعی: پنل سفارش‌ها</h3>
+<p>فرض کن مدیر فروشگاه صفحه سفارش‌ها را باز کرده است.</p>
+<p>او اطلاعات ۲۰ سفارش را مشاهده می‌کند.</p>
+<p>در همین زمان، مشتری دیگری در سایت سفارش جدیدی ثبت می‌کند.</p>
+<p>اگر پنل مدیر قابلیت به‌روزرسانی خودکار نداشته باشد، ممکن است سفارش جدید تا زمان Refresh صفحه نمایش داده نشود.</p>
+<p>با Background Refetching می‌توان اطلاعات را در بازه‌های مناسب یا هنگام بازگشت مدیر به تب برنامه مجدداً دریافت کرد.</p>
+<h3 id="۶-۴-تفاوت-initial-loading-و-background-refetc-40">۶.۴. تفاوت Initial Loading و Background Refetching</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Initial Loading</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Background Refetching</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">داده قبلی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً موجود نیست</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً موجود است</td>
+</tr>
+<tr>
+<th scope="row">وضعیت UI</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Loading اصلی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>حفظ داده قبلی</td>
+</tr>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دریافت اولیه</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>به‌روزرسانی داده</td>
+</tr>
+<tr>
+<th scope="row">تجربه کاربر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>انتظار برای محتوا</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ادامه استفاده از محتوا</td>
+</tr>
+</tbody></table>
+<h3 id="۶-۵-نمایش-وضعیت-refetching-41">۶.۵. نمایش وضعیت Refetching</h3>
+<p>در یک رابط کاربری حرفه‌ای، بهتر است فقط برای درخواست اولیه از Loading بزرگ استفاده کنیم.</p>
+<p>برای درخواست پس‌زمینه می‌توانیم از نشانه‌های کوچک‌تر استفاده کنیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- متن «در حال به‌روزرسانی»</li>
+<li>- Spinner کوچک</li>
+<li>- زمان آخرین به‌روزرسانی</li>
+<li>- وضعیت تازه‌سازی اطلاعات</li>
+</ul>
+<p>این طراحی باعث می‌شود کاربر هنگام Refetching صفحه را از دست ندهد.</p>
+<h3 id="۶-۶-background-refetching-و-داده-قدیمی-42">۶.۶. Background Refetching و داده قدیمی</h3>
+<p>گاهی دریافت مجدد داده با شکست مواجه می‌شود.</p>
+<p>در این شرایط لازم نیست همیشه اطلاعات قبلی را حذف کنیم.</p>
+<p>ممکن است بتوانیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- داده قبلی را نگه داریم.</li>
+<li>- خطای Refetch را گزارش کنیم.</li>
+<li>- امکان تلاش مجدد فراهم کنیم.</li>
+<li>- زمان آخرین به‌روزرسانی را به کاربر نشان دهیم.</li>
+</ul>
+<p>این رفتار در داشبوردهای مدیریتی، گزارش‌ها و صفحات دارای داده‌های نسبتاً پایدار بسیار مفید است.</p>
+<h2 id="۷-optimistic-updates-43">۷. Optimistic Updates</h2>
+<p>Optimistic Update به معنی به‌روزرسانی موقت و خوش‌بینانه اطلاعات در UI یا Cache پیش از تأیید نهایی سرور است.</p>
+<p>در فصل‌های قبلی با مفهوم Optimistic UI و useOptimistic آشنا شدیم. در این فصل آن را از دید مدیریت Server State بررسی می‌کنیم.</p>
+<h3 id="۷-۱-optimistic-update-چه-مشکلی-را-حل-می-کند-44">۷.۱. Optimistic Update چه مشکلی را حل می‌کند؟</h3>
+<p>فرض کن کاربر در پنل فروشگاه، وضعیت یک سفارش را از «در انتظار بررسی» به «تأییدشده» تغییر می‌دهد.</p>
+<p>در مدل معمولی:</p>
+<ol class="source-list" role="list">
+<li>1. درخواست به Backend ارسال می‌شود.</li>
+<li>2. کاربر منتظر پاسخ می‌ماند.</li>
+<li>3. پس از موفقیت، وضعیت سفارش تغییر می‌کند.</li>
+</ol>
+<p>اما در مدل Optimistic:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. وضعیت سفارش بلافاصله در UI به «تأییدشده» تغییر می‌کند.</li>
+<li>2. درخواست تغییر وضعیت به Backend ارسال می‌شود.</li>
+<li>3. اگر عملیات موفق شود، نسخه واقعی سرور تأیید می‌شود.</li>
+<li>4. اگر عملیات شکست بخورد، UI به وضعیت قبلی بازمی‌گردد یا با داده معتبر سرور هماهنگ می‌شود.</li>
+</ol>
+<h3 id="۷-۲-اجزای-optimistic-update-45">۷.۲. اجزای Optimistic Update</h3>
+<p>یک جریان Optimistic حرفه‌ای معمولاً چهار مرحله دارد:</p>
+<p>مرحله اول: Snapshot</p>
+<p>وضعیت فعلی Cache یا داده ذخیره می‌شود تا در صورت شکست بتوانیم وضعیت قبلی را بازیابی کنیم.</p>
+<p>مرحله دوم: Optimistic Change</p>
+<p>داده Cache پیش از دریافت پاسخ نهایی تغییر می‌کند.</p>
+<p>مرحله سوم: Server Mutation</p>
+<p>درخواست واقعی برای تغییر داده به Backend ارسال می‌شود.</p>
+<p>مرحله چهارم: Reconciliation</p>
+<p>پس از دریافت نتیجه، داده موقت با نتیجه معتبر سرور هماهنگ می‌شود؛ یا در صورت شکست Rollback انجام می‌شود.</p>
+<h3 id="۷-۳-rollback-چیست-46">۷.۳. Rollback چیست؟</h3>
+<p>Rollback یعنی بازگرداندن داده به وضعیت معتبر قبلی.</p>
+<p>مثلاً کاربر یک کالا را به سبد خرید اضافه می‌کند.</p>
+<p>UI فوراً تعداد محصولات سبد را یک واحد افزایش می‌دهد.</p>
+<p>اما سرور اعلام می‌کند موجودی محصول کافی نیست.</p>
+<p>در این صورت باید تغییر موقت بازگردانده شود.</p>
+<h3 id="۷-۴-optimistic-update-در-tanstack-query-47">۷.۴. Optimistic Update در TanStack Query</h3>
+<p>TanStack Query روش‌هایی برای Optimistic Update در اختیار توسعه‌دهنده قرار می‌دهد.</p>
+<p>دو رویکرد رایج وجود دارد:</p>
+<ul class="source-list" role="list">
+<li>- به‌روزرسانی موقت داده در Cache</li>
+<li>- نمایش وضعیت موقت بر اساس Mutation در حال اجرا، بدون تغییر مستقیم Cache</li>
+</ul>
+<p>در رویکرد اول معمولاً Snapshot، Rollback و در پایان هماهنگ‌سازی داده اهمیت دارند.</p>
+<p>در مستندات TanStack Query، مدیریت Optimistic Update از طریق Mutation و Cache به همراه امکان بازگرداندن وضعیت در صورت خطا توضیح داده شده است. TanStack Query React Docs</p>
+<h3 id="۷-۵-optimistic-update-در-swr-48">۷.۵. Optimistic Update در SWR</h3>
+<p>SWR نیز با گزینه‌هایی مانند موارد زیر از Optimistic Update پشتیبانی می‌کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- optimisticData</li>
+<li>- rollbackOnError</li>
+<li>- populateCache</li>
+<li>- revalidate</li>
+</ul>
+<p>به این ترتیب می‌توان داده را پیش از پاسخ سرور تغییر داد و در صورت شکست، آن را بازگرداند یا پس از موفقیت مجدداً اعتبارسنجی کرد. swr.vercel.app+1</p>
+<h3 id="۷-۶-چه-زمانی-optimistic-update-مناسب-است-49">۷.۶. چه زمانی Optimistic Update مناسب است؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- Like کردن محتوا</li>
+<li>- افزودن یا حذف آیتم از فهرست</li>
+<li>- تغییر وضعیت یک آیتم</li>
+<li>- تغییر بعضی تنظیمات کاربر</li>
+<li>- علامت‌گذاری پیام به‌عنوان خوانده‌شده</li>
+<li>- عملیات ساده‌ای که احتمال موفقیت بالایی دارند</li>
+</ul>
+<h3 id="۷-۷-چه-زمانی-باید-احتیاط-کنیم-50">۷.۷. چه زمانی باید احتیاط کنیم؟</h3>
+<p>برای عملیات حساسی مانند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- پرداخت مالی</li>
+<li>- انتقال وجه</li>
+<li>- ثبت نهایی سفارش</li>
+<li>- کاهش قطعی موجودی</li>
+<li>- حذف غیرقابل‌بازگشت اطلاعات</li>
+</ul>
+<p>باید به‌دقت تصمیم بگیریم که آیا نمایش موفقیت قبل از تأیید Backend مناسب است یا خیر.</p>
+<p>در بعضی عملیات می‌توان بازخورد Optimistic محدود نمایش داد، اما نباید نتیجه احتمالی را به‌عنوان تأیید نهایی و قطعی به کاربر معرفی کنیم.</p>
+<h3 id="۷-۸-optimistic-update-و-چند-mutation-هم-زمان-51">۷.۸. Optimistic Update و چند Mutation هم‌زمان</h3>
+<p>فرض کن کاربر دو عملیات تغییر وضعیت را پشت‌سرهم روی یک سفارش انجام دهد.</p>
+<p>اگر Mutation اول و دوم با ترتیب متفاوتی به نتیجه برسند، ممکن است Rollback یکی از آن‌ها تغییر دیگری را هم خراب کند.</p>
+<p>بنابراین در Optimistic Updateهای پیچیده باید به این موارد توجه کرد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Snapshot متعلق به کدام Mutation است؟</li>
+<li>- Mutationها مستقل‌اند یا وابسته؟</li>
+<li>- آخرین وضعیت معتبر کدام است؟</li>
+<li>- آیا Rollback یک عملیات می‌تواند نتیجه عملیات دیگر را از بین ببرد؟</li>
+<li>- آیا باید بعضی عملیات‌ها را ترتیبی اجرا کرد؟</li>
+</ul>
+<p>این مسئله در برنامه‌های بزرگ اهمیت زیادی دارد.</p>
+<h2 id="۸-query-و-mutation-52">۸. Query و Mutation</h2>
+<p>Query و Mutation دو مفهوم پایه در TanStack Query و بسیاری از کتابخانه‌های مدیریت Server State هستند.</p>
+<p>درک تفاوت آن‌ها یکی از مهم‌ترین بخش‌های این فصل است.</p>
+<h3 id="۸-۱-query-چیست-53">۸.۱. Query چیست؟</h3>
+<p>Query عملیاتی است که برای دریافت اطلاعات از یک منبع Async استفاده می‌شود.</p>
+<p>مثال‌ها:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- دریافت فهرست محصولات</li>
+<li>- دریافت اطلاعات یک کاربر</li>
+<li>- دریافت جزئیات سفارش</li>
+<li>- دریافت دسته‌بندی‌ها</li>
+<li>- دریافت آمار فروش</li>
+<li>- دریافت اطلاعات موجودی</li>
+</ul>
+<p>Query معمولاً با داده‌ای کار می‌کند که باید در Cache نگهداری و در صورت نیاز مجدداً دریافت شود.</p>
+<p>نکته مهم: Query الزاماً محدود به HTTP GET نیست. از نظر TanStack Query می‌توان هر عملیات Promise-Based را در قالب Query اجرا کرد؛ اما اگر عملیات داده سرور را تغییر می‌دهد، بهتر است از Mutation استفاده شود. TanStack Query React Docs</p>
+<h3 id="۸-۲-mutation-چیست-54">۸.۲. Mutation چیست؟</h3>
+<p>Mutation عملیاتی است که اطلاعات سمت سرور را تغییر می‌دهد.</p>
+<p>مثال‌ها:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ایجاد محصول</li>
+<li>- ویرایش محصول</li>
+<li>- حذف محصول</li>
+<li>- ثبت سفارش</li>
+<li>- ارسال نظر</li>
+<li>- تغییر وضعیت سفارش</li>
+<li>- ویرایش اطلاعات کاربر</li>
+</ul>
+<p>Mutation معمولاً با عملیات HTTP مانند POST، PUT، PATCH یا DELETE ارتباط دارد.</p>
+<h3 id="۸-۳-تفاوت-query-و-mutation-55">۸.۳. تفاوت Query و Mutation</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Query</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Mutation</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دریافت داده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تغییر داده</td>
+</tr>
+<tr>
+<th scope="row">تغییر وضعیت سرور</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً خیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً بله</td>
+</tr>
+<tr>
+<th scope="row">Cache</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محور اصلی مدیریت</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً Cache را تحت تأثیر قرار می‌دهد</td>
+</tr>
+<tr>
+<th scope="row">اجرای خودکار</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اغلب هنگام نیاز به داده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً با تعامل یا دستور مشخص</td>
+</tr>
+<tr>
+<th scope="row">تکرار درخواست</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً قابل مدیریت با Cache و Deduplication</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند توجه به تکراری نشدن عملیات</td>
+</tr>
+<tr>
+<th scope="row">نتیجه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>داده دریافتی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نتیجه عملیات تغییر</td>
+</tr>
+<tr>
+<th scope="row">وضعیت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Pending، Success، Error</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Pending، Success، Error و موارد مرتبط</td>
+</tr>
+</tbody></table>
+<h3 id="۸-۴-چرا-mutation-با-query-تفاوت-دارد-56">۸.۴. چرا Mutation با Query تفاوت دارد؟</h3>
+<p>فرض کن اطلاعات یک محصول را دریافت می‌کنیم.</p>
+<p>چندین Component می‌توانند از یک Query مشترک استفاده کنند.</p>
+<p>اگر درخواست مشابهی وجود داشته باشد، می‌توان نتیجه را از Cache دریافت کرد یا درخواست‌ها را هماهنگ کرد.</p>
+<p>اما فرض کن کاربر روی دکمه «ثبت سفارش» کلیک می‌کند.</p>
+<p>این عملیات نباید صرفاً به‌دلیل اینکه دو Component به یک داده نیاز دارند، خودکار و بدون کنترل تکرار شود.</p>
+<p>همچنین هر Mutation ممکن است روی چند Query تأثیر بگذارد.</p>
+<p>برای مثال، ثبت سفارش ممکن است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تعداد سفارش‌های کاربر را تغییر دهد.</li>
+<li>- فهرست سفارش‌ها را تغییر دهد.</li>
+<li>- موجودی محصول را کاهش دهد.</li>
+<li>- آمار فروش را تغییر دهد.</li>
+</ul>
+<p>بنابراین Mutation باید با دقت بیشتری مدیریت شود.</p>
+<h3 id="۸-۵-query-key-چیست-57">۸.۵. Query Key چیست؟</h3>
+<p>در TanStack Query، Query Key شناسه‌ای است که Query Cache بر اساس آن داده‌ها را شناسایی و مدیریت می‌کند.</p>
+<p>برای مثال، اطلاعات یک محصول به شناسه محصول وابسته است.</p>
+<p>همچنین فهرست محصولات می‌تواند به پارامترهای مختلفی وابسته باشد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- دسته‌بندی</li>
+<li>- قیمت حداقل و حداکثر</li>
+<li>- مرتب‌سازی</li>
+<li>- شماره صفحه</li>
+<li>- تعداد آیتم در صفحه</li>
+<li>- عبارت جست‌وجو</li>
+</ul>
+<p>تمام پارامترهایی که نتیجه Query را تغییر می‌دهند باید در هویت Query لحاظ شوند.</p>
+<p>اگر Query Key ناقص باشد، ممکن است برنامه اطلاعات یک درخواست را به‌جای درخواست دیگری استفاده کند.</p>
+<h3 id="۸-۶-مثال-خطای-query-key-ناقص-58">۸.۶. مثال خطای Query Key ناقص</h3>
+<p>فرض کن فهرست محصولات را ابتدا بر اساس دسته‌بندی موبایل دریافت می‌کنیم.</p>
+<p>سپس کاربر دسته‌بندی لپ‌تاپ را انتخاب می‌کند.</p>
+<p>اگر Query Key فقط به نام عمومی محصولات اشاره کند و دسته‌بندی را در هویت Query در نظر نگیرد، ممکن است Cache قبلی به اشتباه برای درخواست جدید استفاده شود.</p>
+<p>بنابراین Query Key باید نماینده تمام وابستگی‌های مؤثر بر نتیجه داده باشد.</p>
+<h3 id="۸-۷-چرا-query-key-پایدار-اهمیت-دارد-59">۸.۷. چرا Query Key پایدار اهمیت دارد؟</h3>
+<p>Query Key باید از نظر معنایی پایدار باشد.</p>
+<p>دو Query با ورودی‌های معادل باید به یک هویت Cache منتهی شوند.</p>
+<p>همچنین تغییر پارامترهای مؤثر باید باعث تغییر هویت Query شود.</p>
+<p>طراحی مناسب Query Key، پایه مدیریت صحیح Cache، Refetching و Invalidation است.</p>
+<h2 id="۹-tanstack-query-react-query-60">۹. TanStack Query (React Query)</h2>
+<p>TanStack Query</p>
+<p>نام قبلی: React Query</p>
+<p>کتابخانه مدیریت Server State، دریافت داده، Cache و Mutation
+TanStack Query یکی از ابزارهای مهم و پرکاربرد برای مدیریت Server State در برنامه‌های React است.</p>
+<p>این کتابخانه فقط برای ارسال درخواست API طراحی نشده؛ بلکه چرخه حیات داده‌های دریافت‌شده از سرور را مدیریت می‌کند.</p>
+<h3 id="۹-۱-چرا-tanstack-query-به-وجود-آمد-61">۹.۱. چرا TanStack Query به وجود آمد؟</h3>
+<p>فرض کن یک برنامه فروشگاهی بزرگ داریم.</p>
+<p>در این برنامه اطلاعات مختلفی از Backend دریافت می‌شوند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- محصولات</li>
+<li>- کاربران</li>
+<li>- سفارش‌ها</li>
+<li>- موجودی</li>
+<li>- دسته‌بندی‌ها</li>
+<li>- گزارش‌ها</li>
+</ul>
+<p>این اطلاعات در چندین صفحه و Component موردنیاز هستند.</p>
+<p>اگر تمام درخواست‌ها را با Stateهای معمولی و Effectهای مستقل مدیریت کنیم، احتمالاً به مشکلات زیر می‌رسیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- دریافت تکراری اطلاعات</li>
+<li>- Cacheهای پراکنده و ناسازگار</li>
+<li>- مدیریت دشوار Loading و Error</li>
+<li>- دشواری Refetching</li>
+<li>- مدیریت پیچیده درخواست‌های هم‌زمان</li>
+<li>- مشکل به‌روزرسانی داده‌ها بعد از Mutation</li>
+<li>- تکرار منطق درخواست در Componentهای متعدد</li>
+</ul>
+<p>TanStack Query این مسئولیت‌ها را به‌صورت یک سیستم هماهنگ در اختیار برنامه قرار می‌دهد.</p>
+<h3 id="۹-۲-قابلیت-های-اصلی-tanstack-query-62">۹.۲. قابلیت‌های اصلی TanStack Query</h3>
+<ul class="source-list" role="list">
+<li>- دریافت داده با Query</li>
+<li>- تغییر داده با Mutation</li>
+<li>- Query Caching</li>
+<li>- Request Deduplication</li>
+<li>- Background Refetching</li>
+<li>- Cache Invalidation</li>
+<li>- Optimistic Updates</li>
+<li>- Retry Management</li>
+<li>- Request Cancellation</li>
+<li>- Parallel Queries</li>
+<li>- Dependent Queries</li>
+<li>- Pagination</li>
+<li>- Infinite Queries</li>
+<li>- Prefetching</li>
+<li>- مدیریت وضعیت درخواست‌ها</li>
+<li>- ابزارهای توسعه و بررسی Cache</li>
+</ul>
+<p>نسخه مستندات فعلی TanStack Query در شاخه اصلی React، نسخه ۵ است. TanStack+1</p>
+<h3 id="۹-۳-معماری-tanstack-query-63">۹.۳. معماری TanStack Query</h3>
+<p>برای درک معماری آن، چهار مفهوم اصلی را باید بشناسی:
+الف) QueryClient
+QueryClient بخش مرکزی مدیریت Queryها و Mutationهاست.</p>
+<p>مسئولیت‌های اصلی آن عبارت‌اند از:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- مدیریت Query Cache</li>
+<li>- مدیریت Mutation Cache</li>
+<li>- Invalidation</li>
+<li>- دریافت مجدد اطلاعات</li>
+<li>- به‌روزرسانی Cache</li>
+<li>- هماهنگی وضعیت Queryها</li>
+</ul>
+<p>می‌توان آن را مدیر مرکزی چرخه حیات Server State در برنامه دانست.
+ب) QueryClientProvider
+این Provider، QueryClient را در اختیار بخش‌های مختلف درخت React قرار می‌دهد.</p>
+<p>به این ترتیب Componentها و Hookهای مختلف می‌توانند از یک زیرساخت مشترک برای مدیریت داده استفاده کنند.
+ج) useQuery
+useQuery برای دریافت و مشاهده داده‌های Async استفاده می‌شود.</p>
+<p>مفهوم آن این است که Component اعلام می‌کند به یک Query مشخص نیاز دارد.</p>
+<p>این Hook داده و وضعیت‌های مرتبط با دریافت آن را در اختیار Component قرار می‌دهد.
+د) useMutation
+useMutation برای اجرای عملیات تغییر داده به‌کار می‌رود.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ایجاد محصول</li>
+<li>- حذف سفارش</li>
+<li>- ویرایش اطلاعات کاربر</li>
+<li>- ثبت نظر</li>
+</ul>
+<p>این Hook وضعیت و نتیجه عملیات را مدیریت می‌کند.</p>
+<h3 id="۹-۴-چرخه-حیات-یک-query-در-tanstack-query-64">۹.۴. چرخه حیات یک Query در TanStack Query</h3>
+<p>فرض کن Component فهرست محصولات را درخواست می‌کند.</p>
+<h3 id="فرآیند-مفهومی-چنین-است-65">فرآیند مفهومی چنین است:</h3>
+<ol class="source-list visual-steps" role="list">
+<li>1. Query با یک Query Key مشخص شناسایی می‌شود.</li>
+<li>2. TanStack Query بررسی می‌کند آیا اطلاعات قبلی در Cache وجود دارند یا خیر.</li>
+<li>3. اگر داده مناسبی وجود نداشته باشد، درخواست دریافت اطلاعات آغاز می‌شود.</li>
+<li>4. وضعیت Query به‌روزرسانی می‌شود.</li>
+<li>5. نتیجه موفق در Cache ذخیره می‌شود.</li>
+<li>6. Componentهای مشترک از نتیجه مطلع می‌شوند.</li>
+<li>7. داده بر اساس Stale Time ممکن است Fresh یا Stale تلقی شود.</li>
+<li>8. در شرایط مناسب، Query مجدداً دریافت می‌شود.</li>
+<li>9. اگر Query دیگر استفاده نشود، ابتدا Inactive می‌شود و پس از پایان زمان Garbage Collection ممکن است از Cache حذف شود.</li>
+</ol>
+<p>این چرخه باعث می‌شود دریافت داده به Lifecycle یک Component محدود نباشد.</p>
+<h3 id="۹-۵-چرا-query-cache-بین-چند-component-مشترک-ا-66">۹.۵. چرا Query Cache بین چند Component مشترک است؟</h3>
+<p>فرض کن:</p>
+<ul class="source-list" role="list">
+<li>- Header تعداد سفارش‌های در انتظار را نمایش می‌دهد.</li>
+<li>- صفحه سفارش‌ها فهرست سفارش‌ها را نمایش می‌دهد.</li>
+<li>- داشبورد تعداد کل سفارش‌ها را نمایش می‌دهد.</li>
+</ul>
+<p>ممکن است هر سه بخش به اطلاعات یکسان یا Queryهای مرتبط نیاز داشته باشند.</p>
+<p>اگر Query Keyها و ساختار Cache درست طراحی شده باشند، بخش‌های مختلف می‌توانند داده مشترک را مشاهده کنند و از تغییرات آن مطلع شوند.</p>
+<p>این موضوع از اجرای درخواست‌های غیرضروری جلوگیری می‌کند.</p>
+<h3 id="۹-۶-query-deduplication-67">۹.۶. Query Deduplication</h3>
+<p>فرض کن دو Component تقریباً هم‌زمان به یک Query با هویت یکسان نیاز دارند.</p>
+<p>بدون مدیریت مناسب، ممکن است دو درخواست مشابه ایجاد شوند.</p>
+<p>TanStack Query درخواست‌های مربوط به Query یکسان را هماهنگ می‌کند تا Componentهای متعدد بتوانند از فرآیند دریافت و نتیجه مشترک بهره ببرند.</p>
+<p>در نتیجه، لازم نیست برای هر Component یک نسخه مستقل از درخواست داشته باشیم.</p>
+<h3 id="۹-۷-تفاوت-query-cache-و-component-state-68">۹.۷. تفاوت Query Cache و Component State</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">Query Cache</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Component State</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">داده Remote را نگهداری می‌کند.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>وضعیت محلی Component را نگهداری می‌کند.</td>
+</tr>
+<tr>
+<th scope="row">میان Componentها قابل اشتراک است.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً به محل تعریف State محدود است.</td>
+</tr>
+<tr>
+<th scope="row">چرخه تازگی و Refetch دارد.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>لزوماً چنین چرخه‌ای ندارد.</td>
+</tr>
+<tr>
+<th scope="row">Invalidation دارد.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Invalidation سروری ندارد.</td>
+</tr>
+<tr>
+<th scope="row">درخواست و خطا را مدیریت می‌کند.</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مسئولیت مستقیم شبکه ندارد.</td>
+</tr>
+</tbody></table>
+<h3 id="۹-۸-مفاهیم-مهم-tanstack-query-69">۹.۸. مفاهیم مهم TanStack Query</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">مفهوم</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>معنی</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Query Key</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>هویت Query</td>
+</tr>
+<tr>
+<th scope="row">Query Function</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>عملیات Async برای دریافت داده</td>
+</tr>
+<tr>
+<th scope="row">Query Cache</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محل نگهداری نتیجه Queryها</td>
+</tr>
+<tr>
+<th scope="row">QueryClient</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیر مرکزی Queryها و Mutationها</td>
+</tr>
+<tr>
+<th scope="row">Query Observer</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بخشی که مصرف‌کنندگان Query را به وضعیت آن متصل می‌کند</td>
+</tr>
+<tr>
+<th scope="row">Mutation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>عملیات تغییر داده</td>
+</tr>
+<tr>
+<th scope="row">Invalidation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>منسوخ علامت‌گذاری کردن Query</td>
+</tr>
+<tr>
+<th scope="row">Refetch</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دریافت مجدد داده</td>
+</tr>
+<tr>
+<th scope="row">Stale Time</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدت Fresh بودن داده</td>
+</tr>
+<tr>
+<th scope="row">GC Time</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدت نگهداری داده غیر‌فعال</td>
+</tr>
+<tr>
+<th scope="row">Retry</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تلاش مجدد پس از خطا</td>
+</tr>
+<tr>
+<th scope="row">Placeholder Data</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>داده نمایشی موقت برای Query</td>
+</tr>
+<tr>
+<th scope="row">Prefetch</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دریافت داده پیش از نیاز مستقیم UI</td>
+</tr>
+</tbody></table>
+<h3 id="۹-۹-مهم-ترین-تنظیمات-tanstack-query-70">۹.۹. مهم‌ترین تنظیمات TanStack Query</h3>
+<p>برای تسلط در سطح Mid-Level لازم است مفهوم تنظیمات زیر را بشناسی:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">تنظیم</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>کاربرد</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">staleTime</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعیین مدت تازگی داده</td>
+</tr>
+<tr>
+<th scope="row">gcTime</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعیین مدت نگهداری Cache غیرفعال</td>
+</tr>
+<tr>
+<th scope="row">enabled</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>فعال یا غیرفعال کردن اجرای خودکار Query</td>
+</tr>
+<tr>
+<th scope="row">retry</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعیین سیاست تلاش مجدد</td>
+</tr>
+<tr>
+<th scope="row">refetchOnWindowFocus</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تازه‌سازی هنگام بازگشت تمرکز به پنجره</td>
+</tr>
+<tr>
+<th scope="row">refetchOnReconnect</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تازه‌سازی پس از اتصال مجدد شبکه</td>
+</tr>
+<tr>
+<th scope="row">refetchOnMount</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>سیاست تازه‌سازی هنگام Mount</td>
+</tr>
+<tr>
+<th scope="row">refetchInterval</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دریافت دوره‌ای اطلاعات</td>
+</tr>
+<tr>
+<th scope="row">placeholderData</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ارائه داده نمایشی موقت</td>
+</tr>
+<tr>
+<th scope="row">initialData</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مقداردهی اولیه واقعی Cache</td>
+</tr>
+<tr>
+<th scope="row">select</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>انتخاب یا تبدیل بخشی از نتیجه برای مصرف‌کننده</td>
+</tr>
+<tr>
+<th scope="row">gcTime</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>زمان Garbage Collection</td>
+</tr>
+<tr>
+<th scope="row">networkMode</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تعیین رفتار Query در شرایط شبکه</td>
+</tr>
+</tbody></table>
+<h3 id="۹-۱۰-تنظیمات-پیش-فرض-در-tanstack-query-نسخه-۵-71">۹.۱۰. تنظیمات پیش‌فرض در TanStack Query نسخه ۵</h3>
+<p>یکی از موضوعات بسیار مهم برای مصاحبه، آشنایی با رفتار پیش‌فرض کتابخانه است.</p>
+<p>در مستندات فعلی TanStack Query، برخی از رفتارهای پیش‌فرض مهم چنین هستند:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">تنظیم یا رفتار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مقدار یا رفتار پیش‌فرض</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">staleTime</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>صفر؛ داده بعد از دریافت بلافاصله Stale محسوب می‌شود.</td>
+</tr>
+<tr>
+<th scope="row">gcTime در مرورگر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً ۵ دقیقه برای Query غیرفعال</td>
+</tr>
+<tr>
+<th scope="row">Retry سمت Client</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً ۳ بار پس از شکست</td>
+</tr>
+<tr>
+<th scope="row">Retry سمت Server</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>به‌صورت پیش‌فرض صفر</td>
+</tr>
+<tr>
+<th scope="row">Refetch هنگام Focus</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>برای Queryهای Stale فعال</td>
+</tr>
+<tr>
+<th scope="row">Refetch هنگام Reconnect</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>برای Queryهای Stale فعال</td>
+</tr>
+<tr>
+<th scope="row">Refetch هنگام Mount</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>در شرایط Stale بودن انجام می‌شود.</td>
+</tr>
+<tr>
+<th scope="row">Structural Sharing</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>برای داده‌های JSON-compatible فعال</td>
+</tr>
+</tbody></table>
+<p>این نکته مهم است که Stale شدن فوری به معنی درخواست مجدد فوری در هر Render نیست. اجرای درخواست مجدد به شرایطی مانند Mount، Focus، Reconnect، Invalidation یا سیاست Refetch بستگی دارد. TanStack Query React Docs+2</p>
+<h3 id="۹-۱۱-تفاوت-staletime-و-gctime-در-tanstack-que-72">۹.۱۱. تفاوت staleTime و gcTime در TanStack Query</h3>
+<p>این دو تنظیم را حتماً در ذهن تفکیک کن:</p>
+<p>فرض کن اطلاعات محصولات دریافت شده است.</p>
+<ul class="source-list" role="list">
+<li>- staleTime تعیین می‌کند تا چه مدت داده Fresh باشد.</li>
+<li>- gcTime تعیین می‌کند پس از غیرفعال شدن Query، داده چه مدت در Cache باقی بماند.</li>
+</ul>
+<p>ممکن است داده Stale باشد، اما همچنان در Cache باقی بماند.</p>
+<p>ممکن است کاربر به صفحه برگردد و داده قبلی ابتدا نمایش داده شود، سپس نسخه جدید دریافت شود.</p>
+<p>این یکی از دلایل مهم مناسب بودن TanStack Query برای صفحات پرتکرار و داده‌محور است.</p>
+<h3 id="۹-۱۲-loading-و-fetching-در-tanstack-query-نسخ-73">۹.۱۲. Loading و Fetching در TanStack Query نسخه ۵</h3>
+<p>در نسخه ۵ باید چند وضعیت را از هم تفکیک کنی:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">وضعیت</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مفهوم</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">isPending</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>هنوز داده‌ای برای Query در دسترس نیست و درخواست موفقی وجود نداشته است.</td>
+</tr>
+<tr>
+<th scope="row">isLoading</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دریافت اولیه واقعاً در جریان است؛ معادل isPending به‌همراه isFetching</td>
+</tr>
+<tr>
+<th scope="row">isFetching</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>در هر مرحله‌ای که درخواست در حال اجرا باشد، حتی Refetch پس‌زمینه</td>
+</tr>
+<tr>
+<th scope="row">isRefetching</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دریافت مجدد داده، بدون در نظر گرفتن Pending اولیه</td>
+</tr>
+<tr>
+<th scope="row">isSuccess</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>داده موفق در دسترس است.</td>
+</tr>
+<tr>
+<th scope="row">isError</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Query با خطا روبه‌رو شده است.</td>
+</tr>
+<tr>
+<th scope="row">isPaused</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>درخواست به علت شرایط شبکه یا سیاست اجرا Pause شده است.</td>
+</tr>
+<tr>
+<th scope="row">isStale</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>داده Stale یا Invalidate شده است.</td>
+</tr>
+</tbody></table>
+<p>این تفکیک اهمیت زیادی دارد؛ زیرا در UI باید بدانیم داده نداریم یا داده قبلی داریم و فقط در حال دریافت نسخه جدید هستیم.</p>
+<p>در نسخه ۵، وضعیت اصلی Query شامل pending، success و error است و وضعیت Fetching نیز به‌صورت جداگانه قابل بررسی است. TanStack Query React Docs+2</p>
+<h3 id="۹-۱۳-تفاوت-initialdata-و-placeholderdata-74">۹.۱۳. تفاوت initialData و placeholderData</h3>
+<p>این دو مفهوم مشابه به نظر می‌رسند، اما کاربرد متفاوتی دارند.</p>
+<p>initialData</p>
+<p>داده‌ای است که به‌عنوان مقدار اولیه واقعی Query Cache در نظر گرفته می‌شود.</p>
+<p>برای مثال، اگر اطلاعات محصول قبلاً از یک منبع معتبر دریافت شده و می‌خواهیم آن را به‌عنوان داده اولیه Query در نظر بگیریم، می‌توان از این مفهوم استفاده کرد.</p>
+<p>placeholderData</p>
+<p>داده نمایشی موقت است که می‌تواند هنگام آماده‌شدن نتیجه واقعی نمایش داده شود.</p>
+<p>برای مثال، هنگام تغییر صفحه‌بندی ممکن است اطلاعات صفحه قبلی موقتاً نمایش داده شود تا صفحه جدید آماده شود.</p>
+<p>نکته مهم: Placeholder Data لزوماً به معنی Cache شدن نتیجه به‌عنوان داده واقعی Query نیست.</p>
+<p>در نسخه ۵، الگوی keepPreviousData به‌صورت تابعی برای استفاده در placeholderData ارائه می‌شود و وضعیت Query را نیز باید با توجه به رفتار جدید نسخه ۵ تفسیر کرد. TanStack Query React Docs+1</p>
+<h2 id="۱۰-مدیریت-mutation-و-cache-در-tanstack-query-75">۱۰. مدیریت Mutation و Cache در TanStack Query</h2>
+<p>یکی از بخش‌های مهم مدیریت Server State، هماهنگ کردن Query Cache با تغییر اطلاعات در سرور است.</p>
+<h3 id="۱۰-۱-mutation-lifecycle-76">۱۰.۱. Mutation Lifecycle</h3>
+<p>فرض کن مدیر فروشگاه قیمت یک محصول را تغییر می‌دهد.</p>
+<p>چرخه Mutation می‌تواند شامل این مراحل باشد:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. عملیات تغییر قیمت آغاز می‌شود.</li>
+<li>2. وضعیت Pending فعال می‌شود.</li>
+<li>3. درخواست به Backend ارسال می‌شود.</li>
+<li>4. Backend اطلاعات را اعتبارسنجی و ذخیره می‌کند.</li>
+<li>5. در صورت موفقیت، نتیجه برمی‌گردد.</li>
+<li>6. Cacheهای مرتبط به‌روزرسانی یا Invalidate می‌شوند.</li>
+<li>7. در صورت شکست، پیام مناسب نمایش داده می‌شود.</li>
+</ol>
+<h3 id="۱۰-۲-callbackهای-مهم-mutation-77">۱۰.۲. Callbackهای مهم Mutation</h3>
+<p>در TanStack Query، Callbackهای Mutation برای اجرای عملیات مرتبط با چرخه تغییر داده کاربرد دارند.</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">Callback</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>زمان کاربرد</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">onMutate</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پیش از انجام Mutation؛ مناسب Snapshot و Optimistic Update</td>
+</tr>
+<tr>
+<th scope="row">onSuccess</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پس از موفقیت Mutation</td>
+</tr>
+<tr>
+<th scope="row">onError</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پس از شکست Mutation</td>
+</tr>
+<tr>
+<th scope="row">onSettled</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پس از پایان عملیات، چه موفق و چه ناموفق</td>
+</tr>
+</tbody></table>
+<p>این Callbackها امکان مدیریت هماهنگ Mutation و Cache را فراهم می‌کنند.</p>
+<h3 id="۱۰-۳-invalidation-بعد-از-mutation-78">۱۰.۳. Invalidation بعد از Mutation</h3>
+<p>فرض کن مدیر محصولی را ویرایش می‌کند.</p>
+<p>بعد از موفقیت باید تصمیم بگیریم کدام داده‌ها نیازمند به‌روزرسانی هستند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- جزئیات محصول</li>
+<li>- فهرست محصولات</li>
+<li>- محصولات دسته‌بندی</li>
+<li>- گزارش موجودی</li>
+</ul>
+<p>اگر پاسخ Mutation فقط بخشی از اطلاعات را داشته باشد، Invalidation و Refetch می‌تواند مطمئن‌تر باشد.</p>
+<h3 id="۱۰-۴-چه-زمانی-cache-را-مستقیم-به-روزرسانی-کنی-79">۱۰.۴. چه زمانی Cache را مستقیم به‌روزرسانی کنیم؟</h3>
+<p>اگر Backend اطلاعات کامل و معتبر نسخه جدید را برگرداند، گاهی بهتر است Cache را مستقیم به‌روزرسانی کنیم.</p>
+<p>مزایا:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- کاهش درخواست اضافی</li>
+<li>- نمایش سریع‌تر</li>
+<li>- هماهنگی سریع‌تر UI</li>
+<li>- جلوگیری از Refetch غیرضروری</li>
+</ul>
+<p>اما اگر تغییر روی چند Query مشتق‌شده تأثیر دارد، باید مطمئن شویم تمام Cacheهای مرتبط به‌درستی به‌روزرسانی می‌شوند.</p>
+<h3 id="۱۰-۵-آیا-باید-بعد-از-هر-mutation-تمام-cache-ر-80">۱۰.۵. آیا باید بعد از هر Mutation تمام Cache را پاک کنیم؟</h3>
+<p>خیر.</p>
+<p>این کار معمولاً باعث درخواست‌های غیرضروری و افت تجربه کاربری می‌شود.</p>
+<p>بهتر است فقط Queryهایی را که واقعاً تحت تأثیر Mutation قرار گرفته‌اند، هدف قرار دهیم.</p>
+<p>TanStack Query از Invalidation هدفمند و به‌روزرسانی مستقیم Cache پشتیبانی می‌کند و لازم نیست همیشه کل Cache برنامه مجدداً دریافت شود. TanStack Query React Docs+1</p>
+<h2 id="۱۱-swr-81">۱۱. SWR</h2>
+<p>SWR</p>
+<p>کتابخانه Data Fetching و Cache برای React
+SWR کتابخانه‌ای برای دریافت و مدیریت داده‌های Async در React است که نام آن از الگوی Stale-While-Revalidate گرفته شده است.</p>
+<p>این الگو می‌گوید:</p>
+<ol class="source-list" role="list">
+<li>1. ابتدا داده موجود در Cache را برگردان.</li>
+<li>2. در صورت نیاز، هم‌زمان نسخه جدید را از سرور دریافت کن.</li>
+<li>3. پس از دریافت نسخه جدید، Cache و UI را به‌روزرسانی کن.</li>
+</ol>
+<h3 id="۱۱-۱-چرا-swr-طراحی-شد-82">۱۱.۱. چرا SWR طراحی شد؟</h3>
+<p>فرض کن کاربر وارد صفحه پروفایل می‌شود.</p>
+<p>اطلاعات پروفایل قبلاً دریافت شده‌اند.</p>
+<p>به‌جای اینکه کاربر دوباره منتظر دریافت اطلاعات بماند، SWR می‌تواند داده قبلی را سریع نمایش دهد و در پس‌زمینه اطلاعات جدید را دریافت کند.</p>
+<p>این رویکرد برای برنامه‌هایی که نیاز به نمایش سریع اطلاعات و تازه‌سازی تدریجی دارند، مفید است.</p>
+<h3 id="۱۱-۲-قابلیت-های-اصلی-swr-83">۱۱.۲. قابلیت‌های اصلی SWR</h3>
+<ul class="source-list" role="list">
+<li>- Data Fetching</li>
+<li>- Cache Management</li>
+<li>- Request Deduplication</li>
+<li>- Revalidation</li>
+<li>- Refetch هنگام بازگشت Focus</li>
+<li>- Refetch پس از اتصال مجدد شبکه</li>
+<li>- Polling</li>
+<li>- مدیریت خطا</li>
+<li>- Optimistic Updates</li>
+<li>- Mutation</li>
+<li>- Pagination و Infinite Loading</li>
+<li>- پشتیبانی از Suspense</li>
+<li>- پشتیبانی از SSR و SSG در معماری‌های سازگار</li>
+</ul>
+<p>مستندات رسمی SWR این قابلیت‌ها را در بخش‌های Data Fetching، Automatic Revalidation، Cache و Mutation تشریح می‌کنند. GitHub+2</p>
+<h3 id="۱۱-۳-مفهوم-اصلی-swr-84">۱۱.۳. مفهوم اصلی SWR</h3>
+<p>SWR بر اساس یک Fetcher و یک Key کار می‌کند.</p>
+<p>Key: هویت داده‌ای که می‌خواهیم دریافت کنیم.</p>
+<p>Fetcher: تابع Async که مسئول دریافت داده از منبع خارجی است.</p>
+<p>Cache: محل نگهداری نتایج قبلی.</p>
+<p>Revalidation: بررسی دوباره معتبر بودن داده و دریافت نسخه جدید.</p>
+<p>برای مثال، وقتی چند Component به اطلاعات پروفایل یک کاربر نیاز دارند، می‌توانند از هویت داده مشترک استفاده کنند.</p>
+<h3 id="۱۱-۴-وضعیت-های-مهم-در-swr-85">۱۱.۴. وضعیت‌های مهم در SWR</h3>
+<p>SWR اطلاعات مربوط به Query را از طریق وضعیت‌هایی مانند این موارد ارائه می‌دهد:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">خروجی</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مفهوم</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">data</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>داده دریافت‌شده</td>
+</tr>
+<tr>
+<th scope="row">error</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>خطای عملیات دریافت</td>
+</tr>
+<tr>
+<th scope="row">isLoading</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دریافت اولیه و نبود داده‌ای که برای نمایش به‌عنوان Data در دسترس باشد</td>
+</tr>
+<tr>
+<th scope="row">isValidating</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>هر نوع عملیات اعتبارسنجی یا دریافت مجدد در جریان</td>
+</tr>
+<tr>
+<th scope="row">mutate</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>به‌روزرسانی Cache یا آغاز Revalidation</td>
+</tr>
+</tbody></table>
+<p>یک تفاوت مهم با TanStack Query این است که در SWR ممکن است data و error هم‌زمان وجود داشته باشند؛ یعنی داده قبلی نمایش داده شود، اما درخواست تازه‌سازی با خطا روبه‌رو شده باشد. swr.vercel.app+1</p>
+<h3 id="۱۱-۵-automatic-revalidation-در-swr-86">۱۱.۵. Automatic Revalidation در SWR</h3>
+<p>یکی از ویژگی‌های مهم SWR، تازه‌سازی خودکار داده است.</p>
+<p>در حالت‌های رایج:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- هنگام بازگشت تمرکز به پنجره مرورگر</li>
+<li>- هنگام اتصال مجدد شبکه</li>
+<li>- در بازه زمانی مشخص با Polling</li>
+<li>- هنگام درخواست Revalidation دستی</li>
+</ul>
+<p>این ویژگی‌ها کمک می‌کنند داده‌های Cache‌شده به‌تدریج با منبع اصلی هماهنگ شوند.</p>
+<p>در مستندات فعلی SWR، Revalidation هنگام Focus و Reconnect به‌طور پیش‌فرض فعال است و Polling نیز قابل تنظیم است. swr.vercel.app</p>
+<h3 id="۱۱-۶-mutation-در-swr-87">۱۱.۶. Mutation در SWR</h3>
+<p>SWR برای تغییر داده و هماهنگ‌سازی Cache از APIهایی مانند این موارد استفاده می‌کند:</p>
+<ul class="source-list" role="list">
+<li>- mutate</li>
+<li>- useSWRMutation</li>
+</ul>
+<p>این ابزارها می‌توانند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- درخواست تغییر داده را اجرا کنند.</li>
+<li>- Cache را تغییر دهند.</li>
+<li>- Optimistic Update انجام دهند.</li>
+<li>- در صورت شکست Rollback کنند.</li>
+<li>- پس از عملیات، Revalidation انجام دهند.</li>
+</ul>
+<p>یکی از ویژگی‌های مهم SWR این است که Mutation و Query می‌توانند از Cache مشترک استفاده کنند و کتابخانه برای جلوگیری از بعضی Race Conditionها میان دریافت مجدد و Mutation سازوکارهایی دارد. swr.vercel.app+1</p>
+<h3 id="۱۱-۷-swr-چه-زمانی-مناسب-است-88">۱۱.۷. SWR چه زمانی مناسب است؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- برنامه‌های React با Data Fetching نسبتاً ساده</li>
+<li>- صفحات پروفایل و داشبورد</li>
+<li>- داده‌هایی که باید پس از Focus یا Reconnect تازه شوند</li>
+<li>- پروژه‌هایی که رویکرد Stale-While-Revalidate برای آن‌ها مناسب است</li>
+<li>- پروژه‌هایی که نیاز به Cache و Deduplication دارند و ساختار مدیریت Mutation آن‌ها خیلی پیچیده نیست</li>
+</ul>
+<h3 id="۱۱-۸-تفاوت-swr-و-tanstack-query-89">۱۱.۸. تفاوت SWR و TanStack Query</h3>
+<p>هر دو کتابخانه برای مدیریت Server State طراحی شده‌اند، اما امکانات و رویکرد آن‌ها تفاوت‌هایی دارد.</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>TanStack Query</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>SWR</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">فلسفه اصلی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت جامع چرخه Server State</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Data Fetching با الگوی Stale-While-Revalidate</td>
+</tr>
+<tr>
+<th scope="row">Query</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>useQuery</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>useSWR</td>
+</tr>
+<tr>
+<th scope="row">Mutation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>useMutation</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>useSWRMutation و mutate</td>
+</tr>
+<tr>
+<th scope="row">Cache</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">Invalidation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>هدفمند بر اساس Query Key</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Revalidation و mutate بر اساس Key</td>
+</tr>
+<tr>
+<th scope="row">Background Refetch</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">Request Deduplication</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">Optimistic Update</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">مدیریت Pagination</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>useInfiniteQuery و امکانات مرتبط</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>SWR Infinite</td>
+</tr>
+<tr>
+<th scope="row">Retry</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>قابل تنظیم</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>قابل تنظیم</td>
+</tr>
+<tr>
+<th scope="row">ابزارهای توسعه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>DevTools رسمی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ابزارها و افزونه‌های اکوسیستم</td>
+</tr>
+<tr>
+<th scope="row">پیچیدگی و سطح امکانات</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>جامع‌تر برای جریان‌های پیچیده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>سبک‌تر و ساده‌تر برای بسیاری از نیازها</td>
+</tr>
+</tbody></table>
+<h3 id="۱۱-۹-کدام-را-انتخاب-کنیم-90">۱۱.۹. کدام را انتخاب کنیم؟</h3>
+<p>هیچ‌کدام در تمام پروژه‌ها برنده مطلق نیستند.</p>
+<p>TanStack Query انتخاب مناسبی است وقتی:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Queryهای زیادی داریم.</li>
+<li>- Mutationهای پیچیده داریم.</li>
+<li>- Invalidationهای هدفمند لازم است.</li>
+<li>- مدیریت درخواست‌های هم‌زمان اهمیت دارد.</li>
+<li>- نیاز به Prefetching، Pagination و Infinite Query داریم.</li>
+<li>- کنترل دقیق‌تر Lifecycle داده‌ها لازم است.</li>
+</ul>
+<p>SWR انتخاب مناسبی است وقتی:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Data Fetching با الگوی Stale-While-Revalidate مناسب است.</li>
+<li>- نیاز به یک راهکار ساده‌تر داریم.</li>
+<li>- Revalidation خودکار اهمیت دارد.</li>
+<li>- حجم مسئولیت‌های Mutation و Cache نسبتاً محدودتر است.</li>
+</ul>
+<p>برای هر دو کتابخانه، معماری API، سیاست امنیتی و طراحی Query Key یا Cache Key اهمیت اساسی دارد.</p>
+<h2 id="۱۲-مدیریت-loading-و-error-states-91">۱۲. مدیریت Loading و Error States</h2>
+<p>یکی از بخش‌های مهم تجربه کاربری در Data Fetching، مدیریت وضعیت‌های مختلف دریافت داده است.</p>
+<p>اشتباه رایج این است که توسعه‌دهنده فقط یک Loading و یک Error در نظر بگیرد.</p>
+<p>اما در برنامه حرفه‌ای باید بدانیم داده قبلی داریم یا نه، درخواست اولیه است یا درخواست مجدد، خطا رخ داده یا داده‌ای برای نمایش وجود ندارد.</p>
+<h3 id="۱۲-۱-initial-loading-92">۱۲.۱. Initial Loading</h3>
+<p>Initial Loading زمانی است که برای اولین بار به داده نیاز داریم و هنوز اطلاعات معتبر یا قابل‌نمایشی در اختیار نداریم.</p>
+<p>مثلاً کاربر وارد صفحه سفارش‌ها می‌شود و هیچ داده‌ای در Cache وجود ندارد.</p>
+<p>در این شرایط ممکن است نمایش Skeleton یا Loading مناسب باشد.</p>
+<h3 id="۱۲-۲-background-loading-93">۱۲.۲. Background Loading</h3>
+<p>در این حالت داده قبلی موجود است، اما درخواست جدیدی در پس‌زمینه در حال اجراست.</p>
+<p>مثلاً:</p>
+<ul class="source-list" role="list">
+<li>- اطلاعات قبلی سفارش‌ها نمایش داده می‌شوند.</li>
+<li>- برنامه در حال دریافت نسخه جدید است.</li>
+<li>- کاربر همچنان می‌تواند اطلاعات قبلی را ببیند.</li>
+</ul>
+<p>در این حالت نباید لزوماً کل صفحه را با Loading جایگزین کنیم.</p>
+<h3 id="۱۲-۳-error-state-94">۱۲.۳. Error State</h3>
+<p>وقتی درخواست با شکست روبه‌رو می‌شود، باید تصمیم بگیریم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- آیا داده قبلی وجود دارد؟</li>
+<li>- آیا این اولین درخواست بوده؟</li>
+<li>- آیا خطا قابل Retry است؟</li>
+<li>- آیا خطا مربوط به احراز هویت است؟</li>
+<li>- آیا خطا موقتی است؟</li>
+<li>- آیا کاربر باید مسیر دیگری را طی کند؟</li>
+</ul>
+<h3 id="۱۲-۴-empty-state-95">۱۲.۴. Empty State</h3>
+<p>Empty State زمانی است که درخواست موفق بوده، اما هیچ داده‌ای برای نمایش وجود ندارد.</p>
+<p>مثلاً کاربر هنوز سفارشی ثبت نکرده است.</p>
+<p>در این شرایط نمایش پیام خطا اشتباه است.</p>
+<h3 id="۱۲-۵-refreshing-state-96">۱۲.۵. Refreshing State</h3>
+<p>Refreshing حالتی است که اطلاعات قبلی وجود دارد و برنامه در حال تازه‌سازی آن‌هاست.</p>
+<p>مثلاً در یک داشبورد، آمار فروش قبلی همچنان نمایش داده می‌شود و نسخه جدید در حال دریافت است.</p>
+<h3 id="۱۲-۶-تفاوت-loading-و-fetching-97">۱۲.۶. تفاوت Loading و Fetching</h3>
+<p>این تفاوت در TanStack Query اهمیت زیادی دارد.</p>
+<ul class="source-list" role="list">
+<li>- Loading اولیه به معنی آماده نبودن داده برای نمایش است.</li>
+<li>- Fetching به معنی در جریان بودن عملیات دریافت است؛ چه داده قبلی موجود باشد چه نباشد.</li>
+</ul>
+<p>بنابراین ممکن است یک Query هم‌زمان داده موفق قبلی داشته باشد و isFetching آن نیز فعال باشد.</p>
+<h3 id="۱۲-۷-طراحی-ui-برای-وضعیت-های-مختلف-98">۱۲.۷. طراحی UI برای وضعیت‌های مختلف</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">وضعیت</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>رابط کاربری پیشنهادی</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Loading اولیه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Skeleton یا Loading اصلی</td>
+</tr>
+<tr>
+<th scope="row">Success</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش داده</td>
+</tr>
+<tr>
+<th scope="row">Empty</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پیام نبود داده همراه راهنمای اقدام</td>
+</tr>
+<tr>
+<th scope="row">Background Refetch</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نگه‌داشتن داده و نشانگر تازه‌سازی کوچک</td>
+</tr>
+<tr>
+<th scope="row">Refetch Error با داده قبلی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش داده قبلی همراه پیام به‌روزرسانی ناموفق</td>
+</tr>
+<tr>
+<th scope="row">Error بدون داده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>صفحه یا بخش خطا همراه Retry</td>
+</tr>
+<tr>
+<th scope="row">Paused</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اعلام مشکل اتصال در صورت اهمیت</td>
+</tr>
+<tr>
+<th scope="row">Cancelled</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً عدم نمایش خطای عمومی</td>
+</tr>
+</tbody></table>
+<h3 id="۱۲-۸-چرا-نگه-داشتن-داده-قبلی-مهم-است-99">۱۲.۸. چرا نگه‌داشتن داده قبلی مهم است؟</h3>
+<p>فرض کن مدیر فروشگاه در صفحه گزارش مالی قرار دارد.</p>
+<p>اگر هر بار درخواست تازه‌سازی شروع شد کل نمودار حذف شود، تجربه کاربری ضعیف خواهد شد.</p>
+<p>بهتر است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نمودار قبلی باقی بماند.</li>
+<li>- یک نشانگر کوچک برای تازه‌سازی نمایش داده شود.</li>
+<li>- پس از دریافت داده جدید نمودار به‌روزرسانی شود.</li>
+<li>- در صورت شکست، داده قبلی حفظ و خطا اعلام شود.</li>
+</ul>
+<p>این رفتار در صفحات داشبوردی و مدیریتی اهمیت زیادی دارد.</p>
+<h2 id="۱۲-مدیریت-درخواست-های-هم-زمان-100">۱۲. مدیریت درخواست‌های هم‌زمان</h2>
+<p>در برنامه‌های واقعی، معمولاً چندین درخواست API در یک زمان اجرا می‌شوند.</p>
+<p>برای مثال، هنگام ورود کاربر به داشبورد فروشگاه ممکن است این اطلاعات لازم باشند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- مشخصات کاربر</li>
+<li>- آمار فروش</li>
+<li>- تعداد سفارش‌های جدید</li>
+<li>- فهرست محصولات کم‌موجود</li>
+<li>- گزارش مالی</li>
+<li>- اعلان‌ها</li>
+</ul>
+<p>اگر این درخواست‌ها به‌درستی مدیریت نشوند، مشکلاتی مثل درخواست‌های تکراری، پاسخ‌های قدیمی، Race Condition و تأخیر غیرضروری به وجود می‌آیند.</p>
+<h3 id="۱۲-۱-parallel-queries-101">۱۲.۱. Parallel Queries</h3>
+<p>Parallel Queries یا Queryهای موازی یعنی چند درخواست مستقل را هم‌زمان اجرا کنیم.</p>
+<p>فرض کن برای نمایش داشبورد به این اطلاعات نیاز داریم:</p>
+<ul class="source-list" role="list">
+<li>- اطلاعات کاربر</li>
+<li>- آمار فروش</li>
+<li>- تعداد سفارش‌ها</li>
+</ul>
+<p>اگر برای دریافت آمار فروش نیازی به دریافت اطلاعات کاربر نداشته باشیم، این درخواست‌ها مستقل هستند.</p>
+<p>بنابراین لازم نیست حتماً یکی پس از دیگری اجرا شوند.</p>
+<p>می‌توان آن‌ها را هم‌زمان آغاز کرد.
+اجرای موازی
+شروع بارگذاری داشبورد
+اطلاعات کاربر
+آمار فروش
+سفارش‌ها
+نمایش بخش‌های آماده داشبورد
+هر درخواست مستقل از درخواست‌های دیگر آغاز می‌شود و می‌تواند در زمان متفاوتی به نتیجه برسد.
+مزیت Parallel Queries
+به‌جای انتظار برای تکمیل تمام درخواست‌ها به‌صورت زنجیره‌ای، درخواست‌های مستقل هم‌زمان اجرا می‌شوند.</p>
+<p>این کار می‌تواند زمان آماده‌شدن اطلاعات صفحه را کاهش دهد.</p>
+<p>البته اگر تمام داده‌های داشبورد باید با هم سازگار و متعلق به یک Snapshot زمانی مشخص باشند، باید این هماهنگی در قرارداد Backend نیز طراحی شود. موازی اجرا کردن درخواست‌ها به‌تنهایی تضمین نمی‌کند تمام اطلاعات از یک لحظه یکسان باشند.</p>
+<h3 id="۱۲-۲-dependent-queries-102">۱۲.۲. Dependent Queries</h3>
+<p>گاهی اجرای یک Query به نتیجه Query دیگری وابسته است.</p>
+<p>به این نوع، Dependent Query یا Query وابسته گفته می‌شود.</p>
+<p>مثلاً:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. ابتدا باید اطلاعات کاربر دریافت شوند.</li>
+<li>2. از نتیجه آن، شناسه سازمان کاربر مشخص شود.</li>
+<li>3. سپس اطلاعات سازمان دریافت شود.</li>
+<li>4. بعد فهرست پروژه‌های متعلق به آن سازمان دریافت شود.</li>
+</ol>
+<p>در این شرایط اجرای درخواست دوم بدون اطلاعات درخواست اول امکان‌پذیر نیست.
+اجرای وابسته
+دریافت اطلاعات کاربر
+به‌دست‌آوردن شناسه سازمان
+دریافت پروژه‌های سازمان
+هر مرحله برای آغاز به نتیجه مرحله قبل نیاز دارد.
+در TanStack Query می‌توان اجرای خودکار Query وابسته را تا زمان آماده‌شدن ورودی موردنیاز، غیرفعال نگه داشت. TanStack Query React Docs+1</p>
+<h3 id="۱۲-۳-query-waterfall-103">۱۲.۳. Query Waterfall</h3>
+<p>Query Waterfall زمانی رخ می‌دهد که یک درخواست پس از درخواست قبلی اجرا شود؛ زیرا به نتیجه آن وابسته است یا معماری برنامه به این شکل طراحی شده است.</p>
+<p>فرض کن:</p>
+<ul class="source-list" role="list">
+<li>- دریافت کاربر ۳۰۰ میلی‌ثانیه زمان می‌برد.</li>
+<li>- دریافت سازمان ۴۰۰ میلی‌ثانیه زمان می‌برد.</li>
+<li>- دریافت پروژه‌ها ۵۰۰ میلی‌ثانیه زمان می‌برد.</li>
+</ul>
+<p>در صورت اجرای کاملاً زنجیره‌ای، زمان کل تقریباً برابر مجموع این مدت‌ها خواهد بود.</p>
+<p>اما اگر بتوانیم API را طوری طراحی کنیم که تمام داده‌های لازم را با یک درخواست یا چند درخواست مستقل دریافت کند، ممکن است زمان کلی کمتر شود.</p>
+<p>نکته معماری:</p>
+<p>هر Query وابسته‌ای را نباید به اجبار موازی کرد؛ اما اگر وابستگی فقط ناشی از طراحی نامناسب Endpointها باشد، بهتر است آن را در سطح Backend بازنگری کنیم.</p>
+<h3 id="۱۲-۴-request-deduplication-104">۱۲.۴. Request Deduplication</h3>
+<p>Request Deduplication یعنی جلوگیری از اجرای چند درخواست معادل و غیرضروری.</p>
+<p>مثلاً فرض کن سه Component هم‌زمان اطلاعات یک محصول با شناسه یکسان را نیاز دارند.</p>
+<p>به‌جای اینکه سه درخواست مستقل به Backend ارسال شود، کتابخانه مدیریت Server State می‌تواند Queryهای دارای هویت یکسان را هماهنگ کند.</p>
+<p>این رفتار معمولاً با استفاده از Cache Key یا Query Key انجام می‌شود.</p>
+<p>در TanStack Query، Queryهای دارای Query Key یکسان می‌توانند از وضعیت و نتیجه مشترک بهره ببرند. SWR نیز از درخواست‌های تکراری برای Keyهای مشترک جلوگیری می‌کند. TanStack Query React Docs+1</p>
+<h3 id="۱۲-۵-چرا-query-key-در-درخواست-های-هم-زمان-مهم-105">۱۲.۵. چرا Query Key در درخواست‌های هم‌زمان مهم است؟</h3>
+<p>فرض کن دو درخواست زیر را داریم:</p>
+<ul class="source-list" role="list">
+<li>- دریافت سفارش‌های یک کاربر</li>
+<li>- دریافت سفارش‌های یک کاربر با فیلتر وضعیت پرداخت‌شده</li>
+</ul>
+<p>این دو درخواست الزاماً یکسان نیستند.</p>
+<p>اگر هویت هر دو Query اشتباه یکسان تعریف شود، ممکن است Cache یکی به‌جای دیگری استفاده شود.</p>
+<p>بنابراین Query Key باید نماینده تمام ورودی‌هایی باشد که نتیجه درخواست را تغییر می‌دهند.</p>
+<h3 id="۱۲-۶-جلوگیری-از-race-condition-106">۱۲.۶. جلوگیری از Race Condition</h3>
+<p>فرض کن دو درخواست برای اطلاعات یک محصول ارسال شده‌اند.</p>
+<p>درخواست اول با اطلاعات قدیمی آغاز می‌شود.</p>
+<p>درخواست دوم پس از تغییرات جدید آغاز می‌شود.</p>
+<p>اما پاسخ درخواست دوم زودتر می‌رسد و سپس پاسخ اول با تأخیر برمی‌گردد.</p>
+<p>اگر نتیجه‌ها بدون کنترل اعمال شوند، ممکن است داده قدیمی روی داده جدید نوشته شود.</p>
+<p>راهکارهای رایج:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- لغو درخواست منسوخ‌شده</li>
+<li>- استفاده از Query Key صحیح</li>
+<li>- مدیریت درخواست‌های مشابه</li>
+<li>- نادیده گرفتن نتیجه‌های قدیمی</li>
+<li>- هماهنگ‌سازی Mutation و Refetch</li>
+<li>- مدیریت ترتیب عملیات وابسته</li>
+<li>- استفاده از نسخه یا Timestamp داده در صورت نیاز</li>
+</ul>
+<h3 id="۱۲-۷-cancellation-در-tanstack-query-107">۱۲.۷. Cancellation در TanStack Query</h3>
+<p>TanStack Query می‌تواند یک AbortSignal در اختیار Query Function قرار دهد.</p>
+<p>اگر درخواست منسوخ یا غیرفعال شود، این Signal ممکن است Abort شود.</p>
+<p>اما یک نکته مهم وجود دارد:</p>
+<p>صرف دریافت Signal به معنی لغو خودکار عملیات شبکه نیست؛ Query Function و HTTP Client باید از آن استفاده کنند.</p>
+<p>همچنین رفتار پیش‌فرض Queryهای غیرفعال به این صورت است که اگر Signal مصرف نشود، درخواست می‌تواند ادامه پیدا کند و نتیجه در Cache ذخیره شود. اگر Signal مصرف شود و لغو اتفاق بیفتد، وضعیت Query می‌تواند به حالت قبلی بازگردد. TanStack Query React Docs</p>
+<h3 id="۱۲-۸-مدیریت-mutationهای-هم-زمان-108">۱۲.۸. مدیریت Mutationهای هم‌زمان</h3>
+<p>فرض کن کاربر در پنل مدیریت دو تغییر روی یک محصول انجام می‌دهد:</p>
+<ul class="source-list" role="list">
+<li>- تغییر قیمت</li>
+<li>- تغییر موجودی</li>
+</ul>
+<p>اگر این عملیات‌ها مستقل باشند، ممکن است بتوانند هم‌زمان اجرا شوند.</p>
+<p>اما اگر دو Mutation هر دو یک فیلد مشترک را تغییر دهند، ترتیب اجرا اهمیت پیدا می‌کند.</p>
+<p>برای مثال، دو درخواست تغییر وضعیت یک سفارش ممکن است با ترتیب متفاوتی به سرور برسند.</p>
+<p>در چنین شرایطی باید سیاست مشخصی داشته باشیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- اجرای ترتیبی عملیات</li>
+<li>- جلوگیری از ارسال دوباره یک عملیات</li>
+<li>- استفاده از نسخه داده یا کنترل هم‌زمانی سمت سرور</li>
+<li>- مدیریت وضعیت Pending هر Mutation</li>
+<li>- هماهنگی Cache پس از دریافت نتیجه</li>
+</ul>
+<h3 id="۱۲-۹-مدیریت-چند-درخواست-موازی-با-نتیجه-مستقل--109">۱۲.۹. مدیریت چند درخواست موازی با نتیجه مستقل یا وابسته</h3>
+<p>در یک داشبورد حرفه‌ای، لازم نیست شکست یک درخواست باعث از کار افتادن تمام داشبورد شود.</p>
+<p>مثلاً:</p>
+<ul class="source-list" role="list">
+<li>- اطلاعات کاربر موفق دریافت می‌شود.</li>
+<li>- آمار فروش با موفقیت می‌آید.</li>
+<li>- گزارش موجودی با خطا مواجه می‌شود.</li>
+</ul>
+<p>بهتر است هر بخش تا حد امکان وضعیت مستقل داشته باشد.</p>
+<p>این یعنی می‌توان برای هر گروه داده، Loading و Error مستقل طراحی کرد.</p>
+<p>اما اگر چند داده برای نمایش یک عملیات واحد حیاتی هستند، باید سیاست شکست گروهی یا نمایش جایگزین مشخص شود.</p>
+<h2 id="۱۳-مدیریت-loading-error-و-درخواست-های-هم-زمان-110">۱۳. مدیریت Loading، Error و درخواست‌های هم‌زمان در یک معماری واقعی</h2>
+<p>برای فهم عمیق‌تر، فرض کن داشبورد فروشگاه شامل چهار بخش است:</p>
+<ol class="source-list" role="list">
+<li>1. تعداد کل سفارش‌ها</li>
+<li>2. نمودار فروش</li>
+<li>3. فهرست سفارش‌های جدید</li>
+</ol>
+<h2 id="4-موجودی-محصولات-111">4. موجودی محصولات</h2>
+<p>هر بخش ممکن است Query مستقل داشته باشد.</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">بخش</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>وضعیت اولیه</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>وضعیت Refetch</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>رفتار مناسب در خطا</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">تعداد سفارش‌ها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Skeleton</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نگه‌داشتن عدد قبلی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش خطای کوچک</td>
+</tr>
+<tr>
+<th scope="row">نمودار فروش</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Placeholder نمودار</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>حفظ نمودار قبلی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>حفظ داده قبلی و هشدار</td>
+</tr>
+<tr>
+<th scope="row">سفارش‌های جدید</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Skeleton</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش فهرست قبلی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Retry مستقل</td>
+</tr>
+<tr>
+<th scope="row">موجودی انبار</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Skeleton</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>حفظ اطلاعات قبلی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>اعلام آخرین زمان به‌روزرسانی</td>
+</tr>
+</tbody></table>
+<p>این معماری چند مزیت دارد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- شکست یک Query باعث از بین رفتن کل صفحه نمی‌شود.</li>
+<li>- هر بخش می‌تواند مستقل به‌روزرسانی شود.</li>
+<li>- داده قبلی تا رسیدن نسخه جدید قابل نمایش است.</li>
+<li>- درخواست‌های مستقل می‌توانند موازی اجرا شوند.</li>
+<li>- مدیریت Retry و Error هدفمندتر می‌شود.</li>
+</ul>
+<h3 id="۱۳-۱-مدیریت-وضعیت-شبکه-112">۱۳.۱. مدیریت وضعیت شبکه</h3>
+<p>در برنامه‌های حرفه‌ای باید به وضعیت اتصال کاربر نیز توجه شود.</p>
+<p>ممکن است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- کاربر آنلاین باشد.</li>
+<li>- ارتباط شبکه قطع شود.</li>
+<li>- مرورگر دوباره متصل شود.</li>
+<li>- درخواست‌ها Pause شوند.</li>
+<li>- کاربر آفلاین باقی بماند.</li>
+</ul>
+<p>کتابخانه‌های مدیریت Server State می‌توانند بخشی از این وضعیت‌ها را مدیریت کنند.</p>
+<p>TanStack Query دارای Network Mode و رفتارهای مرتبط با Offline و Paused Query است. SWR نیز امکان Revalidation پس از اتصال مجدد شبکه را فراهم می‌کند. TanStack Query React Docs+1</p>
+<h3 id="۱۳-۲-آیا-هر-request-باید-مستقل-باشد-113">۱۳.۲. آیا هر Request باید مستقل باشد؟</h3>
+<p>خیر.</p>
+<p>گاهی درخواست‌های وابسته باید به شکل یک جریان منطقی مدیریت شوند.</p>
+<p>برای مثال، ثبت سفارش ممکن است شامل این مراحل باشد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- بررسی اطلاعات سبد خرید</li>
+<li>- بررسی موجودی</li>
+<li>- ثبت سفارش</li>
+<li>- ایجاد پرداخت</li>
+</ul>
+<p>این فرآیند باید در Backend به‌عنوان یک عملیات تجاری درست و قابل‌اعتماد مدیریت شود.</p>
+<p>Frontend نباید تصور کند با اجرای چند Query یا Mutation متوالی می‌تواند جایگزین Transaction یا منطق اتمیک سرور شود.</p>
+<h2 id="۱۴-tanstack-query-در-مقابل-swr-نگاه-معماری-114">۱۴. TanStack Query در مقابل SWR؛ نگاه معماری</h2>
+<p>برای مصاحبه Mid-Level فقط حفظ نام Hookها کافی نیست. باید بتوانی تفاوت فلسفه این دو ابزار را توضیح دهی.</p>
+<h3 id="۱۴-۱-تفاوت-رویکرد-cache-115">۱۴.۱. تفاوت رویکرد Cache</h3>
+<p>TanStack Query</p>
+<p>Cache را به‌شکل ساختاریافته و مبتنی بر Query Key مدیریت می‌کند و امکانات مستقیمی برای Invalidation، کنترل Stale Time، Garbage Collection و Mutation دارد.</p>
+<p>SWR</p>
+<p>از ابتدا حول الگوی Stale-While-Revalidate طراحی شده است. داده Cache‌شده را سریع در اختیار Component قرار می‌دهد و در شرایط مناسب آن را مجدداً اعتبارسنجی می‌کند.</p>
+<h3 id="۱۴-۲-تفاوت-ابزارهای-توسعه-116">۱۴.۲. تفاوت ابزارهای توسعه</h3>
+<p>TanStack Query ابزار Devtools رسمی دارد که برای بررسی موارد زیر مفید است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Queryهای فعال</li>
+<li>- Queryهای غیرفعال</li>
+<li>- داده‌های Cache</li>
+<li>- وضعیت Stale</li>
+<li>- وضعیت Fetching</li>
+<li>- Mutationهای اجراشده</li>
+</ul>
+<p>SWR نیز امکان مشاهده و بررسی Cache و رفتار داده را با ابزارهای اکوسیستم و امکانات توسعه فراهم می‌کند؛ اما در انتخاب ابزار باید امکانات واقعی موردنیاز پروژه را ارزیابی کرد.</p>
+<h3 id="۱۴-۳-آیا-tanstack-query-جایگزین-redux-است-117">۱۴.۳. آیا TanStack Query جایگزین Redux است؟</h3>
+<p>نه به‌صورت کامل.</p>
+<p>TanStack Query برای مدیریت Server State ساخته شده است.</p>
+<p>Redux Toolkit و سایر State Managerهای عمومی برای مدیریت Client State و منطق مشترک برنامه نیز کاربرد دارند.</p>
+<p>می‌توانیم در یک پروژه:</p>
+<ul class="source-list" role="list">
+<li>- TanStack Query را برای اطلاعات Backend</li>
+<li>- Redux Toolkit یا Zustand را برای برخی Stateهای سراسری Client</li>
+</ul>
+<p>استفاده کنیم.</p>
+<p>البته وجود هم‌زمان چند State Manager باید دلیل معماری مشخصی داشته باشد؛ نه اینکه یک داده در چند منبع مختلف به‌صورت تکراری نگهداری شود.</p>
+<h3 id="۱۴-۴-آیا-باید-داده-server-state-را-در-redux-ه-118">۱۴.۴. آیا باید داده Server State را در Redux هم نگهداری کنیم؟</h3>
+<p>در حالت معمول، بهتر است داده‌ای که مالک اصلی آن سرور است، در Query Cache نگهداری شود و نسخه تکراری آن بدون دلیل در Redux قرار نگیرد.</p>
+<p>نگهداری دو نسخه مستقل از یک داده ممکن است باعث شود:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- یک نسخه به‌روز شود و دیگری نشود.</li>
+<li>- منبع معتبر مشخص نباشد.</li>
+<li>- Invalidation در چند محل لازم شود.</li>
+<li>- Race Condition و ناسازگاری افزایش یابد.</li>
+</ul>
+<p>اگر Redux Toolkit در پروژه استفاده می‌شود، RTK Query نیز یک راهکار مستقل برای Server State است؛ بنابراین می‌توان به‌جای ترکیب غیرضروری چند ابزار، بر اساس معماری پروژه یک ابزار اصلی انتخاب کرد.</p>
+<h2 id="۱۵-طراحی-معماری-data-fetching-برای-یک-پروژه-و-119">۱۵. طراحی معماری Data Fetching برای یک پروژه واقعی</h2>
+<p>فرض کن یک پنل مدیریتی فروشگاه اینترنتی با بخش‌های زیر داریم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- داشبورد</li>
+<li>- مدیریت محصولات</li>
+<li>- مدیریت سفارش‌ها</li>
+<li>- مدیریت کاربران</li>
+<li>- گزارش‌های مالی</li>
+<li>- تنظیمات فروشگاه</li>
+</ul>
+<p>برای طراحی مدیریت Server State بهتر است مسئولیت‌ها را از یکدیگر جدا کنیم.</p>
+<h3 id="۱۵-۱-لایه-api-120">۱۵.۱. لایه API</h3>
+<p>این لایه مسئول ارتباط HTTP است.</p>
+<p>وظایف آن:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ارتباط با Backend</li>
+<li>- تنظیم Base URL</li>
+<li>- مدیریت Headerها</li>
+<li>- Authentication مناسب</li>
+<li>- پردازش پاسخ</li>
+<li>- استانداردسازی خطاهای HTTP</li>
+</ul>
+<h3 id="۱۵-۲-لایه-query-و-mutation-121">۱۵.۲. لایه Query و Mutation</h3>
+<p>این لایه مسئول تعریف عملیات داده‌ای است.</p>
+<p>وظایف آن:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تعیین هویت Queryها</li>
+<li>- دریافت اطلاعات</li>
+<li>- مدیریت Mutationها</li>
+<li>- تعریف سیاست Cache</li>
+<li>- تعریف Invalidation</li>
+<li>- کنترل Refetching</li>
+</ul>
+<h3 id="۱۵-۳-لایه-application-122">۱۵.۳. لایه Application</h3>
+<p>این بخش منطق تجاری سمت Client را مدیریت می‌کند.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- چه زمانی ثبت سفارش مجاز است؟</li>
+<li>- پس از موفقیت چه مسیر یا پیامی نمایش داده شود؟</li>
+<li>- کدام عملیات به تأیید کاربر نیاز دارد؟</li>
+<li>- کدام داده‌ها باید به‌روزرسانی شوند؟</li>
+</ul>
+<h3 id="۱۵-۴-لایه-ui-123">۱۵.۴. لایه UI</h3>
+<p>وظیفه این لایه نمایش وضعیت‌ها و تعاملات است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Loading</li>
+<li>- Success</li>
+<li>- Empty</li>
+<li>- Error</li>
+<li>- Background Refresh</li>
+<li>- Retry</li>
+<li>- Optimistic Feedback</li>
+</ul>
+<h3 id="۱۵-۵-رابطه-لایه-ها-124">۱۵.۵. رابطه لایه‌ها</h3>
+<p>UI Layer</p>
+<p>نمایش داده، Loading، Error و تعامل کاربر</p><p>Application Layer</p>
+<p>منطق عملیات و جریان‌های تجاری</p><p>Server State Layer</p>
+<p>Queries، Mutations، Cache و Synchronization</p><p>API Client Layer</p>
+<p>HTTP، Authentication و Error Normalization</p><p>Backend / Database</p>
+<p>منبع اصلی و معتبر داده
+این جداسازی کمک می‌کند Componentها مسئولیت دریافت و هماهنگ‌سازی مستقیم داده را به‌تنهایی بر عهده نگیرند.</p>
+<p>البته لازم نیست تمام پروژه‌ها این تعداد لایه مستقل داشته باشند. اندازه معماری باید با پیچیدگی و نیاز واقعی پروژه تناسب داشته باشد.</p>
+<h2 id="۱۶-اشتباهات-رایج-در-مدیریت-server-state-125">۱۶. اشتباهات رایج در مدیریت Server State</h2>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">اشتباه</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>دلیل نادرست بودن</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">نگهداری تمام اطلاعات API در useState</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>منطق Cache، Refetch و Synchronization پراکنده می‌شود.</td>
+</tr>
+<tr>
+<th scope="row">یکسان فرض کردن Server State و Client State</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>این دو مالک و چرخه حیات متفاوتی دارند.</td>
+</tr>
+<tr>
+<th scope="row">تصور اینکه وجود داده در Cache یعنی داده Fresh است</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Cache ممکن است Stale یا Invalidate شده باشد.</td>
+</tr>
+<tr>
+<th scope="row">یکی دانستن staleTime و gcTime</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اولی تازگی داده و دومی مدت نگهداری داده غیر‌فعال را کنترل می‌کند.</td>
+</tr>
+<tr>
+<th scope="row">دریافت مجدد تمام داده‌ها پس از هر Mutation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>درخواست‌ها و پردازش غیرضروری ایجاد می‌شود.</td>
+</tr>
+<tr>
+<th scope="row">Invalidate کردن کل Cache بدون دلیل</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>داده‌های نامرتبط نیز مجدداً دریافت می‌شوند.</td>
+</tr>
+<tr>
+<th scope="row">تعریف Query Key ناقص</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>داده مربوط به یک درخواست ممکن است برای درخواست دیگری استفاده شود.</td>
+</tr>
+<tr>
+<th scope="row">استفاده از Query برای Mutation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تغییر داده باید در جریان Mutation مدیریت شود.</td>
+</tr>
+<tr>
+<th scope="row">نمایش Loading کامل در هر Refetch</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>داده قبلی بی‌دلیل از دسترس کاربر خارج می‌شود.</td>
+</tr>
+<tr>
+<th scope="row">نمایش Error و مخفی کردن داده قبلی در همه شرایط</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ممکن است تجربه کاربری نامطلوبی ایجاد شود.</td>
+</tr>
+<tr>
+<th scope="row">استفاده بی‌دلیل از Optimistic Update</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>احتمال ناهماهنگی و Rollback پیچیده افزایش پیدا می‌کند.</td>
+</tr>
+<tr>
+<th scope="row">استفاده هم‌زمان از چند Cache مستقل برای یک داده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>احتمال ناسازگاری و دشواری نگهداری بالا می‌رود.</td>
+</tr>
+<tr>
+<th scope="row">تصور اینکه Retry همیشه مفید است</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ممکن است عملیات غیرقابل‌تکرار چند بار اجرا شوند یا فشار بیشتری به سرور وارد شود.</td>
+</tr>
+<tr>
+<th scope="row">تصور اینکه Query Library تمام Race Conditionها را حل می‌کند</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مسائل تجاری و کنترل هم‌زمانی Backend همچنان باید در سرور حل شوند.</td>
+</tr>
+<tr>
+<th scope="row">ساختن QueryClient جدید به‌صورت ناخواسته در هر Render</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Cache و رفتار اشتراک Queryها دچار مشکل می‌شود.</td>
+</tr>
+<tr>
+<th scope="row">نگهداری داده کاربران مختلف در یک Cache بدون تفکیک مناسب</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>احتمال نمایش اطلاعات خصوصی حساب دیگر وجود دارد.</td>
+</tr>
+</tbody></table>
+<h2 id="۱۷-سؤالات-مهم-مصاحبه-از-فصل-۱۲-126">۱۷. سؤالات مهم مصاحبه از فصل ۱۲</h2>
+<p>این سؤالات برای سطح Mid-Level طراحی شده‌اند. بهتر است پاسخ‌ها را به زبان خودت توضیح بدهی و در هر مورد یک مثال پروژه واقعی نیز مطرح کنی.</p>
+<h3 id="سؤال-۱-تفاوت-server-state-و-client-state-چیست-127">سؤال ۱: تفاوت Server State و Client State چیست؟</h3>
+<p>Server State داده‌ای است که منبع اصلی آن سرور است و ممکن است خارج از مرورگر تغییر کند. Client State داده‌ای است که برنامه سمت Client مالک و مدیریت‌کننده اصلی آن است؛ مانند وضعیت باز بودن Modal یا مقدار موقت Input.
+سؤال ۲: چرا Server State را نباید مانند State معمولی مدیریت کنیم؟
+چون Server State علاوه بر نگهداری مقدار، به مدیریت دریافت Async، Cache، تازگی، Refetch، Invalidation، Retry، Error و درخواست‌های هم‌زمان نیاز دارد. Stateهای معمولی به‌تنهایی این قابلیت‌ها را فراهم نمی‌کنند.</p>
+<h3 id="سؤال-۳-data-fetching-چیست-128">سؤال ۳: Data Fetching چیست؟</h3>
+<p>فرآیند دریافت اطلاعات از منبع خارجی مانند Backend API است. این فرآیند شامل ارسال درخواست، دریافت پاسخ، پردازش داده و در اختیار قرار دادن آن برای رابط کاربری می‌شود.
+سؤال ۴: Data Caching چه مزیتی دارد؟
+با نگهداری نتایج قبلی، می‌توان درخواست‌های تکراری را کاهش داد، سرعت نمایش را افزایش داد و در صورت مناسب بودن، داده‌های قبلی را پیش از دریافت نسخه جدید نمایش داد.</p>
+<h3 id="سؤال-۵-cache-invalidation-چیست-129">سؤال ۵: Cache Invalidation چیست؟</h3>
+<p>یعنی Cache یا Query مشخصی را Stale علامت‌گذاری کنیم تا برنامه بداند داده ممکن است دیگر معتبر نباشد و در شرایط مناسب آن را مجدداً دریافت یا به‌روزرسانی کند.</p>
+<h3 id="سؤال-۶-تفاوت-invalidation-و-removal-چیست-130">سؤال ۶: تفاوت Invalidation و Removal چیست؟</h3>
+<p>Invalidation داده را از Cache حذف نمی‌کند؛ بلکه تازگی آن را زیر سؤال می‌برد. Removal داده را از Cache حذف می‌کند.</p>
+<h3 id="سؤال-۷-stale-data-چیست-131">سؤال ۷: Stale Data چیست؟</h3>
+<p>داده‌ای است که بر اساس سیاست تازگی برنامه، دیگر Fresh محسوب نمی‌شود. Stale بودن الزاماً به معنی نادرست بودن داده نیست؛ فقط نشان می‌دهد باید امکان اعتبارسنجی یا به‌روزرسانی آن را در نظر گرفت.</p>
+<h3 id="سؤال-۸-تفاوت-staletime-و-gctime-در-tanstack-q-132">سؤال ۸: تفاوت staleTime و gcTime در TanStack Query چیست؟</h3>
+<p>staleTime مدت Fresh بودن داده را مشخص می‌کند. gcTime مدت نگهداری Query غیرفعال در Cache را مشخص می‌کند. ممکن است یک داده Stale باشد، اما همچنان در Cache باقی مانده باشد.</p>
+<h3 id="سؤال-۹-background-refetching-چیست-133">سؤال ۹: Background Refetching چیست؟</h3>
+<p>دریافت مجدد داده در پس‌زمینه است؛ به‌طوری‌که اطلاعات قبلی می‌توانند تا زمان دریافت نسخه جدید در UI نمایش داده شوند.
+سؤال ۱۰: Query و Mutation چه تفاوتی دارند؟
+Query برای دریافت داده استفاده می‌شود؛ Mutation برای تغییر اطلاعات سرور. Query معمولاً محور Cache و Refetch است، در حالی که Mutation می‌تواند Cacheهای مختلف را تحت تأثیر قرار دهد.</p>
+<h3 id="سؤال-۱۱-tanstack-query-چیست-134">سؤال ۱۱: TanStack Query چیست؟</h3>
+<p>کتابخانه‌ای برای مدیریت Server State در برنامه‌های React است که قابلیت‌هایی مانند Query، Mutation، Cache، Invalidation، Retry، Refetch، Deduplication و Optimistic Update را فراهم می‌کند.
+سؤال ۱۲: Query Key چیست و چرا اهمیت دارد؟
+Query Key هویت Query را مشخص می‌کند و برای Cache، اشتراک داده و Refetch استفاده می‌شود. اگر پارامتری روی نتیجه Query تأثیر دارد، باید در هویت آن Query لحاظ شود.
+سؤال ۱۳: چرا دو Component می‌توانند از یک Query استفاده کنند؟
+چون Query Cache بر اساس هویت Query مدیریت می‌شود و Componentهای مختلف می‌توانند داده مشترک و وضعیت یک Query را مشاهده کنند.</p>
+<h3 id="سؤال-۱۴-request-deduplication-چیست-135">سؤال ۱۴: Request Deduplication چیست؟</h3>
+<p>یعنی جلوگیری از اجرای چند درخواست معادل برای یک داده مشخص. وقتی چند مصرف‌کننده به یک Query با هویت یکسان نیاز دارند، کتابخانه می‌تواند عملیات دریافت را هماهنگ کند.</p>
+<h3 id="سؤال-۱۵-تفاوت-ispending-و-isfetching-در-tanst-136">سؤال ۱۵: تفاوت isPending و isFetching در TanStack Query نسخه ۵ چیست؟</h3>
+<p>isPending نشان‌دهنده وضعیت Query بدون داده موفق قابل‌استفاده است. isFetching نشان می‌دهد عملیات دریافت در حال اجراست؛ حتی اگر داده قبلی وجود داشته باشد. به همین دلیل ممکن است یک Query داده قابل‌نمایش داشته باشد و هم‌زمان در حال Fetching باشد.</p>
+<h3 id="سؤال-۱۶-تفاوت-initialdata-و-placeholderdata-چ-137">سؤال ۱۶: تفاوت initialData و placeholderData چیست؟</h3>
+<p>initialData به‌عنوان داده اولیه واقعی Query در نظر گرفته می‌شود و وارد Cache می‌شود. placeholderData صرفاً داده نمایشی موقت برای یک Query است که هنوز نتیجه واقعی آن آماده نشده است.</p>
+<h3 id="سؤال-۱۷-تفاوت-tanstack-query-و-swr-چیست-138">سؤال ۱۷: تفاوت TanStack Query و SWR چیست؟</h3>
+<p>هر دو برای Server State و Data Fetching استفاده می‌شوند. TanStack Query امکانات جامع‌تری برای مدیریت ساختاریافته Query، Mutation، Invalidation و Lifecycle داده ارائه می‌دهد. SWR رویکرد ساده‌تر و متمرکزی بر Stale-While-Revalidate، Cache و Revalidation دارد. انتخاب به پیچیدگی و نیاز پروژه بستگی دارد.
+سؤال ۱۸: چگونه بعد از Mutation، داده‌های مرتبط را به‌روزرسانی می‌کنی؟
+ابتدا مشخص می‌کنم Mutation روی کدام Queryها تأثیر گذاشته است. اگر پاسخ سرور داده معتبر جدید را ارائه کرده باشد، Cache را مستقیم به‌روزرسانی می‌کنم؛ در غیر این صورت Queryهای مرتبط را Invalidate می‌کنم تا در صورت نیاز Refetch شوند.</p>
+<h3 id="سؤال-۱۹-optimistic-update-چیست-139">سؤال ۱۹: Optimistic Update چیست؟</h3>
+<p>تغییر موقت UI یا Cache قبل از تأیید سرور است. در صورت موفقیت با داده واقعی هماهنگ می‌شود و در صورت شکست می‌توان Rollback انجام داد.</p>
+<h3 id="سؤال-۲۰-parallel-query-چیست-140">سؤال ۲۰: Parallel Query چیست؟</h3>
+<p>اجرای هم‌زمان چند Query مستقل است. این کار می‌تواند زمان انتظار را کاهش دهد؛ زیرا لازم نیست درخواست‌ها بدون نیاز به یکدیگر به‌صورت زنجیره‌ای اجرا شوند.</p>
+<h3 id="سؤال-۲۱-dependent-query-چیست-141">سؤال ۲۱: Dependent Query چیست؟</h3>
+<p>Queryای است که اجرای آن به آماده‌شدن نتیجه یا ورودی Query دیگری وابسته است.</p>
+<h3 id="سؤال-۲۲-query-waterfall-چیست-142">سؤال ۲۲: Query Waterfall چیست؟</h3>
+<p>اجرای زنجیره‌ای درخواست‌هاست که هر درخواست برای شروع به نتیجه درخواست قبلی نیاز دارد. اگر این وابستگی واقعی نباشد، می‌توان معماری را برای اجرای موازی یا تجمیع درخواست‌ها بهینه کرد.
+سؤال ۲۳: آیا TanStack Query تمام درخواست‌های لغوشده را به‌صورت خودکار متوقف می‌کند؟
+TanStack Query می‌تواند AbortSignal را در اختیار Query Function قرار دهد؛ اما برای لغو واقعی درخواست، Query Function یا HTTP Client باید از آن استفاده کند. در غیر این صورت ممکن است درخواست ادامه پیدا کند و نتیجه در Cache نگهداری شود.
+سؤال ۲۴: چرا یک Query ممکن است دوباره اجرا شود؟
+دلایل مختلفی دارد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- داده Stale شده باشد.</li>
+<li>- Component یا Query Observer جدید Mount شود.</li>
+<li>- پنجره مرورگر Focus بگیرد.</li>
+<li>- شبکه دوباره متصل شود.</li>
+<li>- Query دستی Invalidate شود.</li>
+<li>- Refetch Interval تنظیم شده باشد.</li>
+</ul>
+<p>سؤال ۲۵: چرا نباید برای هر خطای Query بی‌نهایت Retry انجام دهیم؟
+چون بعضی خطاها موقتی نیستند، مانند اعتبارسنجی نامعتبر یا عدم مجوز. Retry نامناسب می‌تواند بار Backend را افزایش دهد و در عملیات Mutation حتی باعث تکرار ناخواسته تغییر داده شود.
+سؤال ۲۶: چگونه جلوی نمایش اطلاعات کاربر قبلی پس از Logout را می‌گیری؟
+با طراحی درست مرز Cache کاربر، پاک‌سازی یا حذف Cacheهای خصوصی در زمان Logout و جلوگیری از اشتراک اطلاعات حساب‌های مختلف. در برنامه‌های چندکاربره و SSR باید QueryClient و Cache هر درخواست نیز به‌درستی از یکدیگر تفکیک شوند.
+سؤال ۲۷: آیا TanStack Query جایگزین Redux است؟
+خیر. TanStack Query برای Server State ساخته شده است. Redux می‌تواند برای Client State و منطق عمومی برنامه استفاده شود. این دو ابزار می‌توانند مکمل یکدیگر باشند، اما نگهداری تکراری یک داده در هر دو باید از نظر معماری توجیه داشته باشد.</p>
+<h2 id="۱۸-چک-لیست-تسلط-بر-فصل-۱۲-143">۱۸. چک‌لیست تسلط بر فصل ۱۲</h2>
+<p>این چک‌لیست برای مرور نهایی فصل است. هر مورد را وقتی علامت بزن که بتوانی مفهوم را بدون حفظ کردن متن و با یک مثال واقعی توضیح دهی.
+پیشرفت یادگیری فصل ۱۲
+0٪
+0 از 40 مورد تکمیل شده</p>
+<h2 id="1-مبانی-server-state-144">1. مبانی Server State</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] تفاوت Server State و Client State را توضیح می‌دهم.</li>
+<li>[ ] منبع اصلی و معتبر داده را تشخیص می‌دهم.</li>
+<li>[ ] Data Fetching و Synchronization را از هم تفکیک می‌کنم.</li>
+<li>[ ] محدودیت‌های Data Fetching دستی با Effect را می‌شناسم.</li>
+<li>[ ] می‌دانم چرا Server State به Cache و Revalidation نیاز دارد.</li>
+</ul>
+<h2 id="2-cache-و-تازگی-داده-145">2. Cache و تازگی داده</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] مفهوم Query Cache را توضیح می‌دهم.</li>
+<li>[ ] Cache Invalidation و Cache Removal را تفکیک می‌کنم.</li>
+<li>[ ] Stale Data و Fresh Data را می‌شناسم.</li>
+<li>[ ] تفاوت staleTime و gcTime را توضیح می‌دهم.</li>
+<li>[ ] Background Refetching را درک می‌کنم.</li>
+<li>[ ] تفاوت Refetch و Invalidation را می‌دانم.</li>
+<li>[ ] نحوه به‌روزرسانی Cache پس از Mutation را می‌شناسم.</li>
+</ul>
+<h2 id="3-query-و-mutation-146">3. Query و Mutation</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] تفاوت Query و Mutation را توضیح می‌دهم.</li>
+<li>[ ] نقش Query Key را می‌دانم.</li>
+<li>[ ] می‌توانم Query Key مناسب برای فهرست فیلترشده طراحی کنم.</li>
+<li>[ ] چرخه حیات Query را توضیح می‌دهم.</li>
+<li>[ ] چرخه حیات Mutation را می‌شناسم.</li>
+<li>[ ] Optimistic Update و Rollback را توضیح می‌دهم.</li>
+</ul>
+<h2 id="4-tanstack-query-و-swr-147">4. TanStack Query و SWR</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] نقش QueryClient را می‌دانم.</li>
+<li>[ ] نقش QueryClientProvider را توضیح می‌دهم.</li>
+<li>[ ] کاربرد useQuery و useMutation را می‌شناسم.</li>
+<li>[ ] تفاوت isPending و isFetching را می‌دانم.</li>
+<li>[ ] تفاوت initialData و placeholderData را می‌دانم.</li>
+<li>[ ] تنظیمات پیش‌فرض مهم TanStack Query نسخه ۵ را می‌شناسم.</li>
+<li>[ ] رویکرد اصلی SWR را توضیح می‌دهم.</li>
+<li>[ ] SWR و TanStack Query را مقایسه می‌کنم.</li>
+</ul>
+<h2 id="5-درخواست-های-هم-زمان-148">5. درخواست‌های هم‌زمان</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] Parallel Query را توضیح می‌دهم.</li>
+<li>[ ] Dependent Query را از Parallel Query تفکیک می‌کنم.</li>
+<li>[ ] Query Waterfall را تشخیص می‌دهم.</li>
+<li>[ ] Request Deduplication را توضیح می‌دهم.</li>
+<li>[ ] Race Condition را در جریان دریافت داده مدیریت می‌کنم.</li>
+<li>[ ] Cancellation و AbortSignal را می‌شناسم.</li>
+<li>[ ] می‌توانم خطاهای بخش‌های مستقل یک داشبورد را جداگانه مدیریت کنم.</li>
+<li>[ ] تفاوت هم‌زمانی Frontend و کنترل هم‌زمانی Backend را می‌دانم.</li>
+</ul>
+<h2 id="6-تجربه-کاربری-و-معماری-149">6. تجربه کاربری و معماری</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] Initial Loading، Empty، Success و Error را تفکیک می‌کنم.</li>
+<li>[ ] Background Refetching را بدون حذف بی‌دلیل داده قبلی طراحی می‌کنم.</li>
+<li>[ ] خطای Refetch را در کنار داده قبلی مدیریت می‌کنم.</li>
+<li>[ ] مرز API Client و Server State را می‌شناسم.</li>
+<li>[ ] می‌دانم بعد از Logout چگونه Cache خصوصی را مدیریت کنم.</li>
+<li>[ ] می‌توانم معماری Data Fetching یک داشبورد واقعی را توضیح بدهم.</li>
+</ul>
+<p>پاک کردن تیک‌ها</p>
+<h2 id="۱۹-اولویت-مطالعه-برای-مصاحبه-mid-level-150">۱۹. اولویت مطالعه برای مصاحبه Mid-Level</h2>
+<p>با توجه به موضوعات این فصل، پیشنهاد می‌کنم روی این مفاهیم تمرکز بیشتری داشته باشی:</p><p>اولویت بسیار بالا</p><p>ضروری</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تفاوت Server State و Client State</li>
+<li>- Query و Mutation</li>
+<li>- Query Key</li>
+<li>- Data Caching</li>
+<li>- Cache Invalidation</li>
+<li>- Stale Time و GC Time</li>
+<li>- Background Refetching</li>
+<li>- TanStack Query و مفاهیم useQuery / useMutation</li>
+<li>- مدیریت Loading و Error</li>
+</ul>
+<p>اولویت بالا</p><p>مهم</p>
+<ul class="source-list topic-grid" role="list">
+<li>- SWR و Stale-While-Revalidate</li>
+<li>- Optimistic Updates</li>
+<li>- Request Deduplication</li>
+<li>- Parallel و Dependent Queries</li>
+<li>- مدیریت Race Condition</li>
+<li>- به‌روزرسانی Cache پس از Mutation</li>
+</ul>
+<p>اولویت تکمیلی</p><p>تخصصی</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Prefetching</li>
+<li>- Placeholder Data و Initial Data</li>
+<li>- Query Cancellation</li>
+<li>- Network Mode و Offline Queries</li>
+<li>- Query Invalidation هدفمند</li>
+<li>- Server Rendering و Hydration با Query Cache</li>
+<li>- Structural Sharing و Render Optimization</li>
+</ul>
+<h2 id="۲۰-منابع-رسمی-برای-مطالعه-بیشتر-151">۲۰. منابع رسمی برای مطالعه بیشتر</h2>
+<p>برای این فصل، بهتر است مستندات خود کتابخانه‌ها را مطالعه کنی؛ چون جزئیات Cache، Mutation و وضعیت‌های Query در نسخه‌های مختلف ممکن است تغییر کنند.
+منابع TanStack Query</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. TanStack Query — Official Documentation — معرفی و مستندات اصلی نسخه ۵.</li>
+<li>2. Queries — مفاهیم Query و Query Function.</li>
+<li>3. Important Defaults — رفتارهای پیش‌فرض، Stale Time، GC و Retry.</li>
+<li>4. Caching Examples — چرخه حیات Cache.</li>
+<li>5. Query Invalidation — مدیریت Invalidation.</li>
+<li>6. useQuery Reference — وضعیت‌های مختلف Query و خروجی‌های Hook.</li>
+<li>7. Optimistic Updates — به‌روزرسانی خوش‌بینانه و Rollback.</li>
+<li>8. Query Cancellation — مدیریت لغو درخواست.</li>
+<li>9. TanStack Query Comparison — مقایسه با SWR و سایر ابزارها.</li>
+</ol>
+<p>منابع SWR</p>
+<ol class="source-list visual-steps" role="list">
+<li>10. SWR — Data Fetching — مفهوم Fetcher و دریافت داده.</li>
+<li>11. SWR — Cache — مدیریت Cache.</li>
+<li>12. SWR — Automatic Revalidation — تازه‌سازی خودکار داده.</li>
+<li>13. SWR — Mutation &amp; Revalidation — Mutation و Optimistic Update.</li>
+<li>14. SWR — Error Handling — مدیریت خطا.</li>
+</ol>
+<p>منبع React</p>
+<ol class="source-list" role="list">
+<li>15. React — Synchronizing with Effects — ارتباط Effect با سیستم‌های خارجی و مشکلات Data Fetching دستی.</li>
+</ol>
+<h2 id="جمع-بندی-نهایی-فصل-۱۲-152">جمع‌بندی نهایی فصل ۱۲</h2>
+<p>در این فصل یاد گرفتی که مدیریت اطلاعات دریافتی از سرور، چیزی بیشتر از ارسال درخواست و نگهداری پاسخ در State است.</p>
+<p>مهم‌ترین مفاهیم:</p>
+<ul class="source-list" role="list">
+<li>- Server State: داده‌ای که منبع اصلی آن سرور است.</li>
+<li>- Client State: داده‌ای که برنامه سمت Client مالک آن است.</li>
+<li>- Data Fetching: فرآیند دریافت اطلاعات از منبع خارجی.</li>
+<li>- Data Caching: نگهداری نتیجه درخواست برای استفاده مجدد.</li>
+<li>- Cache Invalidation: منسوخ علامت‌گذاری کردن داده Cache‌شده.</li>
+<li>- Stale Data: داده‌ای که از نظر سیاست تازگی دیگر Fresh محسوب نمی‌شود.</li>
+<li>- Background Refetching: تازه‌سازی داده بدون حذف غیرضروری محتوای قبلی.</li>
+<li>- Optimistic Update: تغییر موقت UI یا Cache پیش از تأیید نهایی سرور.</li>
+<li>- Query: عملیات دریافت داده.</li>
+<li>- Mutation: عملیات تغییر داده.</li>
+<li>- TanStack Query: ابزار جامع مدیریت چرخه حیات Server State.</li>
+<li>- SWR: ابزار Data Fetching مبتنی بر الگوی Stale-While-Revalidate.</li>
+<li>- Loading و Error States: مدیریت وضعیت‌های مختلف داده در UI.</li>
+<li>- Parallel Queries: اجرای هم‌زمان درخواست‌های مستقل.</li>
+<li>- Dependent Queries: اجرای درخواست‌های وابسته به نتیجه درخواست دیگر.</li>
+<li>- Request Deduplication: جلوگیری از دریافت تکراری یک داده.</li>
+<li>- Race Condition Management: اطمینان از اینکه نتیجه قدیمی جای اطلاعات جدید را نگیرد.</li>
+</ul>
+<p>نکته کلیدی مصاحبه این فصل: باید بتوانی توضیح دهی چرا Server State با Client State متفاوت است، چرا Cache ممکن است Stale شود، چه زمانی باید Invalidate کنیم، تفاوت staleTime و gcTime چیست و چگونه با Queryها و Mutationها داده‌های یک داشبورد را هماهنگ نگه می‌داریم.</p>
+<p>در ادامه مسیر React، فصل بعد می‌تواند به فصل ۱۳: مدیریت فرم‌ها و اعتبارسنجی در React اختصاص پیدا کند؛ شامل React Forms، Controlled و Uncontrolled Forms، React Hook Form، Formik، Zod، Validation و فرم‌های پیچیده چندمرحله‌ای.</p></article>
+<details class="page-outline sticky rounded-2xl border" id="pageOutline" open="">
+<summary>در این صفحه</summary>
+<nav aria-label="پرش به سرفصل‌های این فصل"><ol class="heading-list" id="headingToc"></ol></nav>
+</details>
+</div>
+<section class="chapter-test-cta" aria-labelledby="chapterTestTitle">
+  <div class="chapter-test-copy">
+    <span class="chapter-test-kicker">MR · KNOWLEDGE CHECK</span>
+    <h2 id="chapterTestTitle">آمادگی خودت را در این فصل بسنج</h2>
+    <p>به پرسش‌های مرتبط با همین فصل پاسخ بده و بعد از فکر کردن، پاسخ تشریحی هر سؤال را بررسی کن.</p>
+  </div>
+  <a class="chapter-test-button" href="questions.html?chapter=12" aria-label="شروع آزمون فصل 12: مدیریت Server State و Data Fetching">
+    <span class="chapter-test-button-icon" aria-hidden="true">✓</span>
+    <span><strong>آزمون و تست این فصل</strong><small>مشاهده سؤال‌های مرتبط با فصل ۱۲</small></span>
+    <span class="chapter-test-arrow" aria-hidden="true">←</span>
+  </a>
+</section>
+
+<nav aria-label="ناوبری فصل‌ها" class="reader-footer-nav">
+<a aria-label="فصل قبلی" class="footer-card next flex items-center" href="index.html#toc" id="prevChapterFooter">
+<span aria-hidden="true" class="footer-arrow">→</span>
+<span class="footer-meta"><span class="footer-kicker">فصل قبلی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+</a>
+<a class="footer-card home-card flex items-center" href="index.html#toc" id="homeChapterFooter"><span aria-hidden="true">⌂</span><span class="footer-name">فهرست</span></a>
+<a aria-label="فصل بعدی" class="footer-card prev flex items-center" href="index.html#toc" id="nextChapterFooter">
+<span class="footer-meta"><span class="footer-kicker">فصل بعدی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+<span aria-hidden="true" class="footer-arrow">←</span>
+</a>
+</nav>
+</div>
+</main>
+<dialog aria-labelledby="globalSearchTitle" class="global-search-dialog" id="globalSearchDialog">
+<div class="global-search-panel" dir="rtl">
+<div class="global-search-heading">
+<div><span class="search-eyebrow">MR · جست‌وجوی هوشمند جزوه</span><h2 id="globalSearchTitle">دنبال چه موضوعی می‌گردی؟</h2></div>
+<button aria-label="بستن جست‌وجو" class="tool-btn search-close" data-search-close="" type="button">✕</button>
+</div>
+<label class="global-search-field">
+<span class="sr-only">عبارت جست‌وجو</span>
+<span aria-hidden="true">⌕</span>
+<input autocomplete="off" id="globalSearchInput" placeholder="نام فصل، سرفصل، مفهوم یا سؤال را بنویس…" type="search"/>
+<kbd>ESC</kbd>
+</label>
+<div class="global-search-meta"><span aria-live="polite" id="globalSearchCount">جست‌وجو در فصل‌ها، سرفصل‌ها و بانک سؤال</span><span class="search-shortcut-hint">Ctrl / ⌘ + K</span></div>
+<div aria-label="نتایج جست‌وجو" class="global-search-results" id="globalSearchResults" role="listbox"></div>
+<div class="global-search-empty" id="globalSearchEmpty">برای شروع، نام یک مفهوم یا بخشی از عنوان را وارد کن.</div>
+</div>
+</dialog></body>
+</html>

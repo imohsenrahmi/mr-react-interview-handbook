@@ -1,0 +1,2220 @@
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#faf8f3" name="theme-color"/>
+<meta content="جزوه فارسی آمادگی مصاحبه React در قالب کتاب‌خوان دیجیتال." name="description"/>
+<title>معماری و ساختار پروژه React</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="preload"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.tailwindcss.com"></script>
+<script defer="True" src="assets/js/search-index.js"></script><script defer="" src="assets/js/main.js"></script>
+<script defer="" src="assets/js/reader-enhancements.js"></script><script defer="True" src="assets/js/search.js"></script>
+</head>
+<body data-chapter-id="14" data-page="chapter">
+<a class="skip-link" href="#mainContent">رفتن به محتوای اصلی</a>
+<div aria-label="پیشرفت مطالعه" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="reading-progress fixed top-0 inset-x-0 h-[3px]" id="readingProgressBar" role="progressbar"><span id="progressFill"></span></div>
+<header class="reader-topbar" role="banner">
+  <div class="topbar-brand-group">
+    <button aria-controls="readerSidebar" aria-expanded="true" aria-label="باز کردن فهرست فصل‌ها" class="tool-btn topbar-menu-toggle" id="menuToggle" type="button">
+      <span aria-hidden="true" class="tool-icon">☰</span><span class="tool-label">فهرست</span>
+    </button>
+    <a aria-label="MR — صفحه اصلی کتاب‌خوان React" class="topbar-brand" href="index.html">
+      <span aria-hidden="true" class="brand-mark">MR</span>
+      <span class="brand-name"><strong>MR</strong><small>React E-Reader</small></span>
+    </a>
+  </div>
+  <div class="topbar-context">
+    <span class="topbar-eyebrow">MR · READING SPACE</span>
+    <span class="topbar-title" id="currentChapterTitle">کتابخانه مطالعه</span>
+  </div>
+  <nav aria-label="ابزارهای مطالعه" class="topbar-tools">
+    <button aria-controls="globalSearchDialog" aria-haspopup="dialog" aria-label="جست‌وجوی سراسری فصل‌ها و سرفصل‌ها" class="tool-btn search-trigger" id="globalSearchToggle" type="button"><span aria-hidden="true" class="tool-icon">⌕</span><span class="tool-label">جست‌وجو</span></button>
+    <a aria-label="بانک مستقل سؤالات مصاحبه" class="tool-btn questions-nav-link" href="questions.html"><span aria-hidden="true" class="tool-icon">؟</span><span class="tool-label">بانک سؤال</span></a>
+    <div aria-label="تنظیم اندازه متن" class="toolbar-group font-tools">
+      <button aria-label="کوچک‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontDecrease" title="کوچک‌تر کردن قلم" type="button">A−</button>
+      <button aria-label="بزرگ‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontIncrease" title="بزرگ‌تر کردن قلم" type="button">A+</button>
+    </div>
+    <button aria-label="فعال‌کردن پوسته تاریک" aria-pressed="false" class="tool-btn theme-toggle" id="themeToggle" title="تغییر پوسته" type="button"><span aria-hidden="true" class="tool-icon" data-theme-icon="">☾</span></button>
+    <a aria-label="بازگشت به صفحه اصلی" class="tool-btn topbar-home-link" href="index.html"><span aria-hidden="true" class="tool-icon">⌂</span><span class="tool-label">خانه</span></a>
+    <div aria-label="جابجایی میان فصل‌ها" class="chapter-top-nav">
+      <a aria-label="فصل قبلی" class="tool-btn" href="index.html#toc" id="prevChapterTop"><span aria-hidden="true">→</span></a>
+      <a aria-label="فصل بعدی" class="tool-btn" href="index.html#toc" id="nextChapterTop"><span aria-hidden="true">←</span></a>
+    </div>
+  </nav>
+</header>
+<button aria-label="بستن فهرست فصل‌ها" class="drawer-backdrop" id="drawerBackdrop" type="button"></button>
+<aside aria-hidden="false" aria-label="فهرست فصل‌ها" class="reader-sidebar fixed right-0 z-50" id="readerSidebar">
+<div class="sidebar-heading">
+<div><h2>فهرست فصل‌ها</h2><div class="sidebar-subtitle" id="progressLabel">۲۰ فصل</div></div>
+<button aria-label="بستن فهرست" class="tool-btn sidebar-close" id="sidebarClose" type="button">✕</button>
+</div>
+<nav aria-label="ناوبری فصل‌ها"><ol class="toc-list" id="sidebarToc"></ol></nav>
+</aside>
+<main class="reader-main min-h-screen" id="mainContent" role="main">
+<div class="reader-shell mx-auto w-full">
+<div class="reader-layout grid items-start">
+<article aria-labelledby="chapterHeading" class="reader-article w-full" id="chapterArticle"><h1 class="chapter-title" id="chapterHeading">فصل ۱۴: معماری و ساختار پروژه React</h1>
+<p>یکی از تفاوت‌های مهم میان توسعه یک پروژه کوچک React و ساخت یک محصول نرم‌افزاری بزرگ، نحوه سازمان‌دهی کد و مدیریت پیچیدگی است.</p>
+<p>در یک پروژه کوچک ممکن است تعداد Componentها محدود باشد و همه‌چیز به‌راحتی در چند پوشه قابل‌مدیریت باشد. اما وقتی پروژه گسترش پیدا می‌کند، تعداد صفحات، Componentها، Hookها، سرویس‌ها، Featureها و وابستگی‌های بین بخش‌ها افزایش می‌یابد.</p>
+<p>در چنین شرایطی، حتی اگر تمام بخش‌های برنامه از نظر فنی درست کار کنند، ممکن است توسعه و نگهداری آن دشوار شود.</p>
+<p>برای مثال، در یک فروشگاه اینترنتی بزرگ ممکن است ماژول‌های زیر وجود داشته باشند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- فروش تکی</li>
+<li>- فروش عمده</li>
+<li>- مدیریت سیم‌کارت</li>
+<li>- تعمیرات</li>
+<li>- مدیریت سفارش‌ها</li>
+<li>- مدیریت کاربران</li>
+<li>- مدیریت انبار</li>
+<li>- امور مالی</li>
+<li>- گزارش‌گیری</li>
+<li>- تنظیمات سیستم</li>
+</ul>
+<p>اگر تمام این بخش‌ها بدون معماری مشخص در پوشه‌های عمومی مانند Components، Hooks و Utils قرار بگیرند، پیدا کردن منطق هر Feature و تشخیص وابستگی‌های آن به‌مرور دشوار خواهد شد.</p>
+<p>به همین دلیل، معماری Frontend فقط درباره محل قرارگیری فایل‌ها نیست؛ بلکه درباره تعیین مسئولیت‌ها، مرزها، وابستگی‌ها و نحوه همکاری قسمت‌های مختلف برنامه است.</p>
+<h2 id="نقشه-مفهومی-فصل-1">نقشه مفهومی فصل</h2>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">حوزه</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>موضوعات</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">معماری Component</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Component Architecture، Reusability، Smart و Presentational</td>
+</tr>
+<tr>
+<th scope="row">سازمان‌دهی پروژه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Feature-Based Architecture، Folder Structure، Colocation</td>
+</tr>
+<tr>
+<th scope="row">جداسازی مسئولیت‌ها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Separation of Concerns، Container، Custom Hooks</td>
+</tr>
+<tr>
+<th scope="row">طراحی UI</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Atomic Design، Composition، Compound Components</td>
+</tr>
+<tr>
+<th scope="row">الگوهای طراحی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>HOC، Render Props، Design Patterns</td>
+</tr>
+<tr>
+<th scope="row">کیفیت کد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Clean Code، SOLID</td>
+</tr>
+<tr>
+<th scope="row">وابستگی‌ها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Dependency Management</td>
+</tr>
+<tr>
+<th scope="row">توسعه بلندمدت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Scalability و Maintainability</td>
+</tr>
+</tbody></table>
+<h2 id="۱-component-architecture-2">۱. Component Architecture</h2>
+<p>Component Architecture به معنای طراحی ساختار برنامه بر اساس Componentهای مستقل و قابل‌ترکیب است.</p>
+<p>React بر اساس مدل Component-Based ساخته شده است؛ بنابراین کیفیت معماری برنامه تا حد زیادی به نحوه تقسیم رابط کاربری به Componentها وابسته است.</p>
+<h3 id="۱-۱-component-architecture-چیست-3">۱.۱. Component Architecture چیست؟</h3>
+<p>فرض کن یک صفحه مدیریت محصولات داریم.</p>
+<p>این صفحه شامل قسمت‌های مختلفی است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Header</li>
+<li>- Sidebar</li>
+<li>- نوار جست‌وجو</li>
+<li>- فیلتر محصولات</li>
+<li>- جدول محصولات</li>
+<li>- صفحه‌بندی</li>
+<li>- فرم افزودن محصول</li>
+<li>- پنجره تأیید حذف</li>
+<li>- پیام‌های اطلاع‌رسانی</li>
+</ul>
+<p>یکی از راه‌های طراحی این صفحه، قرار دادن تمام منطق و رابط کاربری در یک Component بزرگ است.</p>
+<p>اما در معماری Component-Based، صفحه را به واحدهای کوچک‌تر تقسیم می‌کنیم.</p>
+<p>هر Component مسئول یک بخش منطقی از رابط کاربری خواهد بود.</p>
+<p>برای مثال، جدول محصولات می‌تواند Component مستقلی داشته باشد و منطق فیلتر نیز در بخش مشخص خود قرار بگیرد.</p>
+<p>هدف این تقسیم‌بندی صرفاً کوچک کردن فایل‌ها نیست؛ بلکه ایجاد مرزهای مسئولیتی معنادار است.</p>
+<h3 id="۱-۲-ویژگی-های-یک-component-خوب-4">۱.۲. ویژگی‌های یک Component خوب</h3>
+<p>یک Component مناسب معمولاً ویژگی‌های زیر را دارد:</p>
+<p>مسئولیت مشخص: می‌دانیم این Component دقیقاً چه کاری انجام می‌دهد.</p>
+<p>وابستگی محدود: برای انجام مسئولیت خود به اطلاعات و رفتارهای غیرضروری وابسته نیست.</p>
+<p>قابلیت ترکیب: می‌توان آن را در کنار Componentهای دیگر استفاده کرد.</p>
+<p>قرارداد ورودی روشن: Props و رفتار آن قابل‌فهم و پیش‌بینی هستند.</p>
+<p>قابلیت تست: می‌توان رفتار آن را بدون وابستگی غیرضروری بررسی کرد.</p>
+<p>قابلیت نگهداری: تغییر در یک قسمت نباید به‌صورت زنجیره‌ای تمام برنامه را تحت تأثیر قرار دهد.</p>
+<h3 id="۱-۳-cohesion-و-coupling-در-معماری-component-5">۱.۳. Cohesion و Coupling در معماری Component</h3>
+<p>دو مفهوم مهم در طراحی نرم‌افزار وجود دارند:
+Cohesion یا انسجام
+Cohesion نشان می‌دهد اجزای داخل یک واحد چقدر با یک هدف مشترک ارتباط دارند.</p>
+<p>برای مثال، Component مربوط به مدیریت سفارش‌ها بهتر است منطق نمایش وضعیت سفارش، اطلاعات مشتری و عملیات مرتبط با همان سفارش را در محدوده مسئولیت خودش داشته باشد.</p>
+<p>انسجام بالا یعنی بخش‌های یک Component به یک وظیفه یا هدف منطقی مرتبط هستند.
+Coupling یا وابستگی
+Coupling میزان وابستگی یک Component به بخش‌های دیگر برنامه را نشان می‌دهد.</p>
+<p>برای مثال، اگر یک دکمه ساده برای نمایش به API Client، Store کاربر، Router و منطق مالی وابسته باشد، احتمالاً Coupling زیادی دارد.</p>
+<p>هدف معماری مناسب معمولاً این است:</p>
+<ul class="source-list" role="list">
+<li>- Cohesion بالا</li>
+<li>- Coupling پایین</li>
+</ul>
+<p>یعنی هر بخش مسئولیت داخلی مشخصی داشته باشد و تا حد امکان به جزئیات غیرضروری بخش‌های دیگر وابسته نباشد.</p>
+<h3 id="۱-۴-component-tree-6">۱.۴. Component Tree</h3>
+<p>در React، Componentها در قالب یک درخت با یکدیگر ترکیب می‌شوند.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Application</li>
+<li>- MainLayout</li>
+<li>  - Header</li>
+<li>  - Sidebar</li>
+<li>  - MainContent</li>
+<li>    - ProductPage</li>
+<li>      - ProductFilters</li>
+<li>      - ProductList</li>
+<li>        - ProductCard</li>
+<li>      - Pagination</li>
+<li>  - Footer</li>
+</ul>
+<p>این ساختار باعث می‌شود بتوانیم رابط کاربری را به واحدهای کوچک‌تر تقسیم کنیم.</p>
+<p>اما نکته مهم این است که درخت Componentها نباید لزوماً با ساختار پوشه‌ها یکسان باشد.</p>
+<p>ساختار پوشه‌ها بیشتر سازمان‌دهی کد را نشان می‌دهد؛ درحالی‌که Component Tree ساختار Render و Composition رابط کاربری را نمایش می‌دهد.</p>
+<h3 id="۱-۵-چه-زمانی-یک-component-را-به-چند-component-7">۱.۵. چه زمانی یک Component را به چند Component تقسیم کنیم؟</h3>
+<p>صرفاً بزرگ بودن یک فایل دلیل کافی برای تقسیم آن نیست.</p>
+<p>بهتر است به این پرسش‌ها توجه کنیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- آیا چند مسئولیت مستقل در آن وجود دارد؟</li>
+<li>- آیا بخشی از رابط کاربری در چند محل تکرار شده است؟</li>
+<li>- آیا بخش مشخصی از UI منطق مستقل دارد؟</li>
+<li>- آیا بخشی از UI می‌تواند مستقل تست یا تغییر کند؟</li>
+<li>- آیا Component برای فهمیدن یک وظیفه ساده بیش‌ازحد پیچیده شده است؟</li>
+<li>- آیا تقسیم‌بندی باعث می‌شود قرارداد هر بخش روشن‌تر شود؟</li>
+</ul>
+<p>مثلاً یک ProductPage بزرگ ممکن است به Componentهای ProductGallery، ProductInfo و ProductActions تقسیم شود؛ زیرا این قسمت‌ها مسئولیت‌های بصری و تعاملی مشخصی دارند.</p>
+<p>اما تقسیم یک متن ساده به چندین Component کوچک بدون دلیل، ممکن است خوانایی را کاهش دهد.</p>
+<p>نکته مصاحبه: کیفیت Component Architecture را با تعداد Componentها اندازه‌گیری نمی‌کنیم؛ مهم این است که مرزهای مسئولیت معنادار باشند.</p>
+<h2 id="۲-feature-based-architecture-8">۲. Feature-Based Architecture</h2>
+<p>Feature-Based Architecture یکی از الگوهای مهم سازمان‌دهی پروژه‌های بزرگ Frontend است.</p>
+<p>در این روش، فایل‌ها براساس قابلیت‌ها و بخش‌های اصلی محصول سازمان‌دهی می‌شوند، نه صرفاً براساس نوع فایل.</p>
+<h3 id="۲-۱-مشکل-ساختار-type-based-9">۲.۱. مشکل ساختار Type-Based</h3>
+<p>فرض کن یک پروژه فروشگاهی داریم.</p>
+<p>در روش Type-Based ممکن است تمام Componentها در یک پوشه قرار بگیرند، تمام Hookها در پوشه‌ای دیگر و تمام APIها در پوشه‌ای جدا.</p>
+<p>در ابتدا این ساختار ساده به نظر می‌رسد؛ اما با رشد پروژه مشکلاتی ایجاد می‌شود.</p>
+<p>برای مثال، برای تغییر Feature سفارش‌ها باید بین چندین پوشه جابه‌جا شویم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Componentهای سفارش</li>
+<li>- Hookهای سفارش</li>
+<li>- APIهای سفارش</li>
+<li>- Types سفارش</li>
+<li>- Stateهای سفارش</li>
+<li>- تست‌های سفارش</li>
+</ul>
+<p>در نتیجه منطق مرتبط با یک قابلیت در قسمت‌های مختلف پروژه پراکنده می‌شود.</p>
+<h3 id="۲-۲-feature-based-چیست-10">۲.۲. Feature-Based چیست؟</h3>
+<p>در Feature-Based Architecture، بخش‌های مرتبط با هر قابلیت در یک محدوده مشخص قرار می‌گیرند.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- features/products</li>
+<li>- features/orders</li>
+<li>- features/users</li>
+<li>- features/repairs</li>
+<li>- features/sim-cards</li>
+</ul>
+<p>هر Feature می‌تواند Componentها، Hookها، APIها، مدل‌ها، Typeها و تست‌های مخصوص خودش را داشته باشد.</p>
+<p>در این روش، وقتی یک Feature تغییر می‌کند، معمولاً بیشتر فایل‌های مرتبط با آن در همان محدوده پیدا می‌شوند.</p>
+<p>تیم Redux نیز برای برنامه‌های Redux، سازمان‌دهی Feature Folder و کنار هم قرار دادن منطق مرتبط را به‌عنوان روش پیشنهادی معرفی می‌کند. Redux+1</p>
+<h3 id="۲-۳-ویژگی-های-اصلی-feature-based-architecture-11">۲.۳. ویژگی‌های اصلی Feature-Based Architecture</h3>
+<p>الف) سازمان‌دهی بر اساس دامنه کاری
+ساختار پروژه باید قابلیت‌های اصلی محصول را منعکس کند.</p>
+<p>مثلاً اگر محصول یک سیستم مدیریت تعمیرات است، Featureهای اصلی می‌توانند شامل موارد زیر باشند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ثبت دستگاه</li>
+<li>- پذیرش تعمیر</li>
+<li>- مدیریت قطعات</li>
+<li>- محاسبه هزینه</li>
+<li>- پیگیری تعمیر</li>
+<li>- تحویل دستگاه</li>
+</ul>
+<p>ب) Colocation
+Colocation یعنی فایل‌هایی که ارتباط نزدیک و تغییرات مشترک دارند، تا جای ممکن کنار هم قرار بگیرند.</p>
+<p>برای مثال، Component، Hook و تست مربوط به فیلتر سفارش‌ها می‌توانند در محدوده Feature سفارش‌ها قرار بگیرند.</p>
+<p>این کار پیدا کردن و نگهداری کد را آسان‌تر می‌کند.
+ج) استقلال نسبی Featureها
+هر Feature باید تا حد امکان مسئول منطق داخلی خودش باشد.</p>
+<p>مثلاً Feature تعمیرات نباید برای تغییر وضعیت یک درخواست تعمیر، مجبور باشد به جزئیات داخلی Feature فروش محصولات وابسته شود.</p>
+<p>اگر دو Feature نیازمند همکاری هستند، بهتر است ارتباط آن‌ها از طریق قراردادهای مشخص و APIهای قابل‌فهم انجام شود.
+د) جلوگیری از وابستگی چرخه‌ای
+اگر Feature محصولات به Feature سفارش‌ها وابسته باشد و Feature سفارش‌ها نیز مستقیماً به Feature محصولات وابسته شود، ممکن است Circular Dependency ایجاد شود.</p>
+<p>در این شرایط باید مرز وابستگی‌ها بازنگری شود.</p>
+<h3 id="۲-۴-feature-based-در-برابر-type-based-12">۲.۴. Feature-Based در برابر Type-Based</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Type-Based</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Feature-Based</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">مبنای تقسیم‌بندی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نوع فایل</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>قابلیت محصول</td>
+</tr>
+<tr>
+<th scope="row">محل Componentها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پوشه عمومی Components</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پوشه هر Feature یا Shared</td>
+</tr>
+<tr>
+<th scope="row">محل Hookها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پوشه عمومی Hooks</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Feature یا Shared</td>
+</tr>
+<tr>
+<th scope="row">تغییر Feature</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ممکن است در چند پوشه پراکنده باشد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً در محدوده همان Feature</td>
+</tr>
+<tr>
+<th scope="row">شروع پروژه کوچک</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ساده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند تعیین مرز Feature</td>
+</tr>
+<tr>
+<th scope="row">مقیاس‌پذیری</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>با رشد پروژه ممکن است دشوار شود</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً مناسب‌تر برای محصول‌های چندبخشی</td>
+</tr>
+<tr>
+<th scope="row">هماهنگی تیمی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مرزهای کسب‌وکاری کمتر مشخص‌اند</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مالکیت Featureها روشن‌تر است</td>
+</tr>
+</tbody></table>
+<h3 id="۲-۵-آیا-feature-based-همیشه-بهترین-انتخاب-است-13">۲.۵. آیا Feature-Based همیشه بهترین انتخاب است؟</h3>
+<p>خیر.</p>
+<p>برای یک پروژه کوچک با چند صفحه، ساختار ساده‌تر Type-Based ممکن است کاملاً مناسب باشد.</p>
+<p>گاهی هم بهترین معماری ترکیبی از این دو روش است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- بخش‌های اصلی بر اساس Feature</li>
+<li>- فایل‌های داخلی هر Feature بر اساس مسئولیت</li>
+<li>- ابزارهای عمومی در Shared</li>
+<li>- تنظیمات و زیرساخت در App</li>
+</ul>
+<p>React نیز ساختار پوشه‌ای خاصی را به‌عنوان استاندارد اجباری تعیین نمی‌کند و بر اساس اندازه و نیاز پروژه می‌توان ساختار مناسب را انتخاب کرد. React</p>
+<h3 id="۲-۶-نمونه-ذهنی-feature-based-برای-یک-فروشگاه-14">۲.۶. نمونه ذهنی Feature-Based برای یک فروشگاه</h3>
+<p>فرض کن پروژه‌ای شامل ماژول‌های فروشگاه، سیم‌کارت و تعمیرات است.
+تقسیم‌بندی سطح بالای پروژه
+products
+مدیریت کاتالوگ، محصولات، دسته‌بندی و موجودی مرتبط
+orders
+ثبت سفارش، وضعیت سفارش، اقلام سفارش و پیگیری
+sim-cards
+شماره‌ها، وضعیت سیم‌کارت، رزرو و انتقال
+repairs
+پذیرش دستگاه، عیب‌یابی، قطعات، هزینه و تحویل
+customers
+پروفایل، اطلاعات تماس و ارتباطات مشتریان
+این تقسیم‌بندی باعث می‌شود ساختار کد با ساختار مفهومی محصول هماهنگ شود.</p>
+<h2 id="۳-folder-structure-15">۳. Folder Structure</h2>
+<p>Folder Structure یا ساختار پوشه‌ها، نحوه سازمان‌دهی فایل‌ها و منابع پروژه است.</p>
+<p>ساختار پوشه‌ها یکی از اولین تصمیم‌های معماری در یک پروژه React است؛ اما نباید آن را با معماری کامل سیستم اشتباه بگیریم.</p>
+<p>دو پروژه ممکن است ساختار پوشه‌ای مشابهی داشته باشند، اما از نظر وابستگی‌ها، مسئولیت‌ها و کیفیت طراحی کاملاً متفاوت باشند.</p>
+<h3 id="۳-۱-آیا-react-ساختار-پوشه-ای-مشخصی-دارد-16">۳.۱. آیا React ساختار پوشه‌ای مشخصی دارد؟</h3>
+<p>خیر.</p>
+<p>React توسعه‌دهنده را مجبور نمی‌کند که Componentها، Hookها یا صفحات را در پوشه‌های مشخصی قرار دهد.</p>
+<p>این موضوع در مستندات رسمی React نیز تأکید شده است.</p>
+<p>در پروژه‌های مختلف می‌توان از روش‌های متفاوتی استفاده کرد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Grouping by Feature</li>
+<li>- Grouping by File Type</li>
+<li>- Grouping by Route</li>
+<li>- Feature-Based</li>
+<li>- ساختار ترکیبی</li>
+</ul>
+<p>مستندات React همچنین توصیه می‌کنند فایل‌هایی که معمولاً با هم تغییر می‌کنند، نزدیک به هم قرار بگیرند و از تو‌در‌تو شدن بیش‌ازحد پوشه‌ها اجتناب شود. React+1</p>
+<h3 id="۳-۲-ساختار-مبتنی-بر-نوع-فایل-17">۳.۲. ساختار مبتنی بر نوع فایل</h3>
+<p>در این روش، پوشه‌ها براساس نوع مسئولیت فنی تعیین می‌شوند.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Components</li>
+<li>- Hooks</li>
+<li>- Services</li>
+<li>- Utils</li>
+<li>- Types</li>
+<li>- Pages</li>
+<li>- Assets</li>
+<li>- Styles</li>
+</ul>
+<p>مزیت آن ساده بودن ساختار اولیه است.</p>
+<p>اما در پروژه بزرگ ممکن است فایل‌های هر Feature در چندین پوشه مختلف پراکنده شوند.</p>
+<h3 id="۳-۳-ساختار-مبتنی-بر-feature-18">۳.۳. ساختار مبتنی بر Feature</h3>
+<p>در این روش، پروژه به بخش‌های اصلی محصول تقسیم می‌شود.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Products</li>
+<li>- Orders</li>
+<li>- Customers</li>
+<li>- Repairs</li>
+<li>- Payments</li>
+</ul>
+<p>هر بخش می‌تواند Componentها و منطق اختصاصی خود را داشته باشد.</p>
+<p>مزیت اصلی آن این است که تغییرات مرتبط با یک Feature در محدوده مشخص‌تری انجام می‌شوند.</p>
+<h3 id="۳-۴-ساختار-ترکیبی-یا-hybrid-19">۳.۴. ساختار ترکیبی یا Hybrid</h3>
+<p>در بسیاری از پروژه‌های واقعی، ساختار ترکیبی انتخاب مناسبی است.</p>
+<p>در این معماری:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تنظیمات عمومی در App</li>
+<li>- Featureهای اصلی در Features</li>
+<li>- Componentهای عمومی در Shared</li>
+<li>- ابزارهای عمومی در Lib یا Utils</li>
+<li>- دارایی‌های بصری در Assets</li>
+<li>- ابزارهای زیرساختی در Services</li>
+</ul>
+<p>قرار می‌گیرند.
+نمونه ساختار مفهومی یک پروژه React
+src/
+app/</p>
+<p>راه‌اندازی برنامه، Router، Providerها و تنظیمات عمومی</p><p>features/</p>
+<p>قابلیت‌های اصلی محصول</p>
+<ul class="source-list topic-grid" role="list">
+<li>- products/</li>
+<li>- orders/</li>
+<li>- customers/</li>
+<li>- repairs/</li>
+<li>- sim-cards/</li>
+</ul>
+<p>shared/</p>
+<p>منابع واقعاً مشترک بین Featureها</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ui/</li>
+<li>- hooks/</li>
+<li>- lib/</li>
+<li>- types/</li>
+<li>- assets/</li>
+</ul>
+<p>services/</p>
+<p>زیرساخت ارتباط با API و سرویس‌های عمومی</p><p>styles/</p>
+<p>Theme، توکن‌های طراحی و استایل‌های پایه
+این ساختار یک الگوی پیشنهادی است، نه استاندارد اجباری.</p>
+<h3 id="۳-۵-ساختار-داخلی-یک-feature-20">۳.۵. ساختار داخلی یک Feature</h3>
+<p>یک Feature می‌تواند بر اساس پیچیدگی خود، مسئولیت‌های مختلفی داشته باشد.</p>
+<p>برای مثال در Feature سفارش‌ها:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">بخش</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مسئولیت</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Components</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Componentهای مخصوص سفارش</td>
+</tr>
+<tr>
+<th scope="row">Hooks</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>منطق قابل‌استفاده مجدد در همان Feature</td>
+</tr>
+<tr>
+<th scope="row">API</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>عملیات ارتباط با Backend</td>
+</tr>
+<tr>
+<th scope="row">Queries</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دریافت اطلاعات و مدیریت Query</td>
+</tr>
+<tr>
+<th scope="row">Models</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدل‌ها و قواعد دامنه</td>
+</tr>
+<tr>
+<th scope="row">Types</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Typeهای اختصاصی</td>
+</tr>
+<tr>
+<th scope="row">Utils</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>توابع کمکی مرتبط</td>
+</tr>
+<tr>
+<th scope="row">Tests</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تست‌ها</td>
+</tr>
+<tr>
+<th scope="row">Pages</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>صفحه‌های مربوط به Feature</td>
+</tr>
+</tbody></table>
+<p>لازم نیست از روز اول همه این پوشه‌ها را ایجاد کنیم.</p>
+<p>وقتی یک بخش واقعاً به مسئولیت مستقلی تبدیل شد، آن را جدا می‌کنیم.</p>
+<h3 id="۳-۶-تفاوت-shared-و-feature-specific-21">۳.۶. تفاوت Shared و Feature-Specific</h3>
+<p>یکی از مهم‌ترین تصمیم‌ها این است که تشخیص دهیم کدام Component عمومی است و کدام فقط متعلق به یک Feature.</p>
+<p>برای مثال:</p>
+<p>Shared UI</p>
+<ul class="source-list topic-grid" role="list">
+<li>- دکمه عمومی</li>
+<li>- Input عمومی</li>
+<li>- Modal عمومی</li>
+<li>- Badge عمومی</li>
+<li>- Tooltip عمومی</li>
+</ul>
+<p>Feature-Specific UI</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ProductPriceEditor</li>
+<li>- OrderStatusTimeline</li>
+<li>- RepairDeviceSummary</li>
+<li>- SimCardTransferPanel</li>
+</ul>
+<p>اشتباه رایج این است که هر Component را از ابتدا در Shared قرار دهیم.</p>
+<p>Shared باید محل اجزایی باشد که واقعاً چند بخش مستقل به آن‌ها نیاز دارند؛ نه محل جمع‌آوری تمام Componentهای پروژه.</p>
+<h3 id="۳-۷-barrels-و-index-files-22">۳.۷. Barrels و Index Files</h3>
+<p>در پروژه‌های React ممکن است برای ساده‌تر کردن Importها از فایل‌های تجمیعی استفاده کنیم.</p>
+<p>این فایل‌ها می‌توانند Exportهای یک پوشه را در یک نقطه متمرکز کنند.</p>
+<p>اما استفاده بیش‌ازحد از Barrel Files گاهی باعث مشکلاتی می‌شود:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- وابستگی‌های پنهان</li>
+<li>- ایجاد Import Cycle</li>
+<li>- دشوار شدن Tree Shaking در برخی الگوها</li>
+<li>- بارگذاری ناخواسته بخش‌هایی از یک ماژول</li>
+<li>- دشوار شدن تشخیص مرزهای Feature</li>
+</ul>
+<p>بنابراین هدف باید ساده‌تر شدن API عمومی پوشه باشد، نه صرفاً کوتاه شدن مسیر Import.</p>
+<h2 id="۴-separation-of-concerns-23">۴. Separation of Concerns</h2>
+<p>Separation of Concerns یا جداسازی دغدغه‌ها، یکی از اصول مهم طراحی نرم‌افزار است.</p>
+<p>این اصل می‌گوید مسئولیت‌های متفاوت را به بخش‌های منطقی و مستقل تقسیم کنیم.</p>
+<h3 id="۴-۱-مفهوم-separation-of-concerns-24">۴.۱. مفهوم Separation of Concerns</h3>
+<p>فرض کن یک Component مسئول این کارها باشد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- دریافت اطلاعات از API</li>
+<li>- اعتبارسنجی فرم</li>
+<li>- محاسبه قیمت</li>
+<li>- مدیریت مجوزها</li>
+<li>- نمایش جدول</li>
+<li>- مدیریت Modal</li>
+<li>- ثبت Analytics</li>
+<li>- ساخت پیام خطا</li>
+</ul>
+<p>این Component چند مسئولیت مستقل دارد.</p>
+<p>در نتیجه تغییر یک مسئولیت ممکن است سایر بخش‌ها را هم تحت تأثیر قرار دهد.</p>
+<p>Separation of Concerns کمک می‌کند این مسئولیت‌ها از یکدیگر جدا شوند.</p>
+<h3 id="۴-۲-لایه-های-مسئولیت-در-frontend-25">۴.۲. لایه‌های مسئولیت در Frontend</h3>
+<p>یک تفکیک مفهومی رایج:
+Presentation Layer
+مسئول نمایش اطلاعات و دریافت تعامل کاربر است.
+Application Layer
+جریان اجرای عملیات و هماهنگی میان بخش‌های مختلف را مدیریت می‌کند.
+Domain Layer
+قواعد اصلی کسب‌وکار را نگهداری می‌کند.
+Data Access Layer
+ارتباط با API یا منابع داده را مدیریت می‌کند.</p>
+<p>این لایه‌ها الزاماً به معنی چهار پوشه ثابت نیستند؛ بلکه مرزهای منطقی مسئولیت را نشان می‌دهند.</p>
+<h3 id="۴-۳-مثال-واقعی-26">۴.۳. مثال واقعی</h3>
+<p>فرض کن کاربر سفارش جدیدی ثبت می‌کند.</p>
+<table aria-label="نمونه لایه‌های جداسازی مسئولیت" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><tbody><tr><th scope="row">Presentation:</th><td>فرم ثبت سفارش و نمایش پیام نتیجه.</td></tr><tr><th scope="row">Application:</th><td>هماهنگی فرآیند ثبت سفارش، بررسی وضعیت عملیات و تصمیم‌گیری درباره مرحله بعد.</td></tr><tr><th scope="row">Domain:</th><td>قواعدی مانند شرایط مجاز بودن ثبت سفارش یا محدودیت‌های تجاری.</td></tr><tr><th scope="row">Data Access:</th><td>ارسال درخواست به Backend و دریافت پاسخ.</td></tr></tbody></table>
+<p>اگر تمام این منطق‌ها در یک Component قرار بگیرند، تست و توسعه آن دشوارتر می‌شود.</p>
+<h3 id="۴-۴-چرا-جداسازی-مسئولیت-ها-مهم-است-27">۴.۴. چرا جداسازی مسئولیت‌ها مهم است؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- کاهش وابستگی</li>
+<li>- افزایش قابلیت تست</li>
+<li>- امکان استفاده مجدد از منطق</li>
+<li>- کاهش پیچیدگی Componentها</li>
+<li>- آسان‌تر شدن تغییرات</li>
+<li>- امکان همکاری چند توسعه‌دهنده</li>
+<li>- کاهش اثر تغییرات یک بخش بر سایر بخش‌ها</li>
+</ul>
+<p>Martin Fowler در بحث Presentation Domain Separation نیز بر جدا کردن مسئولیت‌های نمایش از منطق دامنه تأکید می‌کند؛ حتی اگر همه این بخش‌ها در یک محیط اجرایی قرار داشته باشند. martinfowler.com</p>
+<h3 id="۴-۵-اشتباه-در-برداشت-از-separation-of-concern-28">۴.۵. اشتباه در برداشت از Separation of Concerns</h3>
+<p>جداسازی مسئولیت‌ها به معنی ایجاد تعداد زیادی فایل و پوشه نیست.</p>
+<p>اگر برای یک عملیات بسیار ساده، چندین لایه غیرضروری ایجاد کنیم، ممکن است به جای کاهش پیچیدگی، پیچیدگی بیشتری به برنامه اضافه شود.</p>
+<p>هدف، جداسازی مسئولیت‌هایی است که واقعاً دلیل مستقل برای تغییر دارند.</p>
+<h2 id="۵-reusable-components-29">۵. Reusable Components</h2>
+<p>Reusable Component یا Component قابل‌استفاده مجدد، بخشی از رابط کاربری است که می‌توان آن را در چند محل و با داده‌ها یا تنظیمات متفاوت استفاده کرد.</p>
+<h3 id="۵-۱-چرا-reusability-اهمیت-دارد-30">۵.۱. چرا Reusability اهمیت دارد؟</h3>
+<p>فرض کن در یک پروژه ۲۰ صفحه داریم و در تمام آن‌ها دکمه‌هایی با طراحی مشابه استفاده می‌شوند.</p>
+<p>اگر هر صفحه دکمه خودش را مستقل طراحی کند، ممکن است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- رنگ‌ها متفاوت شوند.</li>
+<li>- فاصله‌ها ناسازگار شوند.</li>
+<li>- رفتار Hover یکسان نباشد.</li>
+<li>- اصلاح استایل نیازمند تغییر چندین فایل باشد.</li>
+</ul>
+<p>با ایجاد یک Button Component مشترک، ظاهر و رفتار پایه در یک نقطه مدیریت می‌شود.</p>
+<h3 id="۵-۲-انواع-reusable-components-31">۵.۲. انواع Reusable Components</h3>
+<p>الف) Primitive Components</p>
+<h3 id="اجزای-پایه-ای-رابط-کاربری-32">اجزای پایه‌ای رابط کاربری:</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- Button</li>
+<li>- Input</li>
+<li>- Checkbox</li>
+<li>- Badge</li>
+<li>- Icon</li>
+<li>- Spinner</li>
+<li>- Divider</li>
+</ul>
+<p>ب) Composite Components</p><p>از ترکیب چند Component پایه ساخته می‌شوند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- SearchField</li>
+<li>- ProductCard</li>
+<li>- UserMenu</li>
+<li>- FilterPanel</li>
+<li>- DateRangePicker</li>
+</ul>
+<p>ج) Domain Components</p><p>به یک حوزه کسب‌وکار خاص وابسته‌اند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- OrderStatusBadge</li>
+<li>- ProductStockIndicator</li>
+<li>- RepairTrackingTimeline</li>
+<li>- SimCardNumberCard</li>
+</ul>
+<p>نکته مهم: هر Component قابل‌استفاده مجدد، الزاماً نباید در سطح عمومی پروژه قرار بگیرد. گاهی Reuse فقط در محدوده همان Feature اتفاق می‌افتد.</p>
+<h3 id="۵-۳-مزایای-reusable-components-33">۵.۳. مزایای Reusable Components</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- کاهش تکرار</li>
+<li>- یکپارچگی رابط کاربری</li>
+<li>- سرعت توسعه</li>
+<li>- نگهداری آسان‌تر</li>
+<li>- تست‌پذیری بهتر</li>
+<li>- امکان ساخت Design System</li>
+<li>- کاهش احتمال خطای طراحی</li>
+</ul>
+<h3 id="۵-۴-خطر-over-generalization-34">۵.۴. خطر Over-Generalization</h3>
+<p>گاهی توسعه‌دهنده برای جلوگیری از تکرار، Component بیش‌ازحد عمومی ایجاد می‌کند.</p>
+<p>برای مثال، یک Component به نام UniversalCard می‌سازد که ده‌ها Prop برای تمام سناریوهای ممکن دارد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- حالت محصول</li>
+<li>- حالت سفارش</li>
+<li>- حالت کاربر</li>
+<li>- حالت گزارش</li>
+<li>- حالت مالی</li>
+<li>- حالت ویژه</li>
+<li>- حالت ساده</li>
+<li>- حالت تصویری</li>
+<li>- حالت چندستونه</li>
+</ul>
+<p>به‌مرور این Component بسیار پیچیده می‌شود.</p>
+<p>در چنین شرایطی بهتر است میان موارد زیر تعادل برقرار کنیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- اشتراک ساختار عمومی</li>
+<li>- حفظ رفتار اختصاصی هر Feature</li>
+<li>- Composition به‌جای انباشتن شرط‌ها</li>
+<li>- طراحی API ساده</li>
+</ul>
+<p>نکته مهم: Reusability به معنی استفاده مجدد اجباری از یک Component برای تمام موقعیت‌ها نیست.</p>
+<h3 id="۵-۵-reuse-از-طریق-composition-35">۵.۵. Reuse از طریق Composition</h3>
+<p>گاهی بهتر است به‌جای ساخت یک Component با ده‌ها Prop، چند Component کوچک‌تر را با هم ترکیب کنیم.</p>
+<p>مثلاً یک Card عمومی می‌تواند مسئول موارد زیر باشد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Container</li>
+<li>- ظاهر پایه</li>
+<li>- فاصله‌ها</li>
+<li>- Border</li>
+<li>- Shadow</li>
+</ul>
+<p>اما محتوای داخلی آن توسط Componentهای مصرف‌کننده تعیین شود.</p>
+<p>این رویکرد به توسعه رابط‌های متنوع با ساختار مشترک کمک می‌کند.</p>
+<h2 id="۶-smart-و-presentational-components-36">۶. Smart و Presentational Components</h2>
+<p>این الگو از روش‌های کلاسیک سازمان‌دهی Componentها در React است.</p>
+<p>در این مدل، Componentها بر اساس مسئولیتشان به دو گروه مفهومی تقسیم می‌شوند:</p>
+<ul class="source-list" role="list">
+<li>- Smart Components</li>
+<li>- Presentational Components</li>
+</ul>
+<h3 id="۶-۱-smart-component-چیست-37">۶.۱. Smart Component چیست؟</h3>
+<p>Smart Component معمولاً مسئول مدیریت منطق و داده است.</p>
+<p>ممکن است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- اطلاعات دریافت کند.</li>
+<li>- State نگهداری کند.</li>
+<li>- Hookهای مختلف استفاده کند.</li>
+<li>- عملیات کاربر را هماهنگ کند.</li>
+<li>- داده‌ها را پردازش کند.</li>
+<li>- اطلاعات موردنیاز بخش نمایشی را آماده کند.</li>
+</ul>
+<p>برای مثال، یک ProductContainer می‌تواند اطلاعات محصولات را دریافت کند و آن را به Component نمایشی تحویل دهد.</p>
+<h3 id="۶-۲-presentational-component-چیست-38">۶.۲. Presentational Component چیست؟</h3>
+<p>Presentational Component بیشتر بر نمایش رابط کاربری تمرکز دارد.</p>
+<p>مسئولیت‌های اصلی آن:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- دریافت داده از طریق Props</li>
+<li>- نمایش UI</li>
+<li>- دریافت Eventهای کاربر</li>
+<li>- ارسال Callback به لایه بالاتر</li>
+</ul>
+<p>این Component تا حد ممکن از جزئیات Backend، Router یا Global Store مستقل می‌ماند.</p>
+<h3 id="۶-۳-مقایسه-39">۶.۳. مقایسه</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Smart Component</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Presentational Component</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">تمرکز</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>منطق و داده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نمایش</td>
+</tr>
+<tr>
+<th scope="row">مدیریت State</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ممکن است داشته باشد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً کمتر</td>
+</tr>
+<tr>
+<th scope="row">ارتباط با API</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ممکن است</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً ندارد</td>
+</tr>
+<tr>
+<th scope="row">وابستگی به منطق برنامه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بیشتر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کمتر</td>
+</tr>
+<tr>
+<th scope="row">قابلیت Reuse بصری</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کمتر یا محدودتر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً بیشتر</td>
+</tr>
+<tr>
+<th scope="row">تست</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>منطق و جریان داده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ظاهر و تعاملات نمایشی</td>
+</tr>
+</tbody></table>
+<h3 id="۶-۴-مثال-واقعی-40">۶.۴. مثال واقعی</h3>
+<p>فرض کن فهرست محصولات را نمایش می‌دهیم.</p>
+<p>Smart Component مسئول:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- دریافت محصولات</li>
+<li>- مدیریت فیلتر</li>
+<li>- تشخیص وضعیت Loading</li>
+<li>- مدیریت خطا</li>
+<li>- آماده‌سازی داده موردنیاز</li>
+</ul>
+<p>Presentational Component مسئول:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نمایش Grid محصولات</li>
+<li>- نمایش کارت هر محصول</li>
+<li>- نمایش وضعیت Empty</li>
+<li>- دریافت رویداد انتخاب محصول</li>
+</ul>
+<p>به این ترتیب، منطق دریافت داده از جزئیات UI جدا می‌شود.</p>
+<h3 id="۶-۵-آیا-این-الگو-در-react-مدرن-منسوخ-شده-است-41">۶.۵. آیا این الگو در React مدرن منسوخ شده است؟</h3>
+<p>خیر؛ اما شکل استفاده از آن تغییر کرده است.</p>
+<p>با معرفی Hooks، دیگر همیشه لازم نیست برای جداسازی منطق و نمایش یک Container Component جداگانه بسازیم.</p>
+<p>ممکن است یک Custom Hook منطق داده را مدیریت کند و Component از خروجی آن استفاده کند.</p>
+<p>همچنین ممکن است یک Component خودش مستقیماً Hook مربوط به Query را مصرف کند.</p>
+<p>بنابراین Smart و Presentational بیشتر یک مدل ذهنی برای جداسازی مسئولیت‌ها هستند، نه قانون اجباری React.</p>
+<p>Redux نیز در مستندات خود اشاره می‌کند که الگوی Container/Presentational همچنان معتبر است، اما React-Redux Hooks در توسعه معمول امروز اغلب ساده‌تر و مناسب‌تر از استفاده سنتی از HOCهای Container هستند. Redux</p>
+<h2 id="۷-container-pattern-42">۷. Container Pattern</h2>
+<p>Container Pattern یک روش برای جدا کردن مسئولیت مدیریت داده و منطق از نمایش رابط کاربری است.</p>
+<p>این الگو از نظر مفهومی به Smart و Presentational Components نزدیک است.</p>
+<h3 id="۷-۱-container-چیست-43">۷.۱. Container چیست؟</h3>
+<p>Container Component معمولاً مسئول تأمین اطلاعات و منطق موردنیاز بخش نمایشی است.</p>
+<p>می‌تواند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- State را مدیریت کند.</li>
+<li>- داده دریافت کند.</li>
+<li>- Hookها را فراخوانی کند.</li>
+<li>- وضعیت Loading را تشخیص دهد.</li>
+<li>- داده‌ها را آماده کند.</li>
+<li>- Callbackها را به Childها بدهد.</li>
+</ul>
+<p>در مقابل، Component نمایشی وظیفه نمایش اطلاعات را بر عهده دارد.</p>
+<h3 id="۷-۲-مثال-فروشگاهی-44">۷.۲. مثال فروشگاهی</h3>
+<p>فرض کن یک صفحه محصولات داریم.</p>
+<p>Container مسئول موارد زیر است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- دریافت فهرست محصولات</li>
+<li>- مدیریت فیلترها</li>
+<li>- تشخیص Loading</li>
+<li>- مدیریت خطا</li>
+<li>- تعیین صفحه فعلی</li>
+</ul>
+<p>Component نمایشی مسئول موارد زیر است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نمایش محصولات</li>
+<li>- نمایش فیلترها</li>
+<li>- نمایش Pagination</li>
+<li>- نمایش پیام خالی بودن فهرست</li>
+</ul>
+<h3 id="۷-۳-مزایای-container-pattern-45">۷.۳. مزایای Container Pattern</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- تفکیک منطق از Presentation</li>
+<li>- قابل‌آزمایش‌تر شدن UI</li>
+<li>- امکان استفاده از UI با منابع داده مختلف</li>
+<li>- کاهش وابستگی Componentهای نمایشی به سرویس‌ها</li>
+<li>- سازمان‌دهی واضح‌تر مسئولیت‌ها</li>
+</ul>
+<h3 id="۷-۴-معایب-container-pattern-46">۷.۴. معایب Container Pattern</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- احتمال ایجاد Wrapperهای زیاد</li>
+<li>- افزایش غیرضروری تعداد Componentها</li>
+<li>- پیچیدگی در عبور Props</li>
+<li>- تکرار Containerهای مشابه</li>
+<li>- افزایش سطح Indirection</li>
+</ul>
+<h3 id="۷-۵-container-pattern-و-custom-hooks-47">۷.۵. Container Pattern و Custom Hooks</h3>
+<p>در React مدرن، بسیاری از مسئولیت‌های Container را می‌توان به Custom Hook منتقل کرد.</p>
+<p>در این حالت:</p>
+<ul class="source-list" role="list">
+<li>- Hook منطق و داده را آماده می‌کند.</li>
+<li>- Component نتیجه را مصرف می‌کند.</li>
+<li>- نیازی نیست حتماً یک Component واسطه مستقل داشته باشیم.</li>
+</ul>
+<p>به همین دلیل Container Pattern بیشتر یک الگوی معماری است که ممکن است با Component، Hook یا ترکیبی از آن‌ها پیاده‌سازی شود.</p>
+<h2 id="۸-custom-hooks-architecture-48">۸. Custom Hooks Architecture</h2>
+<p>Custom Hooks یکی از مهم‌ترین ابزارهای React برای سازمان‌دهی و استفاده مجدد از منطق Stateful هستند.</p>
+<p>در فصل‌های قبلی با مفهوم Custom Hook آشنا شدیم؛ در این فصل می‌خواهیم نقش آن را در معماری پروژه بررسی کنیم.</p>
+<h3 id="۸-۱-custom-hook-چیست-49">۸.۱. Custom Hook چیست؟</h3>
+<p>Custom Hook تابعی است که از Hookهای React استفاده می‌کند و امکان استفاده مجدد از منطق مرتبط با React را فراهم می‌کند.</p>
+<p>برای مثال، ممکن است در چند Component به منطق مشابهی نیاز داشته باشیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- بررسی وضعیت اتصال اینترنت</li>
+<li>- مدیریت باز و بسته شدن Modal</li>
+<li>- مدیریت عملیات جست‌وجو</li>
+<li>- هماهنگی با Local Storage</li>
+<li>- مدیریت Subscription</li>
+<li>- دریافت اطلاعات از یک API</li>
+<li>- مدیریت یک فرم خاص</li>
+</ul>
+<p>به‌جای تکرار این منطق در چند Component، می‌توانیم آن را در Custom Hook سازمان‌دهی کنیم.</p>
+<h3 id="۸-۲-چرا-custom-hooks-برای-معماری-مهم-اند-50">۸.۲. چرا Custom Hooks برای معماری مهم‌اند؟</h3>
+<p>فرض کن چند صفحه به اطلاعات کاربر واردشده نیاز دارند.</p>
+<p>اگر تمام Componentها منطق دریافت و مدیریت اطلاعات را جداگانه پیاده‌سازی کنند، کد تکراری ایجاد می‌شود.</p>
+<p>از طرف دیگر، ممکن است یک Component بسیار بزرگ داشته باشیم که تمام منطق برنامه را در خودش نگه می‌دارد.</p>
+<p>Custom Hook می‌تواند منطق مرتبط را در واحدی مستقل قرار دهد.</p>
+<h3 id="۸-۳-انواع-معماری-custom-hooks-51">۸.۳. انواع معماری Custom Hooks</h3>
+<p>می‌توان Custom Hookها را بر اساس مسئولیت به چند گروه تقسیم کرد:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">نوع</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مسئولیت</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مثال مفهومی</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">UI Hooks</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>منطق رابط کاربری</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت Modal</td>
+</tr>
+<tr>
+<th scope="row">Browser Hooks</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ارتباط با Browser API</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>وضعیت Online</td>
+</tr>
+<tr>
+<th scope="row">Data Hooks</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دریافت و مدیریت داده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Query محصولات</td>
+</tr>
+<tr>
+<th scope="row">Form Hooks</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>منطق مشترک فرم</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت ورودی‌های خاص</td>
+</tr>
+<tr>
+<th scope="row">Domain Hooks</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>منطق خاص کسب‌وکار</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>وضعیت سفارش</td>
+</tr>
+<tr>
+<th scope="row">Utility Hooks</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>رفتارهای عمومی React</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت Timer</td>
+</tr>
+</tbody></table>
+<h3 id="۸-۴-custom-hook-و-domain-logic-52">۸.۴. Custom Hook و Domain Logic</h3>
+<p>یکی از نکات مهم معماری این است که تمام منطق‌ها نباید وارد Custom Hook شوند.</p>
+<p>برای مثال، محاسبه مجموع قیمت محصولات یک عملیات معمول JavaScript است.</p>
+<p>اگر برای این محاسبه نیازی به Hookهای React نباشد، لزوماً نباید آن را در یک تابع با نام useSomething قرار دهیم.</p>
+<p>بهتر است منطق خالص و مستقل از React، در یک تابع عادی یا ماژول دامنه قرار بگیرد.</p>
+<p>اما اگر منطق به State، Effect، Context یا سایر قابلیت‌های React وابسته باشد، Custom Hook می‌تواند انتخاب مناسبی باشد.</p>
+<h3 id="۸-۵-custom-hook-و-اشتراک-state-53">۸.۵. Custom Hook و اشتراک State</h3>
+<p>یک نکته بسیار مهم مصاحبه:</p>
+<p>Custom Hook منطق Stateful را به اشتراک می‌گذارد، نه لزوماً خود State را.</p>
+<p>فرض کن دو Component از یک Custom Hook استفاده می‌کنند که داخل آن State محلی وجود دارد.</p>
+<p>هر بار که Hook در یک Component فراخوانی شود، State و Effectهای همان فراخوانی مستقل خواهند بود.</p>
+<p>بنابراین صرف استفاده مشترک از یک Custom Hook باعث نمی‌شود دو Component خودکار یک State مشترک داشته باشند.</p>
+<p>برای اشتراک واقعی State باید از سازوکاری مانند موارد زیر استفاده کنیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Lifting State Up</li>
+<li>- Context</li>
+<li>- Redux</li>
+<li>- Zustand</li>
+<li>- Jotai</li>
+<li>- سایر Storeهای مشترک</li>
+</ul>
+<p>این تمایز در مستندات رسمی React نیز به‌صراحت توضیح داده شده است. React+1</p>
+<h3 id="۸-۶-custom-hook-و-feature-based-architecture-54">۸.۶. Custom Hook و Feature-Based Architecture</h3>
+<p>در یک معماری Feature-Based، معمولاً Hookهای اختصاصی هر Feature در همان محدوده نگهداری می‌شوند.</p>
+<p>برای مثال:</p>
+<ul class="source-list" role="list">
+<li>- Hookهای مدیریت سفارش داخل Feature سفارش</li>
+<li>- Hookهای مدیریت محصولات داخل Feature محصولات</li>
+<li>- Hookهای فرآیند تعمیر داخل Feature تعمیرات</li>
+</ul>
+<p>اما Hookهای عمومی مانند مدیریت Online Status یا تعامل با یک Browser API می‌توانند در Shared قرار بگیرند.</p>
+<p>این کار باعث می‌شود Hookهای عمومی به منطق خاص یک Feature وابسته نشوند.</p>
+<h3 id="۸-۷-تفاوت-custom-hook-و-utility-function-55">۸.۷. تفاوت Custom Hook و Utility Function</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Custom Hook</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Utility Function</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">استفاده از React Hooks</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مجاز</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نباید داشته باشد</td>
+</tr>
+<tr>
+<th scope="row">وابستگی به چرخه Render</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ندارد</td>
+</tr>
+<tr>
+<th scope="row">استفاده در Component</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>در سطح مجاز Hook</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>در هر محل مناسب</td>
+</tr>
+<tr>
+<th scope="row">کاربرد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>منطق Stateful یا وابسته به React</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>محاسبات و عملیات عمومی</td>
+</tr>
+<tr>
+<th scope="row">نام‌گذاری</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً با use</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نام توصیفی عادی</td>
+</tr>
+</tbody></table>
+<h3 id="۸-۸-اشتباهات-رایج-در-custom-hooks-56">۸.۸. اشتباهات رایج در Custom Hooks</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- ساخت Hook برای هر تابع ساده</li>
+<li>- مخفی کردن مسئولیت‌های متعدد در یک Hook</li>
+<li>- ایجاد Hookهای بسیار عمومی و دشوار برای فهم</li>
+<li>- قرار دادن منطق دامنه غیرمرتبط با React در Hook بدون نیاز</li>
+<li>- تصور اشتراک خودکار State بین چند فراخوانی</li>
+<li>- نقض Rules of Hooks در داخل Custom Hook</li>
+<li>- وابسته کردن Hook عمومی به یک Feature خاص</li>
+</ul>
+<h2 id="۹-atomic-design-57">۹. Atomic Design</h2>
+<p>Atomic Design</p>
+<p>متدولوژی سازمان‌دهی و ساخت سیستم طراحی رابط کاربری
+Atomic Design یک متدولوژی برای طراحی و سازمان‌دهی رابط کاربری است که بر اساس ترکیب اجزای کوچک‌تر به ساختارهای بزرگ‌تر شکل می‌گیرد.</p>
+<p>این روش توسط Brad Frost معرفی شده و از پنج سطح اصلی تشکیل شده است:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. Atoms</li>
+<li>2. Molecules</li>
+<li>3. Organisms</li>
+<li>4. Templates</li>
+</ol>
+<h2 id="5-pages-58">5. Pages</h2>
+<p>هدف این متدولوژی ایجاد یک زبان مشترک برای طراحی اجزای رابط کاربری و ساخت Design System است. Atomic Design by Brad Frost+1</p>
+<h3 id="۹-۱-atoms-59">۹.۱. Atoms</h3>
+<p>Atoms یا اتم‌ها کوچک‌ترین عناصر مستقل رابط کاربری هستند.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid taxonomy-items" role="list">
+<li>- Button</li>
+<li>- Input</li>
+<li>- Label</li>
+<li>- Icon</li>
+<li>- Typography</li>
+<li>- Color Token</li>
+<li>- Checkbox</li>
+<li>- Badge</li>
+</ul>
+<p>این اجزا پایه ساخت Componentهای بزرگ‌تر هستند.</p>
+<p>برای مثال، یک Button عمومی می‌تواند در بخش‌های مختلف سایت استفاده شود.</p>
+<h3 id="۹-۲-molecules-60">۹.۲. Molecules</h3>
+<p>Molecules یا مولکول‌ها از ترکیب چند Atom تشکیل می‌شوند و یک وظیفه کوچک و مشخص انجام می‌دهند.</p>
+<p>مثلاً یک Search Field می‌تواند شامل این موارد باشد:</p>
+<ul class="source-list topic-grid taxonomy-items" role="list">
+<li>- Label</li>
+<li>- Input</li>
+<li>- Search Icon</li>
+<li>- Button</li>
+</ul>
+<p>این اجزا در کنار هم یک واحد کاربردی ایجاد می‌کنند.</p>
+<h3 id="۹-۳-organisms-61">۹.۳. Organisms</h3>
+<p>Organisms یا ارگانیسم‌ها بخش‌های بزرگ‌تر و معنادار رابط کاربری هستند.</p>
+<p>این بخش‌ها معمولاً از چند Molecule و Atom تشکیل می‌شوند.</p>
+<p>مثال:</p>
+<ul class="source-list topic-grid taxonomy-items" role="list">
+<li>- Header</li>
+<li>- Sidebar</li>
+<li>- ProductCard</li>
+<li>- CheckoutSummary</li>
+<li>- SearchPanel</li>
+<li>- ProductFilterPanel</li>
+</ul>
+<p>برای مثال، یک Header می‌تواند شامل Logo، Navigation، UserMenu و Search Field باشد.</p>
+<h3 id="۹-۴-templates-62">۹.۴. Templates</h3>
+<p>Templateها ساختار کلی صفحه را مشخص می‌کنند.</p>
+<p>در این سطح، بیشتر به Layout و جایگاه بخش‌های رابط کاربری توجه می‌کنیم.</p>
+<p>مثلاً Template داشبورد می‌تواند شامل این ساختار باشد:</p>
+<ul class="source-list topic-grid taxonomy-items" role="list">
+<li>- Header</li>
+<li>- Sidebar</li>
+<li>- Main Content</li>
+<li>- Footer</li>
+</ul>
+<p>در این مرحله ممکن است از محتوای واقعی استفاده نکنیم و بیشتر ساختار صفحه را مشخص کنیم.</p>
+<h3 id="۹-۵-pages-63">۹.۵. Pages</h3>
+<p>Page نمونه واقعی یک Template با محتوای واقعی است.</p>
+<p>برای مثال، Template صفحه محصول با اطلاعات یک محصول واقعی کامل می‌شود.</p>
+<p>در این سطح می‌توانیم بررسی کنیم:</p>
+<ul class="source-list topic-grid taxonomy-items" role="list">
+<li>- آیا ساختار در محتوای واقعی مناسب است؟</li>
+<li>- متن‌های طولانی چه تأثیری بر Layout دارند؟</li>
+<li>- تصاویر با اندازه‌های متفاوت چه رفتاری دارند؟</li>
+<li>- داده‌های خالی چگونه نمایش داده می‌شوند؟</li>
+<li>- Responsive Design چگونه عمل می‌کند؟</li>
+</ul>
+<h3 id="۹-۶-مثال-کامل-atomic-design-در-فروشگاه-64">۹.۶. مثال کامل Atomic Design در فروشگاه</h3>
+<table aria-label="سطوح و نمونه‌های Atomic Design" class="source-table enhanced-table comparison-table atomic-design-table" data-enhanced-table="true" dir="rtl" role="table"><tbody><tr><th scope="row">۱</th><td>Atoms</td><td>Button<br/>Input<br/>Icon<br/>Label<br/>Badge</td></tr><tr><th scope="row">۲</th><td>Molecules</td><td>Search Field<br/>Price Input<br/>User Menu</td></tr><tr><th scope="row">۳</th><td>Organisms</td><td>Header<br/>Product Card<br/>Filter Panel<br/>Cart Summary</td></tr><tr><th scope="row">۴</th><td>Templates</td><td>Product Listing Layout<br/>Header + Sidebar + Filters + Product Grid + Pagination</td></tr><tr><th scope="row">۵</th><td>Pages</td><td>صفحه واقعی فروشگاه<br/>محصولات، دسته‌بندی‌ها، تصاویر، قیمت‌ها و محتوای واقعی</td></tr></tbody></table>
+<h3 id="۹-۷-مزایای-atomic-design-65">۹.۷. مزایای Atomic Design</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- ایجاد زبان مشترک میان طراح و توسعه‌دهنده</li>
+<li>- افزایش استفاده مجدد از اجزای UI</li>
+<li>- ایجاد Design System</li>
+<li>- هماهنگی ظاهری صفحات</li>
+<li>- امکان تست اجزای پایه</li>
+<li>- ساده‌تر شدن تغییرات سراسری UI</li>
+<li>- کمک به طراحی Responsive و Themeهای مختلف</li>
+</ul>
+<h3 id="۹-۸-محدودیت-های-atomic-design-66">۹.۸. محدودیت‌های Atomic Design</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- گاهی تشخیص مرز میان Molecule و Organism دشوار است.</li>
+<li>- ممکن است تیم بیش‌ازحد روی دسته‌بندی Componentها تمرکز کند.</li>
+<li>- اگر بدون توجه به Featureها استفاده شود، ارتباط Componentها با منطق کسب‌وکار مبهم می‌شود.</li>
+<li>- همه ساختارهای نرم‌افزار را توضیح نمی‌دهد؛ زیرا تمرکز اصلی آن Design System و UI است.</li>
+</ul>
+<p>نکته مهم: Atomic Design جایگزین Feature-Based Architecture نیست.</p>
+<p>می‌توان یک پروژه را Feature-Based سازمان‌دهی کرد و داخل لایه Shared از مفاهیم Atomic Design برای ساخت Design System استفاده کرد.</p>
+<h2 id="۱۰-design-patterns-در-react-67">۱۰. Design Patterns در React</h2>
+<p>Design Pattern یا الگوی طراحی، یک راه‌حل شناخته‌شده برای یک مسئله تکرارشونده در طراحی نرم‌افزار است.</p>
+<p>Design Pattern الزاماً یک کتابخانه یا ویژگی خاص React نیست.</p>
+<p>بلکه یک روش فکری و ساختاری برای حل مسئله‌ای است که در موقعیت‌های مختلف تکرار می‌شود.</p>
+<h3 id="۱۰-۱-چرا-design-patterns-اهمیت-دارند-68">۱۰.۱. چرا Design Patterns اهمیت دارند؟</h3>
+<p>فرض کن در یک برنامه چندین Component داریم که باید رفتار مشابهی داشته باشند.</p>
+<p>به‌جای اینکه هر بار راه‌حل جدیدی طراحی کنیم، می‌توانیم از یک الگوی شناخته‌شده استفاده کنیم.</p>
+<p>این کار باعث می‌شود:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- طراحی قابل‌فهم‌تر شود.</li>
+<li>- منطق تکراری کاهش یابد.</li>
+<li>- تیم زبان مشترک داشته باشد.</li>
+<li>- ساختار کد قابل‌پیش‌بینی‌تر باشد.</li>
+<li>- تغییر و تست برنامه آسان‌تر شود.</li>
+</ul>
+<h3 id="۱۰-۲-دسته-بندی-design-patterns-در-react-69">۱۰.۲. دسته‌بندی Design Patterns در React</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">گروه</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>الگوها</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Composition</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ترکیب Componentها</td>
+</tr>
+<tr>
+<th scope="row">Reuse Patterns</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Custom Hooks، HOC، Render Props</td>
+</tr>
+<tr>
+<th scope="row">State Sharing</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Provider Pattern، Compound Components</td>
+</tr>
+<tr>
+<th scope="row">Presentation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Container و Presentational</td>
+</tr>
+<tr>
+<th scope="row">Controlled Interaction</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Controlled و Uncontrolled Components</td>
+</tr>
+<tr>
+<th scope="row">State Architecture</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Reducer، Store، Atomic State</td>
+</tr>
+<tr>
+<th scope="row">Extensibility</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Slots، Dependency Injection مفهومی</td>
+</tr>
+</tbody></table>
+<h3 id="۱۰-۳-آیا-همه-design-patternها-باید-در-هر-پروژ-70">۱۰.۳. آیا همه Design Patternها باید در هر پروژه استفاده شوند؟</h3>
+<p>خیر.</p>
+<p>الگوهای طراحی ابزار حل مسئله‌اند، نه هدف توسعه.</p>
+<p>گاهی یک راه‌حل ساده با Props و Composition بهتر از HOC یا Render Props است.</p>
+<p>اگر از الگوی پیچیده‌ای فقط به‌خاطر اینکه نام شناخته‌شده‌ای دارد استفاده کنیم، ممکن است کد را دشوارتر کنیم.</p>
+<h2 id="۱۱-composition-pattern-71">۱۱. Composition Pattern</h2>
+<p>Composition یکی از مهم‌ترین الگوهای طراحی React است.</p>
+<p>در این روش، به‌جای ایجاد Componentهای بسیار بزرگ و دارای حالت‌های متعدد، Componentهای کوچک‌تر را در کنار یکدیگر قرار می‌دهیم.</p>
+<p>React به‌طور طبیعی از Composition پشتیبانی می‌کند.</p>
+<h3 id="۱۱-۱-composition-چیست-72">۱۱.۱. Composition چیست؟</h3>
+<p>Composition یعنی ساخت یک Component بزرگ‌تر از طریق ترکیب Componentهای کوچک‌تر.</p>
+<p>فرض کن می‌خواهیم یک پنل کارت محصول طراحی کنیم.</p>
+<p>این پنل از بخش‌های زیر تشکیل می‌شود:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تصویر محصول</li>
+<li>- نام محصول</li>
+<li>- قیمت</li>
+<li>- وضعیت موجودی</li>
+<li>- دکمه خرید</li>
+</ul>
+<p>به‌جای ساخت یک Component بسیار پیچیده که تمام رفتارها را در خود دارد، می‌توانیم اجزای کوچک‌تر را با یک ساختار مشترک ترکیب کنیم.</p>
+<h3 id="۱۱-۲-composition-در-برابر-inheritance-73">۱۱.۲. Composition در برابر Inheritance</h3>
+<p>در برنامه‌نویسی شی‌گرا، گاهی برای توسعه رفتار از Inheritance استفاده می‌شود.</p>
+<p>اما در React، Composition یکی از روش‌های اصلی توسعه و ترکیب Componentهاست.</p>
+<p>برای مثال، به‌جای ساخت یک کلاس پایه بسیار بزرگ برای تمام نوع کارت‌ها، می‌توانیم Componentهای مستقل را درون یک ساختار عمومی قرار دهیم.</p>
+<p>مستندات و اصول طراحی React نیز Composition را یکی از ویژگی‌های کلیدی معماری آن می‌دانند؛ زیرا امکان افزودن قابلیت به Componentها را بدون ایجاد تغییرات زنجیره‌ای در مصرف‌کنندگان فراهم می‌کند. React+1</p>
+<h3 id="۱۱-۳-انواع-composition-74">۱۱.۳. انواع Composition</h3>
+<p>الف) Children Composition
+در این روش، Component فرزندان خود را دریافت می‌کند.</p>
+<p>برای مثال، Modal می‌تواند مسئول موارد زیر باشد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نمایش پنجره</li>
+<li>- پس‌زمینه تاریک</li>
+<li>- مدیریت ساختار کلی</li>
+<li>- بستن پنجره</li>
+</ul>
+<p>اما محتوای داخل Modal توسط Component مصرف‌کننده تعیین شود.</p>
+<p>به این شکل Modal می‌تواند برای موارد مختلف استفاده شود.
+ب) Slot-Based Composition
+در این روش، قسمت‌های مختلف Component به‌صورت بخش‌های قابل‌جایگزینی طراحی می‌شوند.</p>
+<p>مثلاً یک Layout می‌تواند بخش‌های زیر را به‌عنوان Slot دریافت کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Header</li>
+<li>- Sidebar</li>
+<li>- Main Content</li>
+<li>- Footer</li>
+</ul>
+<p>در این حالت Layout مسئول ساختار کلی است و مصرف‌کننده محتوای هر قسمت را مشخص می‌کند.
+ج) Specialization
+در این روش، یک Component عمومی از طریق تنظیمات یا ترکیب با Componentهای دیگر به یک کاربرد خاص تبدیل می‌شود.</p>
+<p>برای مثال، Button عمومی می‌تواند در قالب PrimaryButton یا DangerButton برای کاربردهای مشخص استفاده شود.</p>
+<h3 id="۱۱-۴-مزایای-composition-75">۱۱.۴. مزایای Composition</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- انعطاف‌پذیری بالا</li>
+<li>- کاهش پیچیدگی Componentهای بزرگ</li>
+<li>- کاهش نیاز به Propهای متعدد</li>
+<li>- افزایش قابلیت استفاده مجدد</li>
+<li>- کاهش وابستگی به Inheritance</li>
+<li>- امکان ساخت APIهای قابل‌فهم‌تر</li>
+</ul>
+<h3 id="۱۱-۵-چه-زمانی-composition-مناسب-نیست-76">۱۱.۵. چه زمانی Composition مناسب نیست؟</h3>
+<p>اگر یک Component بسیار ساده فقط با چند Prop به‌خوبی قابل‌کنترل است، لزوماً نیازی به ایجاد ساختار Composition پیچیده نداریم.</p>
+<p>هدف این است که API Component برای مصرف‌کننده واضح و قابل‌استفاده باشد.</p>
+<h2 id="۱۲-compound-components-77">۱۲. Compound Components</h2>
+<p>Compound Components یا Componentهای ترکیبی، الگویی برای طراحی مجموعه‌ای از Componentهای مرتبط است که در کنار یکدیگر یک رابط یا رفتار کامل را تشکیل می‌دهند.</p>
+<p>این الگو معمولاً زمانی مفید است که یک Component اصلی چند بخش فرعی داشته باشد و بخواهیم مصرف‌کننده نحوه ترکیب آن‌ها را کنترل کند.</p>
+<h3 id="۱۲-۱-compound-components-چیست-78">۱۲.۱. Compound Components چیست؟</h3>
+<p>فرض کن یک سیستم Tab داریم.</p>
+<p>این سیستم شامل موارد زیر است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Tab Container</li>
+<li>- Tab List</li>
+<li>- Tab</li>
+<li>- Tab Panels</li>
+<li>- Tab Panel</li>
+</ul>
+<p>این بخش‌ها به هم وابسته‌اند.</p>
+<p>مثلاً Tab انتخاب‌شده باید با Tab Panel نمایش‌داده‌شده هماهنگ باشد.</p>
+<p>اگر هر بخش مستقل از دیگری State خودش را نگهداری کند، ممکن است هماهنگی آن‌ها دشوار شود.</p>
+<p>در Compound Components، یک Component اصلی مسئول مدیریت State مشترک است و Componentهای فرعی از همان State و رفتار استفاده می‌کنند.</p>
+<h3 id="۱۲-۲-نقش-context-در-compound-components-79">۱۲.۲. نقش Context در Compound Components</h3>
+<p>یکی از روش‌های معمول پیاده‌سازی این الگو استفاده از Context است.</p>
+<p>Component اصلی می‌تواند State و عملیات مشترک را در اختیار Componentهای فرعی قرار دهد.</p>
+<p>در نتیجه:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Tab انتخاب‌شده مشخص است.</li>
+<li>- Tabها وضعیت فعال یا غیرفعال خود را می‌دانند.</li>
+<li>- پنل مناسب نمایش داده می‌شود.</li>
+<li>- هماهنگی میان قسمت‌های مختلف در یک محدوده مدیریت می‌شود.</li>
+</ul>
+<h3 id="۱۲-۳-مثال-های-واقعی-compound-components-80">۱۲.۳. مثال‌های واقعی Compound Components</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- Tabs</li>
+<li>- Accordion</li>
+<li>- Dropdown Menu</li>
+<li>- Select</li>
+<li>- Dialog</li>
+<li>- Radio Group</li>
+<li>- Navigation Menu</li>
+<li>- Carousel</li>
+</ul>
+<h3 id="۱۲-۴-مزایای-compound-components-81">۱۲.۴. مزایای Compound Components</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- API قابل‌خواندن‌تر</li>
+<li>- کنترل بیشتر مصرف‌کننده بر ساختار UI</li>
+<li>- مدیریت مرکزی State مشترک</li>
+<li>- کاهش Propهای متعدد</li>
+<li>- امکان ترکیب انعطاف‌پذیر بخش‌ها</li>
+<li>- مناسب برای ساخت کتابخانه کامپوننت</li>
+</ul>
+<h3 id="۱۲-۵-محدودیت-ها-82">۱۲.۵. محدودیت‌ها</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- وابستگی Componentهای فرعی به Parent</li>
+<li>- پیچیدگی بیشتر در مدیریت Context</li>
+<li>- احتمال استفاده نادرست از Component فرعی خارج از محدوده Parent</li>
+<li>- نیاز به قرارداد مشخص میان اجزای ترکیب‌شده</li>
+</ul>
+<h3 id="۱۲-۶-تفاوت-compound-components-و-composition--83">۱۲.۶. تفاوت Compound Components و Composition معمولی</h3>
+<p>Composition یک مفهوم عمومی برای ترکیب Componentهاست.</p>
+<p>Compound Components یک الگوی خاص از Composition است که در آن چند Component مرتبط، یک API گروهی و هماهنگ ایجاد می‌کنند و معمولاً State یا رفتار مشترک دارند.</p>
+<h2 id="۱۳-higher-order-components-hoc-84">۱۳. Higher Order Components (HOC)</h2>
+<p>Higher Order Component یا HOC یکی از الگوهای قدیمی‌تر و مهم React برای استفاده مجدد از منطق Componentهاست.</p>
+<h3 id="۱۳-۱-hoc-چیست-85">۱۳.۱. HOC چیست؟</h3>
+<p>HOC یک تابع است که یک Component دریافت می‌کند و یک Component جدید با قابلیت‌های اضافه‌شده برمی‌گرداند.</p>
+<p>به‌عبارت دیگر، به‌جای تغییر مستقیم Component اصلی، یک Wrapper برای آن ایجاد می‌کنیم.</p>
+<p>برای مثال، فرض کن چند صفحه از برنامه فقط برای کاربران واردشده قابل‌مشاهده هستند.</p>
+<p>می‌توان یک HOC با مسئولیت بررسی وضعیت ورود طراحی کرد.</p>
+<p>این HOC Component اصلی را دریافت می‌کند و Component جدیدی می‌سازد که دسترسی به بخش موردنظر را مدیریت می‌کند.</p>
+<h3 id="۱۳-۲-hoc-چه-مسئله-ای-را-حل-می-کند-86">۱۳.۲. HOC چه مسئله‌ای را حل می‌کند؟</h3>
+<p>فرض کن چند Component باید رفتار مشترکی داشته باشند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ثبت اطلاعات Render</li>
+<li>- بررسی دسترسی</li>
+<li>- تزریق اطلاعات محیطی</li>
+<li>- اتصال به Store</li>
+<li>- مدیریت Subscription</li>
+<li>- افزودن قابلیت‌های مشترک</li>
+</ul>
+<p>به‌جای تکرار منطق در هر Component، HOC می‌تواند یک قابلیت را به چند Component اضافه کند.</p>
+<h3 id="۱۳-۳-ساختار-مفهومی-hoc-87">۱۳.۳. ساختار مفهومی HOC</h3>
+<table aria-label="ساختار مفهومی Higher Order Component" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><tbody><tr><th scope="row">Component اصلی</th><td>رفتار و UI اولیه</td></tr><tr><th scope="row">Higher Order Component</th><td>افزودن قابلیت یا منطق مشترک</td></tr><tr><th scope="row">Enhanced Component</th><td>Component جدید با قابلیت اضافه‌شده</td></tr></tbody></table>
+<h3 id="۱۳-۴-مثال-های-کاربرد-hoc-88">۱۳.۴. مثال‌های کاربرد HOC</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- دسترسی به Redux Store در الگوی قدیمی React-Redux</li>
+<li>- ثبت اطلاعات Component</li>
+<li>- افزودن قابلیت Localization</li>
+<li>- بررسی دسترسی</li>
+<li>- مدیریت Subscription</li>
+<li>- افزودن داده‌های عمومی به Props</li>
+</ul>
+<h3 id="۱۳-۵-محدودیت-های-hoc-89">۱۳.۵. محدودیت‌های HOC</h3>
+<p>الف) Wrapper Hell
+اگر چند HOC پشت سر هم یک Component را در بر بگیرند، ساختار درخت Componentها ممکن است پیچیده شود.
+ب) Prop Collision
+ممکن است چند HOC بخواهند یک Prop با نام یکسان به Component منتقل کنند.
+ج) Static Properties
+ویژگی‌های Static مربوط به Component اصلی ممکن است در نسخه Wrapper به‌طور خودکار منتقل نشوند.
+د) Ref Handling
+انتقال Ref به Component اصلی به طراحی مشخص نیاز دارد و همیشه به‌صورت خودکار اتفاق نمی‌افتد.
+هـ) دشواری Debugging
+ممکن است نام و زنجیره Wrapperها در DevTools باعث دشوارتر شدن تشخیص Component اصلی شود.</p>
+<h3 id="۱۳-۶-hoc-و-react-مدرن-90">۱۳.۶. HOC و React مدرن</h3>
+<p>با معرفی Hooks، بسیاری از کاربردهای قبلی HOC را می‌توان با Custom Hooks ساده‌تر پیاده‌سازی کرد.</p>
+<p>البته HOC کاملاً بی‌استفاده نشده و هنوز در بعضی کتابخانه‌ها و معماری‌های قدیمی وجود دارد.</p>
+<p>مستندات قدیمی رسمی React نیز توضیح می‌دهند که HOC یک الگوی حاصل از Composition است و در توسعه جدید React نسبت به گذشته کمتر استفاده می‌شود. React</p>
+<h3 id="۱۳-۷-چه-زمانی-از-hoc-استفاده-کنیم-91">۱۳.۷. چه زمانی از HOC استفاده کنیم؟</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- وقتی با کتابخانه‌ای کار می‌کنی که API آن مبتنی بر HOC است.</li>
+<li>- وقتی لازم است Componentهای مختلف از طریق Wrapper مشترک توسعه پیدا کنند.</li>
+<li>- وقتی باید یک قابلیت به Componentهای موجود اضافه شود، بدون آنکه بدنه آن‌ها تغییر کند.</li>
+<li>- وقتی سازگاری با معماری قدیمی پروژه اهمیت دارد.</li>
+</ul>
+<p>برای منطق Stateful جدید، معمولاً Custom Hooks را نیز باید به‌عنوان گزینه اول بررسی کرد.</p>
+<h2 id="۱۴-render-props-92">۱۴. Render Props</h2>
+<p>Render Props یک الگوی طراحی برای اشتراک‌گذاری منطق میان Componentهاست.</p>
+<p>در این روش، یک Component تابعی را از طریق Props دریافت می‌کند و این تابع مسئول تعیین بخشی از رابط کاربری است که باید نمایش داده شود.</p>
+<h3 id="۱۴-۱-render-props-چیست-93">۱۴.۱. Render Props چیست؟</h3>
+<p>فرض کن یک Component مسئول مدیریت موقعیت اشاره‌گر ماوس است.</p>
+<p>این Component مختصات ماوس را محاسبه می‌کند.</p>
+<p>اما نمی‌خواهد خودش درباره نمایش آن اطلاعات تصمیم بگیرد.</p>
+<p>می‌تواند اطلاعات را به یک تابع تحویل دهد تا Component مصرف‌کننده مشخص کند چه چیزی نمایش داده شود.</p>
+<p>در نتیجه منطق دریافت مختصات از منطق نمایش UI جدا می‌شود.</p>
+<h3 id="۱۴-۲-render-props-چه-مشکلی-را-حل-می-کند-94">۱۴.۲. Render Props چه مشکلی را حل می‌کند؟</h3>
+<p>فرض کن یک منطق مشترک داریم که چند Component مختلف به آن نیاز دارند.</p>
+<p>اما هر Component باید نتیجه آن منطق را به شکل متفاوتی نمایش دهد.</p>
+<p>Render Props اجازه می‌دهد:</p>
+<ul class="source-list" role="list">
+<li>- یک Component مسئول منطق باشد.</li>
+<li>- مصرف‌کننده تعیین کند خروجی چگونه Render شود.</li>
+<li>- رفتار مشترک، ظاهرهای متفاوت داشته باشد.</li>
+</ul>
+<h3 id="۱۴-۳-مثال-های-کاربرد-render-props-95">۱۴.۳. مثال‌های کاربرد Render Props</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- مدیریت وضعیت Mouse</li>
+<li>- مدیریت موقعیت Pointer</li>
+<li>- دسترسی به اطلاعات یک منبع مشترک</li>
+<li>- بعضی کتابخانه‌های قدیمی Data Fetching</li>
+<li>- کتابخانه‌های مدیریت فرم</li>
+<li>- برخی APIهای قدیمی React Router و سایر ابزارها</li>
+</ul>
+<h3 id="۱۴-۴-مزایای-render-props-96">۱۴.۴. مزایای Render Props</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- جداسازی منطق از نمایش</li>
+<li>- انعطاف در نحوه Render</li>
+<li>- امکان استفاده مجدد از رفتار</li>
+<li>- کنترل کامل مصرف‌کننده روی UI</li>
+<li>- امکان دریافت داده‌های جاری به‌عنوان آرگومان تابع</li>
+</ul>
+<h3 id="۱۴-۵-معایب-render-props-97">۱۴.۵. معایب Render Props</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- افزایش تو‌در‌تویی ساختار JSX</li>
+<li>- دشوارتر شدن خوانایی در بعضی ترکیب‌ها</li>
+<li>- امکان ایجاد Nested Functions متعدد</li>
+<li>- پیچیدگی در ترکیب چند منطق مشترک</li>
+</ul>
+<h3 id="۱۴-۶-render-props-و-custom-hooks-98">۱۴.۶. Render Props و Custom Hooks</h3>
+<p>امروزه بسیاری از کاربردهای Render Props را می‌توان با Custom Hooks پیاده‌سازی کرد.</p>
+<p>اما این دو دقیقاً یک کار انجام نمی‌دهند.</p>
+<p>Custom Hook منطق Stateful را از طریق مقدار بازگشتی در اختیار Component قرار می‌دهد.</p>
+<p>Render Props منطق و داده را در اختیار تابعی قرار می‌دهد که خود مصرف‌کننده مسئول تعیین محتوای Render‌شده است.</p>
+<p>در مستندات قدیمی React نیز توضیح داده شده که برای بسیاری از کاربردهای اشتراک منطق، Custom Hooks جایگزین ساده‌تری نسبت به Render Props شده‌اند. React+1</p>
+<h3 id="۱۴-۷-مقایسه-hoc-render-props-و-custom-hooks-99">۱۴.۷. مقایسه HOC، Render Props و Custom Hooks</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>HOC</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Render Props</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Custom Hook</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">ساختار</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Wrapper Component</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تابع Render در Props</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تابع Hook</td>
+</tr>
+<tr>
+<th scope="row">روش اشتراک منطق</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تزریق قابلیت به Component</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ارائه داده به تابع Render</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بازاستفاده از منطق Stateful</td>
+</tr>
+<tr>
+<th scope="row">تغییر در درخت Component</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً ایجاد Wrapper</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً ایجاد Component میزبان</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خیر</td>
+</tr>
+<tr>
+<th scope="row">کنترل UI</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>توسط Component تقویت‌شده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>توسط تابع مصرف‌کننده</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>توسط Component فراخواننده</td>
+</tr>
+<tr>
+<th scope="row">پیچیدگی تو‌در‌تویی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>امکان‌پذیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ممکن است زیاد شود</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً کمتر</td>
+</tr>
+<tr>
+<th scope="row">کاربرد در React مدرن</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محدودتر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>خاص و کمتر رایج</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بسیار رایج</td>
+</tr>
+</tbody></table>
+<p>نکته مصاحبه: HOC و Render Props را باید بشناسی، حتی اگر در پروژه‌های جدید بیشتر از Custom Hooks و Composition استفاده کنی.</p>
+<h2 id="۱۵-custom-hooks-در-برابر-hoc-و-render-props-100">۱۵. Custom Hooks در برابر HOC و Render Props</h2>
+<p>این سه الگو پاسخ‌های متفاوتی به مسئله Reusability می‌دهند.</p>
+<p>فرض کن چند Component به منطق مشترک اتصال اینترنت نیاز دارند.</p>
+<p>می‌توانیم:</p>
+<ul class="source-list" role="list">
+<li>- از HOC استفاده کنیم و Componentها را با Wrapper تقویت کنیم.</li>
+<li>- از Render Props استفاده کنیم و اطلاعات اتصال را به تابع Render تحویل دهیم.</li>
+<li>- از Custom Hook استفاده کنیم و منطق وضعیت اتصال را درون Component مصرف کنیم.</li>
+</ul>
+<p>در React مدرن، Custom Hooks معمولاً ساده‌ترین انتخاب برای اشتراک‌گذاری منطق Stateful هستند.</p>
+<p>اما در کتابخانه‌های Component، APIهای Composition و Compound Components ممکن است تجربه مصرف بهتری ایجاد کنند.</p>
+<p>پس نباید تمام الگوهای طراحی را با هدف جایگزین کردن یکدیگر در نظر بگیریم؛ هرکدام مسئله خاصی را حل می‌کنند.</p>
+<h2 id="۱۶-dependency-management-101">۱۶. Dependency Management</h2>
+<p>Dependency Management به مدیریت وابستگی‌های پروژه گفته می‌شود.</p>
+<p>در پروژه React، معمولاً از کتابخانه‌ها و ابزارهای مختلفی استفاده می‌کنیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- React</li>
+<li>- React DOM</li>
+<li>- React Router</li>
+<li>- TanStack Query</li>
+<li>- Zustand</li>
+<li>- Axios</li>
+<li>- Zod</li>
+<li>- ابزارهای Build</li>
+<li>- ابزارهای تست</li>
+<li>- ابزارهای Lint و Format</li>
+</ul>
+<p>هرکدام از این موارد می‌توانند به کتابخانه‌های دیگری وابسته باشند.</p>
+<p>بنابراین مدیریت وابستگی‌ها فقط نصب Package نیست؛ بلکه به سازگاری نسخه‌ها، امنیت، حجم Bundle و امکان نگهداری پروژه نیز مربوط می‌شود.</p>
+<h3 id="۱۶-۱-چرا-dependency-management-مهم-است-102">۱۶.۱. چرا Dependency Management مهم است؟</h3>
+<p>اگر تعداد زیادی کتابخانه بدون برنامه به پروژه اضافه کنیم، ممکن است با این مشکلات مواجه شویم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- افزایش حجم Bundle</li>
+<li>- وجود وابستگی‌های تکراری</li>
+<li>- تعارض نسخه‌ها</li>
+<li>- ناسازگاری Packageها</li>
+<li>- آسیب‌پذیری امنیتی</li>
+<li>- دشواری ارتقای نسخه</li>
+<li>- افزایش زمان Build</li>
+<li>- دشوار شدن نگهداری پروژه</li>
+</ul>
+<h3 id="۱۶-۲-انواع-dependencies-در-npm-103">۱۶.۲. انواع Dependencies در npm</h3>
+<p>در مدیریت Package با npm، چند دسته وابستگی مهم وجود دارد.
+الف) dependencies
+کتابخانه‌هایی هستند که برای اجرای برنامه در محیط Production موردنیازند.</p>
+<p>مثال مفهومی:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- React</li>
+<li>- React DOM</li>
+<li>- کتابخانه Router</li>
+<li>- کتابخانه State Management</li>
+<li>- کتابخانه Data Fetching</li>
+</ul>
+<p>ب) devDependencies
+ابزارهایی هستند که در فرآیند توسعه، تست، بررسی کیفیت یا Build موردنیازند، اما معمولاً جزء وابستگی‌های اجرای برنامه در Production نیستند.</p>
+<p>مثلاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- TypeScript</li>
+<li>- ESLint</li>
+<li>- Prettier</li>
+<li>- ابزارهای تست</li>
+<li>- ابزارهای Build</li>
+</ul>
+<p>ج) peerDependencies
+این نوع وابستگی برای زمانی کاربرد دارد که یک Package به حضور کتابخانه میزبان نیاز دارد و باید سازگاری خود با نسخه مشخصی از آن را اعلام کند.</p>
+<p>مثلاً یک کتابخانه Component ممکن است انتظار داشته باشد پروژه مصرف‌کننده نسخه سازگاری از React را نصب کرده باشد.
+د) optionalDependencies
+وابستگی‌هایی هستند که نصب یا استفاده از آن‌ها در بعضی شرایط اختیاری است و شکست نصب آن‌ها لزوماً نباید کل فرآیند نصب را متوقف کند.</p>
+<p>این دسته‌بندی‌ها در مستندات رسمی npm توضیح داده شده‌اند. npm Docs+1</p>
+<h3 id="۱۶-۳-semantic-versioning-104">۱۶.۳. Semantic Versioning</h3>
+<p>Semantic Versioning یا SemVer روشی استاندارد برای شماره‌گذاری نسخه Packageهاست.</p>
+<p>نسخه معمولاً از سه بخش تشکیل می‌شود:</p><p>MAJOR . MINOR . PATCH</p><p>MAJOR</p>
+<p>تغییر ناسازگار</p><p>MINOR</p>
+<p>قابلیت جدید سازگار</p><p>PATCH</p>
+<p>رفع اشکال سازگار</p><p>برای مثال، اگر نسخه یک Package برابر ۲.۴.۳ باشد:</p>
+<ul class="source-list" role="list">
+<li>- افزایش MAJOR می‌تواند نشان‌دهنده تغییر ناسازگار باشد.</li>
+<li>- افزایش MINOR می‌تواند نشان‌دهنده افزودن قابلیت سازگار باشد.</li>
+<li>- افزایش PATCH معمولاً نشان‌دهنده رفع اشکال سازگار است.</li>
+</ul>
+<p>این قواعد در Semantic Versioning تعریف شده‌اند. npm Docs</p>
+<h3 id="۱۶-۴-تفاوت-caret-و-tilde-105">۱۶.۴. تفاوت Caret و Tilde</h3>
+<p>در تعریف محدوده نسخه Packageها، دو نشانه رایج وجود دارند:</p>
+<p>Caret</p>
+<p>معمولاً اجازه دریافت نسخه‌های سازگار در همان محدوده Major را می‌دهد.</p>
+<p>Tilde</p>
+<p>معمولاً اجازه دریافت نسخه‌های Patch در محدوده Minor مشخص را می‌دهد.</p>
+<p>تفسیر دقیق این محدوده‌ها به نسخه و قواعد SemVer وابسته است؛ بنابراین در پروژه‌های مهم، نباید صرفاً به علامت نسخه اعتماد کنیم و باید تغییرات واقعی Releaseها را بررسی کنیم.</p>
+<h3 id="۱۶-۵-package-json-و-package-lock-json-106">۱۶.۵. package.json و package-lock.json</h3>
+<p>این دو فایل نقش متفاوتی دارند.</p>
+<p>package.json</p>
+<p>مشخص می‌کند پروژه به چه Packageهایی و چه محدوده نسخه‌هایی نیاز دارد.</p>
+<p>package-lock.json</p>
+<p>ساختار دقیق Dependency Tree و نسخه‌های نصب‌شده را ثبت می‌کند.</p>
+<p>هدف Lock File این است که اعضای تیم، محیط CI و سرور Deployment تا حد امکان Dependencyهای یکسانی نصب کنند.</p>
+<p>به همین دلیل Lock File معمولاً باید در Source Control قرار بگیرد.</p>
+<p>دستور نصب مبتنی بر Lock File در npm نیز برای نصب قابل‌تکرار، کاربرد مهمی دارد. npm Docs+1</p>
+<h3 id="۱۶-۶-dependency-conflicts-107">۱۶.۶. Dependency Conflicts</h3>
+<p>فرض کن دو کتابخانه به نسخه‌های ناسازگار از یک Dependency نیاز دارند.</p>
+<p>ممکن است npm در زمان نصب با تعارض مواجه شود یا ساختار Dependency متفاوتی ایجاد کند.</p>
+<p>در این شرایط باید:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- محدوده نسخه‌ها را بررسی کنیم.</li>
+<li>- Peer Dependencyها را بررسی کنیم.</li>
+<li>- سازگاری نسخه‌ها را بخوانیم.</li>
+<li>- تغییرات Breaking را بررسی کنیم.</li>
+<li>- در صورت نیاز نسخه‌ها را به‌صورت هماهنگ ارتقا دهیم.</li>
+</ul>
+<p>استفاده عجولانه از گزینه‌هایی که تعارض Peer Dependency را نادیده می‌گیرند، ممکن است مشکل واقعی سازگاری را پنهان کند.</p>
+<h3 id="۱۶-۷-dependency-auditing-108">۱۶.۷. Dependency Auditing</h3>
+<p>مدیریت وابستگی‌ها شامل بررسی امنیتی نیز می‌شود.</p>
+<p>در پروژه حرفه‌ای باید:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Packageهای بدون استفاده حذف شوند.</li>
+<li>- نسخه‌های قدیمی و آسیب‌پذیر بررسی شوند.</li>
+<li>- وابستگی‌های غیرضروری به پروژه اضافه نشوند.</li>
+<li>- تغییرات Packageها در Pull Request بررسی شوند.</li>
+<li>- کتابخانه‌های حساس از نظر نگهداری و امنیت ارزیابی شوند.</li>
+<li>- Dependency Tree در CI کنترل شود.</li>
+</ul>
+<h3 id="۱۶-۸-direct-و-transitive-dependencies-109">۱۶.۸. Direct و Transitive Dependencies</h3>
+<table aria-label="مقایسه وابستگی مستقیم و غیرمستقیم" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><tbody><tr><th scope="row">Direct Dependency</th><td>Packageای است که پروژه مستقیماً به آن وابسته است.</td></tr><tr><th scope="row">Transitive Dependency</th><td>Packageای است که یکی از وابستگی‌های مستقیم یا غیرمستقیم پروژه برای کار کردن به آن نیاز دارد.</td></tr></tbody></table>
+<p>ممکن است یک پروژه مستقیماً یک کتابخانه را نصب کرده باشد، اما چند ده Package دیگر نیز به‌صورت غیرمستقیم وارد Dependency Tree شوند.</p>
+<p>بنابراین اضافه کردن یک Package فقط یک نصب ساده نیست؛ ممکن است روی کل گراف وابستگی‌های برنامه اثر بگذارد.</p>
+<h2 id="۱۷-clean-code-در-react-110">۱۷. Clean Code در React</h2>
+<p>Clean Code یا کد تمیز، کدی است که خواندن، فهمیدن، تغییر دادن و تست کردن آن آسان باشد.</p>
+<p>کد تمیز الزاماً کوتاه‌ترین کد یا دارای بیشترین تعداد Abstraction نیست.</p>
+<p>هدف آن کاهش پیچیدگی غیرضروری و افزایش شفافیت است.</p>
+<h3 id="۱۷-۱-ویژگی-های-clean-code-111">۱۷.۱. ویژگی‌های Clean Code</h3>
+<p>الف) نام‌گذاری معنادار
+نام Component، Hook، تابع و متغیر باید هدف و مسئولیت آن را مشخص کند.</p>
+<p>مثلاً نامی که نشان دهد یک Component وظیفه نمایش وضعیت سفارش را دارد، از یک نام عمومی و مبهم بهتر است.</p>
+<p>نام‌گذاری مناسب باعث می‌شود توسعه‌دهنده برای فهم کارکرد یک بخش مجبور نباشد تمام پیاده‌سازی آن را بررسی کند.
+ب) توابع و Componentهای با مسئولیت مشخص
+هر تابع یا Component بهتر است یک هدف اصلی و قابل‌درک داشته باشد.</p>
+<p>اگر یک Component هم‌زمان اطلاعات دریافت کند، محاسبات مالی انجام دهد، مجوزها را بررسی کند و چند نوع UI مختلف بسازد، احتمالاً مسئولیت‌های آن بیش‌ازحد گسترده شده‌اند.
+ج) پرهیز از تکرار غیرضروری
+اگر یک منطق مشخص در چند نقطه تکرار می‌شود، باید بررسی کنیم آیا می‌توان آن را در یک تابع، Hook یا Component مشترک قرار داد.</p>
+<p>البته هر شباهتی به معنی یکسان بودن دو مفهوم نیست. گاهی دو بخش فقط از نظر ظاهری مشابه‌اند اما منطق دامنه متفاوتی دارند.
+د) پرهیز از پیچیدگی غیرضروری
+یک Abstraction زمانی مفید است که فهم یا تغییر برنامه را آسان‌تر کند.</p>
+<p>اگر برای یک عملیات ساده، چندین لایه واسطه ایجاد کنیم، ممکن است کد پیچیده‌تر شود.
+هـ) مدیریت صحیح Side Effectها
+در React، Render باید قابل‌پیش‌بینی و تا حد امکان Pure باشد.</p>
+<p>عملیات جانبی نباید باعث تغییر منابع خارجی در زمان Render شوند.</p>
+<p>برای مثال، درخواست شبکه، ثبت رویداد یا تغییر داده خارجی باید در محل مناسب مانند Event Handler یا Effect انجام شود.</p>
+<p>React نیز تأکید می‌کند که Pure بودن Componentها و Hookها درک، Debug و بهینه‌سازی برنامه را آسان‌تر می‌کند. React+1</p>
+<h3 id="۱۷-۲-clean-code-در-componentها-112">۱۷.۲. Clean Code در Componentها</h3>
+<p>یک Component تمیز معمولاً:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Props واضحی دارد.</li>
+<li>- مسئولیت قابل‌تشخیصی دارد.</li>
+<li>- منطق نامرتبط را در خود جمع نمی‌کند.</li>
+<li>- داده‌های Props و State را مستقیماً تغییر نمی‌دهد.</li>
+<li>- رفتارهای جانبی را در محل مناسب مدیریت می‌کند.</li>
+<li>- بخش‌های قابل‌ترکیب را با Composition سازمان‌دهی می‌کند.</li>
+<li>- از شرط‌های پیچیده و تو در تو تا حد امکان دوری می‌کند.</li>
+<li>- Stateهای مشتق‌شده و تکراری غیرضروری نگهداری نمی‌کند.</li>
+</ul>
+<h3 id="۱۷-۳-clean-code-در-مدیریت-شرط-ها-113">۱۷.۳. Clean Code در مدیریت شرط‌ها</h3>
+<p>گاهی Component دارای چندین شرط تو در تو برای نمایش بخش‌های مختلف است.</p>
+<p>این وضعیت فهم منطق UI را دشوار می‌کند.</p>
+<p>برای بهبود آن می‌توانیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- شرایط را به توابع کوچک‌تر منتقل کنیم.</li>
+<li>- وضعیت‌های UI را صریح‌تر تعریف کنیم.</li>
+<li>- Componentهای نمایشی مستقل ایجاد کنیم.</li>
+<li>- منطق دامنه را از JSX جدا کنیم.</li>
+<li>- حالت‌های غیرمعتبر را زودتر مشخص کنیم.</li>
+</ul>
+<h3 id="۱۷-۴-clean-code-و-error-handling-114">۱۷.۴. Clean Code و Error Handling</h3>
+<p>خطاها باید در لایه مناسب مدیریت شوند.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- خطای اعتبارسنجی فرم در محدوده فرم</li>
+<li>- خطای API در لایه درخواست و Application</li>
+<li>- خطای Render در Error Boundary</li>
+<li>- خطای مجوز در جریان دسترسی</li>
+<li>- خطای غیرمنتظره در سیستم گزارش خطا</li>
+</ul>
+<p>مدیریت تمام این موارد با یک پیام عمومی و بدون تفکیک، کد تمیزی ایجاد نمی‌کند.</p>
+<h3 id="۱۷-۵-clean-code-و-testing-115">۱۷.۵. Clean Code و Testing</h3>
+<p>کدی که مسئولیت‌های مشخص دارد معمولاً تست‌پذیرتر است.</p>
+<p>برای مثال، یک تابع خالص برای محاسبه هزینه سفارش راحت‌تر از Componentی است که هم‌زمان به API، Global Store و DOM وابسته است.</p>
+<p>بنابراین Testability یکی از نشانه‌های مهم طراحی مناسب است.</p>
+<h3 id="۱۷-۶-اشتباهات-رایج-در-برداشت-از-clean-code-116">۱۷.۶. اشتباهات رایج در برداشت از Clean Code</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- کوتاه کردن بیش‌ازحد نام‌ها</li>
+<li>- ایجاد فایل برای هر چند خط کد</li>
+<li>- ساخت Component برای هر عنصر کوچک</li>
+<li>- افزودن Abstraction بدون نیاز واقعی</li>
+<li>- تکرار منطق با نام‌های متفاوت</li>
+<li>- استفاده از شرط‌های پیچیده در JSX</li>
+<li>- مخفی کردن منطق مهم در Utilityهای عمومی</li>
+<li>- نگهداری چند نسخه از یک داده</li>
+<li>- ایجاد وابستگی‌های غیرضروری میان Featureها</li>
+</ul>
+<h2 id="۱۸-solid-principles-در-frontend-117">۱۸. SOLID Principles در Frontend</h2>
+<p>SOLID مجموعه‌ای از پنج اصل طراحی نرم‌افزار شی‌گراست که برای کاهش وابستگی، افزایش انعطاف‌پذیری و بهبود نگهداری سیستم‌ها معرفی شده‌اند.</p>
+<p>این اصول فقط مخصوص Backend یا زبان‌های شی‌گرا نیستند. می‌توانیم بسیاری از ایده‌های آن‌ها را در طراحی Componentها، Hookها و ماژول‌های React نیز به‌کار ببریم.</p>
+<p>البته باید توجه کنیم که React مبتنی بر Component، Function و Composition است؛ بنابراین SOLID را نباید به‌صورت مکانیکی و بدون توجه به مدل React اجرا کنیم.</p>
+<h3 id="۱۸-۱-s-single-responsibility-principle-118">۱۸.۱. S — Single Responsibility Principle</h3>
+<p>اصل اول</p><p>Single Responsibility Principle — SRP</p>
+<p>هر واحد نرم‌افزاری باید یک مسئولیت اصلی داشته باشد و دلیل مشخصی برای تغییر آن وجود داشته باشد.
+مفهوم در React
+فرض کن Component ثبت سفارش مسئول تمام موارد زیر باشد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نمایش فرم</li>
+<li>- اعتبارسنجی</li>
+<li>- دریافت اطلاعات از API</li>
+<li>- محاسبه قیمت</li>
+<li>- بررسی موجودی</li>
+<li>- مدیریت پرداخت</li>
+<li>- تولید فاکتور</li>
+<li>- نمایش پیام نتیجه</li>
+</ul>
+<p>چنین Componentی مسئولیت‌های متعددی دارد.</p>
+<p>اگر قوانین پرداخت تغییر کنند، ممکن است مجبور شویم همان Component را تغییر دهیم.</p>
+<p>اگر طراحی فرم عوض شود، باز هم همان Component تغییر می‌کند.</p>
+<p>در نتیجه یک واحد کد به دلایل مختلف و نامرتبط تغییر می‌کند.
+راهکار مناسب
+می‌توان مسئولیت‌ها را به بخش‌های مشخص‌تر تقسیم کرد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Component نمایش فرم</li>
+<li>- Hook مدیریت فرم</li>
+<li>- تابع محاسبات تجاری</li>
+<li>- سرویس ارتباط با Backend</li>
+<li>- Component نمایش خلاصه سفارش</li>
+<li>- بخش هماهنگ‌کننده فرآیند ثبت سفارش</li>
+</ul>
+<p>نکته مهم
+SRP به معنی آن نیست که هر Component فقط یک عنصر HTML داشته باشد.</p>
+<p>یک Component می‌تواند چندین عنصر UI را نمایش دهد، به شرط اینکه همگی در راستای یک مسئولیت مشخص باشند.</p>
+<h3 id="۱۸-۲-o-open-closed-principle-119">۱۸.۲. O — Open/Closed Principle</h3>
+<p>اصل دوم</p><p>Open/Closed Principle — OCP</p>
+<p>یک واحد نرم‌افزاری باید برای توسعه باز و برای تغییرات مخرب در ساختار موجود بسته باشد.</p>
+<p>یعنی بتوانیم قابلیت‌های جدید را با حداقل تغییر در بخش‌های پایدار سیستم اضافه کنیم.
+مفهوم در React
+فرض کن یک سیستم Notification داریم.</p>
+<p>در ابتدا فقط پیام موفقیت و خطا را نمایش می‌دهد.</p>
+<p>بعداً نیاز پیدا می‌کنیم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- پیام هشدار</li>
+<li>- پیام اطلاعاتی</li>
+<li>- پیام در حال پردازش</li>
+<li>- پیام همراه دکمه اقدام</li>
+</ul>
+<p>اگر برای هر حالت جدید مجبور باشیم قسمت‌های مختلف برنامه را تغییر دهیم، طراحی انعطاف کافی ندارد.</p>
+<p>با یک API مناسب و امکان توسعه از طریق Props یا Composition، می‌توان رفتارهای جدید را اضافه کرد بدون اینکه مصرف‌کنندگان قبلی دچار تغییرات گسترده شوند.
+راهکارهای رایج</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Composition</li>
+<li>- Componentهای قابل‌گسترش</li>
+<li>- Strategy Pattern</li>
+<li>- تنظیمات مبتنی بر Props</li>
+<li>- Adapterها</li>
+<li>- Extension Pointهای مشخص</li>
+</ul>
+<p>مثال مفهومی
+یک ProductCard عمومی داریم.</p>
+<p>بعداً نوع جدیدی از کارت برای محصولات عمده نیاز می‌شود.</p>
+<p>به‌جای تغییر منطق تمام کارت‌های قبلی، می‌توانیم قابلیت جدید را با Composition یا یک Variant مشخص اضافه کنیم.
+نکته مهم
+OCP به معنی جلوگیری از هر نوع تغییر نیست. هدف این است که تغییر قابلیت جدید، بخش‌های مستقل و پایدار سیستم را بی‌دلیل تحت تأثیر قرار ندهد.</p>
+<h3 id="۱۸-۳-l-liskov-substitution-principle-120">۱۸.۳. L — Liskov Substitution Principle</h3>
+<p>اصل سوم</p><p>Liskov Substitution Principle — LSP</p>
+<p>اگر یک نوع، جایگزین نوع دیگری معرفی شده است، استفاده از نوع جایگزین نباید باعث شکستن قرارداد و انتظارهای مصرف‌کننده شود.
+مفهوم در React
+فرض کن یک Component عمومی به نام Button داریم که انتظار می‌رود:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- یک عنوان یا محتوا نمایش دهد.</li>
+<li>- قابلیت کلیک داشته باشد.</li>
+<li>- حالت غیرفعال را پشتیبانی کند.</li>
+<li>- رفتار قابل‌پیش‌بینی داشته باشد.</li>
+</ul>
+<p>حالا یک نوع خاص از Button طراحی می‌کنیم.</p>
+<p>این نوع جایگزین باید همچنان قرارداد پایه را رعایت کند.</p>
+<p>برای مثال، اگر نسخه جدید Button برخلاف قرارداد اصلی، در حالت Disabled همچنان عملیات کلیک را اجرا کند، جایگزین مناسبی نیست.
+مثال دیگری از قرارداد Component
+فرض کن یک Component عمومی برای نمایش فهرست داده‌ها طراحی شده است.</p>
+<p>مصرف‌کننده انتظار دارد:</p>
+<ul class="source-list" role="list">
+<li>- Empty State در شرایط نبود داده مشخص باشد.</li>
+<li>- داده‌های ورودی بدون تغییر ناخواسته باقی بمانند.</li>
+<li>- Callback انتخاب آیتم مطابق قرارداد اجرا شود.</li>
+</ul>
+<p>نسخه تخصصی‌تر List باید این انتظارات را حفظ کند.
+نکته در React
+LSP بیشتر یک اصل درباره رفتار و قرارداد جایگزین‌هاست.</p>
+<p>در طراحی React، این موضوع در Props، Component API، Composition و قرارداد TypeScript اهمیت پیدا می‌کند.</p>
+<h3 id="۱۸-۴-i-interface-segregation-principle-121">۱۸.۴. I — Interface Segregation Principle</h3>
+<p>اصل چهارم</p><p>Interface Segregation Principle — ISP</p>
+<p>مصرف‌کننده نباید مجبور باشد به قابلیت‌هایی وابسته شود که به آن‌ها نیاز ندارد.
+مفهوم در React
+فرض کن یک Component بسیار عمومی طراحی کرده‌ایم که ۳۰ Prop دارد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- اطلاعات محصول</li>
+<li>- اطلاعات کاربر</li>
+<li>- اطلاعات سفارش</li>
+<li>- تنظیمات مالی</li>
+<li>- وضعیت ارسال</li>
+<li>- تنظیمات نمایش</li>
+<li>- گزینه‌های نمودار</li>
+<li>- رفتار فرم</li>
+</ul>
+<p>اما Component در یک موقعیت خاص فقط به نام و قیمت محصول نیاز دارد.</p>
+<p>این طراحی نشان می‌دهد قرارداد Component بیش‌ازحد بزرگ شده است.
+راهکار مناسب
+بهتر است Componentهای تخصصی‌تر یا APIهای کوچک‌تر طراحی کنیم.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ProductSummary</li>
+<li>- ProductPrice</li>
+<li>- ProductStock</li>
+<li>- ProductActions</li>
+</ul>
+<p>البته این به معنی تجزیه اجباری تمام Componentها نیست؛ مسئله این است که مصرف‌کنندگان مجبور نباشند به اطلاعات و قراردادهای نامرتبط وابسته شوند.
+ISP در Custom Hooks
+همین اصل درباره Hookها هم کاربرد دارد.</p>
+<p>فرض کن یک Hook بسیار بزرگ داریم که:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Theme</li>
+<li>- Auth</li>
+<li>- API</li>
+<li>- Notifications</li>
+<li>- Permissions</li>
+<li>- User Profile</li>
+</ul>
+<p>را هم‌زمان مدیریت می‌کند.</p>
+<p>بهتر است مسئولیت‌های آن تفکیک شوند تا هر مصرف‌کننده فقط به قابلیت موردنیازش دسترسی داشته باشد.</p>
+<h3 id="۱۸-۵-d-dependency-inversion-principle-122">۱۸.۵. D — Dependency Inversion Principle</h3>
+<p>اصل پنجم</p><p>Dependency Inversion Principle — DIP</p>
+<p>ماژول‌های سطح بالا نباید به جزئیات سطح پایین وابسته باشند؛ هر دو باید به قراردادها یا Abstractionهای پایدار وابسته باشند.
+مفهوم در React
+فرض کن Component نمایش فهرست محصولات مستقیماً به جزئیات Axios وابسته باشد.</p>
+<p>یعنی Component خودش بداند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- URL API چیست؟</li>
+<li>- Header چگونه تنظیم می‌شود؟</li>
+<li>- خطای Axios چه ساختاری دارد؟</li>
+<li>- پاسخ Backend چطور پردازش می‌شود؟</li>
+</ul>
+<p>در این حالت UI به جزئیات پیاده‌سازی ارتباط شبکه وابسته شده است.</p>
+<p>اگر بعدها Axios را با Fetch جایگزین کنیم، ممکن است لازم باشد Componentهای زیادی تغییر کنند.
+راهکار مناسب
+می‌توان یک لایه API یا Repository در نظر گرفت.</p>
+<p>Component فقط به یک قرارداد مشخص برای دریافت محصولات وابسته باشد.</p>
+<p>در این ساختار:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- UI مسئول نمایش است.</li>
+<li>- Hook مسئول هماهنگی رفتار React است.</li>
+<li>- API Service مسئول ارتباط خارجی است.</li>
+<li>- Backend مسئول منطق و داده اصلی است.</li>
+</ul>
+<p>با این معماری، تغییر کتابخانه HTTP الزاماً باعث تغییر Componentهای نمایشی نمی‌شود.
+مثال در تست
+فرض کن Component باید فهرست محصولات را نمایش دهد.</p>
+<p>برای تست آن، لازم نیست حتماً Backend واقعی و اتصال شبکه در دسترس باشند.</p>
+<p>می‌توانیم منبع داده را در سطح مناسب Mock یا جایگزین کنیم.</p>
+<p>این امکان نتیجه طراحی با وابستگی کمتر است.</p>
+<h3 id="۱۸-۶-جمع-بندی-پنج-اصل-solid-123">۱۸.۶. جمع‌بندی پنج اصل SOLID</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">اصل</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>سؤال اصلی</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>کاربرد در React</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">SRP</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>این واحد چند مسئولیت دارد؟</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Component و Hook با مسئولیت مشخص</td>
+</tr>
+<tr>
+<th scope="row">OCP</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>چطور قابلیت جدید اضافه کنم بدون تغییرات گسترده؟</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Composition و API قابل‌گسترش</td>
+</tr>
+<tr>
+<th scope="row">LSP</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>آیا جایگزین قرارداد اصلی را حفظ می‌کند؟</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Componentهای سازگار با قرارداد مشترک</td>
+</tr>
+<tr>
+<th scope="row">ISP</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>آیا مصرف‌کننده به قابلیت‌های غیرضروری وابسته است؟</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Props و Hookهای کوچک‌تر</td>
+</tr>
+<tr>
+<th scope="row">DIP</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>آیا منطق UI به جزئیات زیرساخت وابسته است؟</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>جدا کردن UI از API و Infrastructure</td>
+</tr>
+</tbody></table>
+<h3 id="۱۸-۷-آیا-solid-باید-در-تمام-componentها-اجرا--124">۱۸.۷. آیا SOLID باید در تمام Componentها اجرا شود؟</h3>
+<p>این اصول راهنمای طراحی‌اند، نه فرمولی برای تولید تعداد زیادی لایه.</p>
+<p>اگر برای یک Component ساده مجبور شویم پنج Interface، چند Adapter و چند Factory بسازیم، احتمالاً بیش‌ازحد مهندسی کرده‌ایم.</p>
+<p>در React باید از SOLID برای کاهش وابستگی و بهبود نگهداری استفاده کنیم، نه برای پیچیده کردن ساختار.</p>
+<h2 id="۱۹-scalability-و-maintainability-125">۱۹. Scalability و Maintainability</h2>
+<p>این دو مفهوم از مهم‌ترین معیارهای سنجش کیفیت معماری پروژه هستند.</p>
+<p>یک پروژه ممکن است امروز به‌درستی کار کند، اما با اضافه شدن Featureهای جدید، توسعه آن بسیار دشوار شود.</p>
+<p>معماری مناسب باید بتواند رشد پروژه را بدون افزایش غیرقابل‌کنترل پیچیدگی پشتیبانی کند.</p>
+<h3 id="۱۹-۱-scalability-چیست-126">۱۹.۱. Scalability چیست؟</h3>
+<p>Scalability یا مقیاس‌پذیری در معماری Frontend یعنی ساختار برنامه بتواند با افزایش اندازه و پیچیدگی، همچنان قابل‌توسعه و قابل‌استفاده باقی بماند.</p>
+<p>این رشد می‌تواند به شکل‌های مختلف رخ دهد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- افزایش تعداد Componentها</li>
+<li>- افزایش تعداد صفحات</li>
+<li>- اضافه شدن Featureهای جدید</li>
+<li>- افزایش تعداد توسعه‌دهندگان</li>
+<li>- افزایش حجم کد</li>
+<li>- افزایش پیچیدگی منطق کسب‌وکار</li>
+<li>- اضافه شدن سرویس‌های خارجی</li>
+<li>- افزایش نیازهای Performance</li>
+</ul>
+<p>نکته مهم: Scalability فقط به معنی سرعت بیشتر یا پشتیبانی از کاربران بیشتر نیست؛ در معماری نرم‌افزار باید رشد ساختاری و سازمانی سیستم را نیز در نظر بگیریم.</p>
+<h3 id="۱۹-۲-انواع-scalability-در-frontend-127">۱۹.۲. انواع Scalability در Frontend</h3>
+<p>الف) Feature Scalability
+یعنی اضافه شدن قابلیت‌های جدید بدون نیاز به بازنویسی گسترده بخش‌های قبلی.</p>
+<p>مثلاً اضافه شدن ماژول تعمیرات به فروشگاه نباید تمام منطق فروش محصولات را تحت تأثیر قرار دهد.
+ب) Team Scalability
+یعنی چند تیم بتوانند هم‌زمان روی Featureهای مستقل کار کنند.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تیم محصولات</li>
+<li>- تیم سفارش‌ها</li>
+<li>- تیم پرداخت</li>
+<li>- تیم تعمیرات</li>
+</ul>
+<p>هر تیم باید محدوده مسئولیت و قراردادهای مشخصی داشته باشد.
+ج) Code Scalability
+یعنی ساختار فایل‌ها، Componentها و ماژول‌ها با افزایش کد همچنان قابل‌فهم باقی بماند.
+د) Performance Scalability
+یعنی برنامه با افزایش حجم داده و پیچیدگی تعاملات، عملکرد قابل‌قبولی داشته باشد.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تقسیم کد</li>
+<li>- Virtualization</li>
+<li>- Memoization مناسب</li>
+<li>- جلوگیری از Re-render غیرضروری</li>
+<li>- مدیریت مناسب Cache</li>
+<li>- بهینه‌سازی Assetها</li>
+</ul>
+<p>هـ) Architectural Scalability
+یعنی معماری برنامه امکان تفکیک بهتر سرویس‌ها، Featureها یا حتی اپلیکیشن‌های مستقل را در صورت نیاز فراهم کند.</p>
+<h3 id="۱۹-۳-maintainability-چیست-128">۱۹.۳. Maintainability چیست؟</h3>
+<p>Maintainability یا نگهداری‌پذیری یعنی بتوانیم برنامه را به‌آسانی بررسی، اصلاح، توسعه و رفع اشکال کنیم.</p>
+<p>یک برنامه Maintainable باید بتواند تغییرات جدید را با ریسک و هزینه منطقی بپذیرد.</p>
+<h3 id="۱۹-۴-ویژگی-های-برنامه-maintainable-129">۱۹.۴. ویژگی‌های برنامه Maintainable</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- ساختار مشخص</li>
+<li>- مسئولیت‌های جداشده</li>
+<li>- نام‌گذاری مناسب</li>
+<li>- وابستگی‌های کنترل‌شده</li>
+<li>- تست‌های قابل‌اعتماد</li>
+<li>- مستندات کافی</li>
+<li>- قراردادهای مشخص میان ماژول‌ها</li>
+<li>- Dependency Management مناسب</li>
+<li>- مدیریت خطای استاندارد</li>
+<li>- رعایت اصول امنیتی</li>
+<li>- حداقل منطق تکراری</li>
+<li>- کنترل Technical Debt</li>
+</ul>
+<h3 id="۱۹-۵-technical-debt-چیست-130">۱۹.۵. Technical Debt چیست؟</h3>
+<p>Technical Debt یا بدهی فنی، هزینه‌ای است که در اثر تصمیم‌های کوتاه‌مدت، راهکارهای موقت یا طراحی‌های ضعیف به آینده منتقل می‌شود.</p>
+<p>فرض کن برای تحویل سریع یک Feature، منطق آن را مستقیماً داخل یک Component بزرگ قرار می‌دهیم.</p>
+<p>در ابتدا ممکن است کار کند و زمان توسعه را کم کند.</p>
+<p>اما چند ماه بعد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تغییر آن دشوار می‌شود.</li>
+<li>- تست آن سخت‌تر می‌شود.</li>
+<li>- Featureهای دیگر به آن وابسته می‌شوند.</li>
+<li>- توسعه قابلیت جدید هزینه بیشتری پیدا می‌کند.</li>
+</ul>
+<p>این هزینه آینده بخشی از Technical Debt است.</p>
+<p>البته هر راهکار موقت لزوماً تصمیم اشتباهی نیست. مهم این است که بدهی فنی شناخته شود، آگاهانه پذیرفته شود و در زمان مناسب برای کاهش آن برنامه داشته باشیم.</p>
+<h3 id="۱۹-۶-تفاوت-scalability-و-maintainability-131">۱۹.۶. تفاوت Scalability و Maintainability</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Scalability</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Maintainability</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">تمرکز</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>رشد سیستم</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نگهداری و تغییر سیستم</td>
+</tr>
+<tr>
+<th scope="row">پرسش اصلی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>آیا سیستم با رشد قابل‌مدیریت می‌ماند؟</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>آیا تغییر و اصلاح آن آسان است؟</td>
+</tr>
+<tr>
+<th scope="row">مثال</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اضافه شدن Feature جدید</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>اصلاح یک Feature موجود</td>
+</tr>
+<tr>
+<th scope="row">معیار مهم</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>استقلال و ظرفیت گسترش</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>فهم‌پذیری و هزینه تغییر</td>
+</tr>
+<tr>
+<th scope="row">ارتباط</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بر گسترش تمرکز دارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بر پایداری تغییرات</td>
+</tr>
+</tbody></table>
+<p>این دو مفهوم مکمل هم هستند.</p>
+<p>یک معماری ممکن است از نظر فنی قابلیت توسعه داشته باشد، اما به دلیل پیچیدگی و وابستگی زیاد، نگهداری آن دشوار باشد.</p>
+<h3 id="۱۹-۷-چگونه-scalability-و-maintainability-را-ب-132">۱۹.۷. چگونه Scalability و Maintainability را بهبود دهیم؟</h3>
+<ol class="source-list visual-steps" role="list">
+<li>1. Featureها را با مرزهای مشخص طراحی کنیم.</li>
+<li>2. State را در محل مناسب نگهداری کنیم.</li>
+<li>3. Server State را از Client State تفکیک کنیم.</li>
+<li>4. Componentهای عمومی را از Componentهای دامنه‌ای جدا کنیم.</li>
+<li>5. منطق تجاری را از Presentation جدا نگه داریم.</li>
+<li>6. از Composition برای توسعه رابط کاربری استفاده کنیم.</li>
+<li>7. وابستگی‌ها را کنترل کنیم.</li>
+<li>8. قراردادهای API را مستند کنیم.</li>
+<li>9. تست‌های مناسب داشته باشیم.</li>
+<li>10. Dependencyها را منظم و امن نگه داریم.</li>
+<li>11. از ایجاد Abstraction غیرضروری دوری کنیم.</li>
+<li>12. ساختار پروژه را متناسب با رشد واقعی آن بازنگری کنیم.</li>
+</ol>
+<h2 id="۲۰-طراحی-یک-معماری-پیشنهادی-برای-پروژه-بزرگ-r-133">۲۰. طراحی یک معماری پیشنهادی برای پروژه بزرگ React</h2>
+<p>برای جمع‌بندی تمام موضوعات این فصل، یک پروژه واقعی فروشگاه و خدمات موبایل را در نظر بگیریم.</p>
+<p>فرض کن سیستم دارای سه ماژول اصلی است:</p>
+<ul class="source-list" role="list">
+<li>- فروشگاه</li>
+<li>- سیم‌کارت</li>
+<li>- تعمیرات</li>
+</ul>
+<p>هر ماژول نیز فرآیندهای اختصاصی خودش را دارد.</p>
+<h3 id="۲۰-۱-لایه-های-معماری-134">۲۰.۱. لایه‌های معماری</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">لایه</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مسئولیت</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">App</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>راه‌اندازی، Router و Providerهای عمومی</td>
+</tr>
+<tr>
+<th scope="row">Shared UI</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Button، Input، Modal و سایر اجزای عمومی</td>
+</tr>
+<tr>
+<th scope="row">Features</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>منطق مستقل هر ماژول</td>
+</tr>
+<tr>
+<th scope="row">Domain</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>قواعد و مفاهیم کسب‌وکار</td>
+</tr>
+<tr>
+<th scope="row">Data Access</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ارتباط با API و منابع داده</td>
+</tr>
+<tr>
+<th scope="row">State Management</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت Client State مشترک</td>
+</tr>
+<tr>
+<th scope="row">Server State</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دریافت، Cache و هماهنگ‌سازی اطلاعات سرور</td>
+</tr>
+<tr>
+<th scope="row">Testing</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تست Componentها، منطق و جریان‌های اصلی</td>
+</tr>
+</tbody></table>
+<h3 id="۲۰-۲-featureها-و-مسئولیت-آن-ها-135">۲۰.۲. Featureها و مسئولیت آن‌ها</h3>
+<table aria-label="مسئولیت Featureهای اصلی" class="source-table enhanced-table comparison-table" data-enhanced-table="true" dir="rtl" role="table"><tbody><tr><th scope="row">Store Feature</th><td>فهرست محصولات، دسته‌بندی، قیمت‌گذاری، سبد خرید و سفارش‌ها</td></tr><tr><th scope="row">SIM Feature</th><td>مدیریت شماره‌ها، موجودی، رزرو و فرآیند انتقال</td></tr><tr><th scope="row">Repair Feature</th><td>ثبت دستگاه، پذیرش، تعمیر، قطعات، هزینه و تحویل</td></tr><tr><th scope="row">Customer Feature</th><td>پروفایل، اطلاعات تماس و تاریخچه فعالیت مشتری</td></tr></tbody></table>
+<h3 id="۲۰-۳-تصمیم-معماری-برای-هر-مسئولیت-136">۲۰.۳. تصمیم معماری برای هر مسئولیت</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">مسئولیت</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>انتخاب معماری پیشنهادی</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>دلیل</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">دکمه و Input عمومی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Shared UI</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>استفاده در Featureهای مختلف</td>
+</tr>
+<tr>
+<th scope="row">Header عمومی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Shared UI / App</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ساختار مشترک</td>
+</tr>
+<tr>
+<th scope="row">فرم سفارش</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Store Feature</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>منطق مختص سفارش</td>
+</tr>
+<tr>
+<th scope="row">فرم تعمیرات</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Repair Feature</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>منطق مختص تعمیرات</td>
+</tr>
+<tr>
+<th scope="row">منطق اعتبارسنجی تعمیر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Domain / Validation</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مستقل از نمایش</td>
+</tr>
+<tr>
+<th scope="row">Hook دریافت سفارش‌ها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Hook یا Query در Feature سفارش</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ارتباط مستقیم با دامنه</td>
+</tr>
+<tr>
+<th scope="row">اطلاعات محصولات</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Server State</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>منبع اصلی Backend</td>
+</tr>
+<tr>
+<th scope="row">Modal محلی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Local State</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>محدود به همان UI</td>
+</tr>
+<tr>
+<th scope="row">Theme</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Context یا Store کوچک</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>داده محیطی مشترک</td>
+</tr>
+<tr>
+<th scope="row">Sidebar چندصفحه‌ای</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>State محلی Layout یا Global State</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بسته به نیاز</td>
+</tr>
+<tr>
+<th scope="row">تنظیمات ماندگار UI</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Store با سیاست Persist</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>حفظ ترجیحات</td>
+</tr>
+<tr>
+<th scope="row">عملیات پیچیده سازمانی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>منطق Application</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>جداسازی جریان کاری</td>
+</tr>
+</tbody></table>
+<h3 id="۲۰-۴-چرا-نباید-همه-چیز-در-shared-باشد-137">۲۰.۴. چرا نباید همه‌چیز در Shared باشد؟</h3>
+<p>فرض کن یک Component به نام StatusBadge داریم.</p>
+<p>این Component عمومی است و می‌تواند در چند Feature استفاده شود.</p>
+<p>اما RepairStatusTimeline فقط مختص تعمیرات است.</p>
+<p>اگر هر دو را در Shared قرار دهیم، مرز میان اجزای عمومی و منطق دامنه‌ای از بین می‌رود.</p>
+<p>در معماری مناسب:</p>
+<ul class="source-list" role="list">
+<li>- Shared باید قرارداد عمومی داشته باشد.</li>
+<li>- Featureها باید منطق اختصاصی خودشان را نگهداری کنند.</li>
+<li>- وابستگی از Featureها به Shared قابل‌قبول‌تر از وابستگی Shared به جزئیات داخلی یک Feature است.</li>
+</ul>
+<p>این اصل کمک می‌کند تغییر یک Feature سایر بخش‌ها را به‌شکل غیرضروری تحت تأثیر قرار ندهد.</p>
+<h2 id="۲۱-سؤالات-مهم-مصاحبه-از-فصل-۱۴-138">۲۱. سؤالات مهم مصاحبه از فصل ۱۴</h2>
+<p>این سؤالات برای مصاحبه‌های Mid-Level طراحی شده‌اند. در پاسخ‌ها باید بتوانی علاوه بر تعریف، کاربرد، محدودیت و دلیل انتخاب هر الگو را توضیح بدهی.</p>
+<h3 id="سؤال-۱-component-architecture-چیست-139">سؤال ۱: Component Architecture چیست؟</h3>
+<p>روش سازمان‌دهی رابط کاربری به Componentهای مستقل و قابل‌ترکیب است. هر Component مسئولیت مشخصی دارد و از طریق Props، Context یا سایر سازوکارهای React با بخش‌های دیگر ارتباط برقرار می‌کند.</p>
+<h3 id="سؤال-۲-تفاوت-cohesion-و-coupling-چیست-140">سؤال ۲: تفاوت Cohesion و Coupling چیست؟</h3>
+<p>Cohesion میزان انسجام اجزای یک واحد را نشان می‌دهد و Coupling میزان وابستگی آن واحد به بخش‌های دیگر را مشخص می‌کند. معماری مناسب معمولاً به دنبال Cohesion بالا و Coupling پایین است.</p>
+<h3 id="سؤال-۳-feature-based-architecture-چیست-141">سؤال ۳: Feature-Based Architecture چیست؟</h3>
+<p>روشی برای سازمان‌دهی پروژه بر اساس قابلیت‌ها و حوزه‌های اصلی محصول است. در این ساختار، فایل‌های مرتبط با هر قابلیت، مانند Component، Hook، API، Type و تست، در محدوده Feature مربوطه قرار می‌گیرند.</p>
+<h3 id="سؤال-۴-تفاوت-feature-based-و-type-based-چیست-142">سؤال ۴: تفاوت Feature-Based و Type-Based چیست؟</h3>
+<p>در Type-Based فایل‌ها بر اساس نوع فنی مانند Components و Hooks تقسیم می‌شوند. در Feature-Based فایل‌ها بر اساس قابلیت محصول مانند Orders و Products سازمان‌دهی می‌شوند. روش Feature-Based معمولاً برای پروژه‌های چندبخشی و بزرگ مناسب‌تر است.
+سؤال ۵: آیا React ساختار پوشه‌ای استاندارد دارد؟
+خیر. React درباره ساختار پوشه‌ها اجباری تعیین نمی‌کند. توسعه‌دهنده باید با توجه به اندازه پروژه، Featureها، الگوی تیم و نیازهای نگهداری، ساختار مناسب را انتخاب کند.</p>
+<h3 id="سؤال-۶-colocation-چیست-143">سؤال ۶: Colocation چیست؟</h3>
+<p>قرار دادن فایل‌هایی که ارتباط نزدیک دارند یا معمولاً با هم تغییر می‌کنند در کنار یکدیگر است. این کار باعث می‌شود یافتن، تغییر و تست کد ساده‌تر شود.</p>
+<h3 id="سؤال-۷-separation-of-concerns-چیست-144">سؤال ۷: Separation of Concerns چیست؟</h3>
+<p>اصل جداسازی مسئولیت‌های متفاوت است. برای مثال، نمایش UI، دریافت داده، منطق کسب‌وکار و ارتباط با Backend بهتر است مسئولیت‌های مشخص و قابل‌تفکیکی داشته باشند.</p>
+<h3 id="سؤال-۸-reusable-component-چیست-145">سؤال ۸: Reusable Component چیست؟</h3>
+<p>Componentی است که طراحی و API آن به شکلی انجام شده که بتوان آن را با داده‌ها یا شرایط مختلف دوباره استفاده کرد. یک Component قابل‌استفاده مجدد باید قرارداد روشن و وابستگی محدود داشته باشد.
+سؤال ۹: آیا Reusability همیشه مطلوب است؟
+نه. اگر برای عمومی کردن یک Component مجبور شویم Propهای زیاد و شرط‌های پیچیده اضافه کنیم، ممکن است نگهداری آن سخت‌تر شود. هدف، استفاده مجدد معنادار است، نه عمومی‌سازی اجباری همه اجزا.
+سؤال ۱۰: Smart و Presentational Components چه تفاوتی دارند؟
+Smart Component بیشتر مسئول منطق، داده و هماهنگی عملیات است؛ Presentational Component بیشتر روی نمایش UI تمرکز می‌کند و معمولاً داده و Callback را از طریق Props دریافت می‌کند.</p>
+<h3 id="سؤال-۱۱-container-pattern-چیست-146">سؤال ۱۱: Container Pattern چیست؟</h3>
+<p>الگویی برای جدا کردن مدیریت داده و منطق از نمایش UI است. Container اطلاعات و رفتار را آماده می‌کند و Component نمایشی آن را مصرف می‌کند. در React مدرن می‌توان بخشی از مسئولیت Container را با Custom Hooks انجام داد.
+سؤال ۱۲: Custom Hook چه نقشی در معماری دارد؟
+Custom Hook منطق Stateful یا وابسته به React را قابل‌استفاده مجدد می‌کند. به کمک آن می‌توان منطق مربوط به State، Effect، Context و سایر Hookها را از Component جدا کرد.
+سؤال ۱۳: آیا دو Component با استفاده از یک Custom Hook، State مشترک دارند؟
+خیر. هر بار که Custom Hook در یک Component فراخوانی می‌شود، Hookهای داخلی آن دارای State و Effect مستقل هستند. برای اشتراک واقعی State باید از Context، Store یا سایر مکانیزم‌های اشتراک State استفاده کرد.</p>
+<h3 id="سؤال-۱۴-atomic-design-چیست-147">سؤال ۱۴: Atomic Design چیست؟</h3>
+<p>متدولوژی طراحی UI بر اساس پنج سطح Atoms، Molecules، Organisms، Templates و Pages است. هدف آن ایجاد ساختار قابل‌ترکیب و یک Design System منسجم است.
+سؤال ۱۵: آیا Atomic Design جایگزین Feature-Based Architecture است؟
+خیر. Atomic Design بیشتر روی ساختار و ترکیب رابط کاربری تمرکز دارد، درحالی‌که Feature-Based Architecture درباره سازمان‌دهی قابلیت‌ها و منطق محصول است. می‌توان از هر دو در یک پروژه استفاده کرد.</p>
+<h3 id="سؤال-۱۶-composition-pattern-چیست-148">سؤال ۱۶: Composition Pattern چیست؟</h3>
+<p>روشی برای ساخت Componentهای بزرگ‌تر از طریق ترکیب Componentهای کوچک‌تر است. این الگو به انعطاف‌پذیری کمک می‌کند و در React معمولاً بر Inheritance ترجیح داده می‌شود.</p>
+<h3 id="سؤال-۱۷-compound-components-چیست-149">سؤال ۱۷: Compound Components چیست؟</h3>
+<p>الگویی که در آن چند Component مرتبط در کنار یکدیگر یک API مشترک می‌سازند. معمولاً یک Component اصلی State یا رفتار مشترک را مدیریت می‌کند و Componentهای فرعی از آن استفاده می‌کنند.</p>
+<h3 id="سؤال-۱۸-تفاوت-composition-و-compound-componen-150">سؤال ۱۸: تفاوت Composition و Compound Components چیست؟</h3>
+<p>Composition مفهوم عمومی ترکیب Componentهاست. Compound Components نوعی Composition است که در آن اجزای مرتبط با یکدیگر State یا قرارداد مشترک دارند؛ مانند Tabs و Accordion.</p>
+<h3 id="سؤال-۱۹-hoc-چیست-151">سؤال ۱۹: HOC چیست؟</h3>
+<p>تابعی است که یک Component دریافت می‌کند و Component جدیدی با قابلیت‌های اضافه‌شده برمی‌گرداند. HOC یکی از الگوهای قدیمی‌تر برای استفاده مجدد از منطق در React است.
+سؤال ۲۰: چرا در React مدرن Custom Hooks در بسیاری از موارد جایگزین HOC شده‌اند؟
+چون Custom Hooks می‌توانند منطق Stateful را بدون ایجاد Wrapperهای اضافی در درخت Component به اشتراک بگذارند. این موضوع معمولاً خوانایی و ترکیب‌پذیری را ساده‌تر می‌کند.</p>
+<h3 id="سؤال-۲۱-render-props-چیست-152">سؤال ۲۱: Render Props چیست؟</h3>
+<p>الگویی است که یک Component تابعی را از طریق Prop دریافت می‌کند و آن تابع مسئول تعیین محتوای Renderشده است. این روش برای اشتراک منطق با امکان کنترل UI توسط مصرف‌کننده کاربرد دارد.</p>
+<h3 id="سؤال-۲۲-تفاوت-render-props-و-custom-hooks-چیس-153">سؤال ۲۲: تفاوت Render Props و Custom Hooks چیست؟</h3>
+<p>Render Props منطق یا داده را از طریق یک تابع Render در اختیار مصرف‌کننده قرار می‌دهد. Custom Hook منطق Stateful را از طریق خروجی Hook در اختیار Component می‌گذارد. در بسیاری از سناریوهای جدید، Custom Hook ساده‌تر است.</p>
+<h3 id="سؤال-۲۳-dependency-management-چیست-154">سؤال ۲۳: Dependency Management چیست؟</h3>
+<p>مدیریت کتابخانه‌ها و Packageهای موردنیاز پروژه، نسخه‌های آن‌ها، سازگاری، وابستگی‌های مستقیم و غیرمستقیم و امنیت آن‌هاست.</p>
+<h3 id="سؤال-۲۴-تفاوت-dependencies-و-devdependencies--155">سؤال ۲۴: تفاوت dependencies و devDependencies چیست؟</h3>
+<p>dependencies شامل Packageهای موردنیاز اجرای برنامه در Production است. devDependencies ابزارهای توسعه، تست و Build هستند که معمولاً برای اجرای نهایی برنامه به‌عنوان وابستگی Runtime ضروری نیستند.
+سؤال ۲۵: package-lock.json چه کاربردی دارد؟
+نسخه‌های دقیق و ساختار Dependency Tree نصب‌شده را ثبت می‌کند تا محیط توسعه، CI و Deployment بتوانند وابستگی‌های قابل‌تکرارتری نصب کنند.</p>
+<h3 id="سؤال-۲۶-تفاوت-major-minor-و-patch-چیست-156">سؤال ۲۶: تفاوت MAJOR، MINOR و PATCH چیست؟</h3>
+<p>MAJOR برای تغییرات ناسازگار، MINOR برای قابلیت‌های جدید سازگار و PATCH برای رفع اشکالات سازگار استفاده می‌شود.</p>
+<h3 id="سؤال-۲۷-clean-code-چیست-157">سؤال ۲۷: Clean Code چیست؟</h3>
+<p>کدی است که خواندن، فهمیدن، تغییر و تست آن آسان باشد. Clean Code به نام‌گذاری مناسب، مسئولیت مشخص، کاهش تکرار، کنترل وابستگی و پرهیز از پیچیدگی غیرضروری توجه دارد.
+سؤال ۲۸: Single Responsibility Principle در React چه کاربردی دارد؟
+هر Component، Hook یا ماژول باید یک مسئولیت اصلی و دلیل مشخصی برای تغییر داشته باشد. برای مثال، منطق پرداخت نباید بدون دلیل داخل Component نمایش فرم قرار بگیرد.
+سؤال ۲۹: Open/Closed Principle در React چگونه اعمال می‌شود؟
+با طراحی Componentهای قابل‌گسترش از طریق Composition، Props و قراردادهای مناسب می‌توان قابلیت جدید اضافه کرد بدون اینکه ساختار بخش‌های پایدار برنامه دائماً تغییر کند.
+سؤال ۳۰: Dependency Inversion Principle در Frontend چه کاربردی دارد؟
+منطق UI نباید مستقیماً به جزئیات زیرساخت وابسته شود. مثلاً Component بهتر است به یک قرارداد دریافت داده وابسته باشد، نه به جزئیات پیاده‌سازی Axios یا شکل خام پاسخ Backend.</p>
+<h3 id="سؤال-۳۱-تفاوت-scalability-و-maintainability-چ-158">سؤال ۳۱: تفاوت Scalability و Maintainability چیست؟</h3>
+<p>Scalability درباره توانایی رشد و گسترش ساختار برنامه است. Maintainability درباره آسان بودن اصلاح، توسعه و نگهداری کد موجود است. این دو مکمل یکدیگرند.
+سؤال ۳۲: از کجا متوجه می‌شوی یک Component نیاز به Refactor دارد؟
+وقتی چند مسئولیت نامرتبط دارد، وابستگی‌های زیادی پیدا کرده، منطق آن تکرار می‌شود، تست آن دشوار است یا تغییر یک بخش باعث ایجاد اشکال در بخش‌های نامرتبط می‌شود.
+سؤال ۳۳: چگونه از Circular Dependency در پروژه جلوگیری می‌کنی؟
+با تعیین جهت وابستگی ماژول‌ها، مشخص کردن مرز Featureها، انتقال قراردادهای مشترک به لایه مناسب و جلوگیری از وابستگی دوطرفه غیرضروری.
+سؤال ۳۴: آیا استفاده از تعداد زیاد Component به معنی معماری خوب است؟
+خیر. مهم کیفیت مرزها و مسئولیت‌هاست. تجزیه بیش‌ازحد می‌تواند درک ساختار و نگهداری برنامه را دشوارتر کند.</p>
+<h2 id="۲۲-چک-لیست-تسلط-بر-فصل-۱۴-159">۲۲. چک‌لیست تسلط بر فصل ۱۴</h2>
+<p>هر مورد را زمانی علامت بزن که بتوانی مفهوم را بدون حفظ کردن متن و با یک مثال واقعی توضیح دهی.
+پیشرفت یادگیری فصل ۱۴
+0٪
+0 از 41 مورد تکمیل شده</p>
+<h2 id="1-component-architecture-و-ساختار-پروژه-160">1. Component Architecture و ساختار پروژه</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] مفهوم Component Architecture را توضیح می‌دهم.</li>
+<li>[ ] Cohesion و Coupling را از هم تفکیک می‌کنم.</li>
+<li>[ ] Component Tree را درک می‌کنم.</li>
+<li>[ ] مرز مناسب تقسیم Componentها را تشخیص می‌دهم.</li>
+<li>[ ] Feature-Based و Type-Based را مقایسه می‌کنم.</li>
+<li>[ ] Colocation را توضیح می‌دهم.</li>
+<li>[ ] می‌توانم ساختار Hybrid مناسب یک پروژه طراحی کنم.</li>
+<li>[ ] تفاوت Shared و Feature-Specific Component را می‌دانم.</li>
+<li>[ ] اهمیت جلوگیری از Circular Dependency را درک می‌کنم.</li>
+</ul>
+<h2 id="2-separation-و-reusability-161">2. Separation و Reusability</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] Separation of Concerns را توضیح می‌دهم.</li>
+<li>[ ] لایه‌های Presentation، Application، Domain و Data Access را می‌شناسم.</li>
+<li>[ ] Reusable Component را با قرارداد روشن طراحی می‌کنم.</li>
+<li>[ ] خطر Over-Generalization را می‌شناسم.</li>
+<li>[ ] Smart و Presentational Components را تفکیک می‌کنم.</li>
+<li>[ ] Container Pattern و کاربرد آن را می‌دانم.</li>
+<li>[ ] Custom Hooks را برای جداسازی منطق به‌کار می‌برم.</li>
+</ul>
+<h2 id="3-atomic-design-و-design-patterns-162">3. Atomic Design و Design Patterns</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] Atoms، Molecules، Organisms، Templates و Pages را می‌شناسم.</li>
+<li>[ ] محدودیت‌های Atomic Design را می‌دانم.</li>
+<li>[ ] Composition Pattern را توضیح می‌دهم.</li>
+<li>[ ] تفاوت Composition و Inheritance را می‌دانم.</li>
+<li>[ ] Compound Components را با مثال توضیح می‌دهم.</li>
+<li>[ ] HOC را درک می‌کنم.</li>
+<li>[ ] Render Props را درک می‌کنم.</li>
+<li>[ ] تفاوت HOC، Render Props و Custom Hooks را می‌دانم.</li>
+</ul>
+<h2 id="4-dependency-و-clean-code-163">4. Dependency و Clean Code</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] dependencies و devDependencies را تفکیک می‌کنم.</li>
+<li>[ ] peerDependencies و optionalDependencies را می‌شناسم.</li>
+<li>[ ] package-lock.json را توضیح می‌دهم.</li>
+<li>[ ] Semantic Versioning را می‌شناسم.</li>
+<li>[ ] Direct و Transitive Dependency را تفکیک می‌کنم.</li>
+<li>[ ] Dependency Conflicts را تشخیص می‌دهم.</li>
+<li>[ ] ویژگی‌های Clean Code را می‌شناسم.</li>
+<li>[ ] Pure بودن Component و Hook را درک می‌کنم.</li>
+<li>[ ] می‌توانم مسئولیت‌های نامرتبط را تشخیص دهم.</li>
+</ul>
+<h2 id="5-solid-و-نگهداری-پذیری-164">5. SOLID و نگهداری‌پذیری</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] Single Responsibility Principle را در React توضیح می‌دهم.</li>
+<li>[ ] Open/Closed Principle را با Composition توضیح می‌دهم.</li>
+<li>[ ] Liskov Substitution Principle را در قرارداد Component می‌فهمم.</li>
+<li>[ ] Interface Segregation Principle را در طراحی Props به‌کار می‌برم.</li>
+<li>[ ] Dependency Inversion Principle را در لایه API درک می‌کنم.</li>
+<li>[ ] Scalability و Maintainability را تفکیک می‌کنم.</li>
+<li>[ ] Technical Debt را توضیح می‌دهم.</li>
+<li>[ ] می‌توانم درباره معماری پروژه از تصمیم‌های خود دفاع کنم.</li>
+</ul>
+<p>پاک کردن تیک‌ها</p>
+<h2 id="۲۳-اولویت-مطالعه-برای-مصاحبه-mid-level-165">۲۳. اولویت مطالعه برای مصاحبه Mid-Level</h2>
+<p>اولویت بسیار بالا</p><p>ضروری</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Component Architecture</li>
+<li>- Feature-Based Architecture</li>
+<li>- Folder Structure و Colocation</li>
+<li>- Separation of Concerns</li>
+<li>- Reusable Components</li>
+<li>- Smart و Presentational Components</li>
+<li>- Custom Hooks Architecture</li>
+<li>- Composition Pattern</li>
+<li>- SOLID در طراحی Componentها</li>
+</ul>
+<p>اولویت بالا</p><p>مهم</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Container Pattern</li>
+<li>- Atomic Design</li>
+<li>- Compound Components</li>
+<li>- HOC</li>
+<li>- Render Props</li>
+<li>- Dependency Management</li>
+<li>- Clean Code</li>
+<li>- Scalability و Maintainability</li>
+</ul>
+<p>اولویت تکمیلی</p><p>تخصصی</p>
+<ul class="source-list topic-grid" role="list">
+<li>- معماری Featureهای مستقل</li>
+<li>- کنترل Dependency Direction</li>
+<li>- مدیریت Circular Dependency</li>
+<li>- Design System</li>
+<li>- Strategy Pattern و Adapter Pattern</li>
+<li>- Component API Design</li>
+<li>- Technical Debt Management</li>
+<li>- معماری چندتیمی و مرزبندی ماژول‌ها</li>
+</ul>
+<h2 id="۲۴-منابع-رسمی-و-معتبر-166">۲۴. منابع رسمی و معتبر</h2>
+<p>برای این فصل، منابع زیر را پیشنهاد می‌کنم:</p><p>React و معماری Component</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. React — Rules of React — اصول بنیادین React، Purity و Rules of Hooks.</li>
+<li>2. React — Keeping Components Pure — اهمیت Pure Rendering.</li>
+<li>3. React — Reusing Logic with Custom Hooks — معماری Custom Hooks و اشتراک منطق.</li>
+<li>4. React — File Structure — روش‌های مختلف ساختار پوشه‌ها و Colocation.</li>
+<li>5. React — Design Principles — Composition و اصول طراحی React.</li>
+<li>6. React — Higher-Order Components — مفهوم HOC و محدودیت‌های آن.</li>
+<li>7. React — Render Props — روش اشتراک منطق با Render Props.</li>
+</ol>
+<p>معماری و سازمان‌دهی پروژه</p>
+<ol class="source-list" role="list">
+<li>8. Redux — Style Guide — Feature-Based Architecture و Colocation در پروژه‌های بزرگ.</li>
+<li>9. Redux — Code Structure — الگوهای سازمان‌دهی کد.</li>
+<li>10. Martin Fowler — Presentation Domain Separation — جداسازی Presentation از منطق دامنه.</li>
+</ol>
+<p>Atomic Design</p>
+<ol class="source-list" role="list">
+<li>11. Brad Frost — Atomic Design — معرفی پنج سطح Atomic Design.</li>
+<li>12. Brad Frost — Atomic Design Methodology — توضیح دقیق Atoms، Molecules، Organisms، Templates و Pages.</li>
+</ol>
+<p>Dependency Management</p>
+<ol class="source-list visual-steps" role="list">
+<li>13. npm — Dependencies and DevDependencies — دسته‌بندی وابستگی‌ها.</li>
+<li>14. npm — package.json — تعریف و نسخه‌بندی وابستگی‌ها.</li>
+<li>15. npm — package-lock.json — نصب قابل‌تکرار Dependencyها.</li>
+<li>16. npm — Semantic Versioning — مفهوم Major، Minor و Patch.</li>
+</ol>
+<h2 id="جمع-بندی-نهایی-فصل-۱۴-167">جمع‌بندی نهایی فصل ۱۴</h2>
+<p>در این فصل یاد گرفتی که معماری مناسب React فقط به انتخاب کتابخانه یا ساختن Componentهای بیشتر وابسته نیست؛ بلکه به تعیین مرزهای درست میان مسئولیت‌ها بستگی دارد.</p>
+<p>مهم‌ترین مفاهیم:</p>
+<ul class="source-list" role="list">
+<li>- Component Architecture: ساخت رابط کاربری از Componentهای مستقل و قابل‌ترکیب.</li>
+<li>- Feature-Based Architecture: سازمان‌دهی پروژه بر اساس قابلیت‌های محصول.</li>
+<li>- Folder Structure: تعیین ساختار فایل‌ها و پوشه‌ها براساس نیاز پروژه.</li>
+<li>- Separation of Concerns: تفکیک مسئولیت‌های نمایش، منطق و داده.</li>
+<li>- Reusable Components: ساخت اجزای قابل‌استفاده مجدد با قرارداد روشن.</li>
+<li>- Smart و Presentational Components: تفکیک منطق و نمایش.</li>
+<li>- Container Pattern: جداسازی تأمین داده از Presentation.</li>
+<li>- Custom Hooks Architecture: بازاستفاده از منطق Stateful.</li>
+<li>- Atomic Design: ساخت Design System با پنج سطح Atoms تا Pages.</li>
+<li>- Design Patterns: راهکارهای شناخته‌شده برای مسائل تکرارشونده.</li>
+<li>- Composition Pattern: ترکیب Componentهای کوچک برای ساخت UI بزرگ‌تر.</li>
+<li>- Compound Components: Componentهای مرتبط با State و API مشترک.</li>
+<li>- HOC: افزودن قابلیت به Component از طریق Wrapper.</li>
+<li>- Render Props: اشتراک منطق از طریق تابع Render.</li>
+<li>- Dependency Management: کنترل نسخه، سازگاری، امنیت و ساختار Packageها.</li>
+<li>- Clean Code: افزایش خوانایی و کاهش پیچیدگی غیرضروری.</li>
+<li>- SOLID: پنج اصل برای طراحی منعطف و قابل‌نگهداری.</li>
+<li>- Scalability: توانایی رشد سیستم.</li>
+<li>- Maintainability: آسان بودن تغییر، اصلاح و نگهداری.</li>
+</ul>
+<p>نکته کلیدی برای مصاحبه: وقتی از تو می‌پرسند یک پروژه React را چگونه معماری می‌کنی، صرفاً نام پوشه‌ها یا کتابخانه‌ها را نگو. توضیح بده Featureها را چگونه تفکیک می‌کنی، هر بخش چه مسئولیتی دارد، وابستگی‌ها چگونه کنترل می‌شوند، چه چیزی Shared است، چه چیزی باید محلی بماند و چگونه اضافه شدن قابلیت‌های آینده بدون ایجاد تغییرات گسترده امکان‌پذیر خواهد بود.</p>
+<p>در ادامه مسیر جزوه، فصل بعد می‌تواند به فصل ۱۵: تست‌نویسی در React اختصاص پیدا کند؛ شامل Unit Testing، Integration Testing، Component Testing، React Testing Library، Jest، Vitest، Mocking، E2E Testing و اصول تست‌پذیری معماری.</p></article>
+<details class="page-outline sticky rounded-2xl border" id="pageOutline" open="">
+<summary>در این صفحه</summary>
+<nav aria-label="پرش به سرفصل‌های این فصل"><ol class="heading-list" id="headingToc"></ol></nav>
+</details>
+</div>
+<section class="chapter-test-cta" aria-labelledby="chapterTestTitle">
+  <div class="chapter-test-copy">
+    <span class="chapter-test-kicker">MR · KNOWLEDGE CHECK</span>
+    <h2 id="chapterTestTitle">آمادگی خودت را در این فصل بسنج</h2>
+    <p>به پرسش‌های مرتبط با همین فصل پاسخ بده و بعد از فکر کردن، پاسخ تشریحی هر سؤال را بررسی کن.</p>
+  </div>
+  <a class="chapter-test-button" href="questions.html?chapter=14" aria-label="شروع آزمون فصل 14: معماری و ساختار پروژه React">
+    <span class="chapter-test-button-icon" aria-hidden="true">✓</span>
+    <span><strong>آزمون و تست این فصل</strong><small>مشاهده سؤال‌های مرتبط با فصل ۱۴</small></span>
+    <span class="chapter-test-arrow" aria-hidden="true">←</span>
+  </a>
+</section>
+
+<nav aria-label="ناوبری فصل‌ها" class="reader-footer-nav">
+<a aria-label="فصل قبلی" class="footer-card next flex items-center" href="index.html#toc" id="prevChapterFooter">
+<span aria-hidden="true" class="footer-arrow">→</span>
+<span class="footer-meta"><span class="footer-kicker">فصل قبلی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+</a>
+<a class="footer-card home-card flex items-center" href="index.html#toc" id="homeChapterFooter"><span aria-hidden="true">⌂</span><span class="footer-name">فهرست</span></a>
+<a aria-label="فصل بعدی" class="footer-card prev flex items-center" href="index.html#toc" id="nextChapterFooter">
+<span class="footer-meta"><span class="footer-kicker">فصل بعدی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+<span aria-hidden="true" class="footer-arrow">←</span>
+</a>
+</nav>
+</div>
+</main>
+<dialog aria-labelledby="globalSearchTitle" class="global-search-dialog" id="globalSearchDialog">
+<div class="global-search-panel" dir="rtl">
+<div class="global-search-heading">
+<div><span class="search-eyebrow">MR · جست‌وجوی هوشمند جزوه</span><h2 id="globalSearchTitle">دنبال چه موضوعی می‌گردی؟</h2></div>
+<button aria-label="بستن جست‌وجو" class="tool-btn search-close" data-search-close="" type="button">✕</button>
+</div>
+<label class="global-search-field">
+<span class="sr-only">عبارت جست‌وجو</span>
+<span aria-hidden="true">⌕</span>
+<input autocomplete="off" id="globalSearchInput" placeholder="نام فصل، سرفصل، مفهوم یا سؤال را بنویس…" type="search"/>
+<kbd>ESC</kbd>
+</label>
+<div class="global-search-meta"><span aria-live="polite" id="globalSearchCount">جست‌وجو در فصل‌ها، سرفصل‌ها و بانک سؤال</span><span class="search-shortcut-hint">Ctrl / ⌘ + K</span></div>
+<div aria-label="نتایج جست‌وجو" class="global-search-results" id="globalSearchResults" role="listbox"></div>
+<div class="global-search-empty" id="globalSearchEmpty">برای شروع، نام یک مفهوم یا بخشی از عنوان را وارد کن.</div>
+</div>
+</dialog></body>
+</html>

@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#faf8f3" name="theme-color"/>
+<meta content="جزوه فارسی آمادگی مصاحبه React در قالب کتاب‌خوان دیجیتال." name="description"/>
+<title>مفاهیم معماری مدرن و سؤالات تخصصی</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="preload"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.tailwindcss.com"></script>
+<script defer="True" src="assets/js/search-index.js"></script><script defer="" src="assets/js/main.js"></script>
+<script defer="" src="assets/js/reader-enhancements.js"></script><script defer="True" src="assets/js/search.js"></script>
+</head>
+<body data-chapter-id="20" data-page="chapter">
+<a class="skip-link" href="#mainContent">رفتن به محتوای اصلی</a>
+<div aria-label="پیشرفت مطالعه" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="reading-progress fixed top-0 inset-x-0 h-[3px]" id="readingProgressBar" role="progressbar"><span id="progressFill"></span></div>
+<header class="reader-topbar" role="banner">
+  <div class="topbar-brand-group">
+    <button aria-controls="readerSidebar" aria-expanded="true" aria-label="باز کردن فهرست فصل‌ها" class="tool-btn topbar-menu-toggle" id="menuToggle" type="button">
+      <span aria-hidden="true" class="tool-icon">☰</span><span class="tool-label">فهرست</span>
+    </button>
+    <a aria-label="MR — صفحه اصلی کتاب‌خوان React" class="topbar-brand" href="index.html">
+      <span aria-hidden="true" class="brand-mark">MR</span>
+      <span class="brand-name"><strong>MR</strong><small>React E-Reader</small></span>
+    </a>
+  </div>
+  <div class="topbar-context">
+    <span class="topbar-eyebrow">MR · READING SPACE</span>
+    <span class="topbar-title" id="currentChapterTitle">کتابخانه مطالعه</span>
+  </div>
+  <nav aria-label="ابزارهای مطالعه" class="topbar-tools">
+    <button aria-controls="globalSearchDialog" aria-haspopup="dialog" aria-label="جست‌وجوی سراسری فصل‌ها و سرفصل‌ها" class="tool-btn search-trigger" id="globalSearchToggle" type="button"><span aria-hidden="true" class="tool-icon">⌕</span><span class="tool-label">جست‌وجو</span></button>
+    <a aria-label="بانک مستقل سؤالات مصاحبه" class="tool-btn questions-nav-link" href="questions.html"><span aria-hidden="true" class="tool-icon">؟</span><span class="tool-label">بانک سؤال</span></a>
+    <div aria-label="تنظیم اندازه متن" class="toolbar-group font-tools">
+      <button aria-label="کوچک‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontDecrease" title="کوچک‌تر کردن قلم" type="button">A−</button>
+      <button aria-label="بزرگ‌تر کردن اندازه قلم" class="tool-btn font-button" id="fontIncrease" title="بزرگ‌تر کردن قلم" type="button">A+</button>
+    </div>
+    <button aria-label="فعال‌کردن پوسته تاریک" aria-pressed="false" class="tool-btn theme-toggle" id="themeToggle" title="تغییر پوسته" type="button"><span aria-hidden="true" class="tool-icon" data-theme-icon="">☾</span></button>
+    <a aria-label="بازگشت به صفحه اصلی" class="tool-btn topbar-home-link" href="index.html"><span aria-hidden="true" class="tool-icon">⌂</span><span class="tool-label">خانه</span></a>
+    <div aria-label="جابجایی میان فصل‌ها" class="chapter-top-nav">
+      <a aria-label="فصل قبلی" class="tool-btn" href="index.html#toc" id="prevChapterTop"><span aria-hidden="true">→</span></a>
+      <a aria-label="فصل بعدی" class="tool-btn" href="index.html#toc" id="nextChapterTop"><span aria-hidden="true">←</span></a>
+    </div>
+  </nav>
+</header>
+<button aria-label="بستن فهرست فصل‌ها" class="drawer-backdrop" id="drawerBackdrop" type="button"></button>
+<aside aria-hidden="false" aria-label="فهرست فصل‌ها" class="reader-sidebar fixed right-0 z-50" id="readerSidebar">
+<div class="sidebar-heading">
+<div><h2>فهرست فصل‌ها</h2><div class="sidebar-subtitle" id="progressLabel">۲۰ فصل</div></div>
+<button aria-label="بستن فهرست" class="tool-btn sidebar-close" id="sidebarClose" type="button">✕</button>
+</div>
+<nav aria-label="ناوبری فصل‌ها"><ol class="toc-list" id="sidebarToc"></ol></nav>
+</aside>
+<main class="reader-main min-h-screen" id="mainContent" role="main">
+<div class="reader-shell mx-auto w-full">
+<div class="reader-layout grid items-start">
+<article aria-labelledby="chapterHeading" class="reader-article w-full" id="chapterArticle"><h1 class="chapter-title" id="chapterHeading">فصل ۲۰. مفاهیم معماری مدرن و سؤالات تخصصی</h1>
+<p>این فصل به موضوعاتی می‌پردازد که معمولاً در مصاحبه‌های تخصصی React و Frontend برای ارزیابی توانایی تحلیل، تصمیم‌گیری معماری و طراحی سیستم مطرح می‌شوند.</p>
+<p>در فصل‌های قبل، مفاهیم React، مدیریت State، ارتباط با Backend، بهینه‌سازی، تست، امنیت و ابزارهای توسعه را بررسی کردیم. در این فصل از سطح استفاده از ابزارها فراتر می‌رویم و یاد می‌گیریم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- یک اپلیکیشن React مدرن چگونه معماری می‌شود؟</li>
+<li>- چه زمانی باید منطق و رندرینگ را به سرور منتقل کنیم؟</li>
+<li>- چگونه یک اپلیکیشن چندزبانه، آفلاین یا Real-Time طراحی کنیم؟</li>
+<li>- برای انتخاب بین چند راهکار فنی چه معیارهایی داشته باشیم؟</li>
+<li>- چگونه درباره معماری یک محصول بزرگ در مصاحبه فنی صحبت کنیم؟</li>
+</ul>
+<h2 id="۱-next-js-و-ارتباط-آن-با-react-1">۱. Next.js و ارتباط آن با React</h2>
+<h3 id="react-چیست-2">React چیست؟</h3>
+<p>React یک کتابخانه JavaScript برای ساخت رابط کاربری است. مسئولیت اصلی آن ساخت و به‌روزرسانی UI بر اساس داده‌ها و وضعیت برنامه است.</p>
+<p>React به‌تنهایی تمام نیازهای یک اپلیکیشن وب را پوشش نمی‌دهد. برای مثال، در هسته React ابزار کاملی برای موارد زیر وجود ندارد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Routing پیشرفته</li>
+<li>- Server-Side Rendering</li>
+<li>- Static Site Generation</li>
+<li>- مدیریت درخواست‌های سمت سرور</li>
+<li>- ساختاردهی کامل پروژه در سطح Framework</li>
+<li>- بهینه‌سازی و تحویل کد در سطح اپلیکیشن</li>
+</ul>
+<p>برای همین، پروژه‌های React معمولاً از ابزارها و کتابخانه‌های دیگری نیز استفاده می‌کنند.</p>
+<h3 id="next-js-چیست-3">Next.js چیست؟</h3>
+<p>Next.js یک Framework مبتنی بر React است که امکانات بیشتری برای توسعه اپلیکیشن‌های وب فراهم می‌کند.
+React</p>
+<p>کتابخانه ساخت رابط کاربری، مدیریت Componentها و نمایش UI.
+Next.js</p>
+<p>چارچوبی بر پایه React برای ساخت اپلیکیشن کامل‌تر، با Routing، رندرینگ سمت سرور، بهینه‌سازی و قابلیت‌های سمت سرور.
+امکانات مهم Next.js</p>
+<ul class="source-list topic-grid" role="list">
+<li>- File-System Routing: تعریف مسیرها بر اساس ساختار فایل‌ها و پوشه‌ها.</li>
+<li>- Server Components: اجرای بخشی از Componentها در محیط سرور.</li>
+<li>- Client Components: اجرای Componentهای تعاملی در مرورگر.</li>
+<li>- SSR: تولید HTML در سمت سرور.</li>
+<li>- Static Generation: تولید صفحات در زمان Build.</li>
+<li>- Streaming: ارسال تدریجی بخش‌های آماده صفحه.</li>
+<li>- Server Actions: اجرای عملیات سمت سرور از طریق رابط برنامه‌نویسی یکپارچه با React.</li>
+<li>- Image Optimization: مدیریت و بهینه‌سازی تصاویر.</li>
+<li>- Metadata Management: مدیریت عنوان، توضیحات و اطلاعات SEO.</li>
+<li>- Route Handlers: ساخت Endpointهای سمت سرور.</li>
+</ul>
+<h3 id="تفاوت-react-با-next-js-4">تفاوت React با Next.js</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>React به‌تنهایی</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Next.js</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">ماهیت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Library</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>Framework</td>
+</tr>
+<tr>
+<th scope="row">ساخت UI</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بله</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>با React</td>
+</tr>
+<tr>
+<th scope="row">Routing</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند ابزار جداگانه</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>داخلی</td>
+</tr>
+<tr>
+<th scope="row">SSR</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند پیاده‌سازی و ابزار مکمل</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پشتیبانی داخلی</td>
+</tr>
+<tr>
+<th scope="row">SSG</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند ابزار مکمل</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پشتیبانی داخلی</td>
+</tr>
+<tr>
+<th scope="row">Server Components</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>وابسته به محیط و Framework</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پشتیبانی یکپارچه</td>
+</tr>
+<tr>
+<th scope="row">ساختار پروژه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>انعطاف‌پذیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارای قراردادهای مشخص</td>
+</tr>
+<tr>
+<th scope="row">Backend قابلیت‌ها</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>به‌تنهایی محدود</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>امکانات سمت سرور</td>
+</tr>
+</tbody></table>
+<p>چه زمانی React و چه زمانی Next.js؟
+React به‌تنهایی می‌تواند برای پنل‌های مدیریتی، داشبوردهای داخلی، اپلیکیشن‌های SPA و برنامه‌هایی که به رندرینگ سمت سرور نیاز ندارند، انتخاب مناسبی باشد.</p>
+<p>Next.js زمانی جذاب‌تر است که SEO، رندرینگ سمت سرور، صفحات عمومی زیاد، تولید محتوای ایستا یا ترکیب قابلیت‌های سمت سرور و مرورگر اهمیت داشته باشد.</p>
+<p>نکته مصاحبه‌ای: Next.js جایگزین React نیست؛ بلکه بر پایه React ساخته شده و امکانات معماری و اجرایی بیشتری در اختیار توسعه‌دهنده قرار می‌دهد.</p>
+<h2 id="۲-ssr-و-hydration-5">۲. SSR و Hydration</h2>
+<h3 id="ssr-چیست-6">SSR چیست؟</h3>
+<p>SSR مخفف Server-Side Rendering است.</p>
+<p>در این روش، HTML اولیه صفحه در سمت سرور تولید می‌شود و سپس به مرورگر ارسال می‌شود.</p>
+<p>در یک SPA معمولی با CSR، مرورگر ممکن است ابتدا یک HTML نسبتاً خالی دریافت کند و بعد از دریافت و اجرای JavaScript، محتوای اصلی را نمایش دهد.</p>
+<p>اما در SSR، سرور می‌تواند HTML حاوی محتوای صفحه را از همان ابتدا تولید کند.</p><figure aria-label="مقایسه فرآیند CSR و SSR" class="csr-ssr-comparison" role="group"><figcaption>مقایسه فرآیند CSR و SSR</figcaption><div class="rendering-mode-grid"><div class="rendering-mode-card csr-card"><p class="rendering-mode-label">CSR</p><ol class="source-list visual-steps" role="list">
+<li>1. مرورگر درخواست صفحه را ارسال می‌کند.</li>
+<li>2. HTML اولیه دریافت می‌شود.</li>
+<li>3. JavaScript دانلود و اجرا می‌شود.</li>
+<li>4. React رابط کاربری را در مرورگر تولید می‌کند.</li>
+</ol></div><div class="rendering-mode-card ssr-card"><p class="rendering-mode-label">SSR</p><ol class="source-list visual-steps" role="list">
+<li>1. مرورگر درخواست صفحه را ارسال می‌کند.</li>
+<li>2. سرور داده‌های لازم را دریافت می‌کند.</li>
+<li>3. HTML اولیه در سرور تولید می‌شود.</li>
+<li>4. مرورگر HTML را نمایش می‌دهد.</li>
+<li>5. JavaScript دریافت می‌شود و Hydration انجام می‌گیرد.</li>
+</ol></div></div></figure>
+<h3 id="مزایای-ssr-7">مزایای SSR</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- نمایش سریع‌تر محتوای اولیه در بسیاری از سناریوها.</li>
+<li>- امکان دسترسی موتورهای جست‌وجو به محتوای HTML اولیه.</li>
+<li>- مناسب برای صفحات عمومی و محتوایی.</li>
+<li>- امکان تولید محتوای وابسته به درخواست، مانند اطلاعات کاربر یا زبان انتخابی.</li>
+</ul>
+<h3 id="معایب-ssr-8">معایب SSR</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- نیاز به زیرساخت و پردازش سمت سرور.</li>
+<li>- پیچیدگی بیشتر در استقرار و نگهداری.</li>
+<li>- مصرف منابع سرور.</li>
+<li>- امکان ایجاد تأخیر در پاسخ اولیه، اگر تولید HTML یا دریافت داده‌ها طولانی شود.</li>
+<li>- پیچیدگی‌های مربوط به تفاوت محیط سرور و مرورگر.</li>
+</ul>
+<h3 id="hydration-چیست-9">Hydration چیست؟</h3>
+<p>Hydration فرایندی است که در آن React در مرورگر، منطق تعاملی را به HTML از قبل تولیدشده متصل می‌کند.</p>
+<p>برای مثال، فرض کنیم صفحه محصول یک فروشگاه در سرور تولید شده است. کاربر می‌تواند نام محصول، تصویر و قیمت آن را ببیند؛ اما برای اینکه دکمه افزودن به سبد خرید، انتخاب تعداد یا تغییر رنگ محصول تعاملی شود، JavaScript باید اجرا شود و React ارتباط خود را با ساختار HTML برقرار کند.</p>
+<p>این فرایند Hydration نام دارد.</p>
+<h3 id="hydration-mismatch-چیست-10">Hydration Mismatch چیست؟</h3>
+<p>Hydration Mismatch زمانی رخ می‌دهد که خروجی HTML تولیدشده در سرور با خروجی مورد انتظار React در مرورگر مطابقت نداشته باشد.</p>
+<p>دلایل رایج:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- استفاده از زمان یا تاریخ متغیر در Render.</li>
+<li>- استفاده از مقادیر تصادفی.</li>
+<li>- خواندن مستقیم LocalStorage در زمان Render اولیه.</li>
+<li>- وابستگی به ویژگی‌هایی که فقط در مرورگر وجود دارند.</li>
+<li>- تفاوت زبان، منطقه زمانی یا داده‌های سرور و کلاینت.</li>
+<li>- ساختار HTML نامعتبر یا متفاوت.</li>
+</ul>
+<p>نکته مصاحبه‌ای: Hydration به معنای رندر دوباره کامل و مستقل صفحه نیست؛ هدف آن اتصال قابلیت‌های React به HTML موجود است.</p>
+<h2 id="۳-static-generation-11">۳. Static Generation</h2>
+<h3 id="static-generation-چیست-12">Static Generation چیست؟</h3>
+<p>Static Generation یا Static Site Generation که به اختصار SSG نامیده می‌شود، روشی برای تولید HTML صفحات در زمان Build است.</p>
+<p>یعنی به‌جای آنکه برای هر درخواست کاربر، HTML صفحه از ابتدا روی سرور تولید شود، صفحه در زمان ساخت پروژه آماده می‌شود.</p>
+<h3 id="فرآیند-ssg-13">فرآیند SSG</h3>
+<ol class="source-list visual-steps" role="list">
+<li>1. توسعه‌دهنده پروژه را Build می‌کند.</li>
+<li>2. Framework صفحات ایستا را تولید می‌کند.</li>
+<li>3. فایل‌های خروجی روی CDN یا سرور قرار می‌گیرند.</li>
+<li>4. کاربران نسخه آماده صفحه را دریافت می‌کنند.</li>
+</ol>
+<p>مزایا</p>
+<ul class="source-list topic-grid" role="list">
+<li>- پاسخ‌دهی سریع.</li>
+<li>- کاهش پردازش موردنیاز سرور در زمان درخواست.</li>
+<li>- قابلیت استفاده مؤثر از CDN.</li>
+<li>- مناسب برای محتوای نسبتاً ثابت.</li>
+<li>- مزایای SEO.</li>
+</ul>
+<p>محدودیت‌ها</p>
+<ul class="source-list" role="list">
+<li>- محتوای وابسته به کاربر را نمی‌توان بدون سازوکار مکمل به‌صورت یکسان برای همه تولید کرد.</li>
+<li>- اطلاعاتی که مرتب تغییر می‌کنند، به سیاست به‌روزرسانی نیاز دارند.</li>
+<li>- تعداد بسیار زیاد صفحات ممکن است زمان Build را افزایش دهد.</li>
+</ul>
+<h3 id="isr-چیست-14">ISR چیست؟</h3>
+<p>Incremental Static Regeneration روشی برای به‌روزرسانی صفحات ایستا در Next.js است.</p>
+<p>با این قابلیت، می‌توان صفحات تولیدشده را طبق سیاست‌های مشخص، پس از Build دوباره تولید یا به‌روزرسانی کرد؛ بدون اینکه الزاماً کل پروژه دوباره Build شود.</p>
+<p>برای مثال، در فروشگاه:</p>
+<ul class="source-list" role="list">
+<li>- صفحه قوانین و شرایط می‌تواند کاملاً ایستا باشد.</li>
+<li>- صفحه محصولات می‌تواند با سیاست بازتولید دوره‌ای به‌روز شود.</li>
+<li>- صفحه سفارش‌های کاربر باید اطلاعات اختصاصی و پویا داشته باشد.</li>
+</ul>
+<h2 id="۴-streaming-15">۴. Streaming</h2>
+<h3 id="streaming-چیست-16">Streaming چیست؟</h3>
+<p>Streaming در رندرینگ وب به معنای ارسال تدریجی بخش‌های آماده پاسخ به مرورگر است.</p>
+<p>در روش سنتی، ممکن است سرور منتظر بماند تا تمام بخش‌های صفحه آماده شوند و سپس کل HTML را ارسال کند.</p>
+<p>اما در Streaming، سرور می‌تواند قسمت‌های آماده را زودتر ارسال کند و بخش‌هایی که هنوز در حال پردازش هستند، بعداً به مرورگر برسند.
+مثال ذهنی
+فرض کنیم صفحه اصلی فروشگاه شامل بخش‌های زیر است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- سربرگ و منوی اصلی</li>
+<li>- اطلاعات معرفی فروشگاه</li>
+<li>- محصولات پرفروش</li>
+<li>- پیشنهادهای ویژه</li>
+<li>- محصولات پیشنهادی بر اساس رفتار کاربر</li>
+</ul>
+<p>اگر اطلاعات محصولات پیشنهادی دیرتر آماده شود، لزوماً نباید نمایش کل صفحه تا پایان این درخواست متوقف بماند.</p>
+<p>Streaming اجازه می‌دهد قسمت‌های آماده زودتر نمایش داده شوند و قسمت‌های دیگر پس از آماده‌شدن ظاهر شوند.
+ارتباط Streaming با Suspense
+Suspense در React امکان تعریف محدوده‌هایی را فراهم می‌کند که در زمان آماده نبودن محتوا، یک Fallback نمایش دهند.</p>
+<p>در معماری‌های پشتیبانی‌کننده از Streaming، این مرزبندی می‌تواند برای ارسال تدریجی HTML و نمایش بخش‌های آماده استفاده شود.
+مزایا</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نمایش تدریجی محتوا.</li>
+<li>- کاهش زمان انتظار برای مشاهده بخش‌های آماده.</li>
+<li>- بهبود تجربه کاربری در صفحات پیچیده.</li>
+<li>- امکان مدیریت بهتر بخش‌هایی که دریافت داده آن‌ها طولانی است.</li>
+</ul>
+<p>نکته مهم
+Streaming الزاماً باعث سریع‌تر شدن پردازش داده یا اجرای کد نمی‌شود؛ بلکه نحوه تحویل خروجی به مرورگر را بهبود می‌دهد.</p>
+<h2 id="۵-server-components-17">۵. Server Components</h2>
+<h3 id="server-components-چیست-18">Server Components چیست؟</h3>
+<p>React Server Components یا RSC معماری‌ای است که به Componentها اجازه می‌دهد در محیط سرور اجرا شوند.</p>
+<p>در این مدل، تمام Componentهای React الزاماً به JavaScript قابل اجرای مرورگر تبدیل نمی‌شوند.</p>
+<p>بخشی از رابط کاربری می‌تواند در سرور پردازش شود و نتیجه آن به مرورگر ارسال شود.
+چرا Server Components به وجود آمدند؟
+در معماری سنتی Client-Side، بسیاری از Componentها، کتابخانه‌ها و منطق‌های برنامه باید به مرورگر ارسال شوند.</p>
+<p>این موضوع می‌تواند باعث افزایش حجم JavaScript و مصرف منابع مرورگر شود.</p>
+<p>Server Components کمک می‌کنند بخشی از منطق رابط کاربری در سمت سرور باقی بماند.</p>
+<h3 id="ویژگی-های-server-components-19">ویژگی‌های Server Components</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- در محیط سرور اجرا می‌شوند.</li>
+<li>- می‌توانند به منابع سمت سرور دسترسی داشته باشند.</li>
+<li>- می‌توانند داده را در نزدیکی منبع آن دریافت کنند.</li>
+<li>- کد اجرایی خودشان را به‌عنوان Component تعاملی به مرورگر ارسال نمی‌کنند.</li>
+<li>- می‌توانند با Client Components ترکیب شوند.</li>
+<li>- برای نمایش محتوای غیرتعاملی بسیار مناسب هستند.</li>
+</ul>
+<p>محدودیت‌های Server Components</p><p>Server Component به‌صورت مستقیم برای موارد زیر مناسب نیست:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- مدیریت رویدادهای مرورگر.</li>
+<li>- استفاده از State تعاملی مانند useState.</li>
+<li>- استفاده از Effectهای مرورگر مانند useEffect.</li>
+<li>- دسترسی مستقیم به APIهای مرورگر مانند Window و Document.</li>
+</ul>
+<p>برای این نیازها باید از Client Components استفاده شود.</p><figure aria-label="تقسیم مسئولیت Server Component و Client Component در صفحه محصول" class="server-client-components" role="group"><figcaption>مثال معماری فروشگاه</figcaption><p class="server-client-subtitle">صفحه جزئیات محصول</p><div class="server-client-grid"><div class="server-client-card server-side"><strong>Server Component</strong><ul class="source-list topic-grid" role="list">
+<li>- دریافت اطلاعات محصول</li>
+<li>- دریافت مشخصات و توضیحات</li>
+<li>- دریافت اطلاعات SEO</li>
+<li>- نمایش مشخصات ثابت محصول</li>
+</ul></div><div class="server-client-card client-side"><strong>Client Component</strong><ul class="source-list topic-grid" role="list">
+<li>  - انتخاب رنگ</li>
+<li>  - تغییر تعداد</li>
+<li>  - افزودن به سبد خرید</li>
+<li>  - نمایش وضعیت تعاملی</li>
+</ul></div></div></figure>
+<p>این تقسیم‌بندی یک الگوی معماری است؛ مرز واقعی Componentها باید بر اساس نیازهای تعاملی و امنیتی تعیین شود.</p>
+<h3 id="نکته-مصاحبه-ای-20">نکته مصاحبه‌ای</h3>
+<p>Server Components با SSR یک مفهوم یکسان نیستند.</p>
+<ul class="source-list" role="list">
+<li>- SSR به روش تولید HTML در سرور اشاره دارد.</li>
+<li>- Server Components به معماری اجرای Componentها در سمت سرور اشاره می‌کند.</li>
+</ul>
+<p>یک اپلیکیشن می‌تواند از Server Components و SSR در کنار هم استفاده کند، اما این دو اصطلاح مترادف نیستند.</p>
+<h2 id="۶-server-actions-و-server-functions-21">۶. Server Actions و Server Functions</h2>
+<h3 id="server-actions-چیست-22">Server Actions چیست؟</h3>
+<p>در اکوسیستم React و Next.js، Server Actions به سازوکاری گفته می‌شود که به رابط کاربری اجازه می‌دهد یک عملیات را در محیط سرور اجرا کند.</p>
+<p>برای مثال، کاربر در صفحه فروشگاه روی دکمه ثبت سفارش کلیک می‌کند. به‌جای اینکه منطق حساس ثبت سفارش در مرورگر اجرا شود، درخواست به سرور ارسال می‌شود و عملیات در محیط امن‌تر سرور انجام می‌گیرد.</p>
+<p>در مستندات جدید React، اصطلاح عمومی‌تر Server Functions به کار می‌رود. یک Server Function زمانی که به‌عنوان Action استفاده شود، Server Action محسوب می‌شود. React+1</p>
+<p>کاربردهای Server Actions</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ثبت سفارش</li>
+<li>- ایجاد حساب کاربری</li>
+<li>- به‌روزرسانی اطلاعات پروفایل</li>
+<li>- ارسال فرم</li>
+<li>- ثبت نظر و امتیاز</li>
+<li>- افزودن یا حذف محصول از فهرست علاقه‌مندی‌ها</li>
+<li>- انجام Mutationهای مرتبط با داده‌های سمت سرور</li>
+</ul>
+<p>چرخه اجرای یک Server Action</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. کاربر یک عملیات را در رابط کاربری انجام می‌دهد.</li>
+<li>2. درخواست اجرای Server Function به سرور ارسال می‌شود.</li>
+<li>3. سرور ورودی‌ها را اعتبارسنجی می‌کند.</li>
+<li>4. مجوز کاربر برای انجام عملیات بررسی می‌شود.</li>
+<li>5. عملیات روی منابع سمت سرور انجام می‌شود.</li>
+<li>6. نتیجه به کلاینت بازگردانده می‌شود.</li>
+<li>7. رابط کاربری بر اساس نتیجه به‌روزرسانی می‌شود.</li>
+</ol>
+<h3 id="تفاوت-server-actions-با-api-routes-23">تفاوت Server Actions با API Routes</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Server Actions</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>API Routes / Route Handlers</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">هدف رایج</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>انجام عملیات و Mutation</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ارائه Endpoint</td>
+</tr>
+<tr>
+<th scope="row">نحوه فراخوانی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>از طریق Reference و سازوکار Framework</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>از طریق HTTP</td>
+</tr>
+<tr>
+<th scope="row">استفاده در فرم</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>یکپارچگی مناسب با فرم‌ها</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نیازمند مدیریت درخواست</td>
+</tr>
+<tr>
+<th scope="row">مصرف‌کننده</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً رابط React</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>هر HTTP Client مجاز</td>
+</tr>
+<tr>
+<th scope="row">کنترل ورودی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ضروری</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ضروری</td>
+</tr>
+<tr>
+<th scope="row">کنترل دسترسی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ضروری</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ضروری</td>
+</tr>
+</tbody></table>
+<p>نکات امنیتی مهم
+Server Action را نباید صرفاً به این دلیل که روی سرور اجرا می‌شود، امن فرض کرد.</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تمام ورودی‌ها باید نامطمئن در نظر گرفته شوند.</li>
+<li>- مجوز کاربر باید در خود عملیات بررسی شود.</li>
+<li>- اعتبارسنجی باید سمت سرور نیز انجام شود.</li>
+<li>- اطلاعات حساس نباید در خروجی به کلاینت قرار بگیرند.</li>
+<li>- عملیات مالی باید در Backend به‌صورت اتمیک و قابل اطمینان انجام شوند.</li>
+<li>- در عملیات مهم باید از کنترل دسترسی و جلوگیری از اجرای تکراری ناخواسته استفاده شود.</li>
+</ul>
+<p>نکته مصاحبه‌ای: Server Actions جایگزین تمام APIها نیستند. برای ارتباط با اپلیکیشن‌های موبایل، سرویس‌های خارجی یا مصرف‌کنندگان مستقل، APIهای HTTP همچنان کاربرد مهمی دارند.</p>
+<h2 id="۷-client-و-server-boundaries-24">۷. Client و Server Boundaries</h2>
+<h3 id="boundary-چیست-25">Boundary چیست؟</h3>
+<p>در معماری مدرن React، Boundary یا مرز به نقطه‌ای گفته می‌شود که در آن مسئولیت اجرای کد از یک محیط به محیط دیگر منتقل می‌شود.</p>
+<p>در معماری Server Components، مهم‌ترین مرز، مرز بین Server و Client است.</p>
+<p>این مرز فقط یک تفاوت مکانی نیست؛ بلکه روی موارد زیر اثر می‌گذارد:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- امنیت</li>
+<li>- دسترسی به منابع</li>
+<li>- حجم JavaScript ارسالی به مرورگر</li>
+<li>- مدیریت State</li>
+<li>- دریافت داده</li>
+<li>- نحوه انتقال Props</li>
+<li>- ساختار معماری پروژه</li>
+</ul>
+<h3 id="تفاوت-محیط-سرور-و-کلاینت-26">تفاوت محیط سرور و کلاینت</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">موضوع</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Server</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Client</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">محل اجرا</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>سرور</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مرورگر</td>
+</tr>
+<tr>
+<th scope="row">دسترسی به Database</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>از طریق Backend</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مستقیم نباید باشد</td>
+</tr>
+<tr>
+<th scope="row">دسترسی به Window</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ندارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">مدیریت رویدادهای DOM</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ندارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دارد</td>
+</tr>
+<tr>
+<th scope="row">useState و useEffect</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>در Server Component قابل استفاده نیستند</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>قابل استفاده‌اند</td>
+</tr>
+<tr>
+<th scope="row">نگهداری Secret</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>امکان‌پذیر با کنترل صحیح</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نباید انجام شود</td>
+</tr>
+<tr>
+<th scope="row">تعامل مستقیم کاربر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محدود</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کامل</td>
+</tr>
+</tbody></table>
+<p>مفهوم Network Boundary
+Network Boundary مرز ارتباطی میان محیط سرور و مرورگر است.</p>
+<p>هر داده‌ای که از این مرز عبور می‌کند باید با دقت بررسی شود:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- آیا قابل Serialization است؟</li>
+<li>- آیا اطلاعات محرمانه دارد؟</li>
+<li>- آیا اندازه آن بیش از حد زیاد است؟</li>
+<li>- آیا لازم است تمام داده به مرورگر ارسال شود؟</li>
+<li>- آیا کلاینت اجازه تغییر این داده را دارد؟</li>
+</ul>
+<p>اشتباه معماری رایج
+یکی از اشتباهات رایج این است که تمام بخش‌های یک صفحه به Client Component تبدیل شوند.</p>
+<p>این کار می‌تواند باعث افزایش حجم JavaScript و انتقال غیرضروری منطق به مرورگر شود.</p>
+<p>در مقابل، تبدیل تمام بخش‌ها به Server Component نیز مناسب نیست؛ زیرا بخش‌های تعاملی به قابلیت‌های Client نیاز دارند.</p>
+<p>اصل معماری: مرز Client را تا جای ممکن در اطراف قسمت‌هایی قرار بده که واقعاً به تعامل مرورگر نیاز دارند؛ نه اینکه کل صفحه را بدون دلیل Client کنی.</p>
+<p>مستندات React و Next.js نیز بر انتخاب آگاهانه مرز شبکه و ترکیب Server و Client Components تأکید می‌کنند. Next.js+1</p>
+<h2 id="۸-seo-در-react-applications-27">۸. SEO در React Applications</h2>
+<h3 id="seo-چیست-28">SEO چیست؟</h3>
+<p>SEO مخفف Search Engine Optimization است و به مجموعه اقداماتی گفته می‌شود که به موتورهای جست‌وجو کمک می‌کند صفحات یک وب‌سایت را بهتر شناسایی، درک و رتبه‌بندی کنند.</p>
+<p>در اپلیکیشن‌های React، SEO اهمیت ویژه‌ای دارد؛ زیرا نحوه تولید و نمایش محتوای صفحه می‌تواند بر دسترسی موتورهای جست‌وجو به محتوا تأثیر بگذارد.
+چالش SEO در SPA
+در یک SPA که به‌صورت CSR اجرا می‌شود، ممکن است HTML اولیه محتوای محدودی داشته باشد و محتوای اصلی پس از اجرای JavaScript تولید شود.</p>
+<p>موتورهای جست‌وجو می‌توانند JavaScript را پردازش کنند، اما این موضوع همیشه به معنای یکسان بودن سرعت و قابلیت اطمینان کشف محتوا نیست.</p>
+<p>برای همین، صفحات عمومی و محتوایی ممکن است از SSR یا SSG سود ببرند.
+عوامل مهم SEO در React</p>
+<h2 id="۱-metadata-29">۱. Metadata</h2>
+<p>هر صفحه باید عنوان و توضیحات متناسب با محتوای خودش داشته باشد.</p>
+<h2 id="۲-semantic-html-30">۲. Semantic HTML</h2>
+<p>استفاده درست از عناصر معنایی به درک ساختار صفحه کمک می‌کند.</p>
+<h2 id="۳-urlهای-قابل-فهم-31">۳. URLهای قابل فهم</h2>
+<p>مسیرها باید معنادار، پایدار و قابل دسترسی باشند.</p>
+<h2 id="۴-محتوای-قابل-crawl-32">۴. محتوای قابل Crawl</h2>
+<p>محتوای اصلی صفحه باید برای موتور جست‌وجو قابل دسترسی باشد.</p>
+<h2 id="۵-سرعت-بارگذاری-33">۵. سرعت بارگذاری</h2>
+<p>بهینه‌سازی تصاویر، JavaScript، فونت‌ها و منابع صفحه اهمیت دارد.</p>
+<h2 id="۶-canonical-url-34">۶. Canonical URL</h2>
+<p>برای مدیریت صفحات دارای محتوای مشابه یا URLهای متفاوت، باید URL اصلی مشخص شود.</p>
+<h2 id="۷-sitemap-و-robots-35">۷. Sitemap و Robots</h2>
+<p>Sitemap به کشف صفحات کمک می‌کند و Robots.txt سیاست‌های Crawl را مشخص می‌کند.</p>
+<h2 id="۸-structured-data-36">۸. Structured Data</h2>
+<p>داده‌های ساختاریافته می‌توانند نوع و اطلاعات محتوا را برای موتورهای جست‌وجو روشن‌تر کنند.
+مثال فروشگاه
+فرض کنیم یک فروشگاه موبایل سه نوع صفحه دارد:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">صفحه</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>راهکار مناسب</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">صفحه معرفی فروشگاه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>SSG یا SSR</td>
+</tr>
+<tr>
+<th scope="row">صفحه جزئیات محصول</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>SSR یا SSG/ISR بر اساس نیاز</td>
+</tr>
+<tr>
+<th scope="row">پنل خصوصی مدیریت</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً CSR یا ترکیبی، با اولویت امنیت و تجربه کاربری</td>
+</tr>
+</tbody></table>
+<p>نکته مهم
+SEO فقط به SSR وابسته نیست. محتوای ارزشمند، ساختار مناسب، لینک‌های داخلی، دسترسی‌پذیری، کیفیت تجربه کاربری و اعتبار سایت نیز اهمیت دارند.</p>
+<h2 id="۹-internationalization-i18n-37">۹. Internationalization (i18n)</h2>
+<h3 id="i18n-چیست-38">i18n چیست؟</h3>
+<p>Internationalization به فرایند طراحی و توسعه نرم‌افزار به شکلی گفته می‌شود که بتواند زبان‌ها، فرهنگ‌ها و قالب‌های منطقه‌ای مختلف را پشتیبانی کند.</p>
+<p>عبارت i18n از کوتاه‌سازی واژه Internationalization به وجود آمده است؛ یعنی بین حرف اول و آخر آن ۱۸ حرف وجود دارد.
+چرا i18n مهم است؟
+فرض کنیم یک فروشگاه قرار است در ایران، ترکیه و کشورهای عربی فعالیت کند.</p>
+<p>در چنین شرایطی، فقط ترجمه متن‌ها کافی نیست. سیستم باید بتواند تفاوت‌های منطقه‌ای را نیز مدیریت کند.</p>
+<p>موارد مهم:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- زبان</li>
+<li>- جهت نوشتار</li>
+<li>- قالب تاریخ</li>
+<li>- قالب ساعت</li>
+<li>- واحد پول</li>
+<li>- جداکننده اعشار و هزارگان</li>
+<li>- قواعد جمع و مفرد</li>
+<li>- فرمت اعداد</li>
+<li>- فونت و نمایش حروف</li>
+<li>- ترتیب نام و نشانی</li>
+<li>- قوانین محلی</li>
+</ul>
+<h3 id="localization-چیست-39">Localization چیست؟</h3>
+<p>Localization یا L10n فرایند سازگار کردن محصول با یک زبان یا منطقه مشخص است.</p>
+<h3 id="تفاوت-اصلی-40">تفاوت اصلی:</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">Internationalization</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Localization</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">آماده‌سازی ساختار برای چند زبان و منطقه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>سازگار کردن محصول با یک منطقه</td>
+</tr>
+<tr>
+<th scope="row">طراحی زیرساخت چندزبانه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ترجمه و تطبیق فرهنگی</td>
+</tr>
+<tr>
+<th scope="row">پشتیبانی از قالب‌های مختلف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>انتخاب قالب مناسب یک بازار</td>
+</tr>
+<tr>
+<th scope="row">کاری معماری‌محور</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>کاری محتوایی و اجرایی</td>
+</tr>
+</tbody></table>
+<p>مثال
+Internationalization یعنی سیستم از ابتدا قابلیت نمایش زبان فارسی و انگلیسی را داشته باشد.</p>
+<p>Localization یعنی برای بازار ایران، موارد زیر تنظیم شوند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- زبان فارسی</li>
+<li>- تقویم موردنیاز</li>
+<li>- واحد پول مناسب</li>
+<li>- نمایش راست‌به‌چپ</li>
+<li>- قالب تاریخ متناسب با محصول</li>
+</ul>
+<p>مدیریت زبان در React</p><p>در یک اپلیکیشن چندزبانه باید موارد زیر مشخص باشند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- زبان پیش‌فرض</li>
+<li>- زبان انتخاب‌شده کاربر</li>
+<li>- نحوه تشخیص زبان مرورگر</li>
+<li>- محل ذخیره انتخاب زبان</li>
+<li>- ساختار فایل‌های ترجمه</li>
+<li>- مسیرهای چندزبانه</li>
+<li>- زبان Metadata</li>
+<li>- جهت صفحه</li>
+<li>- مدیریت فونت‌ها</li>
+</ul>
+<h2 id="۱۰-multi-language-applications-41">۱۰. Multi-Language Applications</h2>
+<h3 id="تفاوت-اپلیکیشن-چندزبانه-با-ترجمه-ساده-42">تفاوت اپلیکیشن چندزبانه با ترجمه ساده</h3>
+<p>یک اپلیکیشن چندزبانه فقط متن‌های ترجمه‌شده ندارد؛ بلکه باید در تمام لایه‌های رابط کاربری و داده، زبان و منطقه را به‌درستی مدیریت کند.
+معماری پیشنهادی
+Multi-Language Application
+Presentation</p>
+<p>متن‌ها، جهت، فونت و Layout</p><p>Translation</p>
+<p>کلیدها و منابع ترجمه</p><p>Locale</p>
+<p>تاریخ، عدد و ارز</p><p>Routing</p>
+<p>مسیرهای هر زبان</p><p>موضوعات مهم در پیاده‌سازی</p>
+<h2 id="۱-translation-keys-43">۱. Translation Keys</h2>
+<p>متن‌ها بهتر است با کلیدهای معنایی مدیریت شوند، نه اینکه در تمام Componentها به‌صورت ثابت نوشته شوند.</p>
+<h2 id="۲-rtl-و-ltr-44">۲. RTL و LTR</h2>
+<p>فارسی و عربی معمولاً راست‌به‌چپ هستند؛ انگلیسی چپ‌به‌راست است.</p>
+<h2 id="۳-locale-formatting-45">۳. Locale Formatting</h2>
+<p>تاریخ، اعداد و واحد پول باید بر اساس Locale نمایش داده شوند.</p>
+<h2 id="۴-pluralization-46">۴. Pluralization</h2>
+<p>قواعد جمع و مفرد در زبان‌های مختلف متفاوت است. ترجمه باید این تفاوت را پشتیبانی کند.</p>
+<h2 id="۵-fallback-language-47">۵. Fallback Language</h2>
+<p>اگر ترجمه یک کلید در زبان انتخاب‌شده وجود نداشت، باید زبان جایگزین مشخص باشد.</p>
+<h2 id="۶-language-persistence-48">۶. Language Persistence</h2>
+<p>انتخاب زبان کاربر باید بر اساس سیاست محصول در مسیر، Cookie یا محل ذخیره مناسب حفظ شود.
+چالش‌های مهم</p>
+<ul class="source-list topic-grid" role="list">
+<li>- متن‌های طولانی‌تر در بعضی زبان‌ها.</li>
+<li>- تغییر اندازه دکمه‌ها و کارت‌ها.</li>
+<li>- تفاوت ترتیب آیکون‌ها و عناصر.</li>
+<li>- ترکیب متن فارسی و انگلیسی.</li>
+<li>- نمایش صحیح اعداد و شناسه‌ها.</li>
+<li>- دسترس‌پذیری در زبان‌های مختلف.</li>
+</ul>
+<p>نکته مصاحبه‌ای: چندزبانه بودن فقط یک ویژگی UI نیست؛ یک تصمیم معماری است که بر Routing، SEO، داده، طراحی و تجربه کاربری اثر می‌گذارد.</p>
+<h2 id="۱۱-pwa-49">۱۱. PWA</h2>
+<h3 id="pwa-چیست-50">PWA چیست؟</h3>
+<p>Progressive Web App نوعی اپلیکیشن وب است که با استفاده از قابلیت‌های مدرن مرورگر، تجربه‌ای شبیه اپلیکیشن‌های نصب‌شده ارائه می‌دهد.</p>
+<p>PWA همچنان یک وب‌اپلیکیشن است، اما می‌تواند برخی قابلیت‌های اپلیکیشن‌های Native را ارائه کند.</p>
+<h3 id="ویژگی-های-pwa-51">ویژگی‌های PWA</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- قابلیت نصب روی دستگاه‌های پشتیبانی‌شده.</li>
+<li>- اجرای مستقل در پنجره اپلیکیشن در صورت پشتیبانی سیستم‌عامل.</li>
+<li>- امکان Cache کردن منابع.</li>
+<li>- پشتیبانی از تجربه آفلاین در محدوده طراحی‌شده.</li>
+<li>- به‌روزرسانی منابع.</li>
+<li>- امکان استفاده از Push Notifications در مرورگرها و پلتفرم‌های پشتیبانی‌شده.</li>
+</ul>
+<h3 id="اجزای-اصلی-pwa-52">اجزای اصلی PWA</h3>
+<h2 id="۱-web-app-manifest-53">۱. Web App Manifest</h2>
+<p>فایلی است که اطلاعات اپلیکیشن را معرفی می‌کند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- نام اپلیکیشن</li>
+<li>- آیکون‌ها</li>
+<li>- رنگ پوسته</li>
+<li>- رنگ پس‌زمینه</li>
+<li>- نحوه نمایش</li>
+<li>- مسیر شروع</li>
+</ul>
+<h2 id="۲-service-worker-54">۲. Service Worker</h2>
+<p>اسکریپتی است که در پس‌زمینه و در محیطی جدا از صفحه وب اجرا می‌شود و می‌تواند درخواست‌های شبکه را مدیریت کند.</p>
+<p>کاربردهای آن:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Cache کردن منابع</li>
+<li>- مدیریت تجربه آفلاین</li>
+<li>- مدیریت برخی درخواست‌های شبکه</li>
+<li>- Push Notifications در محیط‌های پشتیبانی‌شده</li>
+</ul>
+<h2 id="۳-https-55">۳. HTTPS</h2>
+<p>در محیط‌های واقعی، قابلیت‌های اصلی PWA مانند Service Worker عموماً به Context امن نیاز دارند؛ localhost برای توسعه استثناست.
+معماری آفلاین
+فرض کنیم کاربر وارد فروشگاه موبایل شده و بعد اتصال اینترنت قطع می‌شود.</p>
+<p>PWA می‌تواند بخش‌هایی از اپلیکیشن مانند فایل‌های ظاهری، صفحات Cache‌شده و برخی داده‌های ذخیره‌شده را در دسترس نگه دارد.</p>
+<p>اما نباید فرض کنیم تمام عملیات فروشگاه در حالت آفلاین قابل انجام هستند.</p>
+<p>برای مثال، ثبت سفارش نهایی، پرداخت یا بررسی موجودی لحظه‌ای معمولاً به اتصال و تأیید سرور نیاز دارند.
+استراتژی‌های Cache</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">استراتژی</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مفهوم</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Cache First</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ابتدا Cache بررسی می‌شود</td>
+</tr>
+<tr>
+<th scope="row">Network First</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ابتدا شبکه بررسی می‌شود</td>
+</tr>
+<tr>
+<th scope="row">Stale While Revalidate</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نسخه Cache‌شده نمایش داده می‌شود و نسخه جدید در پس‌زمینه دریافت می‌شود</td>
+</tr>
+<tr>
+<th scope="row">Network Only</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>فقط از شبکه استفاده می‌شود</td>
+</tr>
+<tr>
+<th scope="row">Cache Only</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>فقط از Cache استفاده می‌شود</td>
+</tr>
+</tbody></table>
+<p>محدودیت‌های PWA</p>
+<ul class="source-list topic-grid" role="list">
+<li>- پشتیبانی قابلیت‌ها بین مرورگرها و سیستم‌عامل‌ها یکسان نیست.</li>
+<li>- دسترسی به برخی APIهای Native محدودتر است.</li>
+<li>- مدیریت Cache و نسخه‌های قدیمی پیچیده است.</li>
+<li>- داده حساس نباید بدون سیاست امنیتی مناسب ذخیره شود.</li>
+</ul>
+<h2 id="۱۲-web-workers-56">۱۲. Web Workers</h2>
+<h3 id="web-worker-چیست-57">Web Worker چیست؟</h3>
+<p>Web Worker قابلیتی در مرورگر است که اجازه می‌دهد بخشی از پردازش‌های JavaScript در Thread جداگانه‌ای از Main Thread انجام شوند.</p>
+<p>در مرورگر، Main Thread مسئول بسیاری از کارهای مهم رابط کاربری است، مانند:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- پردازش رویدادها</li>
+<li>- اجرای JavaScript اصلی صفحه</li>
+<li>- هماهنگی با DOM</li>
+<li>- اجرای مراحل مرتبط با نمایش UI</li>
+</ul>
+<p>اگر محاسبات سنگین روی Main Thread انجام شوند، ممکن است رابط کاربری کند یا غیرپاسخ‌گو شود.</p>
+<p>Web Worker برای انتقال بخشی از محاسبات به Thread جداگانه استفاده می‌شود.
+کاربردها</p>
+<ul class="source-list topic-grid" role="list">
+<li>- پردازش فایل‌های بزرگ</li>
+<li>- محاسبات پیچیده</li>
+<li>- پردازش داده‌های حجیم</li>
+<li>- تبدیل و تحلیل داده</li>
+<li>- برخی عملیات رمزنگاری</li>
+<li>- پردازش تصویر در سناریوهای مناسب</li>
+</ul>
+<p>محدودیت‌ها
+Web Worker به DOM صفحه دسترسی مستقیم ندارد.</p>
+<p>همچنین ارتباط Worker با صفحه معمولاً از طریق پیام‌ها انجام می‌شود.</p>
+<p>انتقال داده بین Main Thread و Worker می‌تواند هزینه داشته باشد؛ بنابراین باید دید انتقال پردازش واقعاً سودمند است یا خیر.
+مثال فروشگاه
+فرض کنیم پنل مدیریت باید یک فایل بسیار بزرگ شامل اطلاعات هزاران محصول را تحلیل کند.</p>
+<p>اگر تمام پردازش روی Main Thread انجام شود، ممکن است رابط کاربری هنگام تحلیل فایل متوقف شود.</p>
+<p>می‌توان بخش محاسباتی مستقل را به Web Worker منتقل کرد تا تعامل کاربر روان‌تر باقی بماند.</p>
+<h3 id="تفاوت-web-worker-و-service-worker-58">تفاوت Web Worker و Service Worker</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Web Worker</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Service Worker</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">هدف</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پردازش موازی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مدیریت قابلیت‌های شبکه و پس‌زمینه</td>
+</tr>
+<tr>
+<th scope="row">ارتباط با صفحه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پیام‌رسانی</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>رویدادمحور و ارتباط با Clientها</td>
+</tr>
+<tr>
+<th scope="row">دسترسی به DOM</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ندارد</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ندارد</td>
+</tr>
+<tr>
+<th scope="row">مدیریت Cache شبکه</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>هدف اصلی نیست</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>از قابلیت‌های اصلی</td>
+</tr>
+<tr>
+<th scope="row">طول عمر</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً وابسته به صفحه یا مالک آن</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>مستقل از عمر یک صفحه و تحت مدیریت مرورگر</td>
+</tr>
+<tr>
+<th scope="row">کاربرد رایج</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محاسبات سنگین</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>PWA و آفلاین</td>
+</tr>
+</tbody></table>
+<h2 id="۱۳-browser-storage-59">۱۳. Browser Storage</h2>
+<h3 id="browser-storage-چیست-60">Browser Storage چیست؟</h3>
+<p>Browser Storage به روش‌های مختلف ذخیره‌سازی اطلاعات در محیط مرورگر گفته می‌شود.</p>
+<p>اپلیکیشن‌های Frontend برای حفظ برخی اطلاعات به ذخیره‌سازی نیاز دارند.</p>
+<p>برای مثال:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- تنظیمات ظاهری</li>
+<li>- زبان انتخابی</li>
+<li>- اطلاعات موقت فرم</li>
+<li>- داده‌های Cache‌شده</li>
+<li>- اطلاعات نشست</li>
+<li>- داده‌های آفلاین</li>
+</ul>
+<p>اما همه اطلاعات نباید در یک محل ذخیره شوند.
+انواع اصلی ذخیره‌سازی</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Cookies</li>
+<li>- LocalStorage</li>
+<li>- SessionStorage</li>
+<li>- IndexedDB</li>
+<li>- Cache Storage</li>
+</ul>
+<p>مقایسه کلی</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">نوع</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>ماندگاری</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>ظرفیت نسبی</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>کاربرد رایج</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Cookie</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بر اساس تنظیمات انقضا</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کم</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>نشست و اطلاعات ارسالی همراه HTTP</td>
+</tr>
+<tr>
+<th scope="row">LocalStorage</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تا حذف دستی یا برنامه‌ای</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کم تا متوسط</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>تنظیمات و داده ساده</td>
+</tr>
+<tr>
+<th scope="row">SessionStorage</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>طول عمر Page Session</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کم تا متوسط</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>اطلاعات موقت تب</td>
+</tr>
+<tr>
+<th scope="row">IndexedDB</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ماندگار تا پاک شدن</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>زیادتر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>داده ساختاریافته و حجیم</td>
+</tr>
+<tr>
+<th scope="row">Cache Storage</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>وابسته به سیاست Cache</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>متغیر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>منابع و پاسخ‌های شبکه</td>
+</tr>
+</tbody></table>
+<p>ظرفیت دقیق و سیاست نگهداری داده به مرورگر و شرایط دستگاه وابسته است.
+نکته امنیتی
+هر داده‌ای که از JavaScript صفحه قابل دسترسی باشد، در صورت وجود XSS ممکن است در معرض سرقت قرار بگیرد.</p>
+<p>بنابراین نگهداری Tokenهای حساس در LocalStorage باید با درک ریسک امنیتی انجام شود.</p>
+<p>برای نشست‌های حساس، Cookieهای دارای تنظیمات مناسب مانند HttpOnly، Secure و SameSite در بسیاری از معماری‌ها انتخاب مناسب‌تری هستند؛ البته طراحی CSRF و احراز هویت باید کامل باشد.</p>
+<h2 id="۱۴-localstorage-و-sessionstorage-و-indexeddb-61">۱۴. LocalStorage و SessionStorage و IndexedDB</h2>
+<p>LocalStorage
+LocalStorage یک فضای ذخیره‌سازی Key-Value در مرورگر است.</p>
+<p>ویژگی‌ها:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- داده پس از بسته شدن مرورگر باقی می‌ماند.</li>
+<li>- داده معمولاً به‌صورت رشته ذخیره می‌شود.</li>
+<li>- دسترسی آن همگام است.</li>
+<li>- در محدوده Origin قرار دارد.</li>
+<li>- برای اطلاعات ساده و کم‌حجم مناسب است.</li>
+</ul>
+<p>کاربردهای معمول:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Theme انتخاب‌شده</li>
+<li>- زبان انتخاب‌شده</li>
+<li>- تنظیمات نمایشی</li>
+<li>- برخی داده‌های غیرحساس</li>
+</ul>
+<p>SessionStorage
+SessionStorage نیز Key-Value است، اما طول عمر آن معمولاً به Page Session یک تب وابسته است.</p>
+<p>کاربردها:</p>
+<ul class="source-list" role="list">
+<li>- اطلاعات موقت یک فرایند</li>
+<li>- داده‌های فرم در یک تب</li>
+<li>- وضعیت موقت مراحل ثبت اطلاعات</li>
+</ul>
+<p>IndexedDB
+IndexedDB یک پایگاه داده سمت مرورگر است که امکان ذخیره داده‌های ساختاریافته و حجم بیشتری از اطلاعات را فراهم می‌کند.</p>
+<p>ویژگی‌ها:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- پشتیبانی از داده‌های ساختاریافته</li>
+<li>- عملیات غیرهمگام</li>
+<li>- امکان تعریف Object Store</li>
+<li>- پشتیبانی از Index</li>
+<li>- مناسب برای داده‌های آفلاین و حجیم</li>
+<li>- پشتیبانی از Transaction</li>
+</ul>
+<p>مقایسه کاربردی</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">سناریو</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>انتخاب مناسب‌تر</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">ذخیره Theme</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>LocalStorage</td>
+</tr>
+<tr>
+<th scope="row">نگهداری وضعیت موقت یک تب</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>SessionStorage</td>
+</tr>
+<tr>
+<th scope="row">ذخیره فهرست محصولات برای استفاده آفلاین</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>IndexedDB</td>
+</tr>
+<tr>
+<th scope="row">نگهداری نشست HTTP</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Cookie</td>
+</tr>
+<tr>
+<th scope="row">ذخیره منابع قابل Cache</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Cache Storage</td>
+</tr>
+</tbody></table>
+<p>نکات مصاحبه‌ای</p>
+<ul class="source-list" role="list">
+<li>- LocalStorage و SessionStorage APIهای همگام هستند؛ عملیات سنگین و پرتکرار در آن‌ها می‌تواند روی Main Thread اثر منفی بگذارد.</li>
+<li>- IndexedDB برای داده‌های ساختاریافته و حجیم مناسب‌تر است.</li>
+<li>- هیچ‌کدام از این ابزارها جایگزین Database سمت سرور نیستند.</li>
+<li>- داده ذخیره‌شده در مرورگر قابل دستکاری است؛ بنابراین نباید منبع معتبر برای قیمت، موجودی، سطح دسترسی یا وضعیت مالی باشد.</li>
+</ul>
+<h2 id="۱۵-websockets-62">۱۵. WebSockets</h2>
+<h3 id="websocket-چیست-63">WebSocket چیست؟</h3>
+<p>WebSocket یک پروتکل ارتباطی است که امکان برقراری ارتباط دوطرفه و پایدار بین Client و Server را فراهم می‌کند.</p>
+<p>در ارتباط معمول HTTP، کلاینت درخواست ارسال می‌کند و سرور پاسخ می‌دهد. برای دریافت اطلاعات جدید، معمولاً باید درخواست دیگری ارسال شود.</p>
+<p>اما WebSocket پس از برقراری اتصال، اجازه می‌دهد هر دو طرف پیام ارسال کنند.</p>
+<h3 id="تفاوت-http-و-websocket-64">تفاوت HTTP و WebSocket</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>HTTP</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>WebSocket</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">الگوی ارتباط</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>درخواست و پاسخ</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>دوطرفه</td>
+</tr>
+<tr>
+<th scope="row">اتصال</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً درخواست‌های مستقل</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>اتصال پایدار</td>
+</tr>
+<tr>
+<th scope="row">ارسال پیام از سرور</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>در پاسخ به درخواست</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>هر زمان پس از اتصال</td>
+</tr>
+<tr>
+<th scope="row">کاربرد</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>APIهای معمول</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>ارتباط بلادرنگ</td>
+</tr>
+<tr>
+<th scope="row">سربار ارتباطی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>وابسته به درخواست‌ها</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>پس از برقراری اتصال کمتر</td>
+</tr>
+</tbody></table>
+<h3 id="مراحل-ارتباط-websocket-65">مراحل ارتباط WebSocket</h3>
+<ol class="source-list visual-steps" role="list">
+<li>1. کلاینت درخواست آغاز ارتباط را ارسال می‌کند.</li>
+<li>2. سرور در صورت پشتیبانی، درخواست را با Handshake می‌پذیرد.</li>
+<li>3. ارتباط به WebSocket ارتقا پیدا می‌کند.</li>
+<li>4. کلاینت و سرور می‌توانند پیام ارسال و دریافت کنند.</li>
+<li>5. در صورت پایان ارتباط، اتصال بسته می‌شود.</li>
+</ol>
+<p>کاربردهای WebSocket</p>
+<ul class="source-list topic-grid" role="list">
+<li>- چت آنلاین</li>
+<li>- نمایش وضعیت سفارش</li>
+<li>- داشبوردهای زنده</li>
+<li>- قیمت‌های لحظه‌ای</li>
+<li>- بازی‌های آنلاین</li>
+<li>- همکاری هم‌زمان چند کاربر</li>
+<li>- اعلان‌های فوری داخل اپلیکیشن</li>
+</ul>
+<p>مثال فروشگاه
+فرض کنیم کاربر سفارش تعمیر موبایل ثبت کرده است.</p>
+<p>در پنل مشتری، وضعیت سفارش نمایش داده می‌شود:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- ثبت درخواست</li>
+<li>- پذیرش تعمیرگاه</li>
+<li>- بررسی دستگاه</li>
+<li>- انتظار تأیید هزینه</li>
+<li>- در حال تعمیر</li>
+<li>- آماده تحویل</li>
+</ul>
+<p>با WebSocket، سرور می‌تواند تغییر وضعیت را به محض وقوع به کلاینت اطلاع دهد، بدون اینکه مرورگر مرتباً درخواست جدید بفرستد.
+نکات معماری</p>
+<ul class="source-list topic-grid" role="list">
+<li>- قطع و وصل شدن اتصال باید مدیریت شود.</li>
+<li>- احراز هویت اتصال اهمیت دارد.</li>
+<li>- پیام‌ها باید اعتبارسنجی شوند.</li>
+<li>- باید برای پیام‌های تکراری یا خارج از ترتیب سیاست داشته باشیم.</li>
+<li>- برای مقیاس‌پذیری، مدیریت اتصال‌ها بین چند سرور باید طراحی شود.</li>
+<li>- نباید اطلاعات حساس بدون کنترل مناسب از طریق کانال ارسال شوند.</li>
+</ul>
+<h2 id="۱۶-real-time-applications-66">۱۶. Real-Time Applications</h2>
+<h3 id="real-time-application-چیست-67">Real-Time Application چیست؟</h3>
+<p>اپلیکیشن Real-Time برنامه‌ای است که تغییرات اطلاعات را با تأخیر کم و بدون نیاز به Refresh دستی به کاربران نمایش می‌دهد.</p>
+<p>هدف این سیستم‌ها آن است که کاربران تا حد ممکن اطلاعات تازه و هماهنگ دریافت کنند.
+مثال‌ها</p>
+<ul class="source-list topic-grid" role="list">
+<li>- پیام‌رسان‌ها</li>
+<li>- سامانه‌های معاملات مالی</li>
+<li>- داشبوردهای مدیریتی زنده</li>
+<li>- سامانه رهگیری سفارش</li>
+<li>- سامانه مدیریت ناوگان</li>
+<li>- ابزارهای همکاری تیمی</li>
+</ul>
+<p>روش‌های پیاده‌سازی Real-Time</p>
+<h2 id="۱-polling-68">۱. Polling</h2>
+<p>کلاینت در بازه‌های زمانی مشخص از سرور درخواست اطلاعات می‌کند.</p>
+<p>مثلاً هر چند ثانیه وضعیت سفارش را بررسی می‌کند.</p>
+<p>مزیت: ساده و قابل پیاده‌سازی.</p>
+<p>محدودیت: درخواست‌های غیرضروری و تأخیر وابسته به فاصله Polling.</p>
+<h2 id="۲-long-polling-69">۲. Long Polling</h2>
+<p>کلاینت درخواست می‌فرستد و سرور تا زمان آماده شدن داده یا پایان Timeout، پاسخ را نگه می‌دارد.</p>
+<p>پس از دریافت پاسخ، کلاینت درخواست جدیدی ارسال می‌کند.</p>
+<h2 id="۳-server-sent-events-sse-70">۳. Server-Sent Events (SSE)</h2>
+<p>سرور می‌تواند از طریق یک ارتباط HTTP، داده‌ها را به‌صورت یک‌طرفه به کلاینت ارسال کند.</p>
+<p>این روش برای سناریوهایی مناسب است که عمدتاً سرور باید تغییرات را به مرورگر اعلام کند.</p>
+<h2 id="۴-websocket-71">۴. WebSocket</h2>
+<p>ارتباط دوطرفه و پایدار فراهم می‌کند؛ برای چت و همکاری هم‌زمان مناسب است.
+مقایسه روش‌ها</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">روش</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>جهت ارتباط</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>پیچیدگی نسبی</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>کاربرد</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Polling</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>درخواست کلاینت و پاسخ سرور</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>کم</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>اطلاعات کم‌تغییر</td>
+</tr>
+<tr>
+<th scope="row">Long Polling</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>درخواست کلاینت و پاسخ دیرهنگام</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>متوسط</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>به‌روزرسانی نزدیک به لحظه</td>
+</tr>
+<tr>
+<th scope="row">SSE</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>عمدتاً سرور به کلاینت</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>متوسط</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>اعلان‌ها و Feed</td>
+</tr>
+<tr>
+<th scope="row">WebSocket</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>دوطرفه</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>بیشتر</td>
+<td class="source-tab-cell"><span class="sr-only"> </span>چت و تعامل زنده</td>
+</tr>
+</tbody></table>
+<p>انتخاب روش مناسب
+همیشه WebSocket بهترین انتخاب نیست.</p>
+<p>برای مثال:</p>
+<ul class="source-list" role="list">
+<li>- اگر اطلاعات هر چند دقیقه یک‌بار تغییر می‌کند، Polling می‌تواند کافی باشد.</li>
+<li>- اگر فقط نیاز به ارسال اعلان از سرور داریم، SSE ممکن است ساده‌تر باشد.</li>
+<li>- اگر ارتباط دوطرفه و پرتکرار داریم، WebSocket انتخاب مناسبی است.</li>
+</ul>
+<p>چالش‌های Real-Time Architecture</p>
+<h2 id="۱-reconnection-72">۱. Reconnection</h2>
+<p>قطع اتصال باید تشخیص داده شود و اتصال مجدد با سیاست مشخص انجام شود.</p>
+<h2 id="۲-message-ordering-73">۲. Message Ordering</h2>
+<p>ترتیب پیام‌ها ممکن است مهم باشد؛ به‌ویژه در تراکنش‌ها و گفتگوها.</p>
+<h2 id="۳-duplicate-messages-74">۳. Duplicate Messages</h2>
+<p>ممکن است یک پیام بیش از یک بار دریافت شود. طراحی Idempotency و شناسه پیام اهمیت دارد.</p>
+<h2 id="۴-scalability-75">۴. Scalability</h2>
+<p>با افزایش تعداد کاربران، مدیریت تعداد زیادی اتصال هم‌زمان به منابع و معماری مناسب نیاز دارد.</p>
+<h2 id="۵-state-synchronization-76">۵. State Synchronization</h2>
+<p>باید مشخص باشد که داده اصلی کجا نگهداری می‌شود و کلاینت چگونه با تغییرات هماهنگ می‌شود.</p>
+<h2 id="۶-authorization-77">۶. Authorization</h2>
+<p>هر کاربر فقط باید پیام‌ها و اطلاعاتی را دریافت کند که مجاز به مشاهده آن‌هاست.</p>
+<p>نکته مصاحبه‌ای: Real-Time بودن به معنای صفر بودن تأخیر نیست؛ هدف، تأخیر کم و قابل قبول برای نیاز کسب‌وکار است.</p>
+<h2 id="۱۷-micro-frontend-architecture-78">۱۷. Micro Frontend Architecture</h2>
+<h3 id="micro-frontend-چیست-79">Micro Frontend چیست؟</h3>
+<p>Micro Frontend یک رویکرد معماری است که در آن یک Frontend بزرگ به چند بخش مستقل‌تر تقسیم می‌شود.</p>
+<p>این رویکرد از نظر مفهومی به Microservices در Backend شباهت دارد.</p>
+<p>در معماری سنتی، تمام بخش‌های Frontend ممکن است در یک پروژه و یک چرخه توسعه قرار داشته باشند.</p>
+<p>اما در Micro Frontend، بخش‌های مختلف می‌توانند توسط تیم‌های مستقل توسعه، تست و منتشر شوند.
+مثال فروشگاه بزرگ
+فرض کنیم یک سامانه تجاری شامل این بخش‌هاست:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- فروشگاه</li>
+<li>- پنل مدیریت</li>
+<li>- تعمیرات</li>
+<li>- مدیریت سیم‌کارت</li>
+<li>- حسابداری</li>
+<li>- پشتیبانی مشتریان</li>
+</ul>
+<p>می‌توان این بخش‌ها را در قالب چند Frontend مستقل طراحی کرد؛ البته فقط در صورتی که استقلال تیمی و فنی واقعاً ارزش این پیچیدگی را داشته باشد.
+روش‌های پیاده‌سازی</p>
+<h2 id="۱-build-time-integration-80">۱. Build-Time Integration</h2>
+<p>بخش‌های مختلف هنگام Build در یک خروجی ترکیب می‌شوند.</p>
+<h2 id="۲-runtime-integration-81">۲. Runtime Integration</h2>
+<p>بخش‌های مستقل در زمان اجرا به اپلیکیشن اصلی متصل می‌شوند.</p>
+<h2 id="۳-module-federation-82">۳. Module Federation</h2>
+<p>رویکردی برای اشتراک و بارگذاری ماژول‌ها بین برنامه‌های مستقل در زمان اجرا که در اکوسیستم Webpack و ابزارهای سازگار با آن شناخته شده است.</p>
+<h2 id="۴-web-components-83">۴. Web Components</h2>
+<p>استفاده از استانداردهای وب برای ارائه بخش‌هایی از رابط کاربری با وابستگی کمتر به Framework.</p>
+<h2 id="۵-routing-based-integration-84">۵. Routing-Based Integration</h2>
+<p>بخش‌های مختلف بر اساس مسیرهای مجزا مدیریت می‌شوند؛ مثلاً هر تیم مسئول یک محدوده مشخص از URLهاست.
+مزایا</p>
+<ul class="source-list topic-grid" role="list">
+<li>- استقلال تیم‌ها</li>
+<li>- امکان انتشار مستقل</li>
+<li>- تقسیم مسئولیت توسعه</li>
+<li>- مقیاس‌پذیری سازمانی</li>
+<li>- امکان استفاده از فناوری‌های متفاوت در محدوده‌های مشخص</li>
+</ul>
+<h3 id="معایب-85">معایب</h3>
+<ul class="source-list topic-grid" role="list">
+<li>- پیچیدگی بیشتر در ارتباط بین بخش‌ها</li>
+<li>- احتمال تکرار کتابخانه‌ها</li>
+<li>- افزایش حجم JavaScript</li>
+<li>- دشواری هماهنگی Design System</li>
+<li>- چالش احراز هویت مشترک</li>
+<li>- مدیریت پیچیده‌تر Routing</li>
+<li>- دشواری مانیتورینگ و Debugging</li>
+<li>- احتمال ناسازگاری نسخه‌ها</li>
+</ul>
+<p>چه زمانی Micro Frontend مناسب است؟
+زمانی که سازمان چند تیم مستقل دارد، بخش‌های محصول مرزهای دامنه‌ای مشخصی دارند و انتشار مستقل برای کسب‌وکار ارزش واقعی ایجاد می‌کند.</p>
+<p>برای پروژه‌های کوچک و متوسط، یک معماری Feature-Based خوب معمولاً ساده‌تر و اقتصادی‌تر است.</p>
+<p>نکته مصاحبه‌ای: Micro Frontend راهکار پیش‌فرض برای بزرگ کردن هر پروژه React نیست. این معماری هزینه عملیاتی دارد و باید در برابر مزیت استقلال تیم‌ها سنجیده شود.</p>
+<h2 id="۱۸-design-decisions-86">۱۸. Design Decisions</h2>
+<h3 id="design-decision-چیست-87">Design Decision چیست؟</h3>
+<p>Design Decision یا تصمیم طراحی، انتخابی فنی است که بر ساختار، عملکرد، امنیت، توسعه‌پذیری یا هزینه نگهداری سیستم تأثیر می‌گذارد.</p>
+<p>یک مهندس Frontend فقط نباید بداند چگونه یک قابلیت را پیاده‌سازی کند؛ باید بتواند توضیح دهد چرا یک راهکار را به راهکار دیگر ترجیح داده است.
+مثال تصمیم‌های رایج</p>
+<ul class="source-list topic-grid" role="list">
+<li>- React یا Next.js؟</li>
+<li>- Context یا Redux Toolkit؟</li>
+<li>- Zustand یا Jotai؟</li>
+<li>- REST یا GraphQL؟</li>
+<li>- CSR یا SSR؟</li>
+<li>- WebSocket یا Polling؟</li>
+<li>- CSS Modules یا Tailwind؟</li>
+<li>- Monorepo یا Multi-Repo؟</li>
+<li>- Componentهای کوچک یا بزرگ؟</li>
+<li>- Server Components یا Client Components؟</li>
+</ul>
+<p>معیارهای تصمیم‌گیری</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">معیار</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>پرسش اصلی</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Performance</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>چه اثری بر سرعت و منابع دارد؟</td>
+</tr>
+<tr>
+<th scope="row">Scalability</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>با رشد سیستم چه اتفاقی می‌افتد؟</td>
+</tr>
+<tr>
+<th scope="row">Maintainability</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>نگهداری آن چقدر آسان است؟</td>
+</tr>
+<tr>
+<th scope="row">Security</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>چه ریسک‌هایی ایجاد می‌کند؟</td>
+</tr>
+<tr>
+<th scope="row">Complexity</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>چه میزان پیچیدگی اضافه می‌شود؟</td>
+</tr>
+<tr>
+<th scope="row">Team Skill</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تیم چقدر با آن آشناست؟</td>
+</tr>
+<tr>
+<th scope="row">Cost</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>هزینه توسعه و نگهداری چقدر است؟</td>
+</tr>
+<tr>
+<th scope="row">Flexibility</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تغییر نیازمندی‌ها چقدر آسان خواهد بود؟</td>
+</tr>
+</tbody></table>
+<p>تصمیم‌گیری با Trade-off
+در مهندسی نرم‌افزار معمولاً یک راهکار بدون هزینه و محدودیت وجود ندارد.</p>
+<p>برای مثال، SSR ممکن است دسترسی اولیه به محتوای صفحه را بهبود دهد، اما در مقابل پیچیدگی زیرساخت و هزینه پردازش سرور را افزایش دهد.</p>
+<p>بنابراین باید بین مزایا و هزینه‌ها تعادل برقرار کرد.</p>
+<h3 id="adr-چیست-88">ADR چیست؟</h3>
+<p>Architecture Decision Record سندی کوتاه برای ثبت تصمیم‌های مهم معماری است.</p>
+<h3 id="ساختار-رایج-adr-89">ساختار رایج ADR:</h3>
+<ol class="source-list visual-steps" role="list">
+<li>1. عنوان تصمیم</li>
+<li>2. وضعیت تصمیم</li>
+<li>3. مسئله و زمینه</li>
+<li>4. گزینه‌های بررسی‌شده</li>
+<li>5. تصمیم نهایی</li>
+<li>6. دلایل انتخاب</li>
+</ol>
+<h2 id="7-پیامدهای-مثبت-و-منفی-90">7. پیامدهای مثبت و منفی</h2>
+<p>مثال ADR
+ADR: انتخاب ابزار مدیریت Server State
+تصمیم نمونه
+مسئله: مدیریت Cache، درخواست‌ها و به‌روزرسانی اطلاعات سرور در فروشگاه.</p>
+<p>گزینه‌ها: مدیریت دستی با Effect، TanStack Query، RTK Query.</p>
+<p>تصمیم: استفاده از TanStack Query.</p>
+<p>دلایل:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- مدیریت Cache و Invalidation</li>
+<li>- پشتیبانی از Background Refetch</li>
+<li>- مدیریت Loading و Error</li>
+<li>- جداسازی Server State از Client State</li>
+</ul>
+<p>پیامدها:</p>
+<ul class="source-list" role="list">
+<li>- کاهش منطق تکراری</li>
+<li>- نیاز به یادگیری ابزار</li>
+<li>- نیاز به طراحی درست Query Keyها</li>
+</ul>
+<h3 id="نکته-مصاحبه-ای-91">نکته مصاحبه‌ای</h3>
+<p>در پاسخ به سؤال «چرا این فناوری را انتخاب کردی؟» فقط نام ابزار را بیان نکن. مسئله، گزینه‌های جایگزین، معیارها و Trade-off را توضیح بده.</p>
+<h2 id="۱۹-technical-debt-92">۱۹. Technical Debt</h2>
+<h3 id="technical-debt-چیست-93">Technical Debt چیست؟</h3>
+<p>Technical Debt یا بدهی فنی به هزینه‌های آینده‌ای گفته می‌شود که به دلیل انتخاب‌های فنی کوتاه‌مدت، پیاده‌سازی‌های ناقص یا مصالحه‌های معماری ایجاد می‌شوند.</p>
+<p>گاهی تیم برای تحویل سریع محصول، راهکاری انتخاب می‌کند که در کوتاه‌مدت مفید است؛ اما در آینده هزینه توسعه و نگهداری را افزایش می‌دهد.
+مثال‌های Technical Debt در React</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Componentهای بسیار بزرگ</li>
+<li>- تکرار منطق در چندین صفحه</li>
+<li>- وابستگی شدید بین Featureها</li>
+<li>- مدیریت نامناسب State</li>
+<li>- استفاده بی‌رویه از Context</li>
+<li>- منطق پیچیده در useEffect</li>
+<li>- نبود تست</li>
+<li>- وابستگی‌های قدیمی و آسیب‌پذیر</li>
+<li>- ساختار نامنظم پوشه‌ها</li>
+<li>- طراحی نامناسب API Layer</li>
+<li>- نادیده گرفتن Accessibility</li>
+<li>- نبود مستندات تصمیم‌های مهم</li>
+</ul>
+<p>انواع بدهی فنی</p>
+<h2 id="۱-deliberate-debt-94">۱. Deliberate Debt</h2>
+<p>بدهی آگاهانه؛ تیم می‌داند راهکار فعلی ایده‌آل نیست، اما به دلیل محدودیت زمان آن را انتخاب می‌کند.</p>
+<h2 id="۲-inadvertent-debt-95">۲. Inadvertent Debt</h2>
+<p>بدهی ناخواسته؛ ناشی از کمبود دانش، تجربه یا شناخت ناکافی از سیستم.</p>
+<h2 id="۳-code-debt-96">۳. Code Debt</h2>
+<p>مشکلات سطح کد مانند تکرار، پیچیدگی و نام‌گذاری نامناسب.</p>
+<h2 id="۴-architectural-debt-97">۴. Architectural Debt</h2>
+<p>مشکلات ساختاری مانند وابستگی‌های اشتباه و مرزبندی نامناسب ماژول‌ها.</p>
+<h2 id="۵-test-debt-98">۵. Test Debt</h2>
+<p>کمبود تست و دشواری اطمینان از صحت تغییرات.
+مدیریت Technical Debt</p>
+<ul class="source-list topic-grid" role="list">
+<li>- شناسایی و مستندسازی بدهی‌ها</li>
+<li>- ارزیابی تأثیر آن‌ها</li>
+<li>- اولویت‌بندی بر اساس ریسک</li>
+<li>- اختصاص زمان برای Refactoring</li>
+<li>- جلوگیری از ایجاد بدهی جدید</li>
+<li>- افزودن تست قبل از تغییر بخش‌های حساس</li>
+<li>- اندازه‌گیری تأثیر اصلاحات</li>
+</ul>
+<h3 id="تفاوت-refactoring-و-rewriting-99">تفاوت Refactoring و Rewriting</h3>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">Refactoring</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>Rewriting</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">بهبود ساختار کد موجود</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>بازنویسی بخش یا کل سیستم</td>
+</tr>
+<tr>
+<th scope="row">حفظ رفتار بیرونی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>امکان تغییر رفتار</td>
+</tr>
+<tr>
+<th scope="row">معمولاً تدریجی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>معمولاً گسترده‌تر</td>
+</tr>
+<tr>
+<th scope="row">ریسک محدودتر در صورت تست مناسب</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ریسک بالاتر و هزینه بیشتر</td>
+</tr>
+</tbody></table>
+<p>نکته مصاحبه‌ای: هر بدهی فنی الزاماً باید فوراً حذف شود. بدهی‌ای که ریسک یا هزینه کمی دارد ممکن است در اولویت پایین‌تری نسبت به مشکلات امنیتی، عملکردی یا توسعه‌پذیری قرار گیرد.</p>
+<h2 id="۲۰-code-review-100">۲۰. Code Review</h2>
+<h3 id="code-review-چیست-101">Code Review چیست؟</h3>
+<p>Code Review فرایند بررسی تغییرات کد توسط یک یا چند توسعه‌دهنده دیگر، پیش از ادغام آن‌ها در شاخه اصلی پروژه است.</p>
+<p>هدف Code Review فقط پیدا کردن خطا نیست؛ بلکه بهبود کیفیت، انتقال دانش و حفظ استانداردهای تیمی است.
+اهداف اصلی</p>
+<ul class="source-list topic-grid" role="list">
+<li>- کشف Bug</li>
+<li>- بررسی منطق برنامه</li>
+<li>- بررسی امنیت</li>
+<li>- بررسی Performance</li>
+<li>- حفظ استانداردهای کدنویسی</li>
+<li>- بررسی معماری</li>
+<li>- افزایش خوانایی</li>
+<li>- انتقال دانش بین اعضای تیم</li>
+</ul>
+<p>چه مواردی در React Code Review بررسی می‌شوند؟</p>
+<h2 id="۱-component-design-102">۱. Component Design</h2>
+<ul class="source-list" role="list">
+<li>- آیا Component مسئولیت مشخصی دارد؟</li>
+<li>- آیا بیش از حد بزرگ شده است؟</li>
+<li>- آیا Composition مناسب است؟</li>
+</ul>
+<h2 id="۲-state-management-103">۲. State Management</h2>
+<ul class="source-list" role="list">
+<li>- آیا State در محل مناسب قرار دارد؟</li>
+<li>- آیا Derived State غیرضروری وجود دارد؟</li>
+<li>- آیا تغییرات State به‌درستی انجام می‌شوند؟</li>
+</ul>
+<h2 id="۳-hooks-104">۳. Hooks</h2>
+<ul class="source-list topic-grid" role="list">
+<li>- آیا Rules of Hooks رعایت شده‌اند؟</li>
+<li>- آیا Dependencyها صحیح هستند؟</li>
+<li>- آیا Cleanup لازم انجام شده است؟</li>
+<li>- آیا Effect غیرضروری وجود دارد؟</li>
+</ul>
+<h2 id="۴-performance-105">۴. Performance</h2>
+<ul class="source-list" role="list">
+<li>- آیا Re-render غیرضروری ایجاد شده است؟</li>
+<li>- آیا محاسبات سنگین مدیریت شده‌اند؟</li>
+<li>- آیا حجم Bundle بی‌دلیل افزایش یافته است؟</li>
+</ul>
+<h2 id="۵-security-106">۵. Security</h2>
+<ul class="source-list" role="list">
+<li>- آیا ورودی‌ها اعتبارسنجی می‌شوند؟</li>
+<li>- آیا اطلاعات حساس در کلاینت قرار گرفته‌اند؟</li>
+<li>- آیا مجوزها سمت سرور بررسی می‌شوند؟</li>
+</ul>
+<h2 id="۶-accessibility-107">۶. Accessibility</h2>
+<ul class="source-list" role="list">
+<li>- آیا Semantic HTML رعایت شده است؟</li>
+<li>- آیا عناصر با صفحه‌کلید قابل استفاده هستند؟</li>
+<li>- آیا وضعیت‌های تعاملی برای Screen Reader قابل درک‌اند؟</li>
+</ul>
+<h2 id="۷-testing-108">۷. Testing</h2>
+<ul class="source-list" role="list">
+<li>- آیا رفتارهای مهم تست شده‌اند؟</li>
+<li>- آیا سناریوهای خطا بررسی شده‌اند؟</li>
+<li>- آیا تغییرات تست‌های قبلی را خراب کرده‌اند؟</li>
+</ul>
+<p>اصول یک Code Review حرفه‌ای</p>
+<ul class="source-list" role="list">
+<li>- بازخورد باید درباره کد باشد، نه شخصیت توسعه‌دهنده.</li>
+<li>- ایرادهای مهم باید از پیشنهادهای سلیقه‌ای تفکیک شوند.</li>
+<li>- دلیل هر پیشنهاد باید روشن باشد.</li>
+<li>- راه‌حل جایگزین ارائه شود.</li>
+<li>- تغییرات کوچک و قابل بررسی باشند.</li>
+<li>- از بحث‌های غیرضروری درباره فرمت کد پرهیز شود؛ ابزارهایی مثل ESLint و Prettier این بخش را خودکار می‌کنند.</li>
+</ul>
+<p>سطوح بازخورد</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">سطح</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مفهوم</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Critical</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مشکل امنیتی یا خرابی جدی</td>
+</tr>
+<tr>
+<th scope="row">Major</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ایراد مهم در منطق یا معماری</td>
+</tr>
+<tr>
+<th scope="row">Minor</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>مشکل کوچک یا بهبود محدود</td>
+</tr>
+<tr>
+<th scope="row">Suggestion</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>پیشنهاد اختیاری</td>
+</tr>
+<tr>
+<th scope="row">Question</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>درخواست توضیح درباره تصمیم</td>
+</tr>
+</tbody></table>
+<h3 id="pull-request-چیست-109">Pull Request چیست؟</h3>
+<p>Pull Request یا PR درخواست بررسی و ادغام تغییرات یک شاخه در شاخه دیگر است.</p>
+<p>یک PR مناسب معمولاً شامل موارد زیر است:</p>
+<ul class="source-list topic-grid" role="list">
+<li>- عنوان واضح</li>
+<li>- توضیح هدف تغییر</li>
+<li>- مسئله‌ای که حل می‌شود</li>
+<li>- تصاویر یا ویدئوی تغییرات UI در صورت نیاز</li>
+<li>- نتایج تست</li>
+<li>- مواردی که نیاز به بررسی ویژه دارند</li>
+<li>- ارتباط با Issue مربوطه</li>
+</ul>
+<h2 id="۲۱-frontend-system-design-110">۲۱. Frontend System Design</h2>
+<h3 id="frontend-system-design-چیست-111">Frontend System Design چیست؟</h3>
+<p>Frontend System Design فرایند طراحی معماری یک اپلیکیشن از دیدگاه رابط کاربری و ارتباط آن با سایر بخش‌های سیستم است.</p>
+<p>در مصاحبه‌های سطح Mid-Level و Senior، ممکن است از شما بخواهند یک سیستم را از نظر Componentها، State، Routing، Data Fetching، Performance، Security و Scalability طراحی کنید.</p>
+<p>در این نوع سؤال، هدف فقط نوشتن کد نیست؛ بلکه بررسی قدرت تحلیل و تصمیم‌گیری مهندسی شماست.</p>
+<h3 id="مراحل-طراحی-frontend-system-112">مراحل طراحی Frontend System</h3>
+<h2 id="1-شناخت-مسئله-113">1. شناخت مسئله</h2>
+<p>   نیازمندی‌های کسب‌وکار، کاربران و قابلیت‌های اصلی را مشخص کن.</p>
+<h2 id="2-تعریف-functional-requirements-114">2. تعریف Functional Requirements</h2>
+<p>   قابلیت‌هایی را که سیستم باید ارائه دهد مشخص کن.</p>
+<h2 id="3-تعریف-non-functional-requirements-115">3. تعریف Non-Functional Requirements</h2>
+<p>   Performance، Security، Accessibility، Scalability و Reliability را بررسی کن.</p>
+<h2 id="4-تقسیم-سیستم-به-featureها-116">4. تقسیم سیستم به Featureها</h2>
+<p>   مرز ماژول‌ها و مسئولیت هر بخش را مشخص کن.</p>
+<h2 id="5-طراحی-component-architecture-117">5. طراحی Component Architecture</h2>
+<p>   Componentها، Layoutها و Composition را طراحی کن.</p>
+<h2 id="6-طراحی-state-management-118">6. طراحی State Management</h2>
+<p>   محل نگهداری Local، Shared، Global و Server State را تعیین کن.</p>
+<h2 id="7-طراحی-data-layer-119">7. طراحی Data Layer</h2>
+<p>   API، Cache، Error Handling، Authentication و Data Flow را مشخص کن.</p>
+<h2 id="8-طراحی-routing-120">8. طراحی Routing</h2>
+<p>   مسیرها، Layoutها، صفحات خصوصی و دسترسی‌ها را تعیین کن.</p>
+<h2 id="9-بررسی-performance-و-security-121">9. بررسی Performance و Security</h2>
+<p>   رندرینگ، Bundle، Cache، اعتبارسنجی و کنترل دسترسی را بررسی کن.</p>
+<h2 id="10-طراحی-testing-و-deployment-122">10. طراحی Testing و Deployment</h2>
+<p>    راهبرد تست، CI/CD، Monitoring و انتشار را مشخص کن.
+مثال جامع: طراحی Frontend یک فروشگاه اینترنتی
+فرض کنیم در مصاحبه از شما خواسته شده یک فروشگاه اینترنتی طراحی کنید که شامل فروش محصولات، حساب کاربری، سبد خرید، سفارش‌ها و پنل مدیریت باشد.
+الف) نیازمندی‌های عملکردی</p>
+<ul class="source-list topic-grid" role="list">
+<li>- مشاهده فهرست محصولات</li>
+<li>- جست‌وجو و فیلتر</li>
+<li>- مشاهده جزئیات محصول</li>
+<li>- افزودن به سبد خرید</li>
+<li>- ثبت سفارش</li>
+<li>- ورود و ثبت‌نام</li>
+<li>- مشاهده سفارش‌های قبلی</li>
+<li>- مدیریت محصولات</li>
+<li>- مدیریت موجودی</li>
+<li>- گزارش‌گیری</li>
+</ul>
+<p>ب) نیازمندی‌های غیرعملکردی</p>
+<ul class="source-list topic-grid" role="list">
+<li>- سرعت بارگذاری مناسب</li>
+<li>- امنیت اطلاعات کاربران</li>
+<li>- قابلیت توسعه</li>
+<li>- پشتیبانی از موبایل</li>
+<li>- دسترس‌پذیری</li>
+<li>- SEO مناسب برای صفحات عمومی</li>
+<li>- قابلیت نگهداری و تست</li>
+</ul>
+<p>ج) تقسیم Featureها</p><p>Shop Frontend Architecture</p><p>Application Shell</p>
+<p>Routing، Layout، Theme، Authentication</p><p>Catalog</p>
+<p>محصولات، جست‌وجو، فیلتر</p><p>Cart</p>
+<p>سبد خرید و محاسبات نمایشی</p><p>Checkout</p>
+<p>ثبت سفارش و پرداخت</p><p>Account</p>
+<p>پروفایل و سفارش‌ها</p><p>Admin</p>
+<p>مدیریت و گزارش‌ها</p><p>Support</p>
+<p>پیگیری و پشتیبانی</p><p>Shared Infrastructure</p>
+<p>API Client، Design System، Error Handling، Logging، Utilities</p><p>د) طراحی State</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">نوع State</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>مثال</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Local State</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>باز یا بسته بودن Modal</td>
+</tr>
+<tr>
+<th scope="row">Shared State</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اطلاعات فیلتر مشترک بین چند Component</td>
+</tr>
+<tr>
+<th scope="row">Global State</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>تنظیمات سراسری و اطلاعات موردنیاز بخش‌های مختلف</td>
+</tr>
+<tr>
+<th scope="row">Server State</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>محصولات، سفارش‌ها، موجودی</td>
+</tr>
+<tr>
+<th scope="row">UI State</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>وضعیت نمایش منو و Tab فعال</td>
+</tr>
+<tr>
+<th scope="row">Form State</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اطلاعات و خطاهای فرم ثبت سفارش</td>
+</tr>
+</tbody></table>
+<p>نکته مهم این است که اطلاعات معتبر قیمت، موجودی و سفارش باید از سرور دریافت و در سرور تأیید شوند. State سمت کلاینت مرجع قابل اعتماد برای این اطلاعات نیست.
+هـ) انتخاب راهکارهای فنی
+یک انتخاب ممکن برای این پروژه:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">بخش</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>انتخاب نمونه</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">UI</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>React</td>
+</tr>
+<tr>
+<th scope="row">Framework</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Next.js در صورت نیاز به SSR و SEO</td>
+</tr>
+<tr>
+<th scope="row">Routing</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>React Router یا Routing داخلی Framework</td>
+</tr>
+<tr>
+<th scope="row">Server State</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>TanStack Query</td>
+</tr>
+<tr>
+<th scope="row">Client State</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Zustand یا Redux Toolkit بر اساس پیچیدگی</td>
+</tr>
+<tr>
+<th scope="row">Styling</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>CSS Modules یا Tailwind</td>
+</tr>
+<tr>
+<th scope="row">Validation</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>اعتبارسنجی کلاینت و سرور</td>
+</tr>
+<tr>
+<th scope="row">Testing</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Vitest و React Testing Library</td>
+</tr>
+<tr>
+<th scope="row">E2E</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Playwright</td>
+</tr>
+<tr>
+<th scope="row">Monitoring</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Error Tracking و Performance Monitoring</td>
+</tr>
+</tbody></table>
+<p>این‌ها انتخاب‌های نمونه‌اند، نه نسخه ثابت برای تمام پروژه‌ها.
+و) استراتژی Performance</p>
+<ul class="source-list topic-grid" role="list">
+<li>- صفحات عمومی با روش رندرینگ متناسب با نیاز SEO تولید شوند.</li>
+<li>- تصاویر متناسب با ابعاد و دستگاه کاربر ارائه شوند.</li>
+<li>- Routeهای سنگین Lazy Load شوند.</li>
+<li>- Componentهای تعاملی غیرضروری به Client منتقل نشوند.</li>
+<li>- Cache اطلاعات سرور سیاست مشخص داشته باشد.</li>
+<li>- Core Web Vitals اندازه‌گیری شوند.</li>
+</ul>
+<p>ز) استراتژی امنیت</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Authentication و Authorization در Backend کنترل شوند.</li>
+<li>- اطلاعات حساس در Bundle قرار نگیرند.</li>
+<li>- ورودی‌ها در سرور اعتبارسنجی شوند.</li>
+<li>- ارتباطات از HTTPS استفاده کنند.</li>
+<li>- Token و Session با سیاست امنیتی مناسب مدیریت شوند.</li>
+<li>- دسترسی به پنل مدیریت فقط در سرور کنترل شود.</li>
+</ul>
+<p>ح) استراتژی تست</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Unit Test برای منطق‌های مستقل</li>
+<li>- Component Test برای اجزای UI</li>
+<li>- Integration Test برای تعامل Featureها</li>
+<li>- E2E برای جریان‌های اصلی مانند خرید و ثبت سفارش</li>
+</ul>
+<p>ط) استراتژی توسعه و نگهداری</p>
+<ul class="source-list topic-grid" role="list">
+<li>- Feature-Based Architecture</li>
+<li>- TypeScript برای کنترل نوع داده‌ها</li>
+<li>- ESLint و Prettier</li>
+<li>- Git Branching و Pull Request</li>
+<li>- CI/CD</li>
+<li>- Code Review</li>
+<li>- ثبت تصمیم‌های معماری</li>
+<li>- Monitoring خطاها و عملکرد</li>
+</ul>
+<h2 id="۲۲-روش-پاسخ-گویی-به-سؤالات-frontend-system-de-123">۲۲. روش پاسخ‌گویی به سؤالات Frontend System Design در مصاحبه</h2>
+<p>در مصاحبه، لازم نیست بلافاصله سراغ نام کتابخانه‌ها بروی. ابتدا باید مسئله را تحلیل کنی.</p>
+<p>یک ساختار پاسخ حرفه‌ای:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. مسئله و کاربران را مشخص می‌کنم.</li>
+<li>2. نیازمندی‌های اصلی و محدودیت‌ها را استخراج می‌کنم.</li>
+<li>3. معماری سطح بالا را ترسیم می‌کنم.</li>
+<li>4. Featureها و مرز مسئولیت‌ها را مشخص می‌کنم.</li>
+<li>5. جریان داده و State Management را طراحی می‌کنم.</li>
+<li>6. ارتباط با Backend و مدیریت خطا را توضیح می‌دهم.</li>
+<li>7. Performance، Security و Accessibility را بررسی می‌کنم.</li>
+<li>8. راهکار تست، استقرار و Monitoring را مشخص می‌کنم.</li>
+<li>9. Trade-offهای تصمیم‌ها را توضیح می‌دهم.</li>
+</ol>
+<p>این ساختار کمک می‌کند مصاحبه‌کننده ببیند که شما فقط ابزارها را نمی‌شناسید، بلکه می‌توانید یک مسئله واقعی را به راهکار مهندسی تبدیل کنید.</p>
+<h2 id="بخش-دوم-سؤالات-تخصصی-مصاحبه-124">بخش دوم: سؤالات تخصصی مصاحبه</h2>
+<p>در این بخش سؤالاتی را بررسی می‌کنیم که می‌توانند در مصاحبه‌های Mid-Level و Senior React مطرح شوند.</p>
+<ol class="source-list" role="list">
+<li>۲۳. سؤالات Next.js و Rendering</li>
+</ol>
+<h2 id="۱-تفاوت-react-و-next-js-چیست-125">۱. تفاوت React و Next.js چیست؟</h2>
+<p>React کتابخانه‌ای برای ساخت رابط کاربری است؛ Next.js یک Framework مبتنی بر React است که امکاناتی مانند Routing، SSR، SSG و Server Components را فراهم می‌کند.</p>
+<h2 id="۲-تفاوت-ssr-و-csr-چیست-126">۲. تفاوت SSR و CSR چیست؟</h2>
+<p>در CSR، تولید UI عمدتاً در مرورگر انجام می‌شود؛ در SSR، HTML اولیه در سرور تولید و به مرورگر ارسال می‌شود.</p>
+<h2 id="۳-hydration-چیست-127">۳. Hydration چیست؟</h2>
+<p>فرایند اتصال قابلیت‌های تعاملی React به HTML تولیدشده در سرور است.</p>
+<h2 id="۴-hydration-mismatch-چه-زمانی-رخ-می-دهد-128">۴. Hydration Mismatch چه زمانی رخ می‌دهد؟</h2>
+<p>وقتی خروجی Render اولیه در سرور با خروجی مورد انتظار React در مرورگر مطابقت نداشته باشد.</p>
+<h2 id="۵-تفاوت-ssr-و-ssg-چیست-129">۵. تفاوت SSR و SSG چیست؟</h2>
+<p>در SSR، HTML برای درخواست‌ها در زمان اجرا تولید می‌شود؛ در SSG، صفحات در زمان Build تولید می‌شوند.</p>
+<h2 id="۶-isr-چیست-130">۶. ISR چیست؟</h2>
+<p>روشی برای بازتولید و به‌روزرسانی تدریجی صفحات ایستا بدون نیاز به Build کامل برای هر تغییر.</p>
+<h2 id="۷-تفاوت-streaming-و-ssr-معمولی-چیست-131">۷. تفاوت Streaming و SSR معمولی چیست؟</h2>
+<p>Streaming اجازه می‌دهد بخش‌های آماده HTML زودتر ارسال شوند، به‌جای اینکه برای آماده شدن تمام صفحه منتظر بمانیم.</p>
+<h2 id="۸-server-components-چه-مزیتی-دارند-132">۸. Server Components چه مزیتی دارند؟</h2>
+<p>امکان اجرای بخشی از منطق Component در سرور و کاهش JavaScript موردنیاز مرورگر.</p>
+<h2 id="۹-آیا-server-components-همان-ssr-هستند-133">۹. آیا Server Components همان SSR هستند؟</h2>
+<p>خیر. SSR روش تولید HTML در سرور است؛ Server Components معماری اجرای Componentها در محیط سرور هستند.</p>
+<h2 id="۱۰-تفاوت-server-actions-و-api-چیست-134">۱۰. تفاوت Server Actions و API چیست؟</h2>
+<p>Server Actions سازوکاری یکپارچه با React برای فراخوانی عملیات سمت سرور هستند؛ APIها می‌توانند Endpointهای مستقلی برای مصرف‌کنندگان مختلف باشند.</p>
+<ol class="source-list" role="list">
+<li>۲۴. سؤالات معماری مدرن</li>
+</ol>
+<h2 id="۱۱-client-boundary-چیست-135">۱۱. Client Boundary چیست؟</h2>
+<p>مرز بین بخش‌هایی از برنامه که به قابلیت‌های مرورگر و تعامل کاربر نیاز دارند و بخش‌هایی که می‌توانند در سرور اجرا شوند.</p>
+<h2 id="۱۲-i18n-و-l10n-چه-تفاوتی-دارند-136">۱۲. i18n و L10n چه تفاوتی دارند؟</h2>
+<p>i18n زیرساخت چندزبانه و چندمنطقه‌ای را فراهم می‌کند؛ L10n محصول را برای یک زبان یا منطقه مشخص سازگار می‌کند.</p>
+<h2 id="۱۳-چرا-rtl-فقط-تغییر-direction-نیست-137">۱۳. چرا RTL فقط تغییر Direction نیست؟</h2>
+<p>چون ترتیب Layout، آیکون‌ها، فاصله‌ها، فونت‌ها، ترکیب متن‌ها و رفتار اجزای UI نیز ممکن است نیاز به تطبیق داشته باشند.</p>
+<h2 id="۱۴-pwa-چیست-138">۱۴. PWA چیست؟</h2>
+<p>اپلیکیشن وبی که با استفاده از امکاناتی مانند Manifest و Service Worker تجربه‌ای شبیه اپلیکیشن نصب‌شده ارائه می‌دهد.</p>
+<h2 id="۱۵-تفاوت-web-worker-و-service-worker-چیست-139">۱۵. تفاوت Web Worker و Service Worker چیست؟</h2>
+<p>Web Worker برای پردازش‌های جدا از Main Thread است؛ Service Worker برای مدیریت قابلیت‌هایی مانند Cache و درخواست‌های شبکه در معماری PWA استفاده می‌شود.</p>
+<h2 id="۱۶-تفاوت-localstorage-و-indexeddb-چیست-140">۱۶. تفاوت LocalStorage و IndexedDB چیست؟</h2>
+<p>LocalStorage برای داده‌های ساده و کم‌حجم مناسب است؛ IndexedDB برای ذخیره داده‌های ساختاریافته و حجیم‌تر.</p>
+<h2 id="۱۷-websocket-چه-مزیتی-نسبت-به-polling-دارد-141">۱۷. WebSocket چه مزیتی نسبت به Polling دارد؟</h2>
+<p>ارتباط دوطرفه و پایدار فراهم می‌کند و نیاز به ارسال درخواست‌های تکراری برای بررسی تغییرات را کاهش می‌دهد.</p>
+<h2 id="۱۸-چه-زمانی-micro-frontend-مناسب-است-142">۱۸. چه زمانی Micro Frontend مناسب است؟</h2>
+<p>وقتی چند تیم مستقل روی بخش‌های مجزای یک محصول کار می‌کنند و استقلال توسعه و انتشار برای سازمان ارزش واقعی دارد.</p>
+<ol class="source-list" role="list">
+<li>۲۵. سؤالات معماری و تصمیم‌گیری</li>
+</ol>
+<h2 id="۱۹-technical-debt-چیست-143">۱۹. Technical Debt چیست؟</h2>
+<p>هزینه‌های فنی آینده که در نتیجه انتخاب‌های کوتاه‌مدت، ساختار نامناسب یا پیاده‌سازی ناقص ایجاد می‌شوند.</p>
+<h2 id="۲۰-تفاوت-refactoring-و-rewriting-چیست-144">۲۰. تفاوت Refactoring و Rewriting چیست؟</h2>
+<p>Refactoring ساختار کد را بدون تغییر رفتار بیرونی بهبود می‌دهد؛ Rewriting به معنای بازنویسی بخشی یا کل سیستم است.</p>
+<h2 id="۲۱-adr-چیست-145">۲۱. ADR چیست؟</h2>
+<p>سندی برای ثبت تصمیم‌های معماری، گزینه‌های بررسی‌شده، دلایل انتخاب و پیامدهای تصمیم.</p>
+<h2 id="۲۲-در-code-review-چه-مواردی-را-بررسی-می-کنی-146">۲۲. در Code Review چه مواردی را بررسی می‌کنی؟</h2>
+<p>درستی منطق، معماری، امنیت، Performance، خوانایی، تست‌پذیری و Accessibility.</p>
+<h2 id="۲۳-چرا-همیشه-نباید-از-micro-frontend-استفاده--147">۲۳. چرا همیشه نباید از Micro Frontend استفاده کرد؟</h2>
+<p>چون پیچیدگی ارتباط، استقرار، مدیریت وابستگی‌ها و هماهنگی بین تیم‌ها را افزایش می‌دهد.</p>
+<h2 id="۲۴-در-طراحی-frontend-system-از-کجا-شروع-می-کن-148">۲۴. در طراحی Frontend System از کجا شروع می‌کنی؟</h2>
+<p>از شناخت مسئله، کاربران، نیازمندی‌های عملکردی و غیرعملکردی و سپس طراحی معماری سطح بالا.</p>
+<h2 id="۲۵-چگونه-بین-دو-فناوری-تصمیم-می-گیری-149">۲۵. چگونه بین دو فناوری تصمیم می‌گیری؟</h2>
+<p>با بررسی نیاز پروژه، مزایا، محدودیت‌ها، هزینه نگهداری، مهارت تیم، Performance، Security و Trade-offها.</p>
+<h2 id="۲۶-چه-تفاوتی-بین-senior-developer-و-mid-level-150">۲۶. چه تفاوتی بین Senior Developer و Mid-Level Developer در طراحی سیستم وجود دارد؟</h2>
+<p>تفاوت فقط در میزان تسلط به ابزارها نیست؛ Senior معمولاً مسئولیت بیشتری در تحلیل مسئله، تصمیم‌گیری معماری، ارزیابی ریسک، هدایت فنی و درنظرگرفتن پیامدهای بلندمدت تصمیم‌ها دارد.</p>
+<h2 id="۲۷-اگر-یک-اپلیکیشن-react-به-مرور-کند-شود-چگون-151">۲۷. اگر یک اپلیکیشن React به‌مرور کند شود، چگونه بررسی می‌کنی؟</h2>
+<p>ابتدا مشکل را اندازه‌گیری و بازتولید می‌کنم؛ سپس Rendering، Network، Bundle، Memory و Core Web Vitals را بررسی می‌کنم و بر اساس داده‌ها اقدام اصلاحی انجام می‌دهم.</p>
+<h2 id="۲۸-اگر-بخواهی-یک-پروژه-قدیمی-react-را-توسعه-پ-152">۲۸. اگر بخواهی یک پروژه قدیمی React را توسعه‌پذیر کنی، چه می‌کنی؟</h2>
+<p>ابتدا معماری و وابستگی‌ها را بررسی می‌کنم، نقاط پرریسک را مشخص می‌کنم، تست‌های لازم را اضافه می‌کنم و سپس به‌صورت تدریجی Refactoring انجام می‌دهم.</p>
+<h2 id="بخش-سوم-چک-لیست-تسلط-بر-فصل-۲۰-153">بخش سوم: چک‌لیست تسلط بر فصل ۲۰</h2>
+<p>این چک‌لیست برای ارزیابی آمادگی مصاحبه طراحی شده است.
+ارزیابی آمادگی
+0٪
+0 از 23 موضوع مسلط شده‌ام</p>
+<h2 id="1-next-js-و-rendering-154">1. Next.js و Rendering</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] تفاوت React و Next.js را توضیح می‌دهم.</li>
+<li>[ ] SSR، CSR و SSG را مقایسه می‌کنم.</li>
+<li>[ ] Hydration و Hydration Mismatch را می‌شناسم.</li>
+<li>[ ] ISR و Streaming را توضیح می‌دهم.</li>
+<li>[ ] تفاوت Server Components و SSR را می‌دانم.</li>
+<li>[ ] Server Actions و Server Functions را می‌شناسم.</li>
+<li>[ ] Client و Server Boundaries را طراحی می‌کنم.</li>
+</ul>
+<h2 id="2-seo-و-چندزبانگی-155">2. SEO و چندزبانگی</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] SEO در SPA و SSR را توضیح می‌دهم.</li>
+<li>[ ] Metadata، Sitemap و Canonical را می‌شناسم.</li>
+<li>[ ] i18n و Localization را مقایسه می‌کنم.</li>
+<li>[ ] RTL و LTR را در معماری UI مدیریت می‌کنم.</li>
+<li>[ ] قالب تاریخ، عدد و ارز را بر اساس Locale مدیریت می‌کنم.</li>
+</ul>
+<h2 id="3-قابلیت-های-مدرن-مرورگر-156">3. قابلیت‌های مدرن مرورگر</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] PWA و Service Worker را می‌شناسم.</li>
+<li>[ ] Web Worker و Service Worker را مقایسه می‌کنم.</li>
+<li>[ ] LocalStorage، SessionStorage و IndexedDB را مقایسه می‌کنم.</li>
+<li>[ ] WebSocket و SSE و Polling را می‌شناسم.</li>
+<li>[ ] معماری Real-Time را طراحی می‌کنم.</li>
+</ul>
+<h2 id="4-معماری-و-مهندسی-157">4. معماری و مهندسی</h2>
+<ul class="source-list topic-grid" role="list">
+<li>[ ] Micro Frontend را تحلیل می‌کنم.</li>
+<li>[ ] Trade-offهای تصمیم‌های فنی را توضیح می‌دهم.</li>
+<li>[ ] Technical Debt را شناسایی و اولویت‌بندی می‌کنم.</li>
+<li>[ ] Code Review حرفه‌ای انجام می‌دهم.</li>
+<li>[ ] ADR می‌نویسم.</li>
+<li>[ ] یک Frontend System را از ابتدا طراحی می‌کنم.</li>
+</ul>
+<p>وضعیت پیشرفت مطالعه</p><p>شروع مجدد</p>
+<h2 id="بخش-چهارم-اولویت-مطالعه-برای-مصاحبه-158">بخش چهارم: اولویت مطالعه برای مصاحبه</h2>
+<p>با توجه به اینکه این فصل مباحث گسترده‌ای دارد، پیشنهاد می‌کنم آن‌ها را با اولویت زیر مرور کنی:</p>
+<table aria-label="جدول مرجع این بخش" class="source-table enhanced-table" data-enhanced-table="true" dir="rtl"><thead><tr>
+<th scope="col">اولویت</th>
+<th class="source-tab-cell" scope="col"><span class="sr-only"> </span>موضوعات</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">بسیار مهم</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>SSR، Hydration، Server Components، Client/Server Boundaries</td>
+</tr>
+<tr>
+<th scope="row">بسیار مهم</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Next.js، SEO، Frontend System Design</td>
+</tr>
+<tr>
+<th scope="row">مهم</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>Server Actions، i18n، State و Architecture Decisions</td>
+</tr>
+<tr>
+<th scope="row">مهم</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>WebSocket، Real-Time، Browser Storage</td>
+</tr>
+<tr>
+<th scope="row">تکمیلی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>PWA، Web Workers، Micro Frontends</td>
+</tr>
+<tr>
+<th scope="row">تکمیلی</th>
+<td class="source-tab-cell"><span class="sr-only"> </span>ADR، Technical Debt، Code Review</td>
+</tr>
+</tbody></table>
+<h2 id="جمع-بندی-فصل-۲۰-159">جمع‌بندی فصل ۲۰</h2>
+<p>در این فصل از مفاهیم معمول توسعه React عبور کردیم و به موضوعات معماری مدرن رسیدیم.</p>
+<p>مهم‌ترین نکته این است که یک توسعه‌دهنده حرفه‌ای React باید بتواند علاوه بر پیاده‌سازی UI، درباره محل اجرای کد، روش رندرینگ، مدیریت داده، ارتباط بلادرنگ، امنیت، توسعه‌پذیری و هزینه نگهداری تصمیم بگیرد.</p>
+<p>در سطح Mid-Level، انتظار می‌رود بتوانی این مفاهیم را درست درک کنی و در پروژه به کار ببری. در سطح Senior، علاوه بر آن باید بتوانی انتخاب‌ها را توجیه کنی، Trade-offها را تحلیل کنی و معماری یک سیستم را طراحی کنی.</p>
+<h2 id="منابع-رسمی-و-مطالعات-تکمیلی-160">منابع رسمی و مطالعات تکمیلی</h2>
+<p>برای تسلط بیشتر، مطالعه مستندات زیر پیشنهاد می‌شود:</p>
+<ol class="source-list visual-steps" role="list">
+<li>1. React – Server Components</li>
+<li>2. React – Server Functions</li>
+<li>3. Next.js – Server and Client Components</li>
+<li>4. Next.js – Documentation and Learning</li>
+<li>5. MDN – Web Workers API</li>
+<li>6. MDN – IndexedDB</li>
+<li>7. MDN – WebSocket</li>
+<li>8. MDN – Progressive Web Apps</li>
+</ol>
+<h2 id="9-google-core-web-vitals-161">9. Google – Core Web Vitals</h2>
+<p>پایان فصل ۲۰ و پایان سرفصل‌های اصلی جزوه React.</p>
+<p>پیشنهاد می‌کنم مرحله بعد را به یک مجموعه مصاحبه جامع React از سطح Junior تا Senior اختصاص بدهیم؛ با سؤالات سناریومحور، پاسخ‌های تشریحی و طراحی سیستم واقعی، تا مطالب این جزوه به مهارت پاسخ‌گویی در مصاحبه تبدیل شوند.</p>
+</article>
+<details class="page-outline sticky rounded-2xl border" id="pageOutline" open="">
+<summary>در این صفحه</summary>
+<nav aria-label="پرش به سرفصل‌های این فصل"><ol class="heading-list" id="headingToc"></ol></nav>
+</details>
+</div>
+<section class="chapter-test-cta" aria-labelledby="chapterTestTitle">
+  <div class="chapter-test-copy">
+    <span class="chapter-test-kicker">MR · KNOWLEDGE CHECK</span>
+    <h2 id="chapterTestTitle">آمادگی خودت را در این فصل بسنج</h2>
+    <p>به پرسش‌های مرتبط با همین فصل پاسخ بده و بعد از فکر کردن، پاسخ تشریحی هر سؤال را بررسی کن.</p>
+  </div>
+  <a class="chapter-test-button" href="questions.html?chapter=20" aria-label="شروع آزمون فصل 20: مفاهیم معماری مدرن و سؤالات تخصصی">
+    <span class="chapter-test-button-icon" aria-hidden="true">✓</span>
+    <span><strong>آزمون و تست این فصل</strong><small>مشاهده سؤال‌های مرتبط با فصل ۲۰</small></span>
+    <span class="chapter-test-arrow" aria-hidden="true">←</span>
+  </a>
+</section>
+
+<nav aria-label="ناوبری فصل‌ها" class="reader-footer-nav">
+<a aria-label="فصل قبلی" class="footer-card next flex items-center" href="index.html#toc" id="prevChapterFooter">
+<span aria-hidden="true" class="footer-arrow">→</span>
+<span class="footer-meta"><span class="footer-kicker">فصل قبلی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+</a>
+<a class="footer-card home-card flex items-center" href="index.html#toc" id="homeChapterFooter"><span aria-hidden="true">⌂</span><span class="footer-name">فهرست</span></a>
+<a aria-label="فصل بعدی" class="footer-card prev flex items-center" href="index.html#toc" id="nextChapterFooter">
+<span class="footer-meta"><span class="footer-kicker">فصل بعدی · <span data-dynamic-number=""></span></span><span class="footer-name" data-dynamic-title=""></span></span>
+<span aria-hidden="true" class="footer-arrow">←</span>
+</a>
+</nav>
+</div>
+</main>
+<dialog aria-labelledby="globalSearchTitle" class="global-search-dialog" id="globalSearchDialog">
+<div class="global-search-panel" dir="rtl">
+<div class="global-search-heading">
+<div><span class="search-eyebrow">MR · جست‌وجوی هوشمند جزوه</span><h2 id="globalSearchTitle">دنبال چه موضوعی می‌گردی؟</h2></div>
+<button aria-label="بستن جست‌وجو" class="tool-btn search-close" data-search-close="" type="button">✕</button>
+</div>
+<label class="global-search-field">
+<span class="sr-only">عبارت جست‌وجو</span>
+<span aria-hidden="true">⌕</span>
+<input autocomplete="off" id="globalSearchInput" placeholder="نام فصل، سرفصل، مفهوم یا سؤال را بنویس…" type="search"/>
+<kbd>ESC</kbd>
+</label>
+<div class="global-search-meta"><span aria-live="polite" id="globalSearchCount">جست‌وجو در فصل‌ها، سرفصل‌ها و بانک سؤال</span><span class="search-shortcut-hint">Ctrl / ⌘ + K</span></div>
+<div aria-label="نتایج جست‌وجو" class="global-search-results" id="globalSearchResults" role="listbox"></div>
+<div class="global-search-empty" id="globalSearchEmpty">برای شروع، نام یک مفهوم یا بخشی از عنوان را وارد کن.</div>
+</div>
+</dialog></body>
+</html>
